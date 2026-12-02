@@ -2045,12 +2045,19 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
       "note": "The staging check still accepts a proper ancestor of production and a folder that contains the documents folder. For the live production folder the only proper ancestor is the FTP root, which is refused; a production folder nested deeper would not be covered."
     },
     {
+      "issue": 38,
       "name": "One resolver for the three folders",
       "note": "The documents publish resolves with `realpath -m`, the staging check resolves the text itself; for the live folders the two agree. Moving the documents publish onto the same function would leave one way of resolving them. The earlier follow-up of #8 for a regression check of the documents publish's target check stays open."
     },
     {
+      "issue": 40,
       "name": "A shared step runner for the workflow tests",
-      "note": "`StagingMarkingTest` and `StagingTargetCheckTest` each carry their own code that runs a step body in bash; a third step test is the moment to move it into `support/workflows`."
+      "note": "`StagingMarkingTest` and the two `StagingTargetCheckTest` classes each carry their own code that writes a step body to a script, runs it in bash with a timeout and reads what it left, and the gating class repeats the integration class's helpers. The plan named a third step test as the moment to move that code into `support/workflows`; with three classes it has come. The issue proposes one function in `support/workflows` that runs a named step with given variables, and moving the three classes onto it with no change to what they assert."
+    },
+    {
+      "issue": 37,
+      "name": "The JVM tests run on JUnit 4",
+      "note": "`server`'s tests and every class of `workflow-checks` run on the JUnit 4 binding that `kotlin(\"test\")` falls back to, while the organization's testing policy names JUnit 5 for JVM tests. The two new classes follow the module as it is and skip without bash through `org.junit.Assume`, so they change with the move: the issue proposes `useJUnitPlatform()` on the test tasks and `Assumptions.assumeTrue` in place of `Assume`."
     }
   ],
   "documents": [
@@ -2067,7 +2074,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
     {
       "label": "Consequences",
       "path": "consequences.md",
-      "note": "published artifacts, blast radius, adoption, neighbouring issues and four follow-ups"
+      "note": "published artifacts, blast radius, adoption, neighbouring issues and five follow-ups"
     }
   ],
   "notes": {},
