@@ -623,7 +623,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-05T12:17:42Z",
+  "generated": "2026-12-05T14:13:52Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -2367,7 +2367,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-05T12:12:52Z",
+        "generated": "2026-12-05T14:00:33Z",
         "asOf": "2026-12-05"
       },
       "links": {
@@ -2439,7 +2439,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-05T12:12:52Z",
+        "generated": "2026-12-05T14:00:33Z",
         "asOf": "2026-12-05",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -2679,15 +2679,43 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "branch": "feat/issue-3-build-skeleton",
             "system": "build-and-ci-skeleton",
             "step": "qa",
-            "detail": "Quality Review 1 running.",
-            "since": "2026-12-05T12:12:21Z",
-            "updated": "2026-12-05T12:12:21Z",
+            "detail": "Quality Review 3 running.",
+            "since": "2026-12-05T13:58:18Z",
+            "updated": "2026-12-05T13:58:18Z",
             "qa": [
               {
                 "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-05",
+                "at": "2026-12-05T12:27:51Z",
+                "findings": {
+                  "test": 8,
+                  "code": 2
+                },
+                "route": "remediation",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-bottools-consolidation/3-phase-1-build-skeleton/ca070e8d/tests/index.html",
+                "note": "Changes requested on four Rows: the workflows, the project site, the quality gates and the multi-module build. The CI workflow's check of the published artifacts counts every entry of the artifact folder, so the Maven Local metadata file beside the version folder fails it on every run. The project site links four modules' API pages that are never generated. No integration test drives the Java floor check's failure path through its real wiring, and three small cases are untested. Where the build-logic tests that read files, resolve a repository or test pure helpers belong, and the absence of gating tests for the new code, need a decision."
+              },
+              {
+                "pass": 2,
+                "verdict": "changes-requested",
+                "date": "2026-12-05",
+                "at": "2026-12-05T13:50:14Z",
+                "findings": {
+                  "test": 3,
+                  "code": 2
+                },
+                "route": "remediation",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-bottools-consolidation/3-phase-1-build-skeleton/949b5d33/tests/index.html",
+                "note": "Changes requested on four Rows: the umbrella, the quality gates, the project site and the workflows. Every finding of the first review is resolved and the fixes brought no defect. Five smaller changes remain: the umbrella guards take every file under a module's source folder, not only its Kotlin files, so a stray file there would fail the umbrella's check; one line of the allowlist controls script lost a space; the umbrella's documentation check has no failing case in a real build and no case for its count of further violations; and the project site has no check of its accessibility."
+              },
+              {
+                "pass": 3,
                 "verdict": "running",
                 "date": "2026-12-05",
-                "at": "2026-12-05T12:12:21Z",
+                "at": "2026-12-05T13:58:18Z",
                 "findings": {}
               }
             ],
@@ -3567,24 +3595,88 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-05T12:06:00Z",
                   "to": "2026-12-05T12:07:26Z",
                   "ms": 86000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-05T12:12:21Z",
+                  "to": "2026-12-05T12:27:51Z",
+                  "ms": 930000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction · visit 1",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-05T12:27:51Z",
+                  "to": "2026-12-05T12:37:08Z",
+                  "ms": 557000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction · visit 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-05T12:39:39Z",
+                  "to": "2026-12-05T13:34:03Z",
+                  "ms": 3264000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-05T13:34:03Z",
+                  "to": "2026-12-05T13:50:14Z",
+                  "ms": 971000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-05T13:50:14Z",
+                  "to": "2026-12-05T13:58:18Z",
+                  "ms": 484000
                 }
               ],
-              "activeMs": 251945000,
+              "activeMs": 258151000,
               "untimed": 1,
               "rows": 11,
               "asBuilt": {
                 "deviated": 4,
                 "as-planned": 1,
-                "partially-built": 1,
-                "amended": 2,
+                "amended": 3,
                 "in-progress": 2,
                 "pending": 1
               },
               "qa": [
                 {
                   "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-05T12:27:51Z",
+                  "findings": {
+                    "test": 8,
+                    "code": 2
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-05T13:50:14Z",
+                  "findings": {
+                    "test": 3,
+                    "code": 2
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 3,
                   "verdict": "running",
-                  "at": "2026-12-05T12:12:21Z",
+                  "at": "2026-12-05T13:58:18Z",
                   "findings": {},
                   "route": null
                 }
@@ -6773,7 +6865,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-05T12:16:35Z",
+        "generated": "2026-12-05T13:53:55Z",
         "asOf": "2026-12-05"
       },
       "links": {},
@@ -6791,11 +6883,18 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           "ref": "feat/issue-7-kotlin-multiplatform"
         }
       },
-      "unlinked": [],
+      "unlinked": [
+        {
+          "issue": 24,
+          "path": "docs/plans/7-kotlin-multiplatform/24-version-catalog/dashboard.html",
+          "branch": "fix/issue-24-version-catalog",
+          "why": "on fix/issue-24-version-catalog, not on GitHub yet"
+        }
+      ],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/GeneralTools",
-        "generated": "2026-12-05T12:16:35Z",
+        "generated": "2026-12-05T13:53:55Z",
         "asOf": "2026-12-05",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -6823,7 +6922,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "name": "Version catalog",
             "slot": 1,
             "top": "Gradle build",
-            "status": "planned",
+            "status": "built",
             "board": null
           },
           {
@@ -6936,9 +7035,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "2 of 8 units landed; #24 up next.",
+            "detail": "3 of 8 units landed; #25 up next.",
             "since": "2026-12-04T04:14:15Z",
-            "updated": "2026-12-05T12:11:15Z",
+            "updated": "2026-12-05T13:46:02Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -6946,13 +7045,13 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "landed": null,
             "reconciliation": {
               "state": "partial",
-              "landed": 2,
+              "landed": 3,
               "total": 8
             },
             "active": false,
             "chain": {
               "total": 8,
-              "landed": 2,
+              "landed": 3,
               "dropped": 0,
               "deferred": 0,
               "left": 0,
@@ -6960,8 +7059,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               "done": false,
               "current": [],
               "next": {
-                "issue": 24,
-                "slug": "version-catalog",
+                "issue": 25,
+                "slug": "convention-plugins",
                 "blockedBy": []
               },
               "units": [
@@ -6981,7 +7080,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "n": 3,
                   "issue": 24,
                   "name": "Version catalog",
-                  "state": "todo"
+                  "state": "done"
                 },
                 {
                   "n": 4,
@@ -7036,7 +7135,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "issue": 24,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-05T13:46:13Z",
                 "hold": "enables"
               },
               {
@@ -7205,7 +7306,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "hold": "enables"
               }
             ],
-            "board": "view/7-kotlin-multiplatform/20-jvm-logging/dashboard.html",
+            "board": "../7-kotlin-multiplatform/20-jvm-logging/dashboard.html",
             "folder": "../7-kotlin-multiplatform/20-jvm-logging/",
             "branch": null,
             "system": "misc-helpers",
@@ -7398,7 +7499,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           {
             "issue": 24,
             "title": "Keep dependency and plugin versions in a version catalog",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-11-21",
             "parent": 7,
             "waitsOn": [
@@ -7415,30 +7517,154 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 31,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               },
               {
                 "issue": 25,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               }
             ],
-            "board": null,
-            "folder": null,
+            "board": "view/7-kotlin-multiplatform/24-version-catalog/dashboard.html",
+            "folder": "../7-kotlin-multiplatform/24-version-catalog/",
             "branch": null,
             "system": "version-catalog",
-            "step": null,
-            "detail": "Not started; maps to the existing issue #24.",
-            "qa": [],
-            "qaMax": null,
-            "status": "next",
-            "landed": null,
-            "reconciliation": null,
+            "step": "landed",
+            "detail": "Landed in PR #38.",
+            "since": "2026-12-05T13:46:02Z",
+            "updated": "2026-12-05T13:46:02Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-05",
+                "at": "2026-12-05T13:09:23Z",
+                "findings": {
+                  "test": 0,
+                  "code": 1
+                },
+                "severity": {
+                  "minor": 1,
+                  "other": 0
+                },
+                "route": "on-the-spot",
+                "note": "One minor finding, in the plan's proof and not in the build: the closing line of check B, which reads the catalog's kotlin-logging version back as 8.0.7, matched the library entry as well as the version line, so it printed two lines where the plan states one. It touches the dependency versions Row. No test set had anything to run: the change touches only the build scripts, and the identical publication files and resolved dependency graph show the library unaffected. The Correction anchored the check to the version line; the build is unchanged.",
+                "inPlace": "fixed"
+              }
+            ],
+            "qaMax": 3,
+            "status": "landed",
+            "fixOf": null,
+            "landed": {
+              "pr": 38,
+              "merge": "1f95fd8d72ad155a486f9f5b1ceaf541c913674f",
+              "version": null,
+              "date": "2026-12-05"
+            },
+            "reconciliation": {
+              "state": "as-built",
+              "landed": null,
+              "total": null
+            },
             "active": false,
-            "next": true,
-            "blockedBy": [],
             "systemName": "Version catalog",
-            "run": null,
+            "run": {
+              "visits": [
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-05T12:20:40Z",
+                  "to": "2026-12-05T12:58:52Z",
+                  "ms": 2292000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-05T12:58:52Z",
+                  "to": "2026-12-05T12:59:49Z",
+                  "ms": 57000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-05T12:59:49Z",
+                  "to": "2026-12-05T13:03:05Z",
+                  "ms": 196000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-05T13:03:05Z",
+                  "to": "2026-12-05T13:09:23Z",
+                  "ms": 378000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-05T13:09:23Z",
+                  "to": "2026-12-05T13:09:42Z",
+                  "ms": 19000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-05T13:09:42Z",
+                  "to": "2026-12-05T13:45:18Z",
+                  "ms": 2136000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-05T13:45:18Z",
+                  "to": "2026-12-05T13:46:00Z",
+                  "ms": 42000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-05T13:46:00Z",
+                  "to": "2026-12-05T13:46:02Z",
+                  "ms": 2000
+                }
+              ],
+              "activeMs": 5122000,
+              "untimed": 1,
+              "rows": 11,
+              "asBuilt": {
+                "as-planned": 6,
+                "amended": 5
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-05T13:09:23Z",
+                  "findings": {
+                    "test": 0,
+                    "code": 1
+                  },
+                  "route": "on-the-spot"
+                }
+              ],
+              "sized": "2026-12-05T12:20:40Z",
+              "merged": "2026-12-05T13:46:02Z"
+            },
             "group": "7",
             "order": 3
           },
@@ -7451,8 +7677,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "waitsOn": [
               {
                 "issue": 24,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-05T13:46:13Z",
+                "build": "clear",
                 "locality": "local-repository"
               }
             ],
@@ -7476,10 +7704,12 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "detail": "Not started; maps to the existing issue #25.",
             "qa": [],
             "qaMax": null,
-            "status": "not-started",
+            "status": "next",
             "landed": null,
             "reconciliation": null,
             "active": false,
+            "next": true,
+            "blockedBy": [],
             "systemName": "Build logic",
             "run": null,
             "group": "7",
@@ -7650,8 +7880,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "issue": 24,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-05T13:46:13Z",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -7712,7 +7944,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 24,
                 "title": "Keep dependency and plugin versions in a version catalog",
-                "state": "OPEN"
+                "state": "CLOSED",
+                "stateReason": "COMPLETED"
               },
               {
                 "issue": 25,
@@ -7904,7 +8137,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "1520c78b5e63d2c0713c5e8db05ca8338a3b79d3",
+      "head": "8de29d9ae6be4683c1c9d698d930c0eb28fc09d6",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
