@@ -2,7 +2,7 @@
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-05T14:13:52Z",
+  "generated": "2026-12-06T05:05:27Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -1742,20 +1742,28 @@
       "name": "KotlinBottools",
       "url": "https://github.com/SpartanLaboratories/KotlinBottools",
       "defaultBranch": "main",
-      "head": "f7d43097be311453baffcd4d29c1d99ab004c7e6",
+      "head": "24d579d73e4191c581b318b95338f71532ab3ea0",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-05T14:00:33Z",
-        "asOf": "2026-12-05"
+        "generated": "2026-12-06T05:04:07Z",
+        "asOf": "2026-12-06"
       },
       "links": {
         "workBoard": "docs/plans/index.html",
         "repoBoard": "docs/dashboards/index.html"
       },
       "boards": {
+        "1": {
+          "path": "docs/plans/1-bottools-consolidation/dashboard.html",
+          "ref": "main"
+        },
         "2": {
           "path": "docs/plans/1-bottools-consolidation/2-phase-0-history-rewrite/dashboard.html",
+          "ref": "main"
+        },
+        "3": {
+          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/dashboard.html",
           "ref": "main"
         },
         "21": {
@@ -1807,19 +1815,12 @@
           "ref": "main"
         }
       },
-      "unlinked": [
-        {
-          "issue": 3,
-          "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/dashboard.html",
-          "branch": "feat/issue-3-build-skeleton",
-          "why": "on feat/issue-3-build-skeleton, whose copy of the board is not on GitHub yet"
-        }
-      ],
+      "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-05T14:00:33Z",
-        "asOf": "2026-12-05",
+        "generated": "2026-12-06T05:04:07Z",
+        "asOf": "2026-12-06",
         "links": {
           "repoBoard": "../../dashboards/index.html"
         },
@@ -1827,9 +1828,11 @@
         "systems": [
           {
             "slug": "build-and-ci-skeleton",
-            "name": "build-and-ci-skeleton",
-            "slot": 0,
-            "top": "build-and-ci-skeleton"
+            "name": "Build and CI skeleton",
+            "slot": 7,
+            "top": "Build and CI skeleton",
+            "status": "built",
+            "board": null
           },
           {
             "slug": "kotlinbottools",
@@ -1838,6 +1841,54 @@
             "top": "KotlinBottools",
             "status": "built",
             "board": "docs/dashboards/index.html"
+          },
+          {
+            "slug": "command-model",
+            "name": "Command model",
+            "slot": 1,
+            "top": "Command model",
+            "status": "planned",
+            "board": null
+          },
+          {
+            "slug": "storage",
+            "name": "Storage",
+            "slot": 3,
+            "top": "Storage",
+            "status": "planned",
+            "board": null
+          },
+          {
+            "slug": "bot-runtime",
+            "name": "Bot runtime",
+            "slot": 2,
+            "top": "Bot runtime",
+            "status": "planned",
+            "board": null
+          },
+          {
+            "slug": "outbound-http",
+            "name": "Outbound HTTP",
+            "slot": 4,
+            "top": "Outbound HTTP",
+            "status": "planned",
+            "board": null
+          },
+          {
+            "slug": "stats-framework",
+            "name": "Stats framework",
+            "slot": 5,
+            "top": "Stats framework",
+            "status": "planned",
+            "board": null
+          },
+          {
+            "slug": "plugins",
+            "name": "Plugins",
+            "slot": 6,
+            "top": "Plugins",
+            "status": "planned",
+            "board": null
           },
           {
             "slug": "repository-swap",
@@ -1899,7 +1950,7 @@
             "key": "1",
             "issue": 1,
             "title": "BotTools consolidation & MagicBot (tracking)",
-            "board": null
+            "board": "../1-bottools-consolidation/dashboard.html"
           },
           {
             "key": "other",
@@ -1909,6 +1960,173 @@
           }
         ],
         "rows": [
+          {
+            "issue": 1,
+            "title": "BotTools consolidation & MagicBot (tracking)",
+            "state": "OPEN",
+            "created": "2026-10-20",
+            "parent": null,
+            "waitsOn": [],
+            "blocks": [],
+            "board": "../1-bottools-consolidation/dashboard.html",
+            "folder": "../1-bottools-consolidation/",
+            "branch": null,
+            "system": null,
+            "step": "implementation",
+            "detail": "1 of 18 units landed; #3 in progress; #4 up next.",
+            "since": "2026-11-07T07:05:00Z",
+            "updated": "2026-11-20T20:50:51Z",
+            "qa": [],
+            "qaMax": 3,
+            "status": "building",
+            "fixOf": null,
+            "landed": null,
+            "reconciliation": {
+              "state": "partial",
+              "landed": 1,
+              "total": 18
+            },
+            "active": false,
+            "chain": {
+              "total": 18,
+              "landed": 1,
+              "dropped": 0,
+              "deferred": 0,
+              "left": 0,
+              "planned": false,
+              "done": false,
+              "current": [
+                {
+                  "issue": 3,
+                  "slug": "build-skeleton",
+                  "step": "document"
+                }
+              ],
+              "next": {
+                "issue": 4,
+                "slug": "core-foundation",
+                "blockedBy": [
+                  {
+                    "issue": 3
+                  }
+                ]
+              },
+              "units": [
+                {
+                  "n": 1,
+                  "issue": 2,
+                  "name": "History rewrite",
+                  "state": "done"
+                },
+                {
+                  "n": 2,
+                  "issue": 3,
+                  "name": "Build skeleton",
+                  "state": "current"
+                },
+                {
+                  "n": 3,
+                  "issue": 4,
+                  "name": "Core foundation",
+                  "state": "todo"
+                },
+                {
+                  "n": 4,
+                  "issue": 5,
+                  "name": "Command model",
+                  "state": "todo"
+                },
+                {
+                  "n": 5,
+                  "issue": 6,
+                  "name": "SQLite storage",
+                  "state": "todo"
+                },
+                {
+                  "n": 6,
+                  "issue": 7,
+                  "name": "Bot runtime",
+                  "state": "todo"
+                },
+                {
+                  "n": 7,
+                  "issue": 8,
+                  "name": "HTTP call surface",
+                  "state": "todo"
+                },
+                {
+                  "n": 8,
+                  "issue": 9,
+                  "name": "WebTools adapter",
+                  "state": "todo"
+                },
+                {
+                  "n": 9,
+                  "issue": 10,
+                  "name": "Stats provider framework",
+                  "state": "todo"
+                },
+                {
+                  "n": 10,
+                  "issue": 11,
+                  "name": "Reaction-roles plugin",
+                  "state": "todo"
+                },
+                {
+                  "n": 11,
+                  "issue": 12,
+                  "name": "Math plugin",
+                  "state": "todo"
+                },
+                {
+                  "n": 12,
+                  "issue": 13,
+                  "name": "Admin plugin",
+                  "state": "todo"
+                },
+                {
+                  "n": 13,
+                  "issue": 14,
+                  "name": "Weather plugin",
+                  "state": "todo"
+                },
+                {
+                  "n": 14,
+                  "issue": 15,
+                  "name": "Feeds plugin",
+                  "state": "todo"
+                },
+                {
+                  "n": 15,
+                  "issue": 16,
+                  "name": "Release 1.0.0 and archive the predecessors",
+                  "state": "todo"
+                },
+                {
+                  "n": 16,
+                  "issue": 17,
+                  "name": "Published test fixtures",
+                  "state": "todo"
+                },
+                {
+                  "n": 17,
+                  "issue": 18,
+                  "name": "Poker plugin",
+                  "state": "todo"
+                },
+                {
+                  "n": 18,
+                  "issue": 19,
+                  "name": "Desktop manager",
+                  "state": "todo"
+                }
+              ]
+            },
+            "systemName": "",
+            "run": null,
+            "group": "1",
+            "order": 0
+          },
           {
             "issue": 2,
             "title": "Phase 0 — History rewrite: purge secrets and data from the six bot repositories",
@@ -1931,7 +2149,9 @@
               },
               {
                 "issue": 3,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-05T17:18:51Z",
                 "hold": "enables"
               }
             ],
@@ -2028,7 +2248,8 @@
           {
             "issue": 3,
             "title": "Phase 1 — Build skeleton: multi-module build, conventions, CI and repository scaffolding",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-10-20",
             "parent": 1,
             "waitsOn": [
@@ -2045,22 +2266,22 @@
               {
                 "issue": 16,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               },
               {
                 "issue": 4,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               }
             ],
             "board": "../1-bottools-consolidation/3-phase-1-build-skeleton/dashboard.html",
             "folder": "../1-bottools-consolidation/3-phase-1-build-skeleton/",
             "branch": "feat/issue-3-build-skeleton",
             "system": "build-and-ci-skeleton",
-            "step": "qa",
-            "detail": "Quality Review 3 running.",
-            "since": "2026-12-05T13:58:18Z",
-            "updated": "2026-12-05T13:58:18Z",
+            "step": "document",
+            "detail": "Your answer: granted at the team's console, as the job KotlinBottools #3 landing settings. The GitHub Pages source is set first, then the pull request is opened and merged once its four checks pass, then the merge methods, the ruleset on main and the two issue-body edits.",
+            "since": "2026-12-05T16:52:56Z",
+            "updated": "2026-12-06T04:54:39Z",
             "qa": [
               {
                 "pass": 1,
@@ -2092,10 +2313,18 @@
               },
               {
                 "pass": 3,
-                "verdict": "running",
+                "verdict": "changes-requested",
                 "date": "2026-12-05",
-                "at": "2026-12-05T13:58:18Z",
-                "findings": {}
+                "at": "2026-12-05T14:24:52Z",
+                "findings": {
+                  "test": 7,
+                  "code": 2
+                },
+                "route": "on-the-spot",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-bottools-consolidation/3-phase-1-build-skeleton/dda89436/tests/index.html",
+                "note": "Changes requested on five Rows, every one minor: the umbrella, the quality gates, the project site, the workflows and the toolchain. Every finding of the second review is resolved. Nine minor changes remain, fixed on the spot with no further review: the Java floor check counts any file in a module's source folder as source, so a placeholder file there would fail the build; the umbrella guards' filter of Kotlin files has no test, and the configuration-cache fixture lacks it; the published POM's metadata is not checked; the site check accepts any API link and checks neither headings nor the targets of aria-controls; no gating test ties the GitHub Pages workflow's published folders to the site check; three gating tests take their test annotation from another library than the plan names; and four tests of the test support classes are missing from the as-built record.",
+                "inPlace": "fixed"
               }
             ],
             "qaMax": 3,
@@ -2108,7 +2337,7 @@
               "total": null
             },
             "active": true,
-            "systemName": "build-and-ci-skeleton",
+            "systemName": "Build and CI skeleton",
             "run": {
               "visits": [
                 {
@@ -3019,9 +3248,36 @@
                   "from": "2026-12-05T13:50:14Z",
                   "to": "2026-12-05T13:58:18Z",
                   "ms": 484000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-05T13:58:18Z",
+                  "to": "2026-12-05T14:24:52Z",
+                  "ms": 1594000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 3",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-05T14:24:52Z",
+                  "to": "2026-12-05T14:34:33Z",
+                  "ms": 581000
+                },
+                {
+                  "step": "document",
+                  "label": "Document · visit 1",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-05T14:34:33Z",
+                  "to": "2026-12-05T15:59:03Z",
+                  "ms": 5070000
                 }
               ],
-              "activeMs": 258151000,
+              "activeMs": 265396000,
               "untimed": 1,
               "rows": 11,
               "asBuilt": {
@@ -3054,10 +3310,13 @@
                 },
                 {
                   "pass": 3,
-                  "verdict": "running",
-                  "at": "2026-12-05T13:58:18Z",
-                  "findings": {},
-                  "route": null
+                  "verdict": "changes-requested",
+                  "at": "2026-12-05T14:24:52Z",
+                  "findings": {
+                    "test": 7,
+                    "code": 2
+                  },
+                  "route": "on-the-spot"
                 }
               ],
               "sized": "2026-11-18T02:31:30Z",
@@ -3065,6 +3324,957 @@
             },
             "group": "1",
             "order": 2
+          },
+          {
+            "issue": 4,
+            "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
+            "state": "OPEN",
+            "created": "2026-10-20",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 3,
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-05T17:18:51Z",
+                "build": "clear",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 16,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 8,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 7,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 6,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 5,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "kotlinbottools",
+            "step": null,
+            "detail": "Filed as #4; its run has not started. It starts once #3 has landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "next",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "next": true,
+            "blockedBy": [
+              {
+                "issue": 3
+              }
+            ],
+            "systemName": "KotlinBottools",
+            "run": null,
+            "group": "1",
+            "order": 3
+          },
+          {
+            "issue": 5,
+            "title": "Phase 3 — Command model: definitions, validation, typed invocation, dispatch and help",
+            "state": "OPEN",
+            "created": "2026-10-20",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 4,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 16,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 7,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 18,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "command-model",
+            "step": null,
+            "detail": "Filed as #5; its run has not started. It starts once #4 has landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Command model",
+            "run": null,
+            "group": "1",
+            "order": 4
+          },
+          {
+            "issue": 6,
+            "title": "Phase 4 — SQLite storage: migrations, erasure and backups",
+            "state": "OPEN",
+            "created": "2026-10-20",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 4,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 5,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 4,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 2,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 16,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "storage",
+            "step": null,
+            "detail": "Filed as #6; its run has not started. It starts once #4 has landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Storage",
+            "run": null,
+            "group": "1",
+            "order": 5
+          },
+          {
+            "issue": 7,
+            "title": "Phase 5 — Bot runtime: plugins, events, gateway, jobs, registration and built-in commands",
+            "state": "OPEN",
+            "created": "2026-10-20",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 5,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 4,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 5,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 2,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 16,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 15,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 14,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 13,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 12,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 11,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 10,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "bot-runtime",
+            "step": null,
+            "detail": "Filed as #7; its run has not started. It starts once #4 and #5 have landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Bot runtime",
+            "run": null,
+            "group": "1",
+            "order": 6
+          },
+          {
+            "issue": 8,
+            "title": "Phase 6a — HTTP call surface: the bottools-http API, endpoint vocabulary, failures and test fake",
+            "state": "OPEN",
+            "created": "2026-10-20",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 4,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 2,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 16,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 15,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 14,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 10,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 9,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "outbound-http",
+            "step": null,
+            "detail": "Filed as #8; its run has not started. It starts once #4 has landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Outbound HTTP",
+            "run": null,
+            "group": "1",
+            "order": 7
+          },
+          {
+            "issue": 9,
+            "title": "Phase 6b — WebTools adapter: the internal adapter, composite build, strict pin, alignment checks and CI lanes",
+            "state": "OPEN",
+            "created": "2026-10-20",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 55,
+                "repo": "SpartanLaboratories/WebTools",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-11-07T04:54:24Z",
+                "build": "clear",
+                "locality": "local-organization"
+              },
+              {
+                "issue": 8,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 3,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 16,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 15,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 14,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 10,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "kotlinbottools",
+            "step": null,
+            "detail": "Filed as #9; its run has not started. It starts once #8 has landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "KotlinBottools",
+            "run": null,
+            "group": "1",
+            "order": 8
+          },
+          {
+            "issue": 10,
+            "title": "Phase 7 — Stats provider framework: provider SPI, account links, match tracker and game news",
+            "state": "OPEN",
+            "created": "2026-10-20",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 9,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 8,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 7,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 8,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 7,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 6,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 4,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 3,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 16,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "stats-framework",
+            "step": null,
+            "detail": "Filed as #10; its run has not started. It starts once #7 and #8 have landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Stats framework",
+            "run": null,
+            "group": "1",
+            "order": 9
+          },
+          {
+            "issue": 11,
+            "title": "Phase 8 — Reaction-roles plugin, with the default role and welcome message on join",
+            "state": "OPEN",
+            "created": "2026-10-20",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 7,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 4,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 16,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "plugins",
+            "step": null,
+            "detail": "Filed as #11; its run has not started. It starts once #7 has landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Plugins",
+            "run": null,
+            "group": "1",
+            "order": 10
+          },
+          {
+            "issue": 12,
+            "title": "Phase 9 — Math plugin",
+            "state": "OPEN",
+            "created": "2026-10-20",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 7,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 16,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "plugins",
+            "step": null,
+            "detail": "Filed as #12; its run has not started. It starts once #7 has landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Plugins",
+            "run": null,
+            "group": "1",
+            "order": 11
+          },
+          {
+            "issue": 13,
+            "title": "Phase 10 — Admin plugin: typed get and set over guild settings",
+            "state": "OPEN",
+            "created": "2026-10-20",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 7,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 16,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "plugins",
+            "step": null,
+            "detail": "Filed as #13; its run has not started. It starts once #7 has landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Plugins",
+            "run": null,
+            "group": "1",
+            "order": 12
+          },
+          {
+            "issue": 14,
+            "title": "Phase 11 — Weather plugin: conditions and forecast from Open-Meteo",
+            "state": "OPEN",
+            "created": "2026-10-20",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 9,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 8,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 7,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 16,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "plugins",
+            "step": null,
+            "detail": "Filed as #14; its run has not started. It starts once #7 and #8 have landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Plugins",
+            "run": null,
+            "group": "1",
+            "order": 13
+          },
+          {
+            "issue": 15,
+            "title": "Phase 12 — Feeds plugin: RSS and Atom subscriptions with content safeguards",
+            "state": "OPEN",
+            "created": "2026-10-20",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 9,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 8,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 7,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 16,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "plugins",
+            "step": null,
+            "detail": "Filed as #15; its run has not started. It starts once #7 and #8 have landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Plugins",
+            "run": null,
+            "group": "1",
+            "order": 14
+          },
+          {
+            "issue": 16,
+            "title": "Phase 17 — Release 1.0.0 to Maven Central and archive the predecessor repositories",
+            "state": "OPEN",
+            "created": "2026-10-20",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 5,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-organization"
+              },
+              {
+                "issue": 4,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-organization"
+              },
+              {
+                "issue": 3,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-organization"
+              },
+              {
+                "issue": 2,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-organization"
+              },
+              {
+                "issue": 55,
+                "repo": "SpartanLaboratories/WebTools",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-11-07T04:54:24Z",
+                "build": "clear",
+                "locality": "local-organization"
+              },
+              {
+                "issue": 15,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 14,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 13,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 12,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 11,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 10,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 9,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 8,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 7,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 6,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 5,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 4,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 3,
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-05T17:18:51Z",
+                "build": "clear",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 2,
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-11-17T02:36:57Z",
+                "build": "clear",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 6,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 18,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 17,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "kotlinbottools",
+            "step": null,
+            "detail": "Filed as #16; its run has not started. It starts once #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13, #14 and #15 have landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "KotlinBottools",
+            "run": null,
+            "group": "1",
+            "order": 15
+          },
+          {
+            "issue": 17,
+            "title": "Phase 18 — Published test fixtures for plugin and provider authors (Experimental)",
+            "state": "OPEN",
+            "created": "2026-10-20",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 16,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "kotlinbottools",
+            "step": null,
+            "detail": "Filed as #17; its run has not started. It starts once #16 has landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "KotlinBottools",
+            "run": null,
+            "group": "1",
+            "order": 16
+          },
+          {
+            "issue": 18,
+            "title": "Phase 19 — Poker plugin: playable Texas hold 'em (Experimental)",
+            "state": "OPEN",
+            "created": "2026-10-20",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 16,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 5,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "plugins",
+            "step": null,
+            "detail": "Filed as #18; its run has not started. It starts once #5 and #16 have landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Plugins",
+            "run": null,
+            "group": "1",
+            "order": 17
+          },
+          {
+            "issue": 19,
+            "title": "Phase 23 — Desktop manager on SpartanUI and SpartanGraphics (unscheduled)",
+            "state": "OPEN",
+            "created": "2026-10-20",
+            "parent": 1,
+            "waitsOn": [],
+            "blocks": [],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "kotlinbottools",
+            "step": null,
+            "detail": "Filed as #19; its run has not started. It is unscheduled: it waits on SpartanUI and SpartanGraphics holding something usable.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "KotlinBottools",
+            "run": null,
+            "group": "1",
+            "order": 18
           },
           {
             "issue": 21,
@@ -5831,7 +7041,7 @@
             "issue": 1,
             "title": "BotTools consolidation & MagicBot (tracking)",
             "state": "OPEN",
-            "board": null,
+            "board": "../1-bottools-consolidation/dashboard.html",
             "items": [
               {
                 "issue": 2,
@@ -5842,7 +7052,8 @@
               {
                 "issue": 3,
                 "title": "Phase 1 — Build skeleton: multi-module build, conventions, CI and repository scaffolding",
-                "state": "OPEN"
+                "state": "CLOSED",
+                "stateReason": "COMPLETED"
               },
               {
                 "issue": 4,
@@ -5933,28 +7144,22 @@
             "title": "Planning documents name commits from before the history rewrite",
             "labels": [],
             "created": "2026-12-05",
-            "system": null
+            "system": null,
+            "unassigned": true
           },
           {
             "issue": 58,
             "title": "Group imports as the Commenting page sets out",
             "labels": [],
             "created": "2026-11-21",
-            "system": null
-          },
-          {
-            "issue": 57,
-            "title": "Set a Java floor apart from the toolchain",
-            "labels": [],
-            "created": "2026-11-21",
-            "system": null
+            "system": "kotlinbottools"
           },
           {
             "issue": 56,
             "title": "Log through kotlin-logging instead of slf4j directly",
             "labels": [],
             "created": "2026-11-21",
-            "system": null
+            "system": "kotlinbottools"
           },
           {
             "issue": 47,
@@ -5964,22 +7169,6 @@
             ],
             "created": "2026-11-16",
             "system": "toolchain"
-          },
-          {
-            "issue": 33,
-            "title": "Library ships a logging backend: logback-classic is an implementation dependency",
-            "labels": [],
-            "created": "2026-11-11",
-            "system": "kotlinbottools"
-          },
-          {
-            "issue": 29,
-            "title": "Adopt the organization's Dokka and project site standard",
-            "labels": [
-              "type: feature"
-            ],
-            "created": "2026-11-08",
-            "system": "kotlinbottools"
           }
         ]
       }
@@ -6244,7 +7433,7 @@
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-05T13:53:55Z",
+        "generated": "2026-12-05T17:18:34Z",
         "asOf": "2026-12-05"
       },
       "links": {},
@@ -6268,12 +7457,18 @@
           "path": "docs/plans/7-kotlin-multiplatform/24-version-catalog/dashboard.html",
           "branch": "fix/issue-24-version-catalog",
           "why": "on fix/issue-24-version-catalog, not on GitHub yet"
+        },
+        {
+          "issue": 25,
+          "path": "docs/plans/7-kotlin-multiplatform/25-convention-plugins/dashboard.html",
+          "branch": null,
+          "why": "not on master, and on no branch recorded for it"
         }
       ],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/GeneralTools",
-        "generated": "2026-12-05T13:53:55Z",
+        "generated": "2026-12-05T17:18:34Z",
         "asOf": "2026-12-05",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -6390,7 +7585,7 @@
             "key": "7",
             "issue": 7,
             "title": "Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)",
-            "board": "view/7-kotlin-multiplatform/dashboard.html"
+            "board": "../7-kotlin-multiplatform/dashboard.html"
           }
         ],
         "rows": [
@@ -6409,14 +7604,14 @@
                 "hold": "blocks"
               }
             ],
-            "board": "view/7-kotlin-multiplatform/dashboard.html",
+            "board": "../7-kotlin-multiplatform/dashboard.html",
             "folder": "../7-kotlin-multiplatform/",
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "3 of 8 units landed; #25 up next.",
+            "detail": "3 of 8 units landed; #25 in progress; #23 up next.",
             "since": "2026-12-04T04:14:15Z",
-            "updated": "2026-12-05T13:46:02Z",
+            "updated": "2026-12-05T14:41:31Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -6436,11 +7631,21 @@
               "left": 0,
               "planned": false,
               "done": false,
-              "current": [],
+              "current": [
+                {
+                  "issue": 25,
+                  "slug": "convention-plugins",
+                  "step": "halted"
+                }
+              ],
               "next": {
-                "issue": 25,
-                "slug": "convention-plugins",
-                "blockedBy": []
+                "issue": 23,
+                "slug": "java-floor",
+                "blockedBy": [
+                  {
+                    "issue": 25
+                  }
+                ]
               },
               "units": [
                 {
@@ -6465,7 +7670,7 @@
                   "n": 4,
                   "issue": 25,
                   "name": "Convention plugins and Dokka javadoc jars",
-                  "state": "todo"
+                  "state": "current"
                 },
                 {
                   "n": 5,
@@ -6904,7 +8109,7 @@
                 "hold": "enables"
               }
             ],
-            "board": "view/7-kotlin-multiplatform/24-version-catalog/dashboard.html",
+            "board": "../7-kotlin-multiplatform/24-version-catalog/dashboard.html",
             "folder": "../7-kotlin-multiplatform/24-version-catalog/",
             "branch": null,
             "system": "version-catalog",
@@ -7075,22 +8280,71 @@
                 "hold": "blocks"
               }
             ],
-            "board": null,
-            "folder": null,
+            "board": "../7-kotlin-multiplatform/25-convention-plugins/dashboard.html",
+            "folder": "../7-kotlin-multiplatform/25-convention-plugins/",
             "branch": null,
             "system": "build-logic",
-            "step": null,
-            "detail": "Not started; maps to the existing issue #25.",
+            "step": "halted",
+            "detail": "Waiting on you: The maintainer's word to take the work up again. The research is committed; the plan's draft had only just started and begins afresh.",
+            "since": "2026-12-05T17:18:11Z",
+            "updated": "2026-12-05T17:18:11Z",
             "qa": [],
-            "qaMax": null,
-            "status": "next",
+            "qaMax": 3,
+            "status": "halted",
+            "fixOf": null,
             "landed": null,
             "reconciliation": null,
             "active": false,
-            "next": true,
-            "blockedBy": [],
             "systemName": "Build logic",
-            "run": null,
+            "run": {
+              "visits": [
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 1",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-05T14:41:31Z",
+                  "to": "2026-12-05T14:59:44Z",
+                  "ms": 1093000
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 2",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-05T16:51:36Z",
+                  "to": "2026-12-05T16:54:02Z",
+                  "ms": 146000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 50,
+                  "from": "2026-12-05T16:54:02Z",
+                  "to": "2026-12-05T17:09:18Z",
+                  "ms": 916000
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 3",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-05T17:09:18Z",
+                  "to": "2026-12-05T17:18:11Z",
+                  "ms": 533000
+                }
+              ],
+              "activeMs": 2688000,
+              "untimed": 1,
+              "rows": 13,
+              "asBuilt": {
+                "pending": 13
+              },
+              "qa": [],
+              "sized": "2026-12-05T14:41:31Z",
+              "merged": null
+            },
             "group": "7",
             "order": 4
           },
@@ -7128,10 +8382,16 @@
             "detail": "Not started; maps to the existing issue #23.",
             "qa": [],
             "qaMax": null,
-            "status": "not-started",
+            "status": "next",
             "landed": null,
             "reconciliation": null,
             "active": false,
+            "next": true,
+            "blockedBy": [
+              {
+                "issue": 25
+              }
+            ],
             "systemName": "Java floor",
             "run": null,
             "group": "7",
@@ -7306,7 +8566,7 @@
             "issue": 7,
             "title": "Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)",
             "state": "OPEN",
-            "board": "view/7-kotlin-multiplatform/dashboard.html",
+            "board": "../7-kotlin-multiplatform/dashboard.html",
             "items": [
               {
                 "issue": 26,
@@ -7516,7 +8776,7 @@
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "8de29d9ae6be4683c1c9d698d930c0eb28fc09d6",
+      "head": "9402419bb0b77d958573f792e64e35700d9f45e8",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
