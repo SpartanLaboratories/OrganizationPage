@@ -623,7 +623,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-06T05:05:27Z",
+  "generated": "2026-12-06T20:33:19Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -2363,11 +2363,11 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "KotlinBottools",
       "url": "https://github.com/SpartanLaboratories/KotlinBottools",
       "defaultBranch": "main",
-      "head": "24d579d73e4191c581b318b95338f71532ab3ea0",
+      "head": "84ed6ea1e5c3ff4eb3df1c9ddaf31769cc0955ac",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-06T05:04:07Z",
+        "generated": "2026-12-06T20:32:44Z",
         "asOf": "2026-12-06"
       },
       "links": {
@@ -2385,6 +2385,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         },
         "3": {
           "path": "docs/plans/1-bottools-consolidation/3-phase-1-build-skeleton/dashboard.html",
+          "ref": "main"
+        },
+        "4": {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
           "ref": "main"
         },
         "21": {
@@ -2440,7 +2444,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-06T05:04:07Z",
+        "generated": "2026-12-06T20:32:44Z",
         "asOf": "2026-12-06",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -2454,14 +2458,6 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "top": "Build and CI skeleton",
             "status": "built",
             "board": null
-          },
-          {
-            "slug": "kotlinbottools",
-            "name": "KotlinBottools",
-            "slot": 0,
-            "top": "KotlinBottools",
-            "status": "built",
-            "board": "docs/dashboards/index.html"
           },
           {
             "slug": "command-model",
@@ -2494,6 +2490,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "top": "Outbound HTTP",
             "status": "planned",
             "board": null
+          },
+          {
+            "slug": "kotlinbottools",
+            "name": "KotlinBottools",
+            "slot": 0,
+            "top": "KotlinBottools",
+            "status": "built",
+            "board": "docs/dashboards/index.html"
           },
           {
             "slug": "stats-framework",
@@ -2571,7 +2575,13 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "key": "1",
             "issue": 1,
             "title": "BotTools consolidation & MagicBot (tracking)",
-            "board": "../1-bottools-consolidation/dashboard.html"
+            "board": "view/1-bottools-consolidation/dashboard.html"
+          },
+          {
+            "key": "4",
+            "issue": 4,
+            "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
+            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html"
           },
           {
             "key": "other",
@@ -2589,14 +2599,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "parent": null,
             "waitsOn": [],
             "blocks": [],
-            "board": "../1-bottools-consolidation/dashboard.html",
+            "board": "view/1-bottools-consolidation/dashboard.html",
             "folder": "../1-bottools-consolidation/",
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "1 of 18 units landed; #3 in progress; #4 up next.",
+            "detail": "2 of 18 units landed; #4 in progress; #5 up next.",
             "since": "2026-11-07T07:05:00Z",
-            "updated": "2026-11-20T20:50:51Z",
+            "updated": "2026-12-06T16:13:43Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -2604,13 +2614,13 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "landed": null,
             "reconciliation": {
               "state": "partial",
-              "landed": 1,
+              "landed": 2,
               "total": 18
             },
             "active": false,
             "chain": {
               "total": 18,
-              "landed": 1,
+              "landed": 2,
               "dropped": 0,
               "deferred": 0,
               "left": 0,
@@ -2618,17 +2628,17 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               "done": false,
               "current": [
                 {
-                  "issue": 3,
-                  "slug": "build-skeleton",
-                  "step": "document"
+                  "issue": 4,
+                  "slug": "core-foundation",
+                  "step": "sub-issues"
                 }
               ],
               "next": {
-                "issue": 4,
-                "slug": "core-foundation",
+                "issue": 5,
+                "slug": "command-model",
                 "blockedBy": [
                   {
-                    "issue": 3
+                    "issue": 4
                   }
                 ]
               },
@@ -2643,13 +2653,13 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "n": 2,
                   "issue": 3,
                   "name": "Build skeleton",
-                  "state": "current"
+                  "state": "done"
                 },
                 {
                   "n": 3,
                   "issue": 4,
                   "name": "Core foundation",
-                  "state": "todo"
+                  "state": "current"
                 },
                 {
                   "n": 4,
@@ -2897,12 +2907,12 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             ],
             "board": "../1-bottools-consolidation/3-phase-1-build-skeleton/dashboard.html",
             "folder": "../1-bottools-consolidation/3-phase-1-build-skeleton/",
-            "branch": "feat/issue-3-build-skeleton",
+            "branch": null,
             "system": "build-and-ci-skeleton",
-            "step": "document",
-            "detail": "Your answer: granted at the team's console, as the job KotlinBottools #3 landing settings. The GitHub Pages source is set first, then the pull request is opened and merged once its four checks pass, then the merge methods, the ruleset on main and the two issue-body edits.",
-            "since": "2026-12-05T16:52:56Z",
-            "updated": "2026-12-06T04:54:39Z",
+            "step": "landed",
+            "detail": "Landed in PR #61.",
+            "since": "2026-12-06T05:18:03Z",
+            "updated": "2026-12-06T05:18:03Z",
             "qa": [
               {
                 "pass": 1,
@@ -2949,15 +2959,20 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               }
             ],
             "qaMax": 3,
-            "status": "building",
+            "status": "landed",
             "fixOf": null,
-            "landed": null,
+            "landed": {
+              "pr": 61,
+              "merge": "24d579d73e4191c581b318b95338f71532ab3ea0",
+              "version": null,
+              "date": "2026-12-06"
+            },
             "reconciliation": {
-              "state": "partial",
+              "state": "as-built",
               "landed": null,
               "total": null
             },
-            "active": true,
+            "active": false,
             "systemName": "Build and CI skeleton",
             "run": {
               "visits": [
@@ -3892,21 +3907,46 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "step": "document",
                   "label": "Document · visit 1",
                   "family": "landing",
-                  "shade": 50,
+                  "shade": 0,
                   "from": "2026-12-05T14:34:33Z",
                   "to": "2026-12-05T15:59:03Z",
                   "ms": 5070000
+                },
+                {
+                  "step": "document",
+                  "label": "Document · visit 2",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-05T16:52:56Z",
+                  "to": "2026-12-06T05:10:06Z",
+                  "ms": 44230000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-06T05:10:06Z",
+                  "to": "2026-12-06T05:10:06Z",
+                  "ms": 0
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-06T05:10:06Z",
+                  "to": "2026-12-06T05:18:03Z",
+                  "ms": 477000
                 }
               ],
-              "activeMs": 265396000,
+              "activeMs": 310103000,
               "untimed": 1,
               "rows": 11,
               "asBuilt": {
                 "deviated": 4,
-                "as-planned": 1,
-                "amended": 3,
-                "in-progress": 2,
-                "pending": 1
+                "as-planned": 2,
+                "amended": 5
               },
               "qa": [
                 {
@@ -3941,7 +3981,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 }
               ],
               "sized": "2026-11-18T02:31:30Z",
-              "merged": null
+              "merged": "2026-12-05T17:18:49Z"
             },
             "group": "1",
             "order": 2
@@ -3958,7 +3998,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "state": "CLOSED",
                 "stateReason": "COMPLETED",
                 "closedAt": "2026-12-05T17:18:51Z",
-                "build": "clear",
+                "build": "pre-built",
                 "locality": "local-repository"
               }
             ],
@@ -3989,25 +4029,97 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "hold": "blocks"
               }
             ],
-            "board": null,
-            "folder": null,
+            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+            "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/",
             "branch": null,
-            "system": "kotlinbottools",
-            "step": null,
-            "detail": "Filed as #4; its run has not started. It starts once #3 has landed.",
+            "system": null,
+            "step": "sub-issues",
+            "detail": "9 of 9 units filed as sub-issues; each unit's board appears when its run starts.",
+            "since": "2026-12-06T20:31:22Z",
+            "updated": "2026-12-06T20:32:39Z",
             "qa": [],
-            "qaMax": null,
-            "status": "next",
+            "qaMax": 3,
+            "status": "planning",
+            "fixOf": null,
             "landed": null,
-            "reconciliation": null,
+            "reconciliation": {
+              "state": "planned",
+              "landed": 0,
+              "total": 9
+            },
             "active": false,
-            "next": true,
-            "blockedBy": [
-              {
-                "issue": 3
-              }
-            ],
-            "systemName": "KotlinBottools",
+            "chain": {
+              "total": 9,
+              "landed": 0,
+              "dropped": 0,
+              "deferred": 0,
+              "left": 0,
+              "planned": true,
+              "done": false,
+              "current": [],
+              "next": {
+                "issue": 64,
+                "slug": "failure-foundations",
+                "blockedBy": []
+              },
+              "units": [
+                {
+                  "n": 1,
+                  "issue": 64,
+                  "name": "Failure foundations",
+                  "state": "todo"
+                },
+                {
+                  "n": 2,
+                  "issue": 65,
+                  "name": "Unpublished test fixtures",
+                  "state": "todo"
+                },
+                {
+                  "n": 3,
+                  "issue": 66,
+                  "name": "Ids and names",
+                  "state": "todo"
+                },
+                {
+                  "n": 4,
+                  "issue": 67,
+                  "name": "Text codecs",
+                  "state": "todo"
+                },
+                {
+                  "n": 5,
+                  "issue": 68,
+                  "name": "Logging events",
+                  "state": "todo"
+                },
+                {
+                  "n": 6,
+                  "issue": 69,
+                  "name": "Keyed stores",
+                  "state": "todo"
+                },
+                {
+                  "n": 7,
+                  "issue": 70,
+                  "name": "Typed settings",
+                  "state": "todo"
+                },
+                {
+                  "n": 8,
+                  "issue": 71,
+                  "name": "Subscriptions and erasure",
+                  "state": "todo"
+                },
+                {
+                  "n": 9,
+                  "issue": 72,
+                  "name": "Configuration",
+                  "state": "todo"
+                }
+              ]
+            },
+            "systemName": "KotlinBottools, Build and CI skeleton, Storage, Bot runtime, Failure model and Result helpers, Ids and names, Text parsing and codecs, Settings, Logging events",
             "run": null,
             "group": "1",
             "order": 3
@@ -4022,7 +4134,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 4,
                 "state": "OPEN",
-                "build": "blocking",
+                "build": "clear",
                 "locality": "local-repository"
               }
             ],
@@ -4051,10 +4163,16 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "detail": "Filed as #5; its run has not started. It starts once #4 has landed.",
             "qa": [],
             "qaMax": null,
-            "status": "not-started",
+            "status": "next",
             "landed": null,
             "reconciliation": null,
             "active": false,
+            "next": true,
+            "blockedBy": [
+              {
+                "issue": 4
+              }
+            ],
             "systemName": "Command model",
             "run": null,
             "group": "1",
@@ -4070,7 +4188,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 4,
                 "state": "OPEN",
-                "build": "blocking",
+                "build": "clear",
                 "locality": "local-repository"
               }
             ],
@@ -4132,7 +4250,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 4,
                 "state": "OPEN",
-                "build": "blocking",
+                "build": "clear",
                 "locality": "local-repository"
               }
             ],
@@ -4212,7 +4330,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 4,
                 "state": "OPEN",
-                "build": "blocking",
+                "build": "clear",
                 "locality": "local-repository"
               }
             ],
@@ -4747,7 +4865,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 4,
                 "state": "OPEN",
-                "build": "blocking",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -4896,6 +5014,356 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "run": null,
             "group": "1",
             "order": 18
+          },
+          {
+            "issue": 64,
+            "title": "Phase 2 · 1 — Failure base, Result helpers, suspendCatching and the inheritance marker",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 4,
+            "waitsOn": [],
+            "blocks": [
+              {
+                "issue": 66,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "kotlinbottools",
+            "step": null,
+            "detail": "Filed as #64; its run has not started. It starts first.",
+            "qa": [],
+            "qaMax": null,
+            "status": "next",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "next": true,
+            "blockedBy": [],
+            "systemName": "KotlinBottools",
+            "run": null,
+            "group": "4",
+            "order": 1
+          },
+          {
+            "issue": 65,
+            "title": "Phase 2 · 2 — Unpublished test fixtures in the build conventions",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 4,
+            "waitsOn": [],
+            "blocks": [
+              {
+                "issue": 69,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "build-and-ci-skeleton",
+            "step": null,
+            "detail": "Filed as #65; its run has not started. No other unit blocks it.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Build and CI skeleton",
+            "run": null,
+            "group": "4",
+            "order": 2
+          },
+          {
+            "issue": 66,
+            "title": "Phase 2 · 3 — Ids and validated names",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 4,
+            "waitsOn": [
+              {
+                "issue": 64,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 69,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 68,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 67,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "kotlinbottools",
+            "step": null,
+            "detail": "Filed as #66; its run has not started. It starts once #64 has landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "KotlinBottools",
+            "run": null,
+            "group": "4",
+            "order": 3
+          },
+          {
+            "issue": 67,
+            "title": "Phase 2 · 4 — The text parsing vocabulary: TextParser, TextCodec and the supplied codecs",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 4,
+            "waitsOn": [
+              {
+                "issue": 66,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 72,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 70,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "kotlinbottools",
+            "step": null,
+            "detail": "Filed as #67; its run has not started. It starts once #66 has landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "KotlinBottools",
+            "run": null,
+            "group": "4",
+            "order": 4
+          },
+          {
+            "issue": 68,
+            "title": "Phase 2 · 5 — Named logging events and their emitter",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 4,
+            "waitsOn": [
+              {
+                "issue": 66,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 72,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "kotlinbottools",
+            "step": null,
+            "detail": "Filed as #68; its run has not started. It starts once #66 has landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "KotlinBottools",
+            "run": null,
+            "group": "4",
+            "order": 5
+          },
+          {
+            "issue": 69,
+            "title": "Phase 2 · 6 — Storage failure kinds, the keyed stores, InMemoryStorage and the contract suite",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 4,
+            "waitsOn": [
+              {
+                "issue": 66,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 65,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 71,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 70,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "storage",
+            "step": null,
+            "detail": "Filed as #69; its run has not started. It starts once #65 and #66 have landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Storage",
+            "run": null,
+            "group": "4",
+            "order": 6
+          },
+          {
+            "issue": 70,
+            "title": "Phase 2 · 7 — Setting<T> and typed access to guild settings",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 4,
+            "waitsOn": [
+              {
+                "issue": 69,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 67,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "kotlinbottools",
+            "step": null,
+            "detail": "Filed as #70; its run has not started. It starts once #67 and #69 have landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "KotlinBottools",
+            "run": null,
+            "group": "4",
+            "order": 7
+          },
+          {
+            "issue": 71,
+            "title": "Phase 2 · 8 — Subscriptions, atomic erasure and the completed contract suite",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 4,
+            "waitsOn": [
+              {
+                "issue": 69,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "storage",
+            "step": null,
+            "detail": "Filed as #71; its run has not started. It starts once #69 has landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Storage",
+            "run": null,
+            "group": "4",
+            "order": 8
+          },
+          {
+            "issue": 72,
+            "title": "Phase 2 · 9 — Configuration reader, Secret and BotConfig",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 4,
+            "waitsOn": [
+              {
+                "issue": 68,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 67,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "bot-runtime",
+            "step": null,
+            "detail": "Filed as #72; its run has not started. It starts once #67 and #68 have landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Bot runtime",
+            "run": null,
+            "group": "4",
+            "order": 9
           },
           {
             "issue": 21,
@@ -7662,7 +8130,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "issue": 1,
             "title": "BotTools consolidation & MagicBot (tracking)",
             "state": "OPEN",
-            "board": "../1-bottools-consolidation/dashboard.html",
+            "board": "view/1-bottools-consolidation/dashboard.html",
             "items": [
               {
                 "issue": 2,
@@ -7754,6 +8222,59 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 19,
                 "title": "Phase 23 — Desktop manager on SpartanUI and SpartanGraphics (unscheduled)",
+                "state": "OPEN"
+              }
+            ]
+          },
+          {
+            "issue": 4,
+            "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
+            "state": "OPEN",
+            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+            "items": [
+              {
+                "issue": 64,
+                "title": "Phase 2 · 1 — Failure base, Result helpers, suspendCatching and the inheritance marker",
+                "state": "OPEN"
+              },
+              {
+                "issue": 65,
+                "title": "Phase 2 · 2 — Unpublished test fixtures in the build conventions",
+                "state": "OPEN"
+              },
+              {
+                "issue": 66,
+                "title": "Phase 2 · 3 — Ids and validated names",
+                "state": "OPEN"
+              },
+              {
+                "issue": 67,
+                "title": "Phase 2 · 4 — The text parsing vocabulary: TextParser, TextCodec and the supplied codecs",
+                "state": "OPEN"
+              },
+              {
+                "issue": 68,
+                "title": "Phase 2 · 5 — Named logging events and their emitter",
+                "state": "OPEN"
+              },
+              {
+                "issue": 69,
+                "title": "Phase 2 · 6 — Storage failure kinds, the keyed stores, InMemoryStorage and the contract suite",
+                "state": "OPEN"
+              },
+              {
+                "issue": 70,
+                "title": "Phase 2 · 7 — Setting<T> and typed access to guild settings",
+                "state": "OPEN"
+              },
+              {
+                "issue": 71,
+                "title": "Phase 2 · 8 — Subscriptions, atomic erasure and the completed contract suite",
+                "state": "OPEN"
+              },
+              {
+                "issue": 72,
+                "title": "Phase 2 · 9 — Configuration reader, Secret and BotConfig",
                 "state": "OPEN"
               }
             ]
@@ -8054,8 +8575,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-05T17:18:34Z",
-        "asOf": "2026-12-05"
+        "generated": "2026-12-06T20:25:55Z",
+        "asOf": "2026-12-06"
       },
       "links": {},
       "boards": {
@@ -8082,15 +8603,15 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         {
           "issue": 25,
           "path": "docs/plans/7-kotlin-multiplatform/25-convention-plugins/dashboard.html",
-          "branch": null,
-          "why": "not on master, and on no branch recorded for it"
+          "branch": "feat/issue-25-convention-plugins",
+          "why": "on feat/issue-25-convention-plugins, not on GitHub yet"
         }
       ],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/GeneralTools",
-        "generated": "2026-12-05T17:18:34Z",
-        "asOf": "2026-12-05",
+        "generated": "2026-12-06T20:25:55Z",
+        "asOf": "2026-12-06",
         "links": {
           "repoBoard": "../../dashboards/index.html"
         },
@@ -8125,7 +8646,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "name": "Build logic",
             "slot": 1,
             "top": "Gradle build",
-            "status": "planned",
+            "status": "built",
             "board": null
           },
           {
@@ -8157,7 +8678,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "name": "Publication proof and release set",
             "slot": 1,
             "top": "Gradle build",
-            "status": "planned",
+            "status": "built",
             "board": null
           },
           {
@@ -8206,7 +8727,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "key": "7",
             "issue": 7,
             "title": "Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)",
-            "board": "../7-kotlin-multiplatform/dashboard.html"
+            "board": "view/7-kotlin-multiplatform/dashboard.html"
           }
         ],
         "rows": [
@@ -8225,14 +8746,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "hold": "blocks"
               }
             ],
-            "board": "../7-kotlin-multiplatform/dashboard.html",
+            "board": "view/7-kotlin-multiplatform/dashboard.html",
             "folder": "../7-kotlin-multiplatform/",
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "3 of 8 units landed; #25 in progress; #23 up next.",
+            "detail": "4 of 8 units landed; #23 up next.",
             "since": "2026-12-04T04:14:15Z",
-            "updated": "2026-12-05T14:41:31Z",
+            "updated": "2026-12-06T20:20:28Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -8240,33 +8761,23 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "landed": null,
             "reconciliation": {
               "state": "partial",
-              "landed": 3,
+              "landed": 4,
               "total": 8
             },
             "active": false,
             "chain": {
               "total": 8,
-              "landed": 3,
+              "landed": 4,
               "dropped": 0,
               "deferred": 0,
               "left": 0,
               "planned": false,
               "done": false,
-              "current": [
-                {
-                  "issue": 25,
-                  "slug": "convention-plugins",
-                  "step": "halted"
-                }
-              ],
+              "current": [],
               "next": {
                 "issue": 23,
                 "slug": "java-floor",
-                "blockedBy": [
-                  {
-                    "issue": 25
-                  }
-                ]
+                "blockedBy": []
               },
               "units": [
                 {
@@ -8291,7 +8802,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "n": 4,
                   "issue": 25,
                   "name": "Convention plugins and Dokka javadoc jars",
-                  "state": "current"
+                  "state": "done"
                 },
                 {
                   "n": 5,
@@ -8726,7 +9237,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "issue": 25,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-06T20:19:57Z",
                 "hold": "enables"
               }
             ],
@@ -8876,7 +9389,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           {
             "issue": 25,
             "title": "Keep the shared build configuration in convention plugins",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-11-21",
             "parent": 7,
             "waitsOn": [
@@ -8893,29 +9407,69 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 31,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               },
               {
                 "issue": 23,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               }
             ],
-            "board": "../7-kotlin-multiplatform/25-convention-plugins/dashboard.html",
+            "board": "view/7-kotlin-multiplatform/25-convention-plugins/dashboard.html",
             "folder": "../7-kotlin-multiplatform/25-convention-plugins/",
-            "branch": null,
+            "branch": "feat/issue-25-convention-plugins",
             "system": "build-logic",
-            "step": "halted",
-            "detail": "Waiting on you: The maintainer's word to take the work up again. The research is committed; the plan's draft had only just started and begins afresh.",
-            "since": "2026-12-05T17:18:11Z",
-            "updated": "2026-12-05T17:18:11Z",
-            "qa": [],
+            "step": "merge",
+            "detail": "Landed in PR #39.",
+            "since": "2026-12-06T20:19:32Z",
+            "updated": "2026-12-06T20:20:28Z",
+            "qa": [
+              {
+                "note": "5 findings (1 minor, 4 other; 5 test), none in the code. The code is correct against the plan; the tests leave gaps: no test reaches the catalog helper's miss branches or the shared cleanup task's reuse branch, the build-logic tests are bound to one test set, no test fixes that set names are case-sensitive, and the configuration cache was not exercised on the API-reference and rehearsal tasks.",
+                "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-06",
+                "at": "2026-12-06T17:26:17Z",
+                "findings": {
+                  "test": 5,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 1,
+                  "other": 4
+                },
+                "route": "re-plan-then-remediation",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "7-kotlin-multiplatform/25-convention-plugins/ca070e8d/tests/index.html"
+              },
+              {
+                "pass": 2,
+                "verdict": "changes-requested",
+                "date": "2026-12-06",
+                "at": "2026-12-06T18:52:17Z",
+                "findings": {
+                  "test": 6,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 6,
+                  "other": 0
+                },
+                "route": "on-the-spot",
+                "note": "6 findings (6 minor; 6 test), none in the code. The code matches the revised plan, and the first review's gaps are closed; six small gaps are left. The rehearsal tests reach child projects only, not the root project the build applies the convention to; no test pins the test classes to their sets' packages; the seven set names are kept in more than one list; and the plan's test plan does not name the pre-commit check, does not record the configuration cache on the API-reference tasks, and does not list the test-set selection among its manual proofs. They are fixed on the spot, with no further review.",
+                "inPlace": "fixed"
+              }
+            ],
             "qaMax": 3,
-            "status": "halted",
+            "status": "landed",
             "fixOf": null,
             "landed": null,
-            "reconciliation": null,
-            "active": false,
+            "reconciliation": {
+              "state": "as-built",
+              "landed": null,
+              "total": null
+            },
+            "active": true,
             "systemName": "Build logic",
             "run": {
               "visits": [
@@ -8954,17 +9508,121 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-05T17:09:18Z",
                   "to": "2026-12-05T17:18:11Z",
                   "ms": 533000
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 4",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-06T15:47:51Z",
+                  "to": "2026-12-06T16:53:49Z",
+                  "ms": 3958000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-06T16:53:49Z",
+                  "to": "2026-12-06T16:54:57Z",
+                  "ms": 68000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-06T16:54:57Z",
+                  "to": "2026-12-06T17:11:55Z",
+                  "ms": 1018000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-06T17:11:55Z",
+                  "to": "2026-12-06T17:26:17Z",
+                  "ms": 862000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Resolution",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-06T17:26:17Z",
+                  "to": "2026-12-06T18:34:29Z",
+                  "ms": 4092000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-06T18:34:29Z",
+                  "to": "2026-12-06T18:52:17Z",
+                  "ms": 1068000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-06T18:52:17Z",
+                  "to": "2026-12-06T19:04:26Z",
+                  "ms": 729000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-06T19:04:26Z",
+                  "to": "2026-12-06T20:19:12Z",
+                  "ms": 4486000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-06T20:19:12Z",
+                  "to": "2026-12-06T20:19:32Z",
+                  "ms": 20000
                 }
               ],
-              "activeMs": 2688000,
+              "activeMs": 18989000,
               "untimed": 1,
               "rows": 13,
               "asBuilt": {
-                "pending": 13
+                "amended": 6,
+                "as-planned": 6,
+                "deviated": 1
               },
-              "qa": [],
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-06T17:26:17Z",
+                  "findings": {
+                    "test": 5,
+                    "code": 0
+                  },
+                  "route": "re-plan-then-remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-06T18:52:17Z",
+                  "findings": {
+                    "test": 6,
+                    "code": 0
+                  },
+                  "route": "on-the-spot"
+                }
+              ],
               "sized": "2026-12-05T14:41:31Z",
-              "merged": null
+              "merged": "2026-12-06T20:19:45Z"
             },
             "group": "7",
             "order": 4
@@ -8978,8 +9636,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "waitsOn": [
               {
                 "issue": 25,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-06T20:19:57Z",
+                "build": "clear",
                 "locality": "local-repository"
               }
             ],
@@ -9008,11 +9668,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "reconciliation": null,
             "active": false,
             "next": true,
-            "blockedBy": [
-              {
-                "issue": 25
-              }
-            ],
+            "blockedBy": [],
             "systemName": "Java floor",
             "run": null,
             "group": "7",
@@ -9134,8 +9790,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "issue": 25,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-06T20:19:57Z",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -9187,7 +9845,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "issue": 7,
             "title": "Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)",
             "state": "OPEN",
-            "board": "../7-kotlin-multiplatform/dashboard.html",
+            "board": "view/7-kotlin-multiplatform/dashboard.html",
             "items": [
               {
                 "issue": 26,
@@ -9210,7 +9868,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 25,
                 "title": "Keep the shared build configuration in convention plugins",
-                "state": "OPEN"
+                "state": "CLOSED",
+                "stateReason": "COMPLETED"
               },
               {
                 "issue": 23,
@@ -9397,7 +10056,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "9402419bb0b77d958573f792e64e35700d9f45e8",
+      "head": "39be3129101044496ee737df6a0467edf33979ab",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
