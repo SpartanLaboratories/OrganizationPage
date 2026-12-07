@@ -40,7 +40,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);p
 @media (min-width:1500px){.page{max-width:min(2400px,100%)}}
 a{color:inherit}
 code{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere;background:var(--surface-2);border:1px solid var(--hair);padding:1px 4px;border-radius:3px}
-/* the code label (GUIDANCE.md §12, "Code"; dashboards-skill/42): every inline code drawn as a label of its own,
+/* the code label (GUIDANCE.md §12, "Code"): every inline code drawn as a label of its own,
    in both themes, at normal weight inside bold text; inside a chip, a pill, a tile, a badge or a tag (a label or a figure already: each
    class carries its type word, a tag's a whole part of the class, so .stage, .outage and .tags are not taken) it stays plain mono text */
 :is(b,strong,.name,.nm,dt,th) code{font-weight:400}
@@ -131,11 +131,11 @@ h1{font-size:28px;margin:4px 0 2px;letter-spacing:-.01em;font-family:var(--mono)
 .verdict-pill{--sc:var(--muted);display:inline-flex;align-items:center;gap:5px;font:600 10.5px/1.2 var(--mono);padding:2px 6px;border-radius:3px;border:1px solid var(--line);border-left:3px solid var(--sc);background:color-mix(in srgb,var(--sc) 14%,var(--surface));color:var(--ink);white-space:nowrap}
 .verdict-pill i,.legend .verdict-pill i{font-style:normal;font-weight:700;display:inline;width:auto;height:auto;border:0;border-radius:0;background:none;box-shadow:none}
 /* a tracking issue's chain (plan/RULES.md §3, "The chain's progress"): the summary in its state cell, and its units as a StepBar on a row
-   of its own under it, across the table (dashboards-skill/54; a board.json written before the bar's units: the bar from its unit rows) */
+   of its own under it, across the table (a board.json written before the bar's units: the bar from its unit rows) */
 .chainsum{font-size:12px;color:var(--ink-2);line-height:1.4;min-width:0;overflow-wrap:anywhere}
 .chainsum b{color:var(--ink)}
 .chainsum a{text-decoration:none;border-bottom:1px solid var(--line)}
-/* The StepBar (nomenclature/ui.md, StepBar; dashboards-skill/54): the steps of a sequence in order, each a chevron with its name inside,
+/* The StepBar (docs/nomenclature/ui.md in SpartanUI, StepBar): the steps of a sequence in order, each a chevron with its name inside,
    done, current or to come. An ordered list, the current step aria-current="step", each step's state said in words to a screen reader
    (.sb-st). It stands on a line of its own and wraps inside itself at phone width, never widening the board; a long name wraps inside its
    chevron. Done: solid, the strong neutral with a faint wash; current: solid, in ink and bold; to come: dashed and muted. Each chevron is
@@ -160,7 +160,7 @@ h1{font-size:28px;margin:4px 0 2px;letter-spacing:-.01em;font-family:var(--mono)
 .tbl .stepbar>li{font-size:12px}
 .verdict-pill.good{--sc:var(--good)}.verdict-pill.warning{--sc:var(--warning)}.verdict-pill.serious{--sc:var(--serious)}.verdict-pill.critical{--sc:var(--critical)}
 .verdict-pill.neutral,.verdict-pill.hollow{background:var(--surface)}
-/* Depends on, and Blocks · enables (plan/RULES.md §5; dashboards-skill/30): each issue with a small pill of its state, glyph and word */
+/* Depends on, and Blocks · enables (plan/RULES.md §5; GUIDANCE.md §1, "Dependencies"): each issue with a small pill of its state, glyph and word */
 .deps{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
 .dep-item{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px 5px;min-width:0}
 .dep-item .verdict-pill{font-size:9.5px;padding:1px 5px}
@@ -191,7 +191,7 @@ h1{font-size:28px;margin:4px 0 2px;letter-spacing:-.01em;font-family:var(--mono)
 .tbl td{overflow-wrap:anywhere}
 .tbl th{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;border-top:0}
 .tbl tr.run>:first-child{border-left:4px solid var(--c,var(--muted))}
-/* the columns' shares (dashboards-skill/30: no branch or board column; the issue's title is its board's link, the branch is in the state) */
+/* the columns' shares (plan/RULES.md §5, "Its columns": no branch or board column; the issue's title is its board's link, the branch is in the state) */
 .tbl thead th:nth-child(1){width:22%}.tbl thead th:nth-child(2){width:14%}.tbl thead th:nth-child(4){width:14%}.tbl thead th:nth-child(5){width:15%}.tbl thead th:nth-child(6){width:12%}
 .tbl tr.run.nob>:first-child{border-left-style:dashed}
 .tbl tr.grp th{padding-top:16px;font:700 11px var(--sans);color:var(--muted);letter-spacing:.07em;text-transform:uppercase}
@@ -201,7 +201,7 @@ h1{font-size:28px;margin:4px 0 2px;letter-spacing:-.01em;font-family:var(--mono)
 .tbl .sub{font-size:11.5px;color:var(--muted);margin-top:2px;font-family:var(--mono)}
 .tbl a{text-decoration:none;border-bottom:1px solid var(--line)}
 .tbl small{color:var(--ink-2)}
-/* The runs table's content, larger (dashboards-skill/31): every column but Now (the issue, the state with its branch, the qa
+/* The runs table's content, larger (plan/RULES.md §5, "Its columns"): every column but Now (the issue, the state with its branch, the qa
    passes, Depends on, Blocks · enables), with their pills, scaled up to read comfortably and fill the room; Now keeps its size.
    Under 880 px each run is a card of its cells, each labelled, so the board never scrolls sideways and nothing scrolls inside the table. */
 .tbl{font-size:14.5px;min-width:1000px}
@@ -242,7 +242,7 @@ h1{font-size:28px;margin:4px 0 2px;letter-spacing:-.01em;font-family:var(--mono)
   .tbl tr.run{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .tbl tr.run>td:nth-child(1),.tbl tr.run>td:nth-child(3){grid-column:1/-1}
 }
-/* the decision not to run another qa pass (dashboards-skill/31): a small neutral mark beside the pass, its glyph and words */
+/* the decision not to run another qa pass (GUIDANCE.md §1, "The decision not to run another qa pass"): a small neutral mark beside the pass, its glyph and words */
 /* tree-css:begin. The issue tree (plan/RULES.md §5, §10): a repository's Rows nested by the real sub-issue chain, to any depth, indented by depth (at most four steps, so a long chain never squeezes
    the title away) with neutral guide lines, a Button on every Row that owns sub-issues. The system colour stays on the Row's edge; nothing here is a status. */
 .tbl tr[hidden]{display:none!important}
@@ -301,13 +301,13 @@ pre.src{margin:0;background:var(--surface-2);border:1px solid var(--line);border
 .docs a{text-decoration:none;border-bottom:1px solid var(--line);color:var(--ink)}
 footer{margin-top:28px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
 footer code{color:var(--ink-2)}
-/* an archived system (registry status "archived", dashboards-skill/35): neutral through its slot 0, solid, faded, a neutral tag beside its name */
+/* an archived system (registry status "archived"; GUIDANCE.md §1, "Archived"): neutral through its slot 0, solid, faded, a neutral tag beside its name */
 .sysarch,.sbar.arch{opacity:.6;filter:saturate(.35)}
 .archtag{display:inline-block;font:700 10px/1.2 var(--mono);letter-spacing:.04em;color:var(--ink-2);padding:1px 5px;border:1px solid var(--muted);border-radius:3px;background:var(--surface-2);margin-left:4px}
 /* The org work board's Panels. A repository Panel (.repo-panel): the repository's name (the link to it on GitHub), its default branch and
    what the snapshot read, then its runs table and its own Legend, as its repository work board draws them; a repository with no
    work-board data in the snapshot shows its head and says so (solid: nothing planned). An organization Panel (.org-panel): a sub-organization,
-   its repository Panels inside. Both are Panels (nomenclature/ui.md): a region under its own heading. */
+   its repository Panels inside. Both are Panels (docs/nomenclature/ui.md in SpartanUI): a region under its own heading. */
 .repo-panel{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:10px;margin:0 0 14px;min-width:0}
 .repo-panel:last-child{margin-bottom:0}
 .repo-head{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;min-width:0}
@@ -623,7 +623,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-06T20:36:40Z",
+  "generated": "2026-12-07T01:53:46Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -2367,8 +2367,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-06T20:32:44Z",
-        "asOf": "2026-12-06"
+        "generated": "2026-12-07T01:50:43Z",
+        "asOf": "2026-12-07"
       },
       "links": {
         "workBoard": "docs/plans/index.html",
@@ -2440,12 +2440,19 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           "ref": "main"
         }
       },
-      "unlinked": [],
+      "unlinked": [
+        {
+          "issue": 64,
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/dashboard.html",
+          "branch": "feat/issue-64-failure-foundations",
+          "why": "on feat/issue-64-failure-foundations, whose copy of the board is not on GitHub yet"
+        }
+      ],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-06T20:32:44Z",
-        "asOf": "2026-12-06",
+        "generated": "2026-12-07T01:50:43Z",
+        "asOf": "2026-12-07",
         "links": {
           "repoBoard": "../../dashboards/index.html"
         },
@@ -2516,6 +2523,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "board": null
           },
           {
+            "slug": "failure-and-result",
+            "name": "Failure model and Result helpers",
+            "slot": 8,
+            "top": "Failure model and Result helpers",
+            "status": "planned",
+            "board": null
+          },
+          {
             "slug": "repository-swap",
             "name": "Repository swap",
             "slot": 0,
@@ -2575,13 +2590,13 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "key": "1",
             "issue": 1,
             "title": "BotTools consolidation & MagicBot (tracking)",
-            "board": "view/1-bottools-consolidation/dashboard.html"
+            "board": "../1-bottools-consolidation/dashboard.html"
           },
           {
             "key": "4",
             "issue": 4,
             "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
-            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html"
+            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html"
           },
           {
             "key": "other",
@@ -2599,7 +2614,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "parent": null,
             "waitsOn": [],
             "blocks": [],
-            "board": "view/1-bottools-consolidation/dashboard.html",
+            "board": "../1-bottools-consolidation/dashboard.html",
             "folder": "../1-bottools-consolidation/",
             "branch": null,
             "system": null,
@@ -2630,7 +2645,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 {
                   "issue": 4,
                   "slug": "core-foundation",
-                  "step": "sub-issues"
+                  "step": "implementation"
                 }
               ],
               "next": {
@@ -4009,12 +4024,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "hold": "blocks"
               },
               {
-                "issue": 8,
-                "state": "OPEN",
-                "hold": "blocks"
-              },
-              {
-                "issue": 7,
+                "issue": 5,
                 "state": "OPEN",
                 "hold": "blocks"
               },
@@ -4024,22 +4034,27 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "hold": "blocks"
               },
               {
-                "issue": 5,
+                "issue": 7,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 8,
                 "state": "OPEN",
                 "hold": "blocks"
               }
             ],
-            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
             "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/",
             "branch": null,
             "system": null,
-            "step": "sub-issues",
-            "detail": "9 of 9 units filed as sub-issues; each unit's board appears when its run starts.",
-            "since": "2026-12-06T20:31:22Z",
-            "updated": "2026-12-06T20:32:39Z",
+            "step": "implementation",
+            "detail": "0 of 9 units landed; #64 in progress; #65 up next.",
+            "since": "2026-12-07T00:33:53Z",
+            "updated": "2026-12-07T00:33:53Z",
             "qa": [],
             "qaMax": 3,
-            "status": "planning",
+            "status": "building",
             "fixOf": null,
             "landed": null,
             "reconciliation": {
@@ -4054,12 +4069,18 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               "dropped": 0,
               "deferred": 0,
               "left": 0,
-              "planned": true,
+              "planned": false,
               "done": false,
-              "current": [],
+              "current": [
+                {
+                  "issue": 64,
+                  "slug": "failure-foundations",
+                  "step": "halted"
+                }
+              ],
               "next": {
-                "issue": 64,
-                "slug": "failure-foundations",
+                "issue": 65,
+                "slug": "test-fixtures-packaging",
                 "blockedBy": []
               },
               "units": [
@@ -4067,7 +4088,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "n": 1,
                   "issue": 64,
                   "name": "Failure foundations",
-                  "state": "todo"
+                  "state": "current"
                 },
                 {
                   "n": 2,
@@ -4132,6 +4153,18 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "parent": 1,
             "waitsOn": [
               {
+                "issue": 68,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 70,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
                 "issue": 4,
                 "state": "OPEN",
                 "build": "clear",
@@ -4171,6 +4204,12 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "blockedBy": [
               {
                 "issue": 4
+              },
+              {
+                "issue": 68
+              },
+              {
+                "issue": 70
               }
             ],
             "systemName": "Command model",
@@ -4185,6 +4224,18 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "created": "2026-10-20",
             "parent": 1,
             "waitsOn": [
+              {
+                "issue": 68,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 71,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
               {
                 "issue": 4,
                 "state": "OPEN",
@@ -4241,6 +4292,24 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "created": "2026-10-20",
             "parent": 1,
             "waitsOn": [
+              {
+                "issue": 70,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 71,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 72,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
               {
                 "issue": 5,
                 "state": "OPEN",
@@ -4327,6 +4396,18 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "created": "2026-10-20",
             "parent": 1,
             "waitsOn": [
+              {
+                "issue": 65,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 64,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
               {
                 "issue": 4,
                 "state": "OPEN",
@@ -5024,27 +5105,90 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "waitsOn": [],
             "blocks": [
               {
+                "issue": 8,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
                 "issue": 66,
                 "state": "OPEN",
                 "hold": "blocks"
               }
             ],
-            "board": null,
-            "folder": null,
-            "branch": null,
-            "system": "kotlinbottools",
-            "step": null,
-            "detail": "Filed as #64; its run has not started. It starts first.",
+            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/dashboard.html",
+            "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/64-failure-foundations/",
+            "branch": "feat/issue-64-failure-foundations",
+            "system": "failure-and-result",
+            "step": "halted",
+            "detail": "Waiting on you: the implementation of the plan",
+            "since": "2026-12-07T01:50:18Z",
+            "updated": "2026-12-07T01:50:18Z",
             "qa": [],
-            "qaMax": null,
-            "status": "next",
+            "qaMax": 3,
+            "status": "halted",
+            "fixOf": null,
             "landed": null,
             "reconciliation": null,
             "active": false,
-            "next": true,
-            "blockedBy": [],
-            "systemName": "KotlinBottools",
-            "run": null,
+            "systemName": "Failure model and Result helpers",
+            "run": {
+              "visits": [
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 1",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-07T00:33:53Z",
+                  "to": "2026-12-07T00:55:19Z",
+                  "ms": 1286000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 50,
+                  "from": "2026-12-07T00:55:19Z",
+                  "to": "2026-12-07T01:13:11Z",
+                  "ms": 1072000
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 2",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-07T01:13:11Z",
+                  "to": "2026-12-07T01:48:35Z",
+                  "ms": 2124000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-07T01:48:35Z",
+                  "to": "2026-12-07T01:49:59Z",
+                  "ms": 84000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-07T01:49:59Z",
+                  "to": "2026-12-07T01:50:18Z",
+                  "ms": 19000
+                }
+              ],
+              "activeMs": 4585000,
+              "untimed": 1,
+              "rows": 12,
+              "asBuilt": {
+                "pending": 12
+              },
+              "qa": [],
+              "sized": "2026-12-07T00:33:53Z",
+              "merged": null
+            },
             "group": "4",
             "order": 1
           },
@@ -5056,6 +5200,11 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "parent": 4,
             "waitsOn": [],
             "blocks": [
+              {
+                "issue": 8,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
               {
                 "issue": 69,
                 "state": "OPEN",
@@ -5070,10 +5219,12 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "detail": "Filed as #65; its run has not started. No other unit blocks it.",
             "qa": [],
             "qaMax": null,
-            "status": "not-started",
+            "status": "next",
             "landed": null,
             "reconciliation": null,
             "active": false,
+            "next": true,
+            "blockedBy": [],
             "systemName": "Build and CI skeleton",
             "run": null,
             "group": "4",
@@ -5186,6 +5337,16 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             ],
             "blocks": [
               {
+                "issue": 6,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 5,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
                 "issue": 72,
                 "state": "OPEN",
                 "hold": "blocks"
@@ -5277,7 +5438,18 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "locality": "local-repository"
               }
             ],
-            "blocks": [],
+            "blocks": [
+              {
+                "issue": 7,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 5,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
             "board": null,
             "folder": null,
             "branch": null,
@@ -5309,7 +5481,18 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "locality": "local-repository"
               }
             ],
-            "blocks": [],
+            "blocks": [
+              {
+                "issue": 7,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 6,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
             "board": null,
             "folder": null,
             "branch": null,
@@ -5347,7 +5530,13 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "locality": "local-repository"
               }
             ],
-            "blocks": [],
+            "blocks": [
+              {
+                "issue": 7,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
             "board": null,
             "folder": null,
             "branch": null,
@@ -8130,7 +8319,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "issue": 1,
             "title": "BotTools consolidation & MagicBot (tracking)",
             "state": "OPEN",
-            "board": "view/1-bottools-consolidation/dashboard.html",
+            "board": "../1-bottools-consolidation/dashboard.html",
             "items": [
               {
                 "issue": 2,
@@ -8230,7 +8419,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "issue": 4,
             "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
             "state": "OPEN",
-            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
             "items": [
               {
                 "issue": 64,
@@ -8588,25 +8777,20 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           "path": "docs/plans/7-kotlin-multiplatform/20-jvm-logging/dashboard.html",
           "ref": "feat/issue-7-kotlin-multiplatform"
         },
+        "24": {
+          "path": "docs/plans/7-kotlin-multiplatform/24-version-catalog/dashboard.html",
+          "ref": "feat/issue-7-kotlin-multiplatform"
+        },
+        "25": {
+          "path": "docs/plans/7-kotlin-multiplatform/25-convention-plugins/dashboard.html",
+          "ref": "feat/issue-7-kotlin-multiplatform"
+        },
         "26": {
           "path": "docs/plans/7-kotlin-multiplatform/26-kotlin-logging-version/dashboard.html",
           "ref": "feat/issue-7-kotlin-multiplatform"
         }
       },
-      "unlinked": [
-        {
-          "issue": 24,
-          "path": "docs/plans/7-kotlin-multiplatform/24-version-catalog/dashboard.html",
-          "branch": "fix/issue-24-version-catalog",
-          "why": "on fix/issue-24-version-catalog, not on GitHub yet"
-        },
-        {
-          "issue": 25,
-          "path": "docs/plans/7-kotlin-multiplatform/25-convention-plugins/dashboard.html",
-          "branch": "feat/issue-25-convention-plugins",
-          "why": "on feat/issue-25-convention-plugins, not on GitHub yet"
-        }
-      ],
+      "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/GeneralTools",
@@ -10041,6 +10225,1100 @@ span.wait-chip.st-closed{border-color:var(--muted)}
     },
     {
       "owner": "SpartanLaboratories",
+      "name": "SpartanLabsBuildFramework",
+      "url": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
+      "defaultBranch": "main",
+      "head": "94b440201a78ed71b0b494a1e8b4c3f5ac1b8d73",
+      "source": {
+        "file": "docs/plans/.live/board.json",
+        "view": "live",
+        "generated": "2026-12-07T01:50:53Z",
+        "asOf": "2026-12-07"
+      },
+      "links": {
+        "workBoard": "docs/plans/index.html",
+        "repoBoard": "docs/dashboards/index.html"
+      },
+      "boards": {
+        "1": {
+          "path": "docs/plans/1-jvm-build-framework/dashboard.html",
+          "ref": "main"
+        }
+      },
+      "unlinked": [
+        {
+          "issue": 3,
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/dashboard.html",
+          "branch": "docs/issue-1-jvm-build-framework",
+          "why": "on docs/issue-1-jvm-build-framework, not on GitHub yet"
+        }
+      ],
+      "board": {
+        "schema": "work-board/1",
+        "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+        "generated": "2026-12-07T01:50:53Z",
+        "asOf": "2026-12-07",
+        "links": {
+          "repoBoard": "../../dashboards/index.html"
+        },
+        "base": "../",
+        "systems": [
+          {
+            "slug": "repository-build",
+            "name": "Repository build",
+            "slot": 1,
+            "top": "Repository build",
+            "status": "planned",
+            "board": null
+          },
+          {
+            "slug": "test-harness",
+            "name": "Test harness",
+            "slot": 8,
+            "top": "Test harness",
+            "status": "planned",
+            "board": null
+          },
+          {
+            "slug": "continuous-integration",
+            "name": "Continuous integration",
+            "slot": 10,
+            "top": "Continuous integration",
+            "status": "planned",
+            "board": null
+          },
+          {
+            "slug": "base-plugin",
+            "name": "Base plugin",
+            "slot": 3,
+            "top": "Base plugin",
+            "status": "planned",
+            "board": null
+          },
+          {
+            "slug": "jvm-library-plugin",
+            "name": "JVM library plugin",
+            "slot": 4,
+            "top": "JVM library plugin",
+            "status": "planned",
+            "board": null
+          },
+          {
+            "slug": "publishing-plugin",
+            "name": "Publishing plugin",
+            "slot": 5,
+            "top": "Publishing plugin",
+            "status": "planned",
+            "board": null
+          },
+          {
+            "slug": "published-output-checks",
+            "name": "Published-output checks",
+            "slot": 6,
+            "top": "Published-output checks",
+            "status": "planned",
+            "board": null
+          },
+          {
+            "slug": "version-catalog",
+            "name": "Version catalog",
+            "slot": 2,
+            "top": "Version catalog",
+            "status": "planned",
+            "board": null
+          },
+          {
+            "slug": "markers",
+            "name": "Markers",
+            "slot": 7,
+            "top": "Markers",
+            "status": "planned",
+            "board": null
+          },
+          {
+            "slug": "acceptance-tests",
+            "name": "Acceptance tests",
+            "slot": 9,
+            "top": "Acceptance tests",
+            "status": "planned",
+            "board": null
+          },
+          {
+            "slug": "project-site",
+            "name": "Project site",
+            "slot": 11,
+            "top": "Project site",
+            "status": "planned",
+            "board": null
+          }
+        ],
+        "groups": [
+          {
+            "key": "1",
+            "issue": 1,
+            "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
+            "board": "../1-jvm-build-framework/dashboard.html"
+          }
+        ],
+        "rows": [
+          {
+            "issue": 1,
+            "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": null,
+            "waitsOn": [],
+            "blocks": [],
+            "board": "../1-jvm-build-framework/dashboard.html",
+            "folder": "../1-jvm-build-framework/",
+            "branch": null,
+            "system": null,
+            "step": "implementation",
+            "detail": "0 of 12 units landed; #3 in progress; #4 up next.",
+            "since": "2026-12-06T23:41:43Z",
+            "updated": "2026-12-06T23:41:43Z",
+            "qa": [],
+            "qaMax": 3,
+            "status": "building",
+            "fixOf": null,
+            "landed": null,
+            "reconciliation": {
+              "state": "planned",
+              "landed": 0,
+              "total": 12
+            },
+            "active": false,
+            "chain": {
+              "total": 12,
+              "landed": 0,
+              "dropped": 0,
+              "deferred": 0,
+              "left": 0,
+              "planned": false,
+              "done": false,
+              "current": [
+                {
+                  "issue": 3,
+                  "slug": "repository-build",
+                  "step": "halted"
+                }
+              ],
+              "next": {
+                "issue": 4,
+                "slug": "test-harness",
+                "blockedBy": [
+                  {
+                    "issue": 3
+                  }
+                ]
+              },
+              "units": [
+                {
+                  "n": 1,
+                  "issue": 3,
+                  "name": "The repository's own build",
+                  "state": "current"
+                },
+                {
+                  "n": 2,
+                  "issue": 4,
+                  "name": "The TestKit harness",
+                  "state": "todo"
+                },
+                {
+                  "n": 3,
+                  "issue": 5,
+                  "name": "Continuous integration",
+                  "state": "todo"
+                },
+                {
+                  "n": 4,
+                  "issue": 6,
+                  "name": "The base plugin",
+                  "state": "todo"
+                },
+                {
+                  "n": 5,
+                  "issue": 7,
+                  "name": "The JVM library plugin",
+                  "state": "todo"
+                },
+                {
+                  "n": 6,
+                  "issue": 8,
+                  "name": "The publishing plugin: publication and API documentation",
+                  "state": "todo"
+                },
+                {
+                  "n": 7,
+                  "issue": 9,
+                  "name": "The published-output checks",
+                  "state": "todo"
+                },
+                {
+                  "n": 8,
+                  "issue": 10,
+                  "name": "The published version catalog",
+                  "state": "todo"
+                },
+                {
+                  "n": 9,
+                  "issue": 11,
+                  "name": "The markers module",
+                  "state": "todo"
+                },
+                {
+                  "n": 10,
+                  "issue": 12,
+                  "name": "The acceptance tests",
+                  "state": "todo"
+                },
+                {
+                  "n": 11,
+                  "issue": 13,
+                  "name": "The project site",
+                  "state": "todo"
+                },
+                {
+                  "n": 12,
+                  "issue": 14,
+                  "name": "The first release",
+                  "state": "todo"
+                }
+              ]
+            },
+            "systemName": "Repository build, Test harness, Continuous integration, Acceptance tests, Project site, Base plugin, JVM library plugin, Publishing plugin, Published-output checks, Version catalog, Markers",
+            "run": null,
+            "group": "1",
+            "order": 0
+          },
+          {
+            "issue": 3,
+            "title": "The repository's own build",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 1,
+            "waitsOn": [],
+            "blocks": [
+              {
+                "issue": 14,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 11,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 10,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 6,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 5,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 4,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": "../1-jvm-build-framework/3-repository-build/dashboard.html",
+            "folder": "../1-jvm-build-framework/3-repository-build/",
+            "branch": null,
+            "system": "repository-build",
+            "step": "halted",
+            "detail": "Waiting on you: a decision on a dated note in the parent design's layout section about the root build's check",
+            "since": "2026-12-07T01:50:21Z",
+            "updated": "2026-12-07T01:50:21Z",
+            "qa": [],
+            "qaMax": 3,
+            "status": "halted",
+            "fixOf": null,
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Repository build",
+            "run": {
+              "visits": [
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 1",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-06T23:41:43Z",
+                  "to": "2026-12-07T00:15:01Z",
+                  "ms": 1998000
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 2",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-07T00:19:34Z",
+                  "to": "2026-12-07T00:25:29Z",
+                  "ms": 355000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 50,
+                  "from": "2026-12-07T00:25:29Z",
+                  "to": "2026-12-07T01:12:15Z",
+                  "ms": 2806000
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 3",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-07T01:12:15Z",
+                  "to": "2026-12-07T01:50:21Z",
+                  "ms": 2286000
+                }
+              ],
+              "activeMs": 7445000,
+              "untimed": 1,
+              "rows": 12,
+              "asBuilt": {
+                "pending": 12
+              },
+              "qa": [],
+              "sized": "2026-12-06T23:41:43Z",
+              "merged": null
+            },
+            "group": "1",
+            "order": 1
+          },
+          {
+            "issue": 4,
+            "title": "The TestKit harness",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 3,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 14,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 12,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 11,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 6,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 5,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "test-harness",
+            "step": null,
+            "detail": "Filed as #4; its run has not started. It starts once #3 has landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "next",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "next": true,
+            "blockedBy": [
+              {
+                "issue": 3
+              }
+            ],
+            "systemName": "Test harness",
+            "run": null,
+            "group": "1",
+            "order": 2
+          },
+          {
+            "issue": 5,
+            "title": "Continuous integration",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 4,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 3,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 14,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 13,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "continuous-integration",
+            "step": null,
+            "detail": "Filed as #5; its run has not started. It starts once #3 and #4 have landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Continuous integration",
+            "run": null,
+            "group": "1",
+            "order": 3
+          },
+          {
+            "issue": 6,
+            "title": "The base plugin",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 4,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 3,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 14,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 13,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 8,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 7,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "base-plugin",
+            "step": null,
+            "detail": "Filed as #6; its run has not started. It starts once #3 and #4 have landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Base plugin",
+            "run": null,
+            "group": "1",
+            "order": 4
+          },
+          {
+            "issue": 7,
+            "title": "The JVM library plugin",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 6,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 14,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 12,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "jvm-library-plugin",
+            "step": null,
+            "detail": "Filed as #7; its run has not started. It starts once #6 has landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "JVM library plugin",
+            "run": null,
+            "group": "1",
+            "order": 5
+          },
+          {
+            "issue": 8,
+            "title": "The publishing plugin: publication and API documentation",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 6,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 14,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 9,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "publishing-plugin",
+            "step": null,
+            "detail": "Filed as #8; its run has not started. It starts once #6 has landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Publishing plugin",
+            "run": null,
+            "group": "1",
+            "order": 6
+          },
+          {
+            "issue": 9,
+            "title": "The published-output checks",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 8,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 14,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 12,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "published-output-checks",
+            "step": null,
+            "detail": "Filed as #9; its run has not started. It starts once #8 has landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Published-output checks",
+            "run": null,
+            "group": "1",
+            "order": 7
+          },
+          {
+            "issue": 10,
+            "title": "The published version catalog",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 3,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 14,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 12,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "version-catalog",
+            "step": null,
+            "detail": "Filed as #10; its run has not started. It starts once #3 has landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Version catalog",
+            "run": null,
+            "group": "1",
+            "order": 8
+          },
+          {
+            "issue": 11,
+            "title": "The markers module",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 4,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 3,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 14,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "markers",
+            "step": null,
+            "detail": "Filed as #11; its run has not started. It starts once #3 and #4 have landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Markers",
+            "run": null,
+            "group": "1",
+            "order": 9
+          },
+          {
+            "issue": 12,
+            "title": "The acceptance tests",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 4,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 10,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 9,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 7,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 14,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "acceptance-tests",
+            "step": null,
+            "detail": "Filed as #12; its run has not started. It starts once #7, #9, #10 and #4 have landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Acceptance tests",
+            "run": null,
+            "group": "1",
+            "order": 10
+          },
+          {
+            "issue": 13,
+            "title": "The project site",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 6,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 5,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 14,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "project-site",
+            "step": null,
+            "detail": "Filed as #13; its run has not started. It starts once #5 and #6 have landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Project site",
+            "run": null,
+            "group": "1",
+            "order": 11
+          },
+          {
+            "issue": 14,
+            "title": "The first release",
+            "state": "OPEN",
+            "created": "2026-12-06",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 13,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 12,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 11,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 10,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 9,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 8,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 7,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 6,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 5,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 4,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 3,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "repository-build",
+            "step": null,
+            "detail": "Filed as #14; its run has not started. It starts once #3, #4, #5, #6, #7, #8, #9, #10, #11, #12 and #13 have landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Repository build",
+            "run": null,
+            "group": "1",
+            "order": 12
+          }
+        ],
+        "roadmap": [
+          {
+            "issue": 1,
+            "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
+            "state": "OPEN",
+            "board": "../1-jvm-build-framework/dashboard.html",
+            "items": [
+              {
+                "issue": 3,
+                "title": "The repository's own build",
+                "state": "OPEN"
+              },
+              {
+                "issue": 4,
+                "title": "The TestKit harness",
+                "state": "OPEN"
+              },
+              {
+                "issue": 5,
+                "title": "Continuous integration",
+                "state": "OPEN"
+              },
+              {
+                "issue": 6,
+                "title": "The base plugin",
+                "state": "OPEN"
+              },
+              {
+                "issue": 7,
+                "title": "The JVM library plugin",
+                "state": "OPEN"
+              },
+              {
+                "issue": 8,
+                "title": "The publishing plugin: publication and API documentation",
+                "state": "OPEN"
+              },
+              {
+                "issue": 9,
+                "title": "The published-output checks",
+                "state": "OPEN"
+              },
+              {
+                "issue": 10,
+                "title": "The published version catalog",
+                "state": "OPEN"
+              },
+              {
+                "issue": 11,
+                "title": "The markers module",
+                "state": "OPEN"
+              },
+              {
+                "issue": 12,
+                "title": "The acceptance tests",
+                "state": "OPEN"
+              },
+              {
+                "issue": 13,
+                "title": "The project site",
+                "state": "OPEN"
+              },
+              {
+                "issue": 14,
+                "title": "The first release",
+                "state": "OPEN"
+              }
+            ]
+          }
+        ],
+        "unscheduled": [
+          {
+            "issue": 23,
+            "title": "test-harness and acceptance-tests built by the latest release",
+            "labels": [],
+            "created": "2026-12-07",
+            "system": null
+          },
+          {
+            "issue": 22,
+            "title": "The organization's Dokka theme shipped with the framework",
+            "labels": [],
+            "created": "2026-12-07",
+            "system": null
+          },
+          {
+            "issue": 21,
+            "title": "Values shared by a library's modules",
+            "labels": [],
+            "created": "2026-12-07",
+            "system": null
+          },
+          {
+            "issue": 20,
+            "title": "JavaScript and Wasm targets for the markers",
+            "labels": [],
+            "created": "2026-12-07",
+            "system": null
+          },
+          {
+            "issue": 19,
+            "title": "The Kotlin Gradle plugin's own ABI validation",
+            "labels": [],
+            "created": "2026-12-07",
+            "system": null
+          },
+          {
+            "issue": 18,
+            "title": "A settings plugin",
+            "labels": [],
+            "created": "2026-12-07",
+            "system": null
+          },
+          {
+            "issue": 17,
+            "title": "The root of a multi-module library",
+            "labels": [],
+            "created": "2026-12-07",
+            "system": null
+          },
+          {
+            "issue": 16,
+            "title": "An umbrella module that bundles the plugins",
+            "labels": [],
+            "created": "2026-12-07",
+            "system": null
+          },
+          {
+            "issue": 15,
+            "title": "The multiplatform library plugin",
+            "labels": [],
+            "created": "2026-12-07",
+            "system": null
+          }
+        ]
+      }
+    },
+    {
+      "owner": "SpartanLaboratories",
       "name": "MagicBot",
       "url": "https://github.com/SpartanLaboratories/MagicBot",
       "defaultBranch": "main",
@@ -10056,7 +11334,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "5c39d8defec3d7ca526266216b2196121f657dfa",
+      "head": "f5653c82d84b5775ab42e529b40fd8327d430794",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
@@ -10588,8 +11866,8 @@ const STATUS={
   duplicate:{g:"⊜",l:"closed · duplicate",c:"neutral",desc:"no board: closed on the tracker as a duplicate of another issue"},
   "no-board":{g:"–",l:"no board",c:"neutral",d:1}};
 const closedWord=x=>x&&x.state==="CLOSED"?(x.stateReason==="NOT_PLANNED"?"closed · not planned":x.stateReason==="DUPLICATE"?"closed · duplicate":"closed"):"";
-/* The blocked-by mark is a Pill (nomenclature/boards.md, Pill: the blocked Pill), as ui.md defines one: a state word with its glyph, in a
-   status colour, the waiting colour. The template draws it from the row's blockedBy alone, so no enrichment writes it. */
+/* The blocked-by mark is a Pill (policy/nomenclature/boards.md in .github, Pill: the blocked Pill), as docs/nomenclature/ui.md in
+   SpartanUI defines one: a state word with its glyph, in a status colour, the waiting colour. The template draws it from the row's blockedBy alone, so no enrichment writes it. */
 const BLOCKED={g:"⊘",l:"blocked",c:"warning"};
 const TAG_NEXT=`<span class="tag-next">UP NEXT</span>`;
 const QA={approved:{g:"✓",l:"approved",c:"good"},"changes-requested":{g:"✕",l:"changes requested",c:"critical"},running:{g:"…",l:"in progress",c:"neutral",d:1},none:{g:"–",l:"no verdict recorded",c:"neutral"}};
@@ -10637,6 +11915,13 @@ const HOLD={blocks:{g:"⊘",l:"blocks",c:"warning",desc:"this issue is still ope
 const holdOf=(x,r)=>HOLD[x.hold]?x.hold:r.state==="CLOSED"||stOf(r)==="landed"?"enables":"blocks";
 const pill=(d,word,extra)=>`<span class="verdict-pill ${d.c}${d.d?" dashed":""}${d.h?" hollow":""}${extra||""}"><i aria-hidden="true">${d.g}</i>${esc(word||d.l)}</span>`;
 const stOf=r=>STATUS[r.status]?r.status:"no-board";
+/* [route-line] A unit landed into its tracking issue's branch, not the default branch (plan/RULES.md §5, §10; §3, "The units' own runs"): the
+   row's landed.into while the tracking issue's own row is not landed (its board not built), "" otherwise; its State cell reads "landed into
+   <name>", and plain "landed" once the tracking issue has landed. LANDED_INTO_KEY() is its Legend entry, drawn only where a row reads so. */
+const landedInto=r=>{ const b=r&&stOf(r)==="landed"&&r.landed&&typeof r.landed.into==="string"?r.landed.into.trim():""; if(!b) return "";
+  const p=r.parent!=null?ROWS.find(x=>x&&x!==r&&x.issue===r.parent):null; return p&&stOf(p)==="landed"?"":b; };
+const LANDED_INTO_KEY=()=>ROWS.some(r=>landedInto(r))?`<span>${pill(STATUS.landed,"landed into <branch>")} a unit merged into its tracking issue's branch, which reaches the default branch in one merge at the end</span>`:"";
+/* [/route-line] */
 /* A tracking issue's state cell shows its chain's progress (plan/RULES.md §3, "The chain's progress"). */
 const unitRunWord=u=>u.step==="halted"?"waiting on you":u.step==="escalated"?"escalated":u.step==="cancelled"?"run cancelled":`in progress${u.step?` (${esc(stepLabel(u.step,{route:u.route||null}))})`:""}`;
 function chainText(c){ const extra=[c.dropped?`${c.dropped} dropped`:"",c.deferred?`${c.deferred} deferred`:"",c.left?`${c.left} left for later`:""].filter(Boolean);
@@ -10646,7 +11931,7 @@ function chainText(c){ const extra=[c.dropped?`${c.dropped} dropped`:"",c.deferr
     c.next?`${c.next.issue?ilink(c.next.issue):esc(c.next.slug)} up next${(c.next.blockedBy||[]).length?`, blocked by ${c.next.blockedBy.map(blockerRef).join(", ")}`:""}`:"",...extra].filter(Boolean).join(" · "); }
 const heldRow=r=>["halted","escalated"].includes(stOf(r))&&!!(r.board||r.parent);
 const chainCell=(r,st)=>`${["halted","escalated","abandoned"].includes(st)?pill(STATUS[st],"",heldRow(r)?" held":""):""}<div class="chainsum">${chainText(r.chain)}</div>`;
-/* The chain's StepBar (dashboards-skill/54): one chevron per unit in landing order, done, current or to come; no mark, as the unit at
+/* The chain's StepBar (plan/RULES.md §5, "Every level that owns sub-issues shows its chain's StepBar"): one chevron per unit in landing order, done, current or to come; no mark, as the unit at
    work carries its FullPulse on its own row. */
 const SB_STATE={done:"landed",cur:"in progress",todo:"to come"};
 const chainUnits=(r,x)=>{ const c=r.chain||{}, own=Array.isArray(c.units)?c.units.filter(u=>u&&typeof u==="object").map(u=>({name:u.name||u.slug||(u.issue?`#${u.issue}`:""),st:u.state==="done"?"done":u.state==="current"?"cur":"todo"})):[]; if(own.length) return own;
@@ -10740,13 +12025,13 @@ function runsTable(){
   treeFlat(issueForest(ROWS,D.groups||[],D.roadmap||[]),`${repoKey(CUR)}#`).forEach(e=>{ if(e.head){ const g=e.head; h+=`<tr class="grp"><th colspan="6">${esc(g.title)}</th></tr>`; return; } if(!e.x.row){ h+=treeBare(e); return; } const r=e.x.row;
     const st=stOf(r), qa=qaShown(r);
       const iss=(x,bub,dep)=>{ const cw=closedWord(x), say=cw&&!(dep&&x.build==="clear"&&cw==="closed"); return `<span class="dep-item">${ilink(x.issue,x.repo)} ${bub}${say?`<small>${esc(cw)}</small>`:""}</span>`; };
-      h+=`<tr class="run${st==="no-board"||st==="not-started"||st==="next"?" nob":""}" style="--c:${sysColour(r.system)};--d:${e.depth}"${treeAttrs(e)}><td>${treeBtn(e)}<span class="t">${pair(r.issue,r.title)}</span>${e.x.kids.length?treeBelow(e.x):""}<div class="sub"><span class="${r.systemArchived?"sysarch":""}">${swatch(r.system)}${esc(r.systemName||"no system recorded")}</span>${r.systemArchived?` <span class="archtag">⊟ archived</span>`:""}${r.parent&&!e.x.up?` · part of ${ilink(r.parent)}`:""}${r.fixOf?` · fix to ${ilink(r.fixOf)}`:""}</div>${treeGuides(e)}</td><td>${r.chain?chainCell(r,st):pill(STATUS[st],"",r.active?" fullpulse":st==="next"?" upnext-ring":heldRow(r)?" held":"")}${st==="next"?`<div class="tags">${TAG_NEXT}${blockedPill(r)}</div>`:""}${reconTag(r)}${r.tracker&&r.tracker.pr?`<div class="sub">${ext(prUrl(r.tracker.pr.number),`PR #${esc(r.tracker.pr.number)}`)} ${r.tracker.pr.state==="MERGED"?"merged":"open"}</div>`:""}${r.step?`<div class="sub">step ${esc(stepLabel(r.step,rowCtx(r)))}</div>`:""}${r.branch?`<div class="sub">branch <code>${esc(r.branch)}</code></div>`:""}</td><td>${rich(r.detail||"")}${r.landed?`<div class="sub">${[r.landed.pr?ext(prUrl(r.landed.pr),`PR #${esc(r.landed.pr)}`):"",r.landed.version?esc(r.landed.version):"",r.landed.date?when(r.landed.date):""].filter(Boolean).join(" · ")}</div>`:""}</td><td>${qa.length?`<div class="qas">${qa.map(p=>{ const d=QA[qaKey(r,p)]; return `<span class="qa1">${pill(d,`${passName(p.pass)} · ${d.l}`)}${inPlaceMark(p)}${(typeof hook==="function"?hook("review-cell",r,p):"")}</span>`; }).join("")}</div>`:""}${qa.length&&r.qaMax?`<div class="sub">of at most ${esc(r.qaMax)}</div>`:""}</td><td>${(r.waitsOn||[]).length?`<div class="deps">${r.waitsOn.map(x=>iss(x,depPill(x),1)).join("")}</div>`:""}</td><td>${(r.blocks||[]).length?`<div class="deps">${r.blocks.map(x=>iss(x,pill(HOLD[holdOf(x,r)]))).join("")}</div>`:""}</td></tr>${chainRow(r,e)}`; });
+      h+=`<tr class="run${st==="no-board"||st==="not-started"||st==="next"?" nob":""}" style="--c:${sysColour(r.system)};--d:${e.depth}"${treeAttrs(e)}><td>${treeBtn(e)}<span class="t">${pair(r.issue,r.title)}</span>${e.x.kids.length?treeBelow(e.x):""}<div class="sub"><span class="${r.systemArchived?"sysarch":""}">${swatch(r.system)}${esc(r.systemName||"no system recorded")}</span>${r.systemArchived?` <span class="archtag">⊟ archived</span>`:""}${r.parent&&!e.x.up?` · part of ${ilink(r.parent)}`:""}${r.fixOf?` · fix to ${ilink(r.fixOf)}`:""}</div>${treeGuides(e)}</td><td>${r.chain?chainCell(r,st):pill(STATUS[st],landedInto(r)?`landed into ${landedInto(r)}`:"",r.active?" fullpulse":st==="next"?" upnext-ring":heldRow(r)?" held":"")}${st==="next"?`<div class="tags">${TAG_NEXT}${blockedPill(r)}</div>`:""}${reconTag(r)}${r.tracker&&r.tracker.pr?`<div class="sub">${ext(prUrl(r.tracker.pr.number),`PR #${esc(r.tracker.pr.number)}`)} ${r.tracker.pr.state==="MERGED"?"merged":"open"}</div>`:""}${r.step?`<div class="sub">step ${esc(stepLabel(r.step,rowCtx(r)))}</div>`:""}${r.branch?`<div class="sub">branch <code>${esc(r.branch)}</code></div>`:""}</td><td>${rich(r.detail||"")}${r.landed?`<div class="sub">${[r.landed.pr?ext(prUrl(r.landed.pr),`PR #${esc(r.landed.pr)}`):"",r.landed.version?esc(r.landed.version):"",r.landed.date?when(r.landed.date):""].filter(Boolean).join(" · ")}</div>`:""}</td><td>${qa.length?`<div class="qas">${qa.map(p=>{ const d=QA[qaKey(r,p)]; return `<span class="qa1">${pill(d,`${passName(p.pass)} · ${d.l}`)}${inPlaceMark(p)}${(typeof hook==="function"?hook("review-cell",r,p):"")}</span>`; }).join("")}</div>`:""}${qa.length&&r.qaMax?`<div class="sub">of at most ${esc(r.qaMax)}</div>`:""}</td><td>${(r.waitsOn||[]).length?`<div class="deps">${r.waitsOn.map(x=>iss(x,depPill(x),1)).join("")}</div>`:""}</td><td>${(r.blocks||[]).length?`<div class="deps">${r.blocks.map(x=>iss(x,pill(HOLD[holdOf(x,r)]))).join("")}</div>`:""}</td></tr>${chainRow(r,e)}`; });
   return h+"</tbody>";
 }
 function runsLegend(){
   const tops=new Map(); ROWS.filter(r=>!r.systemArchived).forEach(r=>{ const s=sysOf(r.system), k=sysLit(s)?sysK(s):0; if(!tops.has(k)) tops.set(k,{c:sysColour(r.system),n:new Set()}); tops.get(k).n.add(k?(s.top||s.name):"no system colour"); });
   const forest=issueForest(ROWS,D.groups||[],D.roadmap||[]), used=new Set([...ROWS.filter(r=>!r.chain||["halted","escalated","abandoned"].includes(stOf(r))).map(stOf),...treeUsed(forest)]), qv=new Set(ROWS.flatMap(r=>qaShown(r).map(p=>qaKey(r,p)))), dv=new Set(ROWS.flatMap(r=>(r.waitsOn||[]).map(x=>x.build).filter(k=>DEP[k]))), lv=new Set(ROWS.flatMap(r=>(r.waitsOn||[]).map(locOf).filter(Boolean).map(L=>L.k))), dn=ROWS.some(r=>(r.waitsOn||[]).some(x=>x.why)), hv=new Set(ROWS.flatMap(r=>(r.blocks||[]).map(x=>holdOf(x,r))));
-  return treeLegend(forest)+[...tops.values()].map(v=>`<span><i class="sbar" style="--c:${v.c}"></i>${esc([...v.n].join(", "))}</span>`).join("")+(ROWS.some(r=>r.systemArchived)?`<span><i class="sbar arch" style="--c:var(--muted)"></i><span class="archtag">⊟ archived</span>its system is archived: no longer developed, no colour of its own</span>`:"")+(()=>{ const sts=new Set(forest.nodes.flatMap(x=>chainUnits(x.row||x,x).map(u=>u.st))); return (sts.has("done")?`<span><i class="sbk"></i>a tracking issue's unit, in landing order: landed</span>`:"")+(sts.has("cur")?`<span><i class="sbk cur"></i>bold: a unit in progress, or complete and not merged</span>`:"")+(sts.has("todo")?`<span><i class="sbk todo"></i>dashed: a unit to come</span>`:""); })()+Object.keys(STATUS).filter(k=>used.has(k)).map(k=>`<span>${pill(STATUS[k])}${STATUS[k].desc?` ${esc(STATUS[k].desc)}`:""}</span>`).join("")+[...qv].filter(v=>QA[v]).map(v=>`<span>${pill(QA[v])} ${v==="running"?`the ${REVIEW} running now`:v==="none"?`a ${REVIEW} recorded as running on a board that has landed or was cancelled: no verdict on record`:`a ${REVIEW} verdict`}, by its ${PASS_NAME} number</span>`).join("")+["fixed","fixing"].map(k=>ROWS.flatMap(r=>qaShown(r)).find(p=>p.inPlace===k)).filter(Boolean).map(p=>`<span>${inPlaceMark(p)} ${esc(INPLACE.desc[p.inPlace])}</span>`).join("")+Object.keys(DEP).filter(k=>dv.has(k)).map(k=>`<span>${pill(DEP[k])} a dependency's build state: ${esc(DEP[k].desc)}</span>`).join("")+Object.keys(LOC).filter(k=>lv.has(k)).map(k=>`<span>${locChip({k},k==="external"?"external · name":"")} a dependency's locality: ${esc(LOC[k].desc)}</span>`).join("")+(dn?`<span>a dependency with no build state or locality drawn: no rule fits (its reason on hover)</span>`:"")+Object.keys(HOLD).filter(k=>hv.has(k)).map(k=>`<span>${pill(HOLD[k])} ${esc(HOLD[k].desc)}</span>`).join("")+(ROWS.some(r=>r.active)?`<span><i class="gl"></i>FullPulse, breathing: being worked on now</span>`:"")+(ROWS.some(heldRow)?`<span><i class="hold"></i>Ring alone, still: being worked on, paused while the run waits on you</span>`:"")+(used.has("next")?`<span><i class="nx"></i>${TAG_NEXT} still outer Ring: the next unit, not started</span>`:"")+(ROWS.some(r=>stOf(r)==="next"&&(r.blockedBy||[]).length)?`<span>${pill(BLOCKED,"blocked by #n")} a blocker of the next unit has not landed</span>`:"")+(used.has("no-board")||used.has("not-started")||used.has("next")?`<span><i class="pln"></i>dashed: not started</span>`:"")+Object.keys(RECON).filter(k=>ROWS.some(r=>(reconOf(r)||{}).state===k)).map(k=>`<span>${pill(RECON[k])} ${esc(RECON[k].desc)}</span>`).join("")+(ROWS.length?"":`<span>no runs recorded</span>`)+(typeof hook==="function"?hook("runs-legend"):"");
+  return treeLegend(forest)+[...tops.values()].map(v=>`<span><i class="sbar" style="--c:${v.c}"></i>${esc([...v.n].join(", "))}</span>`).join("")+(ROWS.some(r=>r.systemArchived)?`<span><i class="sbar arch" style="--c:var(--muted)"></i><span class="archtag">⊟ archived</span>its system is archived: no longer developed, no colour of its own</span>`:"")+(()=>{ const sts=new Set(forest.nodes.flatMap(x=>chainUnits(x.row||x,x).map(u=>u.st))); return (sts.has("done")?`<span><i class="sbk"></i>a tracking issue's unit, in landing order: landed</span>`:"")+(sts.has("cur")?`<span><i class="sbk cur"></i>bold: a unit in progress, or complete and not merged</span>`:"")+(sts.has("todo")?`<span><i class="sbk todo"></i>dashed: a unit to come</span>`:""); })()+Object.keys(STATUS).filter(k=>used.has(k)).map(k=>`<span>${pill(STATUS[k])}${STATUS[k].desc?` ${esc(STATUS[k].desc)}`:""}</span>`).join("")+LANDED_INTO_KEY()+[...qv].filter(v=>QA[v]).map(v=>`<span>${pill(QA[v])} ${v==="running"?`the ${REVIEW} running now`:v==="none"?`a ${REVIEW} recorded as running on a board that has landed or was cancelled: no verdict on record`:`a ${REVIEW} verdict`}, by its ${PASS_NAME} number</span>`).join("")+["fixed","fixing"].map(k=>ROWS.flatMap(r=>qaShown(r)).find(p=>p.inPlace===k)).filter(Boolean).map(p=>`<span>${inPlaceMark(p)} ${esc(INPLACE.desc[p.inPlace])}</span>`).join("")+Object.keys(DEP).filter(k=>dv.has(k)).map(k=>`<span>${pill(DEP[k])} a dependency's build state: ${esc(DEP[k].desc)}</span>`).join("")+Object.keys(LOC).filter(k=>lv.has(k)).map(k=>`<span>${locChip({k},k==="external"?"external · name":"")} a dependency's locality: ${esc(LOC[k].desc)}</span>`).join("")+(dn?`<span>a dependency with no build state or locality drawn: no rule fits (its reason on hover)</span>`:"")+Object.keys(HOLD).filter(k=>hv.has(k)).map(k=>`<span>${pill(HOLD[k])} ${esc(HOLD[k].desc)}</span>`).join("")+(ROWS.some(r=>r.active)?`<span><i class="gl"></i>FullPulse, breathing: being worked on now</span>`:"")+(ROWS.some(heldRow)?`<span><i class="hold"></i>Ring alone, still: being worked on, paused while the run waits on you</span>`:"")+(used.has("next")?`<span><i class="nx"></i>${TAG_NEXT} still outer Ring: the next unit, not started</span>`:"")+(ROWS.some(r=>stOf(r)==="next"&&(r.blockedBy||[]).length)?`<span>${pill(BLOCKED,"blocked by #n")} a blocker of the next unit has not landed</span>`:"")+(used.has("no-board")||used.has("not-started")||used.has("next")?`<span><i class="pln"></i>dashed: not started</span>`:"")+Object.keys(RECON).filter(k=>ROWS.some(r=>(reconOf(r)||{}).state===k)).map(k=>`<span>${pill(RECON[k])} ${esc(RECON[k].desc)}</span>`).join("")+(ROWS.length?"":`<span>no runs recorded</span>`)+(typeof hook==="function"?hook("runs-legend"):"");
 }
 /* ---------- A repository Panel ---------- */
 const SOURCE_WORDS={live:"its live view",committed:"its committed repository work board"};
