@@ -83,7 +83,8 @@ documentation source was read at `github/docs` commit
   2026-11-30 15:49, 7.65 days later, and found no entry. That is what "a restore restarts the
   7 days, whatever branch it runs on" predicts, and it is not what "only the saving run's clock
   counts" predicts. (Run lists read with `gh run list` on 2026-12-13; the cache list of the
-  repository was empty at that time.)
+  repository was empty at that time.) Entries of public repositories that have outlived the 7 days by
+  months, and are read every day, show the same ([README](README.md#verification-results)).
 - **A restore in a run that then fails: inference.** The client asks for the entry and downloads
   it in one step at the start of the job
   (`restoreCache`, [`@actions/cache` `cache.ts`](https://github.com/actions/toolkit/blob/ffdc20ef9208b774c9a99db718b9b02c64d84e70/packages/cache/src/cache.ts):

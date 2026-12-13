@@ -4,7 +4,7 @@ The web build's npm packages are to be locked by a committed `kotlin-js-store/ya
 the jobs that build the site are to keep passing while the npm registry or Maven Central refuses
 or fails downloads. The questions below are the points that design depends on and that this
 repository cannot answer by itself. Each answer lives in the findings file named under its
-question.
+question, that of question 8 in this file.
 
 ## What the questions take as given
 
@@ -275,6 +275,28 @@ they are not researched again:
     workflow files can hold in its place.
 - **Findings:** [`a-runner-without-the-registries.md`](a-runner-without-the-registries.md)
 
+### 8. How can `main`'s entries be filled before the deploy workflow builds, and can a pull request store its own?
+
+- **Options.**
+  - (a) A job in front of the deploy workflow's `build` that calls the workflow which fills.
+  - (b) The steps that fill, written into the deploy workflow as well.
+  - (c) The deploy workflow started by the end of the workflow that fills (`workflow_run`).
+  - (d) For pull requests: the workflow that fills, on the event `pull_request` too.
+- **Requirements an answer must meet.**
+  - One definition fills, checks and saves, and `main` is not filled twice at the same time.
+  - The job in front of `build` has no environment, no secret and no step that deploys, and a time
+    limit ends it.
+  - `staging` and `production` stay as they are.
+  - Nothing that a pull request's run saves can reach `main`, a pull request from a fork included.
+- **Evidence that would settle it.** GitHub's documentation on:
+  - what a job that calls a workflow may carry, and what the called workflow learns of its caller;
+  - what becomes of the jobs behind one that fails, is cancelled or is skipped;
+  - how runs wait for one another;
+  - what the runs of pull requests may save.
+
+  Also what pull requests from forks have stored in public repositories of late.
+- **Findings:**
+  [Filling before the deploy build, and for pull requests](#filling-before-the-deploy-build-and-for-pull-requests)
 
 ## Verification results
 
@@ -296,8 +318,15 @@ Points of precision that bear on how the claims are used:
   ([reference](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching)).
   An older entry of the branch that fits a prefix is therefore taken before an exact match on
   `main`. A job that wants the exact entry first needs two restores, the first without a prefix.
-- **That a restore restarts the 7 days is an inference** from this repository's runs. No page of
-  GitHub's says what counts as an access.
+- **That a restore restarts the 7 days is not in GitHub's documentation, and stored entries show it.**
+  No page says what counts as an access. An entry never changes, so one that outlives its time has been
+  kept by being read. On 2026-12-13 [`square/okio`](https://api.github.com/repos/square/okio/actions/caches)
+  listed eight entries, stored between 2 October and 5 November, all of them read that day.
+  [`prettier/prettier`](https://api.github.com/repos/prettier/prettier/actions/caches?sort=created_at&direction=asc)
+  listed two that were stored on 2025-12-24 and read that day, and 90 days is the longest time a public
+  repository
+  [can choose](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#configuring-cache-settings-for-your-repository).
+  This repository's own runs fit the same rule.
 - **`actions/cache` packs a folder named in `path` whole.** A pattern that leaves out a file inside
   it has no effect
   ([source](https://github.com/actions/toolkit/blob/main/packages/cache/src/internal/cacheUtils.ts),
@@ -634,11 +663,87 @@ How the entries are filled:
   cannot do that.
 - **By one writer.** One workflow does nothing but fetch, check and save, and the jobs that build only
   read. The check runs their commands, so a commit whose own build fails stores nothing.
-- **On topic branches as well as on `main`.** A run reads entries of its own branch and of `main`, so
-  a new dependency is stored for the branch that brings it in. `main` cannot read that entry: the
-  first build there after a merge counts as needing something new.
+- **On topic branches, for pull requests and on `main`.** A run reads entries of its own branch and of
+  `main`, so a new dependency is stored for the branch that brings it in. `main` cannot read that entry,
+  and neither can a pull request's run, so each of them is filled for itself
+  ([below](#filling-before-the-deploy-build-and-for-pull-requests)).
 - **The list of stored folders has to be the same, letter for letter, wherever it is restored or
   saved.** GitHub makes it part of what an entry is found by.
+
+### Filling before the deploy build, and for pull requests
+
+What a merge brings in has to be downloaded once more on `main`. The deploy workflow can do that before
+it builds, and the runs of a pull request can have entries of their own. GitHub's documentation was read
+for this at
+[`github/docs` `9fb6558`](https://github.com/github/docs/tree/9fb65586695730468eb620cc391d312f00094793) on
+2026-12-13.
+
+**A job in front of `build` calls the workflow that fills.** The steps then stand in one place.
+
+- The called workflow is the file
+  [of the same commit](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_iduses).
+  Its event, commit and ref are
+  ["same as the caller workflow"](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_call),
+  so what it saves belongs to the branch of the calling run. `rolldown/rolldown` lists under
+  `refs/heads/main` [entries](https://api.github.com/repos/rolldown/rolldown/actions/caches?key=esbuild-snapshots)
+  that only [a workflow without a trigger of its own](https://github.com/rolldown/rolldown/blob/main/.github/workflows/reusable-cargo-test.yml)
+  stores.
+- A deployment started by hand therefore looks to it like a run by hand of its own. An input has to say
+  that it has been called.
+- The job that calls can carry a name, inputs, secrets, a matrix, a condition, the jobs it needs, a
+  concurrency group, permissions and `cache-mode`, and
+  [nothing else](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations#supported-keywords-for-jobs-that-call-a-reusable-workflow):
+  no environment, no steps and no `timeout-minutes`. Its time limit has to stand in the called workflow.
+- The called workflow gets no secret that the call does not name, and none of the variables that the
+  deploy workflow sets for all its jobs.
+- It may not ask for more of the cache than its caller allows, or
+  [the run does not start](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#cache-access-in-reusable-workflows).
+  `cache-mode: read` therefore belongs on the jobs that build and not on the deploy workflow as a whole.
+
+**A failure ends everything behind it.** When a job fails or is skipped, the jobs that need it are
+skipped, and this
+["applies to all jobs in the dependency chain from the point of failure or skip onwards"](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds).
+
+- A condition that lets `build` run all the same does not reach the jobs behind it. `staging` and
+  `production` would each need one too
+  ([runner issue 2205](https://github.com/actions/runner/issues/2205), open since 2022).
+- A fill that finds nothing to do has to pass. A job that is skipped takes `build` with it.
+- "Re-run failed jobs" runs the failed job again and the jobs that depend on it, for
+  [30 days](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs) after
+  the first run.
+
+**Runs on one branch can wait for one another.** A concurrency group holds across workflows. By default
+a run that comes in replaces the one that waits. With `queue: max`,
+[since May 2026](https://github.blog/changelog/2026-05-07-github-actions-concurrency-groups-now-allow-larger-queues),
+[up to 100 wait](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#concurrency)
+and none is cancelled. The later run then looks up after the earlier one has saved, and downloads
+nothing.
+
+**A pull request's run saves for that pull request alone.** Its entries lie in the scope of the merge
+ref and "cannot be written to the default branch's scope", and the limits on untrusted events of June
+2026
+[do not touch it](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#cache-access-for-low-trust-workflow-triggers).
+
+- That holds for forks. `vitejs/vite`, `home-assistant/core`, `withastro/astro`, `pnpm/pnpm` and
+  `prettier/prettier` list entries that pull requests from forks stored between 10 and 13 December 2026,
+  some by people with no other tie to the project. Their workflows set the token to `contents: read` or
+  to nothing at all: saving asks for no permission.
+- The run reads the entries of its merge ref, of its base branch and of `main`, not those of the branch
+  it comes from. A branch that brings something new and has a pull request is therefore filled twice and
+  stored twice: about 1 GB for 7 days.
+
+**What it costs in time.** In the last passing runs the Gradle step took 120 to 162 seconds in the CI
+`build`, 83 to 121 in `docs` and 57 to 148 in the deploy `build`. A fill downloads and then runs all
+three commands, by estimate about ten minutes. One that finds nothing to do takes a runner's start and
+two look-ups.
+
+What does not fit:
+
+- **The steps written into the deploy workflow as well.** Two places would save, and somebody has to
+  keep them alike.
+- **The deploy workflow started when the filling one ends** (`workflow_run`). Such a run belongs to
+  [the default branch](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_run)
+  whatever started it, and no list of paths can decide whether it starts.
 
 ### Keeping it through quiet weeks
 
@@ -711,5 +816,8 @@ nothing in it deploys. Whether the stored set is complete, only a run shows.
   as described, and that the paths are the ones expected, shows at the first run of the check.
 - **How long a `429` lasts** is not published. Maven Central's operator calls first blocks deliberately
   short and gives no figure. Three minutes is a bet on "short".
-- **What counts as an access, and what as activity,** is not defined by GitHub. The first can be read
-  off an entry's last access time after the first daily run.
+- **What counts as activity** is not defined by GitHub. Neither is what counts as an access, but stored
+  entries show that a restore does ([verification results](#verification-results)). Here an entry's last
+  access time shows it after the first daily run.
+- **A called workflow, runs that wait for one another and a pull request's entries** are documented and
+  in use elsewhere. None of them has run in this repository.
