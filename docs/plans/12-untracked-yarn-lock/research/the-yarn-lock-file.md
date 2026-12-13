@@ -1,5 +1,9 @@
 # The committed `kotlin-js-store/yarn.lock`: settings, line endings, updates
 
+> **Corrected on 2026-12-13 by trial builds.** yarn writes the file with Unix line endings on Windows
+> too, where F4 expects Windows ones. The recommendation stays as it is. See
+> [What the trial builds corrected](README.md#what-the-trial-builds-corrected).
+
 ## Question
 
 How should `kotlin-js-store/yarn.lock` be kept so that every system's build reads the same file

@@ -41,21 +41,22 @@ question.
 - A lock file that no longer matches the declared packages fails the build, which names the task
   that updates it. Nothing updates it on its own.
 
-### What the logs of 78 CI runs show
+### What the logs of 80 CI runs show
 
-Every run of `ci.yml` from 2026-11-09 to 2026-12-13, by what the job's Gradle user home started
-from:
+Every run of `ci.yml` from 2026-11-09 to 2026-12-13, 17:40 UTC, by what the job's Gradle user home
+started from:
 
 | Gradle user home | Passed | Failed |
 |------------------|-------:|-------:|
-| started empty, no saved entry found | 53 | 5, each on a `429` from `repo.maven.apache.org` |
+| started empty, no saved entry found | 55 | 7, each on a `429` from `repo.maven.apache.org` |
 | restored from a saved entry | 84 | 3: two on "Problems writing to Binary store", one on a `504` from the npm registry |
 
-- **The refusals** (runs 47276515951, 47276523431, 47518978024, 47529424431 and 47698490026). All
-  five met the `429` on one file, `kotlin-gradle-plugins-bom-2.4.20.pom`, which Gradle asks for
-  while it reads the POM of the Kotlin plugin. The request goes to `plugins.gradle.org`, which
-  redirects it to `repo.maven.apache.org`. Each build gave up 8 to 10 seconds after it began to
-  configure the project. In each of the five runs the other job passed.
+- **The refusals** (runs 47276515951, 47276523431, 47518978024, 47529424431, 47698490026 and
+  49141893656). All seven jobs met the `429` on one file, `kotlin-gradle-plugins-bom-2.4.20.pom`,
+  which Gradle asks for while it reads the POM of the Kotlin plugin. The request goes to
+  `plugins.gradle.org`, which redirects it to `repo.maven.apache.org`. Each build gave up 8 to 10
+  seconds after it began to configure the project. The last of these runs lost both jobs, each of
+  the others one of the two.
 - **The two failures after a restore** (runs 43954157897, job `build`, and 44817728032, job
   `docs`). Both stopped 2 to 4 seconds into the configuration of the root project with "Could not
   resolve all dependencies for configuration 'classpath'. > Problems writing to Binary store in
@@ -239,7 +240,7 @@ they are not researched again:
   - Gradle's source at `v9.8.0`: which answers count as passing trouble, how many attempts with
     which pauses, the settings that change them and whether they are documented, whether a pause a
     server asks for is honoured, and whether a repository is dropped for the rest of the build
-    after it fails. The same for a POM that is read while another POM is parsed, where all five
+    after it fails. The same for a POM that is read while another POM is parsed, where all the
     refusals happened.
   - The wrapper's settings for repeating its own download.
   - yarn 1.22.22's source: which answers it repeats, how often and with which pauses, for a `429`
@@ -273,3 +274,416 @@ they are not researched again:
   - What such a run costs if it is repeated on a timer, and what a test that only reads the
     workflow files can hold in its place.
 - **Findings:** [`a-runner-without-the-registries.md`](a-runner-without-the-registries.md)
+
+
+## Verification results
+
+Every claim about the outside world that the findings rest on was opened again at its own source,
+at the version it cites: 153 claims over the seven files. 152 hold, none fails and one is unclear.
+Claims about this repository were checked against its files, its run history and the trial builds
+below. Some conclusions that the findings draw from claims that hold did not hold themselves once the
+build was tried; they come after this list.
+
+- **Unclear:** the list of projects that raise Gradle's internal settings for repeats (claim 23 of
+  [`trying-a-refused-download-again.md`](trying-a-refused-download-again.md)). Bisq, Gravitino,
+  Wurst7 and Vivecraft could be checked, the others carry no link. Nothing below rests on it.
+
+Points of precision that bear on how the claims are used:
+
+- **GitHub looks through the branch before it looks at `main`.** A restore tries its key, then every
+  entry that begins with the key, then its fall-back prefixes, all in the scope of the run's own
+  branch, and only then the same in `main`'s
+  ([reference](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching)).
+  An older entry of the branch that fits a prefix is therefore taken before an exact match on
+  `main`. A job that wants the exact entry first needs two restores, the first without a prefix.
+- **That a restore restarts the 7 days is an inference** from this repository's runs. No page of
+  GitHub's says what counts as an access.
+- **`actions/cache` packs a folder named in `path` whole.** A pattern that leaves out a file inside
+  it has no effect
+  ([source](https://github.com/actions/toolkit/blob/main/packages/cache/src/internal/cacheUtils.ts),
+  `implicitDescendants: false`), so a file that must not be stored has to be deleted before the
+  save. Its own Gradle example asks for no daemon to be running at that point.
+- **A failed restore or save with `actions/cache` is a warning** and does not fail the job. A wrong
+  input does, and so does a missing entry when `fail-on-cache-miss` is set.
+- **`cache-mode` is enforced by GitHub's cache service.** The released `actions/cache` (v6.1.0 and
+  v5.1.0) does not read the setting itself, so a save it refuses shows as a warning.
+- **The copy of a dependency cache that Gradle documents** is `caches/modules-2` without `*.lock`
+  and `gc.properties`, for Gradle versions that share its format.
+- **Gradle's public setting for removing unused downloads counts in days**, from a record of
+  accesses that lies outside that copy. The point in time that `setup-gradle` removes by is a method
+  Gradle does not publish.
+- **The committed `gradle-wrapper.jar` is one that `setup-gradle` v5.0.2 knows** (8.14 to 8.14.4).
+  Its list ends at 9.5.0-milestone-3. With a newer jar the action asks `services.gradle.org` at the
+  start of every job, and fails when that host is out of reach.
+
+### What the trial builds corrected
+
+- **A restored home is enough for 24 hours, not for good, and the two failures right after a restore
+  came from the network.** [`gradle-with-a-restored-home.md`](gradle-with-a-restored-home.md) names
+  the rule (a record that an artifact is missing expires after 24 hours) but takes it to be without
+  effect here, finds no open range of versions in the build (F1), rules the network out as the cause
+  of "Problems writing to Binary store" (F3), sees no link between the restore and the two failures
+  (F4), and advises against `--offline` in the normal run. This build has eight such records and one
+  open range. A set older than a day asks the registries about them, and a refusal ends in exactly
+  that message.
+- **The check without registries has to use the switch that the jobs use.**
+  [`a-runner-without-the-registries.md`](a-runner-without-the-registries.md) (F7) wants `--offline`
+  kept out of it, because the switch hides those expired records. Without the switch the check fails
+  on every set older than a day.
+- **Dokka asks for nothing.** [`a-runner-without-the-registries.md`](a-runner-without-the-registries.md)
+  (F4) expects it to fetch package lists from `kotlinlang.org` and `docs.oracle.com`. Neither host was
+  asked in any trial, and the reference built with every host refused carries the same links to
+  Kotlin's own reference as the published one.
+- **yarn's folder serves a build with the lock file only when an install with the lock file filled
+  it.** [`npm-packages-without-the-registry.md`](npm-packages-without-the-registry.md) (F1) counts the
+  package `karma` among those that cause no request. yarn files it under another name when it
+  installs without a lock file, and then asks GitHub for it again.
+- **`docs` needs nothing that a CI `build` does not store.**
+  [`gradle-with-a-restored-home.md`](gradle-with-a-restored-home.md) names Dokka's own packages as a
+  likely gap in what the deploy workflow's `build` leaves behind. There is none: the site carries the
+  reference, so that build runs Dokka as well.
+- **The lock file has Unix line endings wherever it is written.**
+  [`the-yarn-lock-file.md`](the-yarn-lock-file.md) (F4) expects Windows ones from a Windows machine.
+  yarn wrote Unix ones there too.
+
+## Trial builds
+
+Builds of this repository at `e9ace62` on a Windows machine with JDK 21, each with a Gradle user home
+and a yarn folder of its own. Every connection went through a local proxy that either passed it on or
+refused it, and that recorded the host. "Nothing asked" means that the proxy saw no connection at all.
+No trial ran on a GitHub runner.
+
+"The stored packages" are three folders copied into an otherwise empty home: Gradle's
+`caches/modules-2` without `*.lock` and `gc.properties`, `wrapper/dists`, and yarn's folder, filled by
+an install with the lock file in place. "The clean-up" is the one that `setup-gradle` runs before it
+saves. The age of a set was changed by moving the clock that Gradle reads, with a property that Gradle
+keeps for its own tests.
+
+### What a build downloads
+
+The CI `build` command from nothing passed and opened 969 connections:
+
+| Host | Connections | For |
+|------|------------:|-----|
+| `registry.yarnpkg.com` | 812 | the descriptions and archives of 435 npm packages |
+| `repo.maven.apache.org` | 112 | libraries and plugins |
+| `plugins.gradle.org`, `plugins-artifacts.gradle.org` | 26, 6 | plugins |
+| `github.com`, `release-assets.githubusercontent.com` | 4, 2 | the Gradle distribution, the yarn archive, the version of `karma` |
+| `dl.google.com` | 3 | libraries |
+| `codeload.github.com`, `raw.githubusercontent.com` | 1, 1 | `karma`, the one npm package that Kotlin takes from GitHub |
+| `services.gradle.org`, `nodejs.org` | 1, 1 | the Gradle distribution, Node.js |
+
+`caches/modules-2` then holds 335 MB, the distribution 164 MB and yarn's folder 103 MB. Packed they
+come to about 310, 144 and 41 MB, half a gigabyte together.
+
+### What passes while every host is refused
+
+| What is stored | Command | Result |
+|----------------|---------|--------|
+| the stored packages after a CI `build`, some hours old | each of the three | passed, nothing asked |
+| the same, 30 days old | each of the three | **failed**: `plugins.gradle.org` was asked, then "Problems writing to Binary store" |
+| the same, 30 days old, with `--offline` | each of the three | passed, nothing asked |
+| the packages fetched from nothing by a dry run of the CI `build` command and `kotlinNpmInstall` | each of the three | passed, nothing asked |
+| yarn's folder filled without the lock file | CI `build`, deploy `build` | failed: `codeload.github.com` was asked for `karma` |
+| no lock file in the checkout | npm install | failed: the npm registry was asked, although every package was stored |
+| what the clean-up leaves after the deploy `build` | each of the three, with changed sources | passed, nothing asked |
+| what the clean-up leaves after `docs` | deploy `build` | failed: Maven Central was asked for `kotlin-test-js-2.4.20.klib` |
+
+After the deploy `build` the clean-up removed 557 files, all of them POM or module files. After `docs`
+it also removed 46 packages that the other two jobs need, the archives of Node.js and yarn among
+them.
+
+### A stored set that is older than a day
+
+- The line lies at 24 hours. With the hosts refused, Gradle configured the build on a set that was 20
+  hours old without a request, and failed on one that was 25 hours old.
+- With the hosts in reach, a dry run of the CI `build` command on a 30-day-old set asked for ten
+  addresses and downloaded nothing. The build that followed, with the hosts refused, passed and asked
+  for nothing.
+- Eight of the ten are jars that do not exist, beside modules that consist of a description only: the
+  markers of the build's six Gradle plugins at the Plugin Portal, and `kotlinx-coroutines-bom` 1.7.3
+  and `jackson-bom` 2.22.2 at Maven Central. Gradle keeps the record that an artifact is missing for 24
+  hours
+  ([source](https://github.com/gradle/gradle/blob/v9.8.0/platforms/software/dependency-management/src/main/java/org/gradle/api/internal/artifacts/ivyservice/resolutionstrategy/DefaultCachePolicy.java#L43-L47)).
+- The other two are the Plugin Portal's and Maven Central's lists of the versions of `commons-lang3`.
+  The Ktor plugin 3.6.0 asks for that library as `[3.18.0,)`, any version from 3.18.0, and such a list
+  is kept for 24 hours as well.
+- With the hosts refused, Gradle tried the first of the eight three times, gave the Plugin Portal up
+  for the rest of the build, and failed with:
+
+  ```
+  A problem occurred configuring root project 'OrganizationPage'.
+  > Could not resolve all dependencies for configuration 'classpath'.
+     > Problems writing to Binary store in …/.tmp/gradle….bin (exist: true)
+  ```
+
+  The host, the address and the refusal appear nowhere in it. `--stacktrace` adds "Edge … has no
+  target nodes", `--info` the refused address. A `429` in place of the refused connection ends the
+  same way, and so does a refusal by only one of the two registries.
+- With `--offline` the same set passed.
+- Configured 153 times on a set less than a day old, with the hosts in reach, the build passed each
+  time.
+
+### A dry run as the step that fetches
+
+- With the configuration cache on, `--dry-run` resolves what the command's tasks take as input, and
+  so downloads it. From an empty home a dry run of the CI `build` command downloaded the same 223
+  packages as the build itself, file for file.
+- `kotlinNpmInstall` then installs the npm packages. It compiles nothing and runs no test.
+- The same command without `--dry-run` reports "Reusing configuration cache", also with the five
+  init scripts of `setup-gradle` in place and with the variables that a runner changes from step to
+  step.
+- With `--offline` on a set older than a day, the build does not take the dry run's configuration over
+  ("cached version information for org.apache.commons:commons-lang3:[3.18.0,) has expired"). It
+  configures the project again and passes, without a request.
+- With one jar taken out of the stored packages, the dry run with `--offline` fails and names it: "Could
+  not download ktor-server-core-jvm-3.6.0.jar (io.ktor:ktor-server-core-jvm:3.6.0): No cached version
+  available for offline mode". With an empty yarn folder, `kotlinNpmInstall --offline` fails and names
+  the first archive it lacks: "Can't make a request in offline mode". Neither asks for anything.
+- After a dry run of the CI `build` command the clean-up removed no package, so the dry run had used
+  every one of them.
+
+### The lock file
+
+- A lock file that no longer matches passes `kotlinNpmInstall` and fails `kotlinStoreYarnLock` with
+  "Lock file was changed. Run the `kotlinUpgradeYarnLock` task to actualize lock file". The committed
+  file is left as it was.
+- With `reportNewYarnLock` set to true in the root build file, an install without a lock file fails
+  in the same place with the same text. The file that it wrote stays in `kotlin-js-store/`, so the
+  next run on that checkout passes. With the lock file in place the setting changes nothing, and
+  `kotlinUpgradeYarnLock` passes.
+- A lock file with Windows line endings is accepted and left as it is.
+- GeneralTools committed its lock file from a Windows checkout in October. Its Linux runs have
+  executed the check and passed since.
+- `karma` stands in the lock file without a checksum, as version 6.4.4 for the tag 6.4.5. A changed
+  copy of it in yarn's folder was installed without a word.
+
+### How the tools try again
+
+Against a local server that answers with an error:
+
+| Tool | Answer | Requests, in seconds from the first | Outcome |
+|------|--------|-------------------------------------|---------|
+| Gradle 9.8.0 | `429` with `Retry-After: 2`, or `504` | 0, 1, 3 | gives up |
+| Gradle 9.8.0 | `403` | 0 | gives up |
+| Gradle, its two internal properties raised, in `gradle.properties` or on the command line | `429` four times | 0, 1, 3, 7, 15 | passes |
+| yarn 1.22.22 | `429` | 0 | gives up |
+| yarn 1.22.22 | `504` | 0, 3, 6, 9, 12 | gives up |
+| yarn 1.22.22 | `504` for a package's archive | one | gives up |
+
+## Summary of findings
+
+### Why two builds failed right after a restore
+
+Both failed on a request to a registry. Gradle shows neither the request nor the answer, so this rests
+on the age of what had been restored and on trials that end in the same text.
+
+- Gradle asks nothing about a stored set for 24 hours. After that a build asks again for what may
+  have changed: whether eight jars that did not exist still do not, and which versions of
+  `commons-lang3` there are by now.
+- When one of those requests fails, Gradle gives that registry up for the rest of the build. The open
+  range of versions then leaves a hole in the graph of dependencies, and what Gradle reports is the
+  trouble it has in writing that graph down: "Problems writing to Binary store". In the trials a
+  refused connection and a `429` both ended in the text of the two runs, word for word.
+- The entry that both runs had restored was saved on 2026-11-09 and was 7.6 and 11.6 days old. In the 80
+  CI runs from that day to 2026-12-13, 149 jobs set Gradle up. 87 of them restored a set, and 62 of
+  those sets were older than a day. Both failures are among the 62. No start with a younger set ended
+  so.
+- The other 62 jobs had restored nothing. Seven of them failed on a `429`, the latest two on
+  2026-12-13, and there Gradle names the refused address. It is one cause under two texts.
+- With one `504` from the npm registry, that accounts for all nine of the 80 runs that failed.
+
+Which of the requests failed in the two runs, and with what answer, cannot be recovered from their
+logs.
+
+A stored set can therefore be relied on, on one condition: the build must not ask about it again.
+
+### Using what is stored, whatever its age
+
+`--offline` is the switch for that. With it Gradle takes stored dependencies "regardless of whether
+they are due to be checked again"
+([dependency caching](https://docs.gradle.org/9.8.0/userguide/dependency_caching.html)), and the Kotlin
+plugin hands it on to yarn. With the three parts below stored and the lock file in place, the command
+of each of the three jobs passes on a set of any age and asks nothing.
+
+It cannot simply be added to the commands. When something is missing, the build fails and nothing is
+downloaded. So the step that fetches comes first and settles which way the build runs:
+
+1. It tries with `--offline`: a dry run of the job's own command, then `kotlinNpmInstall` for the two
+   jobs that build the site. When both pass, everything is there, and the build runs with `--offline`
+   too. What is missing is named at once, without a request.
+2. Otherwise it runs the same two commands without the switch, as often as needed, and the build runs
+   without it as well. The dry run has renewed the records by then, and they last the build for another
+   day.
+
+Ordinary builds, which need nothing new, then ask no registry for anything, so a refused download
+cannot reach them. The two steps have to agree on the switch, because it is part of what Gradle finds a
+stored configuration by.
+
+Two things come with it:
+
+- On a set older than a day the build step configures the project a second time instead of taking the
+  dry run's result over. It still asks nothing.
+- **One library among the build's own tools is not fixed by any file of the repository.** The Ktor
+  plugin asks for `commons-lang3` in "any version from 3.18.0"
+  ([source](https://github.com/ktorio/ktor-build-plugins/blob/v3.6.0/plugin/build.gradle.kts#L32)), so a build
+  on the network takes the newest release, 3.22.0 since 2026-11-11. With `--offline` the stored version
+  stays in use until the set is filled anew. The library works in the build and is no part of the site.
+
+### Locking the npm packages
+
+Commit `kotlin-js-store/yarn.lock` as the Kotlin plugin writes it, and state the rule for it in the
+root build file ([`the-yarn-lock-file.md`](the-yarn-lock-file.md)):
+
+- a lock file that does not match fails the build, and nothing replaces it by itself. Both are the
+  plugin's defaults at 2.4.20, written out so that a change of defaults cannot undo them;
+- a missing lock file fails the build too. This is not the default: the plugin writes a missing file
+  without a word, which is the untracked file of today.
+
+`./gradlew kotlinUpgradeYarnLock` is the one way to update it, and the failure names that task. The
+check comes after the npm install, so a lock file that does not match costs the requests to the
+registry first. The file changes with a declared npm package and with most Kotlin updates, because the
+plugin brings its own build tools; Kotlin 2.5.0, released on 2026-12-02, will carry such a change.
+
+A `.gitattributes` rule keeps the file on Unix line endings in every checkout, as GeneralTools has it.
+The build accepts both, so the rule serves readable differences and a quiet `git status`.
+
+GitHub reads the committed file. Dependabot alerts on Kotlin's build tools become possible, and their
+remedy is a Kotlin update or a yarn resolution, not an automatic pull request.
+
+npm in yarn's place does not fit: it is not the plugin's default, and an open defect makes its lock
+depend on leftovers of earlier installs.
+
+### What has to be stored, and what fills it
+
+Three parts, each decided by a file of its own:
+
+| Part | Decided by | Packed |
+|------|------------|-------:|
+| the Gradle distribution | `gradle/wrapper/gradle-wrapper.properties` | 144 MB |
+| Gradle's modules, Node.js and yarn among them | the build scripts and the version catalog | 310 MB |
+| the npm packages in yarn's folder | `kotlin-js-store/yarn.lock` | 41 MB |
+
+- **One set serves all three jobs.** What the CI `build` command needs includes everything that the
+  deploy `build` and `docs` need. What `docs` needs does not include the rest.
+- **A dry run fetches it.** `--dry-run` of a job's own command downloads what the command uses, file for
+  file, and `kotlinNpmInstall` adds the npm packages. A task written to resolve every configuration is
+  not needed.
+- **The npm part is only good for the lock file it was filled under.** `karma` comes from GitHub
+  without a checksum and is stored under a version that is not its tag's, so a folder filled under
+  another lock file could hand over an old copy unnoticed. Every other package is stored under a name
+  that holds its checksum.
+- **Modules stored under older build files are still of use.** What has not changed comes from them
+  and only the rest is downloaded.
+
+### Which mechanism stores it
+
+Steps of the repository's own with `actions/cache` fit. GitHub maintains the action, it is openly
+licensed, and it stores the copy that Gradle documents.
+
+The entries that `setup-gradle` saves do not fit
+([`which-entries-serve-which-job.md`](which-entries-serve-which-job.md)):
+
+- It keeps an entry per job and commit, and the widest of its fall-backs takes the newest entry of
+  any job. An entry that `docs` left cannot serve the other two.
+- It saves after a failed build as well, and then not again for that commit. What a second attempt
+  downloads is not stored until `main` moves, which in a quiet repository takes weeks.
+- It does not hold yarn's folder.
+- v5.0.2 is the last release of its line. In v6 the full store is proprietary, and the openly licensed
+  one has neither a fall-back nor a clean-up.
+
+The price is that each job makes Gradle's transformed files and compiled build scripts anew. In CI the
+Gradle step of `build` took 99 seconds in the median after a restore and 136 from an empty start, that
+of `docs` 66 and 91; the part of that gain that comes from the downloads stays. `setup-gradle` itself
+stays, with its store switched off, for its check of the wrapper and its job summary.
+
+How the entries are filled:
+
+- **From nothing when a key is new, and saved only once everything has been fetched.** An entry then
+  holds what a clean machine downloads and no more, and it does not grow from update to update. The
+  clean-up that would otherwise be needed rests on a method Gradle does not publish. The files that
+  decide the key changed four times in the repository's first three months, so a full download is
+  rare.
+- **Saved only after the check below has passed on a copy of what will be stored.** A job whose dry run
+  finds the set complete builds with `--offline`. A set that lacks something only the build itself asks
+  for would then fail that build although the registries answer. A set that has been through the check
+  cannot do that.
+- **By one writer.** A workflow that does nothing but fetch, check and save can save whatever becomes of
+  a compile or a test in the jobs that build. Those only read.
+- **On topic branches as well as on `main`.** A run reads entries of its own branch and of `main`, so
+  a new dependency is stored for the branch that brings it in. `main` cannot read that entry: the
+  first build there after a merge counts as needing something new.
+- **The list of stored folders has to be the same, letter for letter, wherever it is restored or
+  saved.** GitHub makes it part of what an entry is found by.
+
+### Keeping it through quiet weeks
+
+A run on `main` once a day that restores the set as the jobs do keeps it from expiring
+([`keeping-packages-between-runs.md`](keeping-packages-between-runs.md)). A restore asks neither npm
+nor Maven Central, so this works through an outage of any length. Once a day leaves room for five late
+or dropped runs within the 7 days. Entries that a run on `main` saves can be read by every topic
+branch and every pull request, those from forks included, and by no means the other way round.
+
+Two limits bear on it:
+
+- **Space.** One set is half a gigabyte of the 10 GB that a repository has at no cost. Above that
+  GitHub removes the entry whose last access is oldest, and the daily run makes `main`'s the most
+  recent.
+- **60 days without activity.** GitHub then switches off timed workflows in a public repository. The
+  set expires 7 days later, and the next build needs the registries. The person whom GitHub tells
+  about the workflow's runs can switch it on again. A build after more than about nine quiet weeks is
+  therefore not covered.
+
+The stores that do not expire do not fit. A release asset or a package in GitHub's registry needs a
+write permission that no build job has today, can be replaced from any branch, and publishes other
+projects' packages to everyone. Artifacts end after 90 days and are harder to find. Packages committed
+to the repository would stay in its history for good, and Gradle's store cannot be committed.
+
+### Trying again
+
+The tools do not try long enough by themselves
+([`trying-a-refused-download-again.md`](trying-a-refused-download-again.md)). Gradle makes three
+attempts within 3 seconds. yarn makes one after a `429` and five within 12 seconds after a `504`.
+
+The step that fetches is repeated as a whole, and the build step that follows it runs once. That covers
+Gradle's modules, the distribution that the wrapper downloads, Node.js, yarn and the npm packages. Four
+attempts on the network with pauses of 30, 60 and 90 seconds ride out a refusal of three minutes and
+more, and a time limit on the step bounds a server that hangs. Each attempt keeps what the one before it
+has downloaded. `--stacktrace` on these commands prints what "Problems writing to Binary store" hides.
+
+What does not fit:
+
+- **Gradle's two properties for more attempts and longer pauses.** They work from `gradle.properties`,
+  but they are internal, undocumented, would slow every local build down when a server is gone, and do
+  nothing for yarn or the wrapper.
+- **The wrapper's own retries.** The committed jar is too old to know them, and a newer one makes
+  `setup-gradle` ask `services.gradle.org` at the start of each job.
+- **Repeating the build step or the job.** Either repeats compiling and tests.
+
+### Showing that a build needs no registry
+
+A network namespace that holds nothing but the loopback interface cuts a command off from every host
+without a list of names ([`a-runner-without-the-registries.md`](a-runner-without-the-registries.md)).
+The build asked eleven hosts, some of them only by redirect, so a list would miss one sooner or later.
+GitHub's Linux runners allow it through `sudo`, nothing is left behind on the runner, and the steps
+before and after keep their network.
+
+The check takes the steps that the jobs take, on a set restored as the jobs restore it: the attempt with
+`--offline`, then the build the way that attempt settles. The switch alone would not show enough,
+because it binds Gradle's own downloads and yarn and nothing else. The namespace shows that the wrapper,
+Node.js, Dokka, webpack and the tests need no host either. Run every day on `main`, the check meets a set
+that is older than a day, which is the case that fails without the switch. Run on any branch that
+changes what the build declares, it finds a download that the fetching step misses.
+
+Tests that read the workflow files can hold the settings in place: that all three jobs restore before
+they build, that only the one workflow saves, that the check takes the jobs' own steps, and that
+nothing in it deploys. Whether the stored set is complete, only a run shows.
+
+### What stays uncertain
+
+- **Nothing has run on a GitHub runner yet.** The trials ran on Windows. That the namespace works there
+  as described, and that the paths are the ones expected, shows at the first run of the check.
+- **How long a `429` lasts** is not published. Maven Central's operator calls first blocks deliberately
+  short and gives no figure. Three minutes is a bet on "short".
+- **What counts as an access, and what as activity,** is not defined by GitHub. The first can be read
+  off an entry's last access time after the first daily run.

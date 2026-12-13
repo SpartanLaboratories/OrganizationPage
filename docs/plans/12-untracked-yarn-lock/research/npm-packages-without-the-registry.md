@@ -1,5 +1,11 @@
 # Research: letting the npm install finish while the npm registry cannot be reached
 
+> **Corrected on 2026-12-13 by trial builds.** Two points below need a condition. The folder serves
+> the package `karma` without a request only when an install with the lock file filled it (F1). And
+> `--offline`, which the bottom line advises against, reaches yarn whenever Gradle runs with it, which
+> is what a stored set older than a day needs. See
+> [What the trial builds corrected](README.md#what-the-trial-builds-corrected).
+
 ## Question
 
 What lets the `kotlinNpmInstall` step of a Kotlin/JS build (Kotlin Gradle plugin 2.4.20, yarn 1.22.22)

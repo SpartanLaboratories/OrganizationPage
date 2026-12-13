@@ -1,5 +1,10 @@
 # A runner without the registries: showing that a build needs none
 
+> **Corrected on 2026-12-13 by trial builds.** Two conclusions below do not hold: that Dokka asks
+> `kotlinlang.org` and `docs.oracle.com` for package lists (F4), and that the check must run without
+> `--offline` (F7 and the recommendation). The check has to use the switch that the jobs use. See
+> [What the trial builds corrected](README.md#what-the-trial-builds-corrected).
+
 ## Question
 
 How can a GitHub-hosted `ubuntu-24.04` runner be cut off from the npm registry, Maven Central and

@@ -1,5 +1,12 @@
 # Gradle 9.8.0 with a restored user home: what it still asks of a repository, and the two "Binary store" failures
 
+> **Corrected on 2026-12-13 by trial builds.** Four conclusions below do not hold: that no version in
+> this build is open (F1), that a refused download cannot be behind the two failures (F3), that the
+> restore does not matter to them (F4), and the advice to keep `--offline` out of the normal run
+> (recommendations 1 and 4). A stored set that is older than 24 hours asks the registries again, and
+> a refusal then ends in the text of the two failures. See
+> [What the trial builds corrected](README.md#what-the-trial-builds-corrected).
+
 ## Question
 
 What does Gradle 9.8.0 still ask of a repository when its user home was restored from an earlier
