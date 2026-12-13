@@ -46,7 +46,7 @@ passes with the fix.
 |---|---|
 | The integration class fails on the unchanged step in the five marked tests | Met: 5 of 8 fail on `main`'s step, the marked five; see [Measurements](#measurements) |
 | Every `workflow-checks` test passes with the fix | Met: 21 of 21 |
-| Requirement 4: the live configuration still passes | Met by `acceptsTheLiveConfiguration` in both classes. The step has not yet run on the live variables ([known gap](consequences.md#known-gaps)) |
+| Requirement 4: the live configuration still passes | Met by `acceptsTheLiveConfiguration` in both classes, and on the live variables in the staging job of the deploy run the merge started ([known gaps](consequences.md#known-gaps)) |
 
 ## Measurements
 
@@ -60,7 +60,8 @@ passes with the fix.
 | Diff scope | `deploy-spaceship.yml` has two hunks, the step and the comment above `env:`; no other workflow, no action file, no build file and nothing under `shared/`, `server/` or `web/` changed |
 
 The test rows were measured on Windows with Git for Windows' bash at the as-built state, except the
-two CI rows. The step has not run on the live variables ([known gap](consequences.md#known-gaps)).
+two CI rows. The step had not run on the live variables at the landing; its first run, in the deploy run
+the merge started, passed ([known gaps](consequences.md#known-gaps)).
 
 ## Deviations from the plan
 
