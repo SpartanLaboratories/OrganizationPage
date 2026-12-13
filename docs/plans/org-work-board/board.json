@@ -2,7 +2,7 @@
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-13T09:40:59Z",
+  "generated": "2026-12-13T12:46:20Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -11438,11 +11438,11 @@
       "name": "SpartanLabsBuildFramework",
       "url": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
       "defaultBranch": "main",
-      "head": "753b9370250732a3316f1153dbadc8e8d2b3b354",
+      "head": "0bc78d2ca01f9e273f40d3cafd58a18ebfd3a7ce",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-13T09:38:45Z",
+        "generated": "2026-12-13T12:43:37Z",
         "asOf": "2026-12-13"
       },
       "links": {
@@ -11461,20 +11461,17 @@
         "4": {
           "path": "docs/plans/1-jvm-build-framework/4-test-harness/dashboard.html",
           "ref": "main"
+        },
+        "5": {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/dashboard.html",
+          "ref": "main"
         }
       },
-      "unlinked": [
-        {
-          "issue": 5,
-          "path": "docs/plans/1-jvm-build-framework/5-ci/dashboard.html",
-          "branch": "docs/issue-1-jvm-build-framework",
-          "why": "on docs/issue-1-jvm-build-framework, not on GitHub yet"
-        }
-      ],
+      "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-13T09:38:45Z",
+        "generated": "2026-12-13T12:43:37Z",
         "asOf": "2026-12-13",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -11502,7 +11499,7 @@
             "name": "Continuous integration",
             "slot": 10,
             "top": "Continuous integration",
-            "status": "planned",
+            "status": "built",
             "board": null
           },
           {
@@ -11575,7 +11572,7 @@
             "key": "1",
             "issue": 1,
             "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
-            "board": "../1-jvm-build-framework/dashboard.html"
+            "board": "view/1-jvm-build-framework/dashboard.html"
           }
         ],
         "rows": [
@@ -11587,14 +11584,14 @@
             "parent": null,
             "waitsOn": [],
             "blocks": [],
-            "board": "../1-jvm-build-framework/dashboard.html",
+            "board": "view/1-jvm-build-framework/dashboard.html",
             "folder": "../1-jvm-build-framework/",
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "2 of 12 units landed; #5 in progress; #6 up next.",
+            "detail": "3 of 12 units landed; #6 up next.",
             "since": "2026-12-06T23:41:43Z",
-            "updated": "2026-12-13T09:34:22Z",
+            "updated": "2026-12-13T12:35:35Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -11602,25 +11599,19 @@
             "landed": null,
             "reconciliation": {
               "state": "partial",
-              "landed": 2,
+              "landed": 3,
               "total": 12
             },
             "active": false,
             "chain": {
               "total": 12,
-              "landed": 2,
+              "landed": 3,
               "dropped": 0,
               "deferred": 0,
               "left": 0,
               "planned": false,
               "done": false,
-              "current": [
-                {
-                  "issue": 5,
-                  "slug": "ci",
-                  "step": "interview"
-                }
-              ],
+              "current": [],
               "next": {
                 "issue": 6,
                 "slug": "base-plugin",
@@ -11643,7 +11634,7 @@
                   "n": 3,
                   "issue": 5,
                   "name": "Continuous integration",
-                  "state": "current"
+                  "state": "done"
                 },
                 {
                   "n": 4,
@@ -11737,7 +11728,9 @@
               },
               {
                 "issue": 5,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-13T12:34:50Z",
                 "hold": "enables"
               },
               {
@@ -12024,7 +12017,9 @@
               },
               {
                 "issue": 5,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-13T12:34:50Z",
                 "hold": "enables"
               }
             ],
@@ -12322,7 +12317,8 @@
           {
             "issue": 5,
             "title": "Continuous integration",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-12-06",
             "parent": 1,
             "waitsOn": [
@@ -12347,41 +12343,173 @@
               {
                 "issue": 14,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               },
               {
                 "issue": 13,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               }
             ],
-            "board": "../1-jvm-build-framework/5-ci/dashboard.html",
+            "board": "view/1-jvm-build-framework/5-ci/dashboard.html",
             "folder": "../1-jvm-build-framework/5-ci/",
             "branch": null,
             "system": "continuous-integration",
-            "step": "interview",
-            "detail": "The unit is checked against the code as it is now, with the repository's build and the test harness landed.",
-            "since": "2026-12-13T09:34:22Z",
-            "updated": "2026-12-13T09:34:22Z",
-            "qa": [],
+            "step": "landed",
+            "detail": "Landed in PR #28.",
+            "since": "2026-12-13T12:43:32Z",
+            "updated": "2026-12-13T12:43:32Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-13",
+                "at": "2026-12-13T11:36:35Z",
+                "findings": {
+                  "test": 2,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 2,
+                  "other": 0
+                },
+                "route": "on-the-spot",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-jvm-build-framework/5-ci/ca070e8d/tests/index.html",
+                "note": "Two minor findings, both in the workflow's gating test, `WorkflowsGatingTest`: a Gradle command added to the workflow would go unnoticed, which bears on the agreement of the job names, and the concurrency group is not checked, which bears on the workflow's hardening. The workflow itself has no finding. Both are to be fixed on the spot, with no further Quality Review.",
+                "inPlace": "fixed"
+              }
+            ],
             "qaMax": 3,
-            "status": "planning",
+            "status": "landed",
             "fixOf": null,
-            "landed": null,
-            "reconciliation": null,
-            "active": true,
+            "landed": {
+              "pr": 28,
+              "merge": "0bc78d2ca01f9e273f40d3cafd58a18ebfd3a7ce",
+              "version": null,
+              "date": "2026-12-13"
+            },
+            "reconciliation": {
+              "state": "as-built",
+              "landed": null,
+              "total": null
+            },
+            "active": false,
             "systemName": "Continuous integration",
             "run": {
-              "visits": [],
-              "activeMs": null,
+              "visits": [
+                {
+                  "step": "interview",
+                  "label": "Interview",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-13T09:34:22Z",
+                  "to": "2026-12-13T09:51:20Z",
+                  "ms": 1018000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 67,
+                  "from": "2026-12-13T09:51:20Z",
+                  "to": "2026-12-13T10:28:20Z",
+                  "ms": 2220000
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-13T10:28:20Z",
+                  "to": "2026-12-13T11:21:58Z",
+                  "ms": 3218000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-13T11:21:58Z",
+                  "to": "2026-12-13T11:23:09Z",
+                  "ms": 71000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-13T11:23:09Z",
+                  "to": "2026-12-13T11:29:14Z",
+                  "ms": 365000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-13T11:29:14Z",
+                  "to": "2026-12-13T11:36:35Z",
+                  "ms": 441000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-13T11:36:35Z",
+                  "to": "2026-12-13T11:38:53Z",
+                  "ms": 138000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-13T11:38:53Z",
+                  "to": "2026-12-13T12:27:58Z",
+                  "ms": 2945000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-13T12:27:58Z",
+                  "to": "2026-12-13T12:28:40Z",
+                  "ms": 42000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-13T12:28:40Z",
+                  "to": "2026-12-13T12:34:49Z",
+                  "ms": 369000
+                }
+              ],
+              "activeMs": 10827000,
               "untimed": 1,
-              "rows": 10,
+              "rows": 11,
               "asBuilt": {
-                "pending": 10
+                "as-planned": 9,
+                "amended": 2
               },
-              "qa": [],
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-13T11:36:35Z",
+                  "findings": {
+                    "test": 2,
+                    "code": 0
+                  },
+                  "route": "on-the-spot"
+                }
+              ],
               "sized": "2026-12-13T09:34:22Z",
-              "merged": null
+              "merged": "2026-12-13T12:34:49Z"
             },
             "group": "1",
             "order": 3
@@ -12746,8 +12874,10 @@
               },
               {
                 "issue": 5,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-13T12:34:50Z",
+                "build": "clear",
                 "locality": "local-repository"
               }
             ],
@@ -12832,8 +12962,10 @@
               },
               {
                 "issue": 5,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-13T12:34:50Z",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -12923,7 +13055,7 @@
             "issue": 1,
             "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
             "state": "OPEN",
-            "board": "../1-jvm-build-framework/dashboard.html",
+            "board": "view/1-jvm-build-framework/dashboard.html",
             "items": [
               {
                 "issue": 3,
@@ -12940,7 +13072,8 @@
               {
                 "issue": 5,
                 "title": "Continuous integration",
-                "state": "OPEN"
+                "state": "CLOSED",
+                "stateReason": "COMPLETED"
               },
               {
                 "issue": 6,
@@ -12996,14 +13129,14 @@
             "title": "test-harness: ProjectWorkspace.close() hides an Error raised while it deletes",
             "labels": [],
             "created": "2026-12-13",
-            "system": null
+            "system": "test-harness"
           },
           {
             "issue": 26,
             "title": "test-harness: a directory value that is not a path throws instead of giving a failed Result",
             "labels": [],
             "created": "2026-12-13",
-            "system": null
+            "system": "test-harness"
           },
           {
             "issue": 23,
@@ -13088,7 +13221,7 @@
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "10bfcb20acdb9cf1a34c1ba4125f2d549aea105f",
+      "head": "fdb1983a63ef1b312217b85e4b501d9703f4427e",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
@@ -14506,6 +14639,5 @@
       "url": "https://github.com/SpartanLaboratories/GKB2",
       "why": "reference only"
     }
-  ],
-  "ideas": []
+  ]
 }
