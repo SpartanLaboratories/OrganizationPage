@@ -342,6 +342,10 @@ Points of precision that bear on how the claims are used:
   [`gradle-with-a-restored-home.md`](gradle-with-a-restored-home.md) names Dokka's own packages as a
   likely gap in what the deploy workflow's `build` leaves behind. There is none: the site carries the
   reference, so that build runs Dokka as well.
+- **`--info` helps to find a hidden refusal, and a stack trace does not.**
+  [`gradle-with-a-restored-home.md`](gradle-with-a-restored-home.md) (F9) expects the opposite. The
+  stack trace shows Gradle's own trouble and neither the host nor its answer; see
+  [How Gradle reports a failed request](#how-gradle-reports-a-failed-request).
 - **The lock file has Unix line endings wherever it is written.**
   [`the-yarn-lock-file.md`](the-yarn-lock-file.md) (F4) expects Windows ones from a Windows machine.
   yarn wrote Unix ones there too.
@@ -349,8 +353,9 @@ Points of precision that bear on how the claims are used:
 ## Trial builds
 
 Builds of this repository at `e9ace62` on a Windows machine with JDK 21, each with a Gradle user home
-and a yarn folder of its own. Every connection went through a local proxy that either passed it on or
-refused it, and that recorded the host. "Nothing asked" means that the proxy saw no connection at all.
+and a yarn folder of its own. Every connection went through a local proxy that passed it on, refused
+it, broke it off or left it without an answer, and that recorded the host. "Nothing asked" means that
+the proxy saw no connection at all.
 No trial ran on a GitHub runner.
 
 "The stored packages" are three folders copied into an otherwise empty home: Gradle's
@@ -470,6 +475,25 @@ Against a local server that answers with an error:
 | yarn 1.22.22 | `429` | 0 | gives up |
 | yarn 1.22.22 | `504` | 0, 3, 6, 9, 12 | gives up |
 | yarn 1.22.22 | `504` for a package's archive | one | gives up |
+
+### How Gradle reports a failed request
+
+A dry run of the CI `build` command with `--offline`, and the same dry run while the host failed:
+
+| What is missing | How the host failed | What Gradle reports |
+|-----------------|---------------------|---------------------|
+| a plugin: nothing is stored, or not this version | `502`, `429`, a broken connection, no answer | "Plugin … was not found in any of the following sources", word for word the report with `--offline`. It names neither the host nor its answer |
+| a library: not this version | `502`, a broken connection, no answer | "Could not GET 'https://…'" with the answer, the break or "Read timed out". With `--offline` it is "No cached version of … available for offline mode" |
+| nothing: a build script does not compile | not asked | "Script compilation error", the same with `--offline` |
+
+- Two equal reports therefore do not show that a failure has nothing to do with the network.
+- For a missing plugin, `--info` names a request that was answered ("Failed to get resource: HEAD.
+  [HTTP 429: https://plugins.gradle.org/…") and one that was broken off ("The target server failed to
+  respond"). When the host never answers, nothing names it. `--stacktrace` names none of them.
+- Against a host that never answers, Gradle waits 30 seconds in each of its three attempts. The dry run
+  ended after about two minutes.
+- With `--info` a dry run that passes logs about 1,300 lines. The build after it takes the stored
+  configuration over although it runs without `--info`.
 
 ## Summary of findings
 
@@ -608,8 +632,8 @@ How the entries are filled:
   finds the set complete builds with `--offline`. A set that lacks something only the build itself asks
   for would then fail that build although the registries answer. A set that has been through the check
   cannot do that.
-- **By one writer.** A workflow that does nothing but fetch, check and save can save whatever becomes of
-  a compile or a test in the jobs that build. Those only read.
+- **By one writer.** One workflow does nothing but fetch, check and save, and the jobs that build only
+  read. The check runs their commands, so a commit whose own build fails stores nothing.
 - **On topic branches as well as on `main`.** A run reads entries of its own branch and of `main`, so
   a new dependency is stored for the branch that brings it in. `main` cannot read that entry: the
   first build there after a merge counts as needing something new.
@@ -649,7 +673,9 @@ The step that fetches is repeated as a whole, and the build step that follows it
 Gradle's modules, the distribution that the wrapper downloads, Node.js, yarn and the npm packages. Four
 attempts on the network with pauses of 30, 60 and 90 seconds ride out a refusal of three minutes and
 more, and a time limit on the step bounds a server that hangs. Each attempt keeps what the one before it
-has downloaded. `--stacktrace` on these commands prints what "Problems writing to Binary store" hides.
+has downloaded. Every failed attempt is repeated, whatever failed, because Gradle's report does not say
+whether a host is behind it ([trial](#how-gradle-reports-a-failed-request)). `--info` on these commands
+names a request that was refused or broken off.
 
 What does not fit:
 

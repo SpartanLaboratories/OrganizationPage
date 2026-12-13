@@ -1,5 +1,11 @@
 # Keeping downloaded packages between runs, however long the repository is quiet
 
+> **The store this file recommends is not the one the summary recommends.** Here the jobs read what
+> `setup-gradle` saves, and the deploy `build` is the job that saves. The
+> [summary](README.md#which-mechanism-stores-it) recommends steps of the repository's own with
+> `actions/cache` and one workflow that saves. What this file establishes about expiry, scopes,
+> permissions and timed runs stands.
+
 ## Question
 
 Where can the packages that the three Gradle jobs download be kept so that `main`, topic branches

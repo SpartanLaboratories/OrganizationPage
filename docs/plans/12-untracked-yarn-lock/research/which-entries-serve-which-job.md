@@ -1,5 +1,11 @@
 # Which job's saved entries serve which job, and is what `setup-gradle` saves complete?
 
+> **The store this file recommends is not the one the summary recommends.** Here `setup-gradle` keeps
+> its own entries, a chain for each job. In the trial builds what its clean-up left after `docs` could
+> not serve the deploy `build`, and the [summary](README.md#which-mechanism-stores-it) recommends steps
+> of the repository's own with `actions/cache`. What this file establishes about the keys, the saves
+> and the clean-up of `setup-gradle` stands.
+
 ## Question
 
 For the three Gradle jobs (`build` and `docs` in `ci.yml`, `build` in `deploy-spaceship.yml`), which
