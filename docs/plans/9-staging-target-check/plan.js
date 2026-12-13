@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Staging target check",
   "issueTitle": "Staging target check compares folder strings, not resolved paths",
   "function": "The deploy workflow's `Check staging target` step, in `.github/workflows/deploy-spaceship.yml`, is meant to refuse a staging folder that is the production folder or the FTP root, but it compares the two folders as strings with only their leading and trailing slashes normalised. A staging folder that names the production folder another way therefore passes, and a manual run with `clean_staging` set would then delete the production site. This fix makes the step compare resolved paths: it resolves the `.` and `..` segments of both folders and refuses a staging folder that resolves to the production folder or to the FTP root.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-11-22T02:23:10Z",
   "parent": null,
   "fixOf": null,
@@ -20,7 +20,13 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "a4a7b9e65ddd8358b8d13dddece199ac6140e124",
     "date": "2026-11-20"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "fd55842a31d1cf9419896bc62c700866a08b3f3c",
+    "merge": "fd55842a31d1cf9419896bc62c700866a08b3f3c",
+    "pr": 39,
+    "date": "2026-11-22",
+    "at": "2026-11-22T23:47:53Z"
+  },
   "systems": [
     {
       "slug": "deployment",
@@ -32,10 +38,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-11-22T03:16:41Z",
-    "updated": "2026-11-22T03:56:13Z",
-    "detail": "Document: 7 of 7 tasks done; every task done.",
+    "step": "landed",
+    "since": "2026-11-22T23:47:53Z",
+    "updated": "2026-11-22T23:47:53Z",
+    "detail": "Landed in PR #39.",
     "steps": [
       "sizing",
       "plan",
@@ -48,9 +54,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -112,9 +116,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-11-22T03:56:13Z",
-      "note": "7 of 7 tasks done"
+      "name": "landed",
+      "at": "2026-11-22T23:47:53Z"
     },
     "history": {
       "sizing": [
@@ -292,6 +295,187 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-11-22T03:16:41Z",
+          "ended": "2026-11-22T03:57:49Z",
+          "endedBy": "halted",
+          "to": "document",
+          "event": {
+            "name": "document",
+            "at": "2026-11-22T03:56:13Z",
+            "note": "7 of 7 tasks done"
+          },
+          "detail": "Document: 7 of 7 tasks done; every task done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-11-22T03:16:41Z",
+                "finished": "2026-11-22T03:20:55Z",
+                "report": "The documentation check found three items: the step's comment does not name the variable that sets the production folder, and the two new test classes do not group their imports."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-11-22T03:20:55Z",
+                "finished": "2026-11-22T03:25:47Z",
+                "report": "The step's comment names the variable that sets the production folder, the two new test classes group their imports, the deployment guide names both test classes, and the comment on the workflow's folder defaults says which variable overrides each; a second documentation check found nothing left, and the API reference builds with no warning."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-11-22T03:25:47Z",
+                "report": "The step's comment names the variable that sets the production folder, the two new test classes group their imports, the deployment guide names both test classes, and the comment on the workflow's folder defaults says which variable overrides each; a second documentation check found nothing left, and the API reference builds with no warning."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-11-22T03:25:47Z",
+                "finished": "2026-11-22T03:34:15Z",
+                "report": "The as-built record is written with its six deviations from the plan, and the consequences name the issues filed for the follow-ups and the one known gap: the step has not yet run on the live variables."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-11-22T03:34:15Z",
+                "finished": "2026-11-22T03:41:34Z",
+                "report": "The CHANGELOG's Fixed entry now names both test classes for the step; the README still describes the project as built. The consequences link the follow-up for one way of resolving the three folders to its issue."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-11-22T03:46:14Z",
+                "finished": "2026-11-22T03:53:50Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-11-22T03:53:50Z",
+                "finished": "2026-11-22T03:56:13Z"
+              }
+            ]
+          },
+          "held": true,
+          "asked": [
+            {
+              "text": "Merge the fix into main now, which starts the staging deploy, with production still waiting for its own approval?",
+              "options": [
+                "Merge now",
+                "Hold the merge"
+              ],
+              "answer": null,
+              "asked": "2026-11-22T03:57:49Z",
+              "answered": "2026-11-22T03:58:37Z"
+            }
+          ]
+        },
+        {
+          "since": "2026-11-22T03:58:37Z",
+          "ended": "2026-11-22T04:02:04Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "resumed",
+            "at": "2026-11-22T03:58:37Z"
+          },
+          "detail": "The owner gave the go-ahead to merge now, starting the staging deploy; production still waits for its own approval.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-11-22T03:16:41Z",
+                "finished": "2026-11-22T03:20:55Z",
+                "report": "The documentation check found three items: the step's comment does not name the variable that sets the production folder, and the two new test classes do not group their imports."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-11-22T03:20:55Z",
+                "finished": "2026-11-22T03:25:47Z",
+                "report": "The step's comment names the variable that sets the production folder, the two new test classes group their imports, the deployment guide names both test classes, and the comment on the workflow's folder defaults says which variable overrides each; a second documentation check found nothing left, and the API reference builds with no warning."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-11-22T03:25:47Z",
+                "report": "The step's comment names the variable that sets the production folder, the two new test classes group their imports, the deployment guide names both test classes, and the comment on the workflow's folder defaults says which variable overrides each; a second documentation check found nothing left, and the API reference builds with no warning."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-11-22T03:25:47Z",
+                "finished": "2026-11-22T03:34:15Z",
+                "report": "The as-built record is written with its six deviations from the plan, and the consequences name the issues filed for the follow-ups and the one known gap: the step has not yet run on the live variables."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-11-22T03:34:15Z",
+                "finished": "2026-11-22T03:41:34Z",
+                "report": "The CHANGELOG's Fixed entry now names both test classes for the step; the README still describes the project as built. The consequences link the follow-up for one way of resolving the three folders to its issue."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-11-22T03:46:14Z",
+                "finished": "2026-11-22T03:53:50Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-11-22T03:53:50Z",
+                "finished": "2026-11-22T03:56:13Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-11-22T04:02:04Z",
+          "ended": "2026-11-22T04:02:55Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-11-22T04:02:04Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-11-22T04:02:55Z",
+          "ended": "2026-11-22T04:04:27Z",
+          "endedBy": "halted",
+          "to": "merge",
+          "event": {
+            "name": "merge",
+            "at": "2026-11-22T04:02:55Z",
+            "note": "merging PR #39"
+          },
+          "detail": "Merge: merging it in PR #39.",
+          "held": true
+        }
       ]
     },
     "next": null,
@@ -379,7 +563,34 @@ window.dashboardLive&&window.dashboardLive("plan",
           "finished": "2026-11-22T03:56:13Z"
         }
       ]
-    }
+    },
+    "asked": [
+      {
+        "step": "document",
+        "text": "Merge the fix into main now, which starts the staging deploy, with production still waiting for its own approval?",
+        "options": [
+          "Merge now",
+          "Hold the merge"
+        ],
+        "answer": null,
+        "asked": "2026-11-22T03:57:49Z",
+        "answered": "2026-11-22T03:58:37Z"
+      }
+    ],
+    "waits": [
+      {
+        "step": "document",
+        "since": "2026-11-22T03:57:49Z",
+        "ended": "2026-11-22T03:58:37Z",
+        "by": "halted"
+      },
+      {
+        "step": "merge",
+        "since": "2026-11-22T04:04:27Z",
+        "ended": "2026-11-22T23:47:53Z",
+        "by": "halted"
+      }
+    ]
   },
   "milestones": [
     {
@@ -402,6 +613,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-11-22",
       "ref": "plan.md",
       "note": "eight decisions on one Row: the resolving step, its regression test and the documents in one commit; the production job and the shared deploy action untouched"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-11-22",
+      "ref": "PR #39",
+      "note": "merged as fd55842"
     }
   ],
   "trail": [
@@ -480,6 +698,38 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-11-22",
       "column": "built",
       "label": "Document: every task done"
+    },
+    {
+      "date": "2026-11-22",
+      "column": "built",
+      "label": "Halted at the Document step: waiting on you (the owner's go-ahead to merge into main: the merge changes files outside docs/, so it starts a deploy to staging (deployment rule 9))"
+    },
+    {
+      "date": "2026-11-22",
+      "column": "built",
+      "label": "Resumed at the Document step"
+    },
+    {
+      "date": "2026-11-22",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-11-22",
+      "column": "built",
+      "label": "Merge: merging it in PR #39",
+      "ref": "PR #39"
+    },
+    {
+      "date": "2026-11-22",
+      "column": "built",
+      "label": "Halted at the merge: waiting on you (the merge of PR #39, which waits on the owner at the version-control console)"
+    },
+    {
+      "date": "2026-11-22",
+      "column": "built",
+      "label": "Landed in PR #39, merge fd55842",
+      "ref": "PR #39"
     }
   ],
   "rows": [
@@ -501,63 +751,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "`.github/workflows/publish-docs.yml:51-53` — the docs publish compares paths resolved with `realpath -m`, noting that the production folder is configured as `/../../spartanlaboratories.org/`"
         ],
         "source": "#9"
-      },
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The step resolves both folders with a `resolve` function that applies their `.` and `..` segments, keeps a `..` at the root at the root and collapses repeated slashes, and compares the results."
-          },
-          {
-            "state": "as-planned",
-            "text": "It refuses a staging folder that resolves to the FTP root and one that resolves to the production folder, each with its own `::error::` annotation naming `SPACESHIP_STAGING_REMOTE_DIR`, and exits before it writes `remote_dir`."
-          },
-          {
-            "state": "as-planned",
-            "text": "`resolve` reads the folders as text in bash; no `realpath` or other tool is called."
-          },
-          {
-            "state": "as-planned",
-            "text": "The step writes the resolved staging folder as `remote_dir`, the output `Deploy to staging` reads; a folder written plainly, as the default is, comes out as before."
-          },
-          {
-            "state": "amended",
-            "text": "`StagingTargetCheckTest` was added to the integration tests of `workflow-checks` with the plan's eight tests. Implementation recorded the five marked tests failing on the unchanged step, the issue's case among them, and all of them passing after the fix. A gating class of the same name was added beside it after Quality Review 1, with three tests: the issue's case and a root spelling refused, the live configuration accepted."
-          },
-          {
-            "state": "as-planned",
-            "text": "`docs/DEPLOYMENT.md`, the `workflow-checks` row of the module table in `README.md` and a Fixed entry in `CHANGELOG.md` were edited as the plan gives them, in the same commit as the fix."
-          },
-          {
-            "state": "as-planned",
-            "text": "Only the `Check staging target` step's `run` block changed in the workflow; the production job, the documents publish and the shared deploy action are untouched."
-          },
-          {
-            "state": "as-planned",
-            "text": "Neither follow-up was taken up: the production job's own root check is filed as #35, and a staging folder that contains production or the documents as #36."
-          }
-        ],
-        "files": [
-          ".github/workflows/deploy-spaceship.yml",
-          "workflow-checks/src/test/kotlin/com/spartanlaboratories/testing/integration/workflows/StagingTargetCheckTest.kt",
-          "workflow-checks/src/test/kotlin/com/spartanlaboratories/testing/gating/workflows/StagingTargetCheckTest.kt",
-          "workflow-checks/src/test/kotlin/com/spartanlaboratories/testing/support/workflows/DeployWorkflow.kt",
-          "docs/DEPLOYMENT.md",
-          "README.md",
-          "CHANGELOG.md"
-        ],
-        "commits": [
-          "aa05623292b5ef87cd64c08fda73a30ff2d090b3"
-        ],
-        "changes": [
-          {
-            "what": "The step is also covered by a test class in the gating tests, beside the planned integration class",
-            "why": "Quality Review 1 found the changed step tested only in the integration tests; three gating tests now run it before each commit, and the integration class keeps the full list of spellings.",
-            "when": "Quality Review 1 fixes",
-            "ref": "aa05623"
-          }
-        ]
       },
       "verdict": {
         "kind": "build",
@@ -744,11 +937,68 @@ window.dashboardLive&&window.dashboardLive("plan",
           "summary": "Refuse a resolved staging folder that is a proper ancestor of the resolved production folder or of the documents folder, with a test for each.",
           "source": "plan.md §1; consequences.md, follow-up 2"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The step resolves both folders with a `resolve` function that applies their `.` and `..` segments, keeps a `..` at the root at the root and collapses repeated slashes, and compares the results."
+          },
+          {
+            "state": "as-planned",
+            "text": "It refuses a staging folder that resolves to the FTP root and one that resolves to the production folder, each with its own `::error::` annotation naming `SPACESHIP_STAGING_REMOTE_DIR`, and exits before it writes `remote_dir`."
+          },
+          {
+            "state": "as-planned",
+            "text": "`resolve` reads the folders as text in bash; no `realpath` or other tool is called."
+          },
+          {
+            "state": "as-planned",
+            "text": "The step writes the resolved staging folder as `remote_dir`, the output `Deploy to staging` reads; a folder written plainly, as the default is, comes out as before."
+          },
+          {
+            "state": "amended",
+            "text": "`StagingTargetCheckTest` was added to the integration tests of `workflow-checks` with the plan's eight tests. Implementation recorded the five marked tests failing on the unchanged step, the issue's case among them, and all of them passing after the fix. A gating class of the same name was added beside it after Quality Review 1, with three tests: the issue's case and a root spelling refused, the live configuration accepted."
+          },
+          {
+            "state": "as-planned",
+            "text": "`docs/DEPLOYMENT.md`, the `workflow-checks` row of the module table in `README.md` and a Fixed entry in `CHANGELOG.md` were edited as the plan gives them, in the same commit as the fix."
+          },
+          {
+            "state": "as-planned",
+            "text": "Only the `Check staging target` step's `run` block changed in the workflow; the production job, the documents publish and the shared deploy action are untouched."
+          },
+          {
+            "state": "as-planned",
+            "text": "Neither follow-up was taken up: the production job's own root check is filed as #35, and a staging folder that contains production or the documents as #36."
+          }
+        ],
+        "files": [
+          ".github/workflows/deploy-spaceship.yml",
+          "workflow-checks/src/test/kotlin/com/spartanlaboratories/testing/integration/workflows/StagingTargetCheckTest.kt",
+          "workflow-checks/src/test/kotlin/com/spartanlaboratories/testing/gating/workflows/StagingTargetCheckTest.kt",
+          "workflow-checks/src/test/kotlin/com/spartanlaboratories/testing/support/workflows/DeployWorkflow.kt",
+          "docs/DEPLOYMENT.md",
+          "README.md",
+          "CHANGELOG.md"
+        ],
+        "commits": [
+          "aa05623292b5ef87cd64c08fda73a30ff2d090b3"
+        ],
+        "changes": [
+          {
+            "what": "The step is also covered by a test class in the gating tests, beside the planned integration class",
+            "why": "Quality Review 1 found the changed step tested only in the integration tests; three gating tests now run it before each commit, and the integration class keeps the full list of spellings.",
+            "when": "Quality Review 1 fixes",
+            "ref": "aa05623"
+          }
+        ]
+      }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "No published artifact changes and no version moves. The staging job's first step refuses a staging folder that resolves to the production folder or to the FTP root, however it is written, and the staging deploy uploads to the resolved folder; the live staging folder stays `/spartanlaboratories.org/staging/`. `workflow-checks` gains a gating and an integration test class for the step, which `./gradlew build` and `check` run.",
     "none": null,
     "release": {
@@ -787,7 +1037,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "artifact",
         "system": "deployment",
         "effect": "additive",
-        "summary": "`docs/DEPLOYMENT.md` describes the resolved comparison and the new test. It goes live at the merge through the documents publish, and the workflow change takes effect at the same merge.",
+        "summary": "`docs/DEPLOYMENT.md` describes the resolved comparison, the refusal of the FTP root and the upload to the resolved folder, and names both test classes that cover the check. It goes live at the merge through the documents publish, and the workflow change takes effect at the same merge.",
         "link": "consequences.md#blast-radius"
       },
       {
@@ -820,8 +1070,24 @@ window.dashboardLive&&window.dashboardLive("plan",
         "ref": "aa05623",
         "entry": "downstream.2",
         "system": "deployment"
+      },
+      {
+        "what": "The deployment reference names both test classes that cover the check, not one",
+        "why": "With the gating class added beside the integration class, the reference has to say where the check is covered: it names both classes and what each runs.",
+        "when": "the Document step's documentation reconciliation",
+        "ref": "7eb0614",
+        "entry": "downstream.3",
+        "system": "deployment"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "a4a7b9e",
+        "merge": "fd55842",
+        "from": "git"
+      },
+      "dumps": []
+    }
   },
   "tests": {
     "base": "a4a7b9e65ddd8358b8d13dddece199ac6140e124",

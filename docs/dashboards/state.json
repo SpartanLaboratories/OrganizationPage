@@ -1,7 +1,9 @@
 {
   "slug": "organizationpage",
   "version": null,
-  "asIs": {"ref": "fix/issue-9-staging-target-check", "sha": "aa05623", "date": "2026-11-22T03:15:43Z"},
-  "lastAmended": {"issue": 9, "title": "Staging target check compares folder strings, not resolved paths", "sha": "aa05623"},
-  "written": {"sha": "aa05623"}
+  "asIs": {"ref": "docs/issue-12-locked-resilient-dependencies", "sha": "0760ce8", "date": "2026-12-13T21:08:09Z"},
+  "lastAmended": {"issue": 12, "title": "Local JS builds leave an untracked kotlin-js-store/yarn.lock", "sha": "0760ce8"},
+  "written": {"sha": "0760ce8"},
+  "consumers": {"computed": {"sha": "0760ce8", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-13T21:23:47Z", "scanned": {"read": 8, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}, "systems": []},
+  "figures": {"computed": {"sha": "0760ce8", "from": "git"}, "systems": [{"slug": "shared", "source": {"files": 5, "lines": 187}, "types": {"public": 11, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 1, "tests": 4}}, {"slug": "server", "source": {"files": 5, "lines": 138}, "types": {"public": 1, "internal": 1}, "seams": 0, "dump": null, "tests": {"classes": 2, "tests": 16}}, {"slug": "web", "source": {"files": 6, "lines": 582}, "types": {"public": 3, "internal": 1}, "seams": 0, "dump": null, "tests": null}, {"slug": "deployment", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 4, "tests": 21}}]}
 }
