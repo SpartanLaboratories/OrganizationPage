@@ -1,9 +1,10 @@
 # Consequences: locked npm packages, and Gradle jobs that outlast a download outage
 
 What this work does to its surroundings and what it leaves behind, once the three units of
-[`architecture.md`](architecture.md#11-decomposition) have landed. It stays at the level of
-systems: the detail of each file belongs to the plan of the unit that changes it. The evidence is
-in [`research/README.md`](research/README.md). Baseline: `main` at `e9ace62`. None of the units is
+[`architecture.md`](architecture.md#11-decomposition) have landed. It uses the terms that
+[the design](architecture.md#the-design-in-brief) defines, and stays at the level of systems: the
+detail of each file belongs to the plan of the unit that changes it. The evidence is in
+[`research/README.md`](research/README.md). Baseline: `main` at `e9ace62`. None of the units is
 built yet.
 
 ## Published artifacts
@@ -26,7 +27,7 @@ needs is stored and checked, tries a failed download again for a few minutes whe
 missing, and says in its summary how it ran. Each gets a time limit. Today a job that hangs runs
 for six hours.
 
-**A deployment** gains a job in front of `build`
+**A deployment** gains a job in front of `build`, the front job
 ([section 6.3.3](architecture.md#633-the-front-job)).
 
 - When no deciding file has changed, as with a change to the site's text, `build` starts a runner's
@@ -132,23 +133,31 @@ More than one unit changes `ci.yml`, `deploy-spaceship.yml` and `docs/DEPLOYMENT
   run Gradle, and neither waits for the other. GitHub takes no time limit on a job that calls a
   workflow, so the front job's stands in the dependencies workflow. A check that wants a limit on
   every job of `deploy-spaceship.yml` has to allow for that.
+- **[SpartanLaboratories/OrganizationPage#56](https://github.com/SpartanLaboratories/OrganizationPage/issues/56)**
+  (how long a site rollback is possible, [follow-up 1](#follow-ups)). It corrects the passages on
+  rolling back in `docs/DEPLOYMENT.md` and `README.md`, which the units leave as they are, and may
+  change how long the `site` artifact is kept, which the deploy workflow's `build` sets. Neither
+  waits for the other. Running an earlier `production` job again does not pass through the front
+  job. A revert on `main` starts a new deployment, which does.
 - **[SpartanLaboratories/OrganizationPage#40](https://github.com/SpartanLaboratories/OrganizationPage/issues/40)**
   (one step runner for the workflow tests). Unit 2 adds that runner for its own tests, and #40 then
   moves the three older classes onto it. If #40 lands first, unit 2 uses the runner it finds.
 - **[SpartanLaboratories/OrganizationPage#37](https://github.com/SpartanLaboratories/OrganizationPage/issues/37)**
   (JUnit 5) and
   **[#33](https://github.com/SpartanLaboratories/OrganizationPage/issues/33)** (a Java floor). Both
-  change build files, so each makes a new Gradle entry when it lands, as every change to a build
-  file does. #37 moves the new tests along with the old ones.
+  change build files, so each makes new Gradle entries on its branch, for its pull request and on
+  `main`, as every change to a build file does. #37 moves the new tests along with the old ones.
 
 ## Follow-ups
 
 None of these is part of the three units.
 
 1. **The time a site rollback is possible.** `docs/DEPLOYMENT.md` says that the `production` job of
-   an earlier run can be run again as long as its `site` artifact exists, 90 days. GitHub allows it
-   for [30 days](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)
-   after the first run. That holds today, with or without this work. No issue tracks it yet.
+   an earlier run can be run again as long as its `site` artifact exists, 90 days, and `README.md`
+   names the same 90 days. GitHub allows it for
+   [30 days](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)
+   after the first run. That holds today, with or without this work.
+   [#56](https://github.com/SpartanLaboratories/OrganizationPage/issues/56) tracks it.
 2. **The next wrapper update.** `setup-gradle` v5.0.2 knows the wrapper jars up to
    9.5.0-milestone-3 ([verification results](research/README.md#verification-results)), and this
    build is at Gradle 9.8.0, so the next jar will be unknown to it. Whoever updates the wrapper

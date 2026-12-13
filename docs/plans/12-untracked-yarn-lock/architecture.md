@@ -111,7 +111,8 @@ Baseline: `main` at `e9ace62`.
   step has a time limit, so GitHub's limit of six hours applies.
 - **Their triggers.** `ci.yml` runs on pull requests and on pushes to every branch but `main`
   (`ci.yml:3-7`), so a branch with an open pull request runs twice. `deploy-spaceship.yml` runs
-  on pushes to `main` that change more than `docs/`, and by hand on any branch
+  by hand on any branch, and on every push to `main` that changes a file outside `docs/`, or one
+  in `docs/brand/` or `docs/dokka/`, which the site build reads
   (`deploy-spaceship.yml:14-39`).
 - **The order of the deploy workflow.** `build` needs no other job, `staging` needs `build`
   (`deploy-spaceship.yml:95-96`), and `production` needs `staging` and runs on `main` alone
@@ -202,7 +203,7 @@ Baseline: `main` at `e9ace62`.
 | A step inside a composite action cannot carry `timeout-minutes`; the workflow step that uses the action can | [GitHub's metadata syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax), read 2026-12-13 |
 | A called workflow runs on its caller's event, commit and ref, and what it saves belongs to that ref. The job that calls it can carry no environment, no steps and no time limit, and a secret reaches it only when the call names it | [Filling before the deploy build](research/README.md#filling-before-the-deploy-build-and-for-pull-requests) |
 | The access to the cache that a caller sets limits the workflow it calls, and a run in which that one asks for more does not start | the same |
-| When a job fails or is skipped, GitHub skips every job behind it in the chain, unless each of them carries a condition of its own | the same |
+| When a job fails or is skipped, GitHub skips every job behind it in the chain, unless each of them carries a condition that tells it to go on all the same. `production`'s names only the branch and does not: when `build` failed on `main` on 26 September, `staging` and `production` were both skipped | the same; run 36240424343 |
 | Runs in one concurrency group wait for one another across workflows, and with `queue: max` none that waits is cancelled | the same |
 | What a pull request's run saves lies in the scope of its merge ref, which `main` never reads. That holds for a pull request from a fork as well, whose token only reads | the same |
 
@@ -399,7 +400,7 @@ uses it for its check.
 **What it reports.** The job summary says how the job ran: built offline on a checked set,
 fetched and built online after so many attempts, or built offline on a set that is not checked
 because the hosts could not be reached. A warning on the run marks a fetch that needed more than
-one attempt, and a build on a set that is not checked.
+one attempt, and an offline build on a set that is not checked.
 
 **The cut-off** is a script of the Gradle job that runs one command in a network namespace of its
 own, with loopback up and nothing else, as the account that started it, and leaves nothing behind
@@ -656,7 +657,7 @@ workflow). How `build` gets its dependencies (the Gradle job).
 | The store definition: one folder list per part, the same for look-up, restore and save; every Gradle build file that exists is among the Gradle part's deciding files, and so are the definition files; the npm part's key follows the lock file alone and takes no older entry; no file outside the store definition uses `actions/cache` or names a stored folder | gating | unit 3 |
 | The three jobs: `setup-gradle` with its own store off; cache access read-only, on each of the jobs and on no workflow as a whole | gating | unit 3 |
 | The dependencies workflow: its name; its events: a push to every branch but `main` and a pull request, neither with a path filter, a daily time that is not the top of an hour, a run by hand, and the call; one job, with a time limit and without a condition; one group for each ref, in which runs wait and none is cancelled; a token that only reads; no environment, secret, deploy action or artifact; a check that runs exactly the commands of the three jobs, each inside the cut-off; a save that comes only after the check | gating | unit 3 |
-| The deploy workflow: the front job calls the dependencies workflow of the same commit and says that it does, with no condition and no secret; `build` needs the front job and nothing else, `staging` needs `build`, `production` needs `staging` and runs on `main` alone; no deciding file lies under `docs/`, so every push to `main` that changes one starts this workflow | gating | unit 3 |
+| The deploy workflow: the front job calls the dependencies workflow of the same commit and says that it does, with no condition and no secret; `build` needs the front job and nothing else, `staging` needs `build`, and neither carries a condition; `production` needs `staging` and runs on `main` alone; no deciding file lies under `docs/`, so every push to `main` that changes one starts this workflow | gating | unit 3 |
 | The cut-off: inside it the lookup of an outside host fails, loopback answers, and the command runs as the account that started it. The check runs this test too, so it has to pass inside a cut-off as well | integration, on Linux with `sudo` that asks no password; skipped elsewhere | unit 3 |
 | The committed wrapper jar is the one `setup-gradle` knows | gating | unit 3 |
 
@@ -705,7 +706,7 @@ flowchart TD
 |---|---|---|---|
 | a job, the Gradle job | a call: a workflow step uses the action | the command | the command runs once, after everything it needs is on the machine, or the step fails |
 | the Gradle job, the store definition | a call | back: how each part came, exact, older or empty | the folders are in place when the call returns; nothing is saved |
-| the front job, the dependencies workflow | a call: a job uses the workflow | that it is called | what is absent for the ref is filled, checked and saved, or the job fails |
+| the front job, the dependencies workflow | a call: a job uses the workflow | that it is called | what is absent for the ref is filled, checked and handed to GitHub's cache, or the job fails. An entry that GitHub does not store is a warning and no failure |
 | the front job, the deploy workflow's `build` | order: `build` needs it | its outcome and nothing else; the entries go through GitHub's cache | `build` starts only after the front job has passed |
 | the dependencies workflow, the store definition | a call | which part to look up, restore or save | the save is called from this workflow only, and only after the check |
 | the dependencies workflow, the Gradle job | a call | a command; that the set is already in place; that it runs inside the cut-off | the steps the three jobs take, and no others |
@@ -742,7 +743,7 @@ The old mechanism is `setup-gradle`'s own store, and an npm install that no file
 | `.gitattributes` | new: unit 1 | the LF rule |
 | `.gitignore` | left alone | the lock file is committed, so no rule is added; none of its rules matches the file |
 | `Dockerfile`, `.dockerignore` | left alone | `COPY . .` brings the committed lock file into the image build, which fails on a stale one as any build does. Requirement 6 gives the image no outage protection |
-| `README.md` | in scope: every unit | unit 1: how the lock file is updated. Units 2 and 3: the section on continuous integration |
+| `README.md` | in scope: every unit | unit 1: how the lock file is updated. Units 2 and 3: the section on continuous integration. Unit 3 also: the section on deployment, which draws the order of the jobs |
 | `docs/DEPLOYMENT.md` | in scope: units 2 and 3 | unit 2: how the `build` job runs its command. Unit 3: the front job in the order of the jobs, and how to go on when it has failed; the dependencies workflow, what a red run of it means, what a run by hand is for (to keep or bring back a branch's entries, to refill), and what to do after sixty quiet days |
 | `CHANGELOG.md` | in scope: every unit | an entry under `Unreleased` |
 | `workflow-checks` | in scope: every unit | section 8.2 |
@@ -993,8 +994,8 @@ stored, and the deploy workflow fills what is absent before it builds.
 
 - **Nothing has run on a GitHub runner.** The cut-off, the paths and the dry run's reach are
   shown on a runner for the first time by unit 3's first run (A1, A2, A4, A7). That run comes
-  before the rest of the unit is built on them. A called workflow, the waiting runs and a pull
-  request's entries are documented and in use elsewhere, and new to this repository (A11).
+  before the rest of the unit is built on them. A called workflow (A11), the waiting runs and a
+  pull request's entries are documented and in use elsewhere, and new to this repository.
 - **Every unit's landing starts a run of `OrganizationPage Deploy`,** as any change outside
   `docs/` does: the site is staged, and production waits for approval. Units 2 and 3 change how
   the deploy workflow's `build` gets its dependencies, so the staged site of those two landings
@@ -1048,10 +1049,10 @@ Each row is a case in which something that was downloaded before does not keep b
 | # | Case | Covered | What covering it would take | What follows, and what to do |
 |---|---|---|---|---|
 | 1 | No activity in the repository for 60 days: GitHub switches the timed run off, and `main`'s entries expire 7 days after their last read | no | a store that does not expire (a release asset or a package: a write permission no job has, and other projects' packages published to everyone), or something that counts as activity or switches the workflow on again (a commit, which would publish or deploy; a call that needs `actions: write` and whose effect GitHub does not document) | after about 67 quiet days the first run needs the hosts once, as every run from nothing does today. A person switches the workflow on again (`docs/DEPLOYMENT.md` says how), and the next deployment or a run by hand fills both parts |
-| 2 | A branch whose deciding files differ from `main`'s, or a pull request from one: each has entries of its own that only its own runs read, and they expire 7 days after its last run | no | a run on that branch at least every 7 days. GitHub starts timed runs on the default branch only, and a run on `main` cannot read a branch's entries, so nothing but a run on the branch itself does it | the branch's next run fetches what `main`'s entry lacks: for the Gradle part the difference, for the npm part the whole folder. A run by hand on the branch keeps the branch's entries for another 7 days, or brings them back |
+| 2 | A branch whose deciding files differ from `main`'s, or a pull request from one: each has entries of its own that only its own runs read, and they expire 7 days after its last run | no | a run on that branch at least every 7 days. GitHub starts timed runs on the default branch only, and a run on `main` cannot read a branch's entries, so nothing but a run on the branch itself does it | the next run of the branch or the pull request fetches what `main`'s entry lacks: for the Gradle part the difference, for the npm part the whole folder. A run by hand on the branch keeps the branch's entries for another 7 days, or brings them back. A pull request's come back with its next run |
 | 3 | The first deployment after a merge that brings something new: `main` cannot read what the branch stored | in part: the front job stores it for `main` before `build` starts, and still has to download it once more | `main`'s entries filled before the merge, by a run on `main` that builds the branch's files | the front job tries again for a few minutes, and a longer outage fails it, also when only a command of `ci.yml` needs what is new. Nothing is staged, and production keeps the last approved site. Run the failed job again when the hosts answer. A merge that changes no deciding file, such as a change to the site's text or code, is covered |
 | 4 | A pull request's first runs for a branch that brings something new: they read its merge ref, its base branch and `main`, not the branch's entries | from the moment its own fill has saved; not before | `ci.yml` waiting for that fill | during an outage the pull request's first runs fail while the push run of the same commit passes. Run them again when the hosts answer. A pull request that changes no deciding file reads `main`'s entries and is covered |
-| 5 | Seven days in a row without a timed run, because GitHub starts them late or drops them | mostly: once a day leaves room for five missed runs, and every job on any branch that reads `main`'s entries counts as a read | | as case 1 |
+| 5 | Seven days in a row without a timed run, because GitHub starts them late or drops them | mostly: once a day leaves room for five missed runs, and every job on any branch that reads `main`'s entries counts as a read | | `main`'s entries expire, and the first run after that needs the hosts once, as in case 1. Nobody has to switch anything on: the next timed run or deployment fills both parts |
 | 6 | More than 10 GB stored: GitHub removes the entry read least recently | mostly: `main`'s entries are read every day, so a branch's go first | a larger limit, which needs a payment method | a branch's entry: case 2. `main`'s: the next timed run fills it |
 | 7 | Something a task downloads only while it runs, which neither the dry run nor the npm install fetches | it cannot be stored: the check fails and no entry is saved | extending the fetch to it | the jobs of `ci.yml` run online and unprotected, and the dependencies workflow is red, on the branch first. Merged all the same, it stops the deployments until the fetch covers it or the change is taken back |
 | 8 | A wrapper jar that `setup-gradle` does not know | held by a test | switching the check of the wrapper off, or accepting the host | every job would ask `services.gradle.org` at its start |

@@ -24,7 +24,8 @@ question, that of question 8 in this file.
   | `deploy-spaceship.yml` | `build` | `./gradlew check :web:jsBrowserDistribution` |
 
 - `ci.yml` runs on pull requests and on pushes to every branch except `main`.
-  `deploy-spaceship.yml` runs on pushes to `main` that change more than `docs/`, and by hand.
+  `deploy-spaceship.yml` runs by hand, and on pushes to `main` that change a file outside `docs/`,
+  or one in `docs/brand/` or `docs/dokka/`.
 - Plugins come from the Gradle Plugin Portal, then Maven Central, then Google's repository; the
   libraries from Maven Central, then Google's.
 
