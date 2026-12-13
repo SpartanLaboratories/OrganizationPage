@@ -282,12 +282,6 @@ pre.src{margin:0;background:var(--surface-2);border:1px solid var(--line);border
 .card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-width:0}
 .card h3{font-size:13px;margin:0 0 8px}
 .card h3 small{font-weight:400;color:var(--muted);font-family:var(--mono);font-size:11px}
-/* the Ideas Panel (plan/RULES.md §10): one idea Card per idea of the organization's ideas file, its kind as a Tag; no state, so no colour */
-.ideas-panel{margin-top:18px;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--surface)}
-.ideas-panel>.repo-head h3{margin:0 0 8px}
-.idea-card p{margin:0;overflow-wrap:anywhere}
-.idea-card p+p{margin-top:6px;font-size:12px;color:var(--ink-2)}
-.tag-kind{display:inline-block;font:700 9.5px/1 var(--mono);letter-spacing:.06em;padding:3px 5px;border-radius:3px;border:1px solid var(--ink-2);color:var(--ink-2);background:var(--surface);white-space:nowrap;vertical-align:1px;text-transform:uppercase}
 .issues{list-style:none;margin:0;padding:0;font-size:12.5px}
 .issues li{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:5px 0;border-top:1px solid var(--hair);align-items:start}
 .issues span.nm>a:first-of-type,.tbl .t>a:first-child,.grp>th>a:first-child{font-family:var(--mono);color:var(--ink-2)}
@@ -592,11 +586,6 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   <p class="lede" id="repos-lede"></p>
   <div id="repos"></div>
   <div class="legend" id="repos-key"></div>
-  <section class="ideas-panel" id="ideas" aria-labelledby="ideas-h">
-    <div class="repo-head"><h3 id="ideas-h">Ideas <small id="ideas-count"></small></h3></div>
-    <div class="cards" id="ideas-cards"></div>
-    <div class="legend" id="ideas-key"></div>
-  </section>
 </section>
 <section class="view" role="tabpanel" id="p-source" aria-labelledby="t-source" hidden>
   <h2>board.json <small>this board's data, embedded verbatim</small></h2>
@@ -624,7 +613,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-13T09:40:59Z",
+  "generated": "2026-12-13T12:46:20Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -12060,11 +12049,11 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "SpartanLabsBuildFramework",
       "url": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
       "defaultBranch": "main",
-      "head": "753b9370250732a3316f1153dbadc8e8d2b3b354",
+      "head": "0bc78d2ca01f9e273f40d3cafd58a18ebfd3a7ce",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-13T09:38:45Z",
+        "generated": "2026-12-13T12:43:37Z",
         "asOf": "2026-12-13"
       },
       "links": {
@@ -12083,20 +12072,17 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         "4": {
           "path": "docs/plans/1-jvm-build-framework/4-test-harness/dashboard.html",
           "ref": "main"
+        },
+        "5": {
+          "path": "docs/plans/1-jvm-build-framework/5-ci/dashboard.html",
+          "ref": "main"
         }
       },
-      "unlinked": [
-        {
-          "issue": 5,
-          "path": "docs/plans/1-jvm-build-framework/5-ci/dashboard.html",
-          "branch": "docs/issue-1-jvm-build-framework",
-          "why": "on docs/issue-1-jvm-build-framework, not on GitHub yet"
-        }
-      ],
+      "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-13T09:38:45Z",
+        "generated": "2026-12-13T12:43:37Z",
         "asOf": "2026-12-13",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -12124,7 +12110,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "name": "Continuous integration",
             "slot": 10,
             "top": "Continuous integration",
-            "status": "planned",
+            "status": "built",
             "board": null
           },
           {
@@ -12197,7 +12183,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "key": "1",
             "issue": 1,
             "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
-            "board": "../1-jvm-build-framework/dashboard.html"
+            "board": "view/1-jvm-build-framework/dashboard.html"
           }
         ],
         "rows": [
@@ -12209,14 +12195,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "parent": null,
             "waitsOn": [],
             "blocks": [],
-            "board": "../1-jvm-build-framework/dashboard.html",
+            "board": "view/1-jvm-build-framework/dashboard.html",
             "folder": "../1-jvm-build-framework/",
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "2 of 12 units landed; #5 in progress; #6 up next.",
+            "detail": "3 of 12 units landed; #6 up next.",
             "since": "2026-12-06T23:41:43Z",
-            "updated": "2026-12-13T09:34:22Z",
+            "updated": "2026-12-13T12:35:35Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -12224,25 +12210,19 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "landed": null,
             "reconciliation": {
               "state": "partial",
-              "landed": 2,
+              "landed": 3,
               "total": 12
             },
             "active": false,
             "chain": {
               "total": 12,
-              "landed": 2,
+              "landed": 3,
               "dropped": 0,
               "deferred": 0,
               "left": 0,
               "planned": false,
               "done": false,
-              "current": [
-                {
-                  "issue": 5,
-                  "slug": "ci",
-                  "step": "interview"
-                }
-              ],
+              "current": [],
               "next": {
                 "issue": 6,
                 "slug": "base-plugin",
@@ -12265,7 +12245,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "n": 3,
                   "issue": 5,
                   "name": "Continuous integration",
-                  "state": "current"
+                  "state": "done"
                 },
                 {
                   "n": 4,
@@ -12359,7 +12339,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "issue": 5,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-13T12:34:50Z",
                 "hold": "enables"
               },
               {
@@ -12646,7 +12628,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "issue": 5,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-13T12:34:50Z",
                 "hold": "enables"
               }
             ],
@@ -12944,7 +12928,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           {
             "issue": 5,
             "title": "Continuous integration",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-12-06",
             "parent": 1,
             "waitsOn": [
@@ -12969,41 +12954,173 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 14,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               },
               {
                 "issue": 13,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               }
             ],
-            "board": "../1-jvm-build-framework/5-ci/dashboard.html",
+            "board": "view/1-jvm-build-framework/5-ci/dashboard.html",
             "folder": "../1-jvm-build-framework/5-ci/",
             "branch": null,
             "system": "continuous-integration",
-            "step": "interview",
-            "detail": "The unit is checked against the code as it is now, with the repository's build and the test harness landed.",
-            "since": "2026-12-13T09:34:22Z",
-            "updated": "2026-12-13T09:34:22Z",
-            "qa": [],
+            "step": "landed",
+            "detail": "Landed in PR #28.",
+            "since": "2026-12-13T12:43:32Z",
+            "updated": "2026-12-13T12:43:32Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-13",
+                "at": "2026-12-13T11:36:35Z",
+                "findings": {
+                  "test": 2,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 2,
+                  "other": 0
+                },
+                "route": "on-the-spot",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-jvm-build-framework/5-ci/ca070e8d/tests/index.html",
+                "note": "Two minor findings, both in the workflow's gating test, `WorkflowsGatingTest`: a Gradle command added to the workflow would go unnoticed, which bears on the agreement of the job names, and the concurrency group is not checked, which bears on the workflow's hardening. The workflow itself has no finding. Both are to be fixed on the spot, with no further Quality Review.",
+                "inPlace": "fixed"
+              }
+            ],
             "qaMax": 3,
-            "status": "planning",
+            "status": "landed",
             "fixOf": null,
-            "landed": null,
-            "reconciliation": null,
-            "active": true,
+            "landed": {
+              "pr": 28,
+              "merge": "0bc78d2ca01f9e273f40d3cafd58a18ebfd3a7ce",
+              "version": null,
+              "date": "2026-12-13"
+            },
+            "reconciliation": {
+              "state": "as-built",
+              "landed": null,
+              "total": null
+            },
+            "active": false,
             "systemName": "Continuous integration",
             "run": {
-              "visits": [],
-              "activeMs": null,
+              "visits": [
+                {
+                  "step": "interview",
+                  "label": "Interview",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-13T09:34:22Z",
+                  "to": "2026-12-13T09:51:20Z",
+                  "ms": 1018000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 67,
+                  "from": "2026-12-13T09:51:20Z",
+                  "to": "2026-12-13T10:28:20Z",
+                  "ms": 2220000
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-13T10:28:20Z",
+                  "to": "2026-12-13T11:21:58Z",
+                  "ms": 3218000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-13T11:21:58Z",
+                  "to": "2026-12-13T11:23:09Z",
+                  "ms": 71000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-13T11:23:09Z",
+                  "to": "2026-12-13T11:29:14Z",
+                  "ms": 365000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-13T11:29:14Z",
+                  "to": "2026-12-13T11:36:35Z",
+                  "ms": 441000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-13T11:36:35Z",
+                  "to": "2026-12-13T11:38:53Z",
+                  "ms": 138000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-13T11:38:53Z",
+                  "to": "2026-12-13T12:27:58Z",
+                  "ms": 2945000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-13T12:27:58Z",
+                  "to": "2026-12-13T12:28:40Z",
+                  "ms": 42000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-13T12:28:40Z",
+                  "to": "2026-12-13T12:34:49Z",
+                  "ms": 369000
+                }
+              ],
+              "activeMs": 10827000,
               "untimed": 1,
-              "rows": 10,
+              "rows": 11,
               "asBuilt": {
-                "pending": 10
+                "as-planned": 9,
+                "amended": 2
               },
-              "qa": [],
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-13T11:36:35Z",
+                  "findings": {
+                    "test": 2,
+                    "code": 0
+                  },
+                  "route": "on-the-spot"
+                }
+              ],
               "sized": "2026-12-13T09:34:22Z",
-              "merged": null
+              "merged": "2026-12-13T12:34:49Z"
             },
             "group": "1",
             "order": 3
@@ -13368,8 +13485,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "issue": 5,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-13T12:34:50Z",
+                "build": "clear",
                 "locality": "local-repository"
               }
             ],
@@ -13454,8 +13573,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "issue": 5,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-13T12:34:50Z",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -13545,7 +13666,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "issue": 1,
             "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
             "state": "OPEN",
-            "board": "../1-jvm-build-framework/dashboard.html",
+            "board": "view/1-jvm-build-framework/dashboard.html",
             "items": [
               {
                 "issue": 3,
@@ -13562,7 +13683,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 5,
                 "title": "Continuous integration",
-                "state": "OPEN"
+                "state": "CLOSED",
+                "stateReason": "COMPLETED"
               },
               {
                 "issue": 6,
@@ -13618,14 +13740,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "title": "test-harness: ProjectWorkspace.close() hides an Error raised while it deletes",
             "labels": [],
             "created": "2026-12-13",
-            "system": null
+            "system": "test-harness"
           },
           {
             "issue": 26,
             "title": "test-harness: a directory value that is not a path throws instead of giving a failed Result",
             "labels": [],
             "created": "2026-12-13",
-            "system": null
+            "system": "test-harness"
           },
           {
             "issue": 23,
@@ -13710,7 +13832,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "10bfcb20acdb9cf1a34c1ba4125f2d549aea105f",
+      "head": "fdb1983a63ef1b312217b85e4b501d9703f4427e",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
@@ -15128,8 +15250,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "url": "https://github.com/SpartanLaboratories/GKB2",
       "why": "reference only"
     }
-  ],
-  "ideas": []
+  ]
 }
 </script>
 
@@ -15405,14 +15526,6 @@ function render(){
   /* the repository Panels, then each sub-organization's Panel */
   $("#repos-key").innerHTML=`<span>Each repository Panel's colours are its own registry's: read a colour inside its Panel, by the Legend at its foot</span>`;
   const treeFocused=treeFocus(); $("#repos").innerHTML=`<p class="repos-lede">${esc(org)} · ${plural((B.repositories||[]).length,"repository","repositories")}</p>${(B.repositories||[]).map(r=>repoPanel(r,3)).join("")}${orgs.map(orgPanel).join("")}`; treeRefocus(treeFocused);
-  /* the Ideas Panel (plan/RULES.md §10): the organization's ideas file, one idea Card each, its kind as a Tag, its text in its sender's words, the
-     repositories or parts it concerns and the issue it names (opening the GitHub issue); no state, owner, date or priority */
-  { const ideas=Array.isArray(B.ideas)?B.ideas:[], KIND={fix:"a proposed fix",improvement:"an improvement",feature:"a feature",exploration:"something to explore",future:"for the future"};
-    const issueLink=s=>{ const m=/^([^/\s]+\/[^#\s]+)#(\d+)$/.exec(String(s||"")); return m?ext(`https://github.com/${m[1]}/issues/${m[2]}`,esc(s)):esc(s||""); };
-    $("#ideas-count").textContent=ideas.length?plural(ideas.length,"idea"):"";
-    $("#ideas-cards").innerHTML=ideas.length?ideas.map(i=>`<div class="card idea-card"><p><span class="tag-kind">${esc(i.kind)}</span> ${esc(i.text)}</p>${(i.concerns||[]).length||i.issue?`<p>${(i.concerns||[]).length?`concerns ${(i.concerns||[]).map(c=>`<code>${esc(c)}</code>`).join(", ")}`:""}${(i.concerns||[]).length&&i.issue?" · ":""}${i.issue?`names ${issueLink(i.issue)}`:""}</p>`:""}</div>`).join(""):`<p class="lede">No idea that spans repositories is recorded.</p>`;
-    const kinds=[...new Set(ideas.map(i=>i.kind))].filter(k=>KIND[k]);
-    $("#ideas-key").innerHTML=kinds.length?kinds.map(k=>`<span><span class="tag-kind">${esc(k)}</span> ${esc(KIND[k])}</span>`).join(""):`<span>the organization's ideas file, docs/plans/org-work-board/ideas.json</span>`; }
   /* the Context (GUIDANCE.md §5): the roadmap and the unscheduled issues of every repository, the boards and documents, the repositories not shown */
   enter(null); const cards=[];
   const perRepo=f=>withData.map(r=>{ enter(r); const body=f(r); enter(null); return body?`<li class="rp"><b>${esc(r.name)}</b><ul class="issues">${body}</ul></li>`:""; }).join("");
@@ -16143,7 +16256,7 @@ addDisplay(LANES_D);
     if(!D0.repos.length) h+=`<p class="lede">No repository on this board has work-board data, so no landing can be counted.</p>`;
     else if(!D0.dated&&!D0.undated) h+=`<p class="lede">No run has landed in any repository on this board yet.</p>`;
     else { h+=`<p class="lede">Runs landed in each repository by ISO week, Monday to Sunday; a Cell marks its runs wherever this board draws them.</p>`;
-      if(D0.cols.length){ const head=(W,i)=>`<th scope="col" title="${esc(`${W.id}: ${weekSpan(W)}`)}">W${W.w}<small>${esc(dayText(W.mon,i===0||D0.cols[i-1].y!==W.y))}</small></th>`;
+      { const head=(W,i)=>`<th scope="col" title="${esc(`${W.id}: ${weekSpan(W)}`)}">W${W.w}<small>${esc(dayText(W.mon,i===0||D0.cols[i-1].y!==W.y))}</small></th>`;
         h+=`<div class="weeks-scroll"><table class="weeks-by-repo" aria-label="Runs landed per repository and ISO week"><thead><tr><th scope="col" class="week-repo">repository</th>${D0.cols.map(head).join("")}<th scope="col" class="week-total">total</th></tr></thead><tbody>`;
         D0.repos.forEach(e=>{ const lab=repoLabel(e.r);
           h+=`<tr><th scope="row" class="week-repo" title="${esc(e.k)}">${ext(e.r.url,esc(lab))}</th>${D0.cols.map(W=>{ const zs=e.cells.get(W.id)||[], n=zs.length;
@@ -16155,11 +16268,11 @@ addDisplay(LANES_D);
       if(und.length) h+=`<p class="week-note">${plural(und.length,"landing")} with no recorded date, counted and placed in no week: ${und.map(({e,z})=>ilink(z.x.issue,e.k)).join(", ")}</p>`; }
     if(D0.none.length&&D0.repos.length) h+=`<p class="week-note">Not counted, as they have no work-board data: ${D0.none.map(r=>ext(r.url,esc(repoLabel(r)))).join(", ")}</p>`;
     const lg=[];
-    if(D0.cols.length){ lg.push(`<span><i class="week-ramp" style="--wp:20%"></i><i class="week-ramp" style="--wp:50%"></i><i class="week-ramp" style="--wp:80%"></i>runs landed in the week, the count in every Cell, darker for more (the darkest, ${plural(D0.max,"run")}, the most in one Cell)</span>`);
-      if(D0.repos.some(e=>D0.cols.some(W=>!e.cells.has(W.id)))) lg.push(`<span><span class="week-key-none" aria-hidden="true">·</span>no run landed that week</span>`);
-      lg.push(`<span>a week is an ISO week, Monday to Sunday, of the date each landing records (a time by its UTC date): its number heads its column, its Monday under it</span>`);
-      lg.push(`<span>a Cell is a Button: it marks its runs wherever this board draws them and lists them in the inspector; chosen again, it clears</span>`);
-      lg.push(`<span>total: the runs placed in the row's Cells${D0.undated?"; “+n no date”: runs landed with no recorded date, in no week":""}</span>`); }
+    if(D0.cols.length) lg.push(`<span><i class="week-ramp" style="--wp:20%"></i><i class="week-ramp" style="--wp:50%"></i><i class="week-ramp" style="--wp:80%"></i>runs landed in the week, the count in every Cell, darker for more (the darkest, ${plural(D0.max,"run")}, the most in one Cell)</span>`);
+    if(D0.cols.length&&D0.repos.some(e=>D0.cols.some(W=>!e.cells.has(W.id)))) lg.push(`<span><span class="week-key-none" aria-hidden="true">·</span>no run landed that week</span>`);
+    if(D0.dated||D0.undated) lg.push(`<span>a week is an ISO week, Monday to Sunday, of the date each landing records (a time by its UTC date): its number heads its column, its Monday under it</span>`);
+    if(D0.cols.length) lg.push(`<span>a Cell is a Button: it marks its runs wherever this board draws them and lists them in the inspector; chosen again, it clears</span>`);
+    if(D0.dated||D0.undated) lg.push(`<span>total: the runs placed in the row's Cells${D0.undated?"; “+n no date”: runs landed with no recorded date, in no week":""}</span>`);
     h=`<div class="weeks">${h}${lg.length?`<div class="legend">${lg.join("")}</div>`:""}</div>`;
     el.innerHTML=h;
     if(!el.dataset.weeksWired){ el.dataset.weeksWired="1"; el.addEventListener("click",ev=>{ const b=ev&&ev.target&&ev.target.closest?ev.target.closest("button.week-cell"):null; if(b) choose(b.getAttribute("data-sel-key")); }); }
@@ -16181,10 +16294,15 @@ tabs.forEach((t,i)=>{ t.addEventListener("click",()=>show(t.id)); });
 function tabKeys(list,go){ list.forEach((t,i)=>{ t.tabIndex=t.getAttribute("aria-selected")==="true"?0:-1; t.addEventListener("keydown",e=>{ const n=list.length, j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key]; if(j==null) return; e.preventDefault(); list[j].focus(); go(list[j].id); }); }); }
 tabKeys(tabs,id=>show(id));
 /* ---------- Sound (GUIDANCE.md §6, "Sound"; plan/RULES.md §3, "Sound") ----------
+   This module has one source, the dashboards skill's templates/sounds/board-sound.js: plan/scripts/sounds.js --templates writes it into
+   the three work-board templates word for word, and verify/cases-sound.js fails a template whose copy differs from it.
    A work board that follows a live run on this machine announces each step and each stage the run completes: a chime the board makes itself
-   (Web Audio, no sound file), then the spoken clip for it, read from docs/plans/.live/sounds/ of the checkout the board is opened from (copied
-   there by plan/scripts/sounds.js; git-ignored, never committed; with no clip there, the chime alone). SOUND_SAY holds each clip's words.
-   The sound switch in the topbar, shown only while the board follows a live run, is on until it is turned off; the choice is remembered
+   (Web Audio, no sound file), then the spoken clips for it, read from docs/plans/.live/sounds/ of the checkout the board is opened from (copied
+   there by plan/scripts/sounds.js; git-ignored, never committed; with no clip there, the chime alone). A step completed speaks three clips
+   in turn: the repository's name clip (repo-<name>), "has completed <step>." (done-<step>) and "Now starting <step>." (next-<step>) for the
+   step the run moved to, this last left out as the run lands. A stage completed speaks its one clip. A clip that is missing or fails to
+   load is skipped and the next one plays. SOUND_SAY holds the words of each step and stage clip; a name clip's words are the repository's
+   name, so a repository's clip is added with no change to the boards. The sound switch in the topbar, shown only while the board follows a live run, is on until it is turned off; the choice is remembered
    across boards and reloads (localStorage "dashboards-sound", shared by every dashboard of the same origin). A browser plays nothing before
    the first click or key press on the page: until then the board stays silent, its switch's knob faded and its title saying so.
    A completion is announced once across the boards open on this machine: the first board able to play it claims it (localStorage
@@ -16192,11 +16310,18 @@ tabKeys(tabs,id=>show(id));
    completed outranks its stages completed in the same update, and one update speaks once per run. What a board reads in its first
    SOUND_SETTLE_MS is the state it opened on, never announced, and a step left for a halt, an escalation or a cancellation completed nothing. */
 const SOUND_ONCE_MS=3*60000, SOUND_SETTLE_MS=12000;
-const SOUND_SAY={"step-sizing":"Sizing complete.","step-interview":"Interview complete.","step-research":"Research complete.","step-architecture":"Architecture complete.",
-  "step-sub-issues":"Sub-issues complete.","step-boards":"Boards complete.","step-plan":"Plan complete.","step-branch":"Branch complete.","step-implementation":"Implementation complete.",
-  "step-qa":"Quality Review complete.","step-remediation":"Correction complete.","route-re-plan-then-remediation":"Resolution complete.","step-document":"Document complete.",
-  "step-landing":"Landing complete.","step-state-boards":"State boards complete.","step-merge":"Merge complete.","stage-re-pass":"Re-pass complete.","stage-write":"Write complete.",
-  "stage-check":"Check and accept complete.","stage-consequences":"Write consequences complete.","stage-report":"Report complete.","stage-generic":"Stage complete."};
+const SOUND_SAY={"done-sizing":"has completed Sizing.","done-interview":"has completed Interview.","done-research":"has completed Research.",
+  "done-architecture":"has completed Architecture.","done-sub-issues":"has completed Sub-issues.","done-boards":"has completed Boards.","done-plan":"has completed Plan.",
+  "done-branch":"has completed Branch.","done-implementation":"has completed Implementation.","done-qa":"has completed Quality Review.",
+  "done-remediation":"has completed Correction.","done-re-plan-then-remediation":"has completed Resolution.","done-document":"has completed Document.",
+  "done-landing":"has completed Landing.","done-state-boards":"has completed State boards.","done-merge":"has completed Merge.",
+  "next-interview":"Now starting Interview.","next-research":"Now starting Research.","next-architecture":"Now starting Architecture.",
+  "next-sub-issues":"Now starting Sub-issues.","next-boards":"Now starting Boards.","next-plan":"Now starting Plan.","next-branch":"Now starting Branch.",
+  "next-implementation":"Now starting Implementation.","next-qa":"Now starting Quality Review.","next-remediation":"Now starting Correction.",
+  "next-re-plan-then-remediation":"Now starting Resolution.","next-document":"Now starting Document.","next-landing":"Now starting Landing.",
+  "next-state-boards":"Now starting State boards.","next-merge":"Now starting Merge.",
+  "stage-re-pass":"Re-pass complete.","stage-write":"Write complete.","stage-check":"Check and accept complete.","stage-consequences":"Write consequences complete.",
+  "stage-report":"Report complete.","stage-generic":"Stage complete."};
 const SOUND=(()=>{ const KEY="dashboards-sound", SAID="dashboards-sound-said", T0=Date.now();
   const STEPS=["sizing","interview","research","architecture","sub-issues","boards","plan","branch","implementation","qa","remediation","document","landing","state-boards","merge"];
   const NOT_DONE=["halted","escalated","cancelled"];
@@ -16225,12 +16350,14 @@ const SOUND=(()=>{ const KEY="dashboards-sound", SAID="dashboards-sound-said", T
   function next(){ if(busy) return; const it=Q.shift(); if(!it) return;
     if(!on()||!allowed()){ Q.length=0; label(); return; }
     if(!claim(it.key)){ next(); return; }
-    busy=true; last=SOUND_SAY[it.clip]||""; label();
+    const list=Array.isArray(it.clips)&&it.clips.length?it.clips:[it.clip];
+    busy=true; last=list.map(c=>/^repo-/.test(c)?it.name||"":SOUND_SAY[c]||"").filter(Boolean).join(" "); label();
     let ended=false; const done=()=>{ if(ended) return; ended=true; busy=false; setTimeout(next,300); };
-    const wait=chime(it.kind);
-    setTimeout(()=>{ if(!BASE||!window.Audio){ done(); return; }
-      try{ const a=new Audio(BASE+it.clip+".mp3"); a.onended=done; a.onerror=done; const p=a.play(); if(p&&p.catch) p.catch(done); }catch(e){ done(); return; }
-      setTimeout(done,6000); },wait); }
+    /* the clips one after the other: each that ends, fails to load or plays past six seconds gives way to the next */
+    const play=i=>{ if(i>=list.length||!BASE||!window.Audio){ done(); return; } let gone=false; const go=()=>{ if(gone) return; gone=true; play(i+1); };
+      try{ const a=new Audio(BASE+list[i]+".mp3"); a.onended=go; a.onerror=go; const p=a.play(); if(p&&p.catch) p.catch(go); }catch(e){ go(); return; }
+      setTimeout(go,6000); };
+    setTimeout(()=>play(0),chime(it.kind)); }
   /* each completion of one update, [{key, kind, clip}], queued once its board has settled and while the sound is on */
   function announce(list){ if(!Array.isArray(list)||!list.length||Date.now()-T0<SOUND_SETTLE_MS||!on()) return;
     list.forEach(x=>{ if(x&&x.key&&SOUND_SAY[x.clip]&&!Q.some(y=>y.key===x.key)) Q.push(x); });
@@ -16239,11 +16366,16 @@ const SOUND=(()=>{ const KEY="dashboards-sound", SAID="dashboards-sound-said", T
   const rounds=x=>(x&&x.state==="done"?1:0)+(x&&Array.isArray(x.rounds)?x.rounds.length:0);
   function stagesDone(A,B){ const was=new Map((Array.isArray(A)?A:[]).filter(x=>x&&x.id!=null).map(x=>[String(x.id),x]));
     return (Array.isArray(B)?B:[]).filter(x=>x&&x.id!=null&&x.state==="done"&&!x.late&&rounds(x)>rounds(was.get(String(x.id)))); }
+  /* the remediation step on the route that re-plans first, which the board names Resolution; on any other route, Correction */
+  const resolution=w=>/^(re-)?plan/.test(String(((w.remediation&&typeof w.remediation==="object"?w.remediation:{}).route)||""));
+  /* a repository's name clip, repo-<its name in lower case>; its words are the name */
+  const nameOf=repo=>String(repo||"").split("/").pop().trim(), nameClip=repo=>{ const n=nameOf(repo).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""); return n?"repo-"+n:null; };
   /* what one run completed between two of its states (wip, or a tracking board's unit.live, or a work board's row): its step, else its last stage */
   function said(repo,issue,a,b){ a=a&&typeof a==="object"?a:{}; b=b&&typeof b==="object"?b:{}; if(issue==null) return [];
     const k=`${String(repo||"").toLowerCase()}#${issue}`, s=stepDone(a.step,b.step);
-    if(s){ const rt=String(((a.remediation&&typeof a.remediation==="object"?a.remediation:{}).route)||"");
-      return [{key:`${k}|step|${s}`,kind:"step",clip:s==="remediation"&&/^(re-)?plan/.test(rt)?"route-re-plan-then-remediation":"step-"+s}]; }
+    if(s){ const to=String(b.step), done=s==="remediation"&&resolution(a)?"done-re-plan-then-remediation":"done-"+s,
+        nx=to==="remediation"&&resolution(b)?"next-re-plan-then-remediation":"next-"+to, nm=nameClip(repo);
+      return [{key:`${k}|step|${s}`,kind:"step",clip:done,clips:[...(nm?[nm]:[]),done,...(SOUND_SAY[nx]?[nx]:[])],name:nameOf(repo)}]; }
     const of=(w,f)=>w[f]&&typeof w[f]==="object"?w[f].stages:null;
     const st=[...stagesDone(of(a,"plan"),of(b,"plan")).map(x=>["plan",x]),...stagesDone(of(a,"architecture"),of(b,"architecture")).map(x=>["arch",x]),...stagesDone(a.stages,b.stages).map(x=>["impl",x])];
     if(!st.length) return [];
