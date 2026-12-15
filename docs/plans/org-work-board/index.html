@@ -613,7 +613,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-14T06:47:22Z",
+  "generated": "2026-12-15T12:46:09Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -12049,12 +12049,12 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "SpartanLabsBuildFramework",
       "url": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
       "defaultBranch": "main",
-      "head": "7e64a26901f97d883800f1724575483b3c1603d1",
+      "head": "007976ccfb86a6c3effb5449ce22853572623de4",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-14T06:45:25Z",
-        "asOf": "2026-12-14"
+        "generated": "2026-12-15T12:44:15Z",
+        "asOf": "2026-12-15"
       },
       "links": {
         "workBoard": "docs/plans/index.html",
@@ -12084,14 +12084,18 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         "7": {
           "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/dashboard.html",
           "ref": "main"
+        },
+        "8": {
+          "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/dashboard.html",
+          "ref": "main"
         }
       },
       "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-14T06:45:25Z",
-        "asOf": "2026-12-14",
+        "generated": "2026-12-15T12:44:15Z",
+        "asOf": "2026-12-15",
         "links": {
           "repoBoard": "../../dashboards/index.html"
         },
@@ -12142,7 +12146,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "name": "Publishing plugin",
             "slot": 5,
             "top": "Publishing plugin",
-            "status": "planned",
+            "status": "built",
             "board": null
           },
           {
@@ -12208,9 +12212,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "5 of 12 units landed; #8 up next.",
+            "detail": "6 of 12 units landed; #9 up next.",
             "since": "2026-12-06T23:41:43Z",
-            "updated": "2026-12-14T06:37:58Z",
+            "updated": "2026-12-15T12:44:10Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -12218,13 +12222,13 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "landed": null,
             "reconciliation": {
               "state": "partial",
-              "landed": 5,
+              "landed": 6,
               "total": 12
             },
             "active": false,
             "chain": {
               "total": 12,
-              "landed": 5,
+              "landed": 6,
               "dropped": 0,
               "deferred": 0,
               "left": 0,
@@ -12232,8 +12236,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               "done": false,
               "current": [],
               "next": {
-                "issue": 8,
-                "slug": "publishing-plugin",
+                "issue": 9,
+                "slug": "publication-checks",
                 "blockedBy": []
               },
               "units": [
@@ -12271,7 +12275,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "n": 6,
                   "issue": 8,
                   "name": "The publishing plugin: publication and API documentation",
-                  "state": "todo"
+                  "state": "done"
                 },
                 {
                   "n": 7,
@@ -13175,7 +13179,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "issue": 8,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-15T12:30:54Z",
                 "hold": "enables"
               },
               {
@@ -13479,7 +13485,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "hold": "enables"
               }
             ],
-            "board": "view/1-jvm-build-framework/7-jvm-library-plugin/dashboard.html",
+            "board": "../1-jvm-build-framework/7-jvm-library-plugin/dashboard.html",
             "folder": "../1-jvm-build-framework/7-jvm-library-plugin/",
             "branch": null,
             "system": "jvm-library-plugin",
@@ -13774,7 +13780,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           {
             "issue": 8,
             "title": "The publishing plugin: publication and API documentation",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-12-06",
             "parent": 1,
             "waitsOn": [
@@ -13791,30 +13798,752 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 14,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               },
               {
                 "issue": 9,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               }
             ],
-            "board": null,
-            "folder": null,
+            "board": "view/1-jvm-build-framework/8-publishing-plugin/dashboard.html",
+            "folder": "../1-jvm-build-framework/8-publishing-plugin/",
             "branch": null,
             "system": "publishing-plugin",
-            "step": null,
-            "detail": "Filed as #8; its run has not started. It starts once #6 has landed.",
-            "qa": [],
-            "qaMax": null,
-            "status": "next",
-            "landed": null,
-            "reconciliation": null,
+            "step": "landed",
+            "detail": "Landed in PR #41.",
+            "since": "2026-12-15T12:44:10Z",
+            "updated": "2026-12-15T12:44:10Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-14",
+                "at": "2026-12-14T21:47:25Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 13,
+                  "code": 3
+                },
+                "severity": {
+                  "minor": 2,
+                  "other": 14
+                },
+                "route": "re-plan-then-remediation",
+                "note": "Changes requested on 16 findings, 13 on the tests and 3 on the code, 2 of them minor. They touch six Rows: the module and its build, the publication to Maven Central, the POM from the settings, the API documentation, the four settings blocks on `spartanBuild`, and the publishing plugin's tests. Among the code findings, `build-base` is published in runtime scope, so a library's own convention plugin cannot compile the settings blocks; and a publication a script declares itself collides with the plugin's. On the tests, several values a script sets itself have no test. The test check ran 19 test classes, and all 83 tests passed (7 gating, 32 component, 14 integration, 30 deterministic). The plan is re-passed for the points it could change, the other fixes are made beside it, then Quality Review 2."
+              },
+              {
+                "pass": 2,
+                "verdict": "changes-requested",
+                "date": "2026-12-14",
+                "at": "2026-12-14T23:22:04Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 6,
+                  "code": 2
+                },
+                "severity": {
+                  "minor": 2,
+                  "other": 6
+                },
+                "route": "re-plan-then-remediation",
+                "note": "Changes requested on 8 findings, 6 on the tests and 2 on the code, 2 of them minor. They touch five Rows: the API documentation, the publication to Maven Central, the POM from the settings, the four settings blocks on `spartanBuild`, and the publishing plugin's tests. Dokka reads Java's classes from the JDK that runs Gradle, so a library that uses a newer Java type compiles and then fails `check`, with nothing saying why; and a source link to a name in decomposed Unicode form gets another name's address. On the tests, six regressions would still pass them, most of them about when a value is set. The test check ran 19 test classes, and all 103 tests passed (7 gating, 49 component, 16 integration, 31 deterministic). The plan is re-passed for the points it could change, the other fixes are made beside it, then Quality Review 3."
+              },
+              {
+                "pass": 3,
+                "verdict": "changes-requested",
+                "date": "2026-12-15",
+                "at": "2026-12-15T00:17:26Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 5,
+                  "code": 1
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 6
+                },
+                "route": "re-plan-then-remediation",
+                "note": "Changes requested on 6 findings, 5 on the tests and 1 on the code, none of them minor. They touch three Rows: the API documentation, the POM from the settings, and the publishing plugin's tests. A source link's address is taken relative to the settings directory, so a module whose folder lies outside it makes the source link fail its configuration, or point to a wrong address. Among the test findings, no nested build shows a missing or invalid repository address, and the message of a required setting has no test of its own. The test check ran 19 test classes, and all 108 tests passed (7 gating, 52 component, 16 integration, 33 deterministic). The plan is re-passed for the points it could change, and the other fixes are made beside it."
+              },
+              {
+                "pass": 4,
+                "verdict": "changes-requested",
+                "date": "2026-12-15",
+                "at": "2026-12-15T01:42:00Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 3,
+                  "code": 1
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 4
+                },
+                "route": "re-plan-then-remediation",
+                "note": "Changes requested on 4 findings, 3 on the tests and 1 on the code, none of them minor. They touch three Rows: the publication to Maven Central, the API documentation, and the publishing plugin's tests. An upload to Maven Central still reads the Maven publish plugin's Gradle property for an automatic release, so a property left in a library's settings would release it. Two cases of what a script sets itself have no test, and a repository address of '.' or '..' is accepted. The test check ran 22 test classes, and all 122 tests passed (8 gating, 54 component, 18 integration, 42 deterministic). The plan is re-passed for the points it could change, and the other fixes are made beside it."
+              },
+              {
+                "pass": 5,
+                "verdict": "changes-requested",
+                "date": "2026-12-15",
+                "at": "2026-12-15T02:53:12Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 4,
+                  "code": 1
+                },
+                "severity": {
+                  "minor": 1,
+                  "other": 4
+                },
+                "route": "re-plan-then-remediation",
+                "note": "Changes requested on 5 findings, 4 on the tests and 1 on the code, 1 of them minor. They touch three Rows: the publication to Maven Central, the publishing plugin's tests, and the README and the CHANGELOG. The Maven publish plugin uploads one deployment for the whole build, so another module that releases automatically releases this plugin's modules with it, and the claim that no Gradle property makes an upload a release holds for one module only. The shared in-memory project helper has no gating check, and the first real upload has no exploratory step. The test check ran 22 test classes, and all 131 tests passed (8 gating, 57 component, 18 integration, 48 deterministic). The plan is re-passed for the points it could change, and the other fixes are made beside it."
+              },
+              {
+                "pass": 6,
+                "verdict": "changes-requested",
+                "date": "2026-12-15",
+                "at": "2026-12-15T04:37:16Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 1,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 1
+                },
+                "route": "re-plan-then-remediation",
+                "note": "Changes requested on 1 finding, on the tests, not minor. It touches two Rows: the publication to Maven Central and the publishing plugin's tests. The code holds; two paths of the check that refuses an upload beside another module's release have no integration test: a root library with child projects under isolated projects, and which version decides that an upload is a snapshot. The test check ran 5 test classes, and all 65 tests passed (14 gating, 14 component, 6 integration, 31 deterministic). The plan is re-passed for the point it could change, and the fix is made beside it."
+              },
+              {
+                "pass": 7,
+                "verdict": "changes-requested",
+                "date": "2026-12-15",
+                "at": "2026-12-15T05:36:47Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 2,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 2
+                },
+                "route": "re-plan-then-remediation",
+                "note": "Changes requested on 2 findings, both on the tests, none of them minor. They touch one Row: the publishing plugin's tests. The code holds; the integration test of a publication at a snapshot version does not check that the two versions it rests on really differ, and an upload without the version input has no test. The test check ran 1 test class, and all 8 tests passed (8 integration). The plan is re-passed for the points it could change, and the fixes are made beside it."
+              },
+              {
+                "pass": 8,
+                "verdict": "changes-requested",
+                "date": "2026-12-15",
+                "at": "2026-12-15T06:30:19Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 4,
+                  "code": 1
+                },
+                "severity": {
+                  "minor": 1,
+                  "other": 4
+                },
+                "route": "re-plan-then-remediation",
+                "note": "Changes requested on 5 findings, 4 on the tests and 1 on the code, 1 of them minor. They touch two Rows: the publication to Maven Central and the publishing plugin's tests. The Maven publish plugin chooses an upload's repository in its own `afterEvaluate`, before the script's, so a script that moves its version to a snapshot after that, and back to a release once the task graph is ready, gets a library's files into another module's release past the check. On the tests, the check's decision has no test that runs before a commit, and the refusal tests do not show that only the named module is refused. The test check ran 4 test classes, and all 16 tests passed (1 gating, 3 component, 12 integration). The plan is re-passed for the points it could change, and the other fixes are made beside it."
+              },
+              {
+                "pass": 9,
+                "verdict": "changes-requested",
+                "date": "2026-12-15",
+                "at": "2026-12-15T07:26:33Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 0,
+                  "code": 1
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 1
+                },
+                "route": "re-plan-then-remediation",
+                "note": "Changes requested on 1 finding, on the code, not minor. It touches one Row: the publication to Maven Central. The tests hold; the check that refuses an upload beside another module's release creates the Maven publish plugin's upload task in every build, also in one that will not run it, so it is to look the tasks up in the task graph by path first. The test check ran 3 test classes, and all 24 tests passed (1 gating, 10 integration, 13 deterministic). The plan is re-passed for the point it could change, and the fix is made beside it."
+              },
+              {
+                "pass": 10,
+                "verdict": "changes-requested",
+                "date": "2026-12-15",
+                "at": "2026-12-15T08:15:01Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 1,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 1,
+                  "other": 0
+                },
+                "route": "on-the-spot"
+              },
+              {
+                "pass": 11,
+                "verdict": "changes-requested",
+                "date": "2026-12-15",
+                "at": "2026-12-15T09:07:36Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 2,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 1,
+                  "other": 1
+                },
+                "route": "remediation",
+                "note": "Changes requested on 2 findings, both on the tests, 1 of them minor. They touch one Row: the publishing plugin's tests. The code holds, and the settings' marker on the receiver of `customize` holds in Gradle's script compiler and in plain Kotlin; only the integration tests notice the marker's loss, so a gating test is to check it, and the component test of the upload's task names is to assert the names the plugin looks the tasks up by. The test check ran 2 test classes, and all 17 tests passed (15 component, 2 integration). The fixes are made, then Quality Review 12."
+              },
+              {
+                "pass": 12,
+                "verdict": "changes-requested",
+                "date": "2026-12-15",
+                "at": "2026-12-15T10:09:49Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 1,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 1
+                },
+                "route": "remediation",
+                "note": "Changes requested on 1 finding, on the tests, not minor. It touches one Row: the publishing plugin's tests. The code holds and every test passes; but the gating tests reach each part of the plugin on its passing path alone, so a gating test is to check that a library of another kind, or one without a required setting, is refused. The test check ran 3 test classes, and all 22 tests passed (1 gating, 21 component). The fix is made, then Quality Review 13."
+              },
+              {
+                "pass": 13,
+                "verdict": "changes-requested",
+                "date": "2026-12-15",
+                "at": "2026-12-15T10:30:37Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 0,
+                  "code": 1
+                },
+                "severity": {
+                  "minor": 1,
+                  "other": 0
+                },
+                "route": "on-the-spot",
+                "note": "Changes requested on 1 finding, on the code, minor. It touches one Row: the publishing plugin's tests. The test sets are compliant and every test passes; but the gating tests of the refusals leave out the refusal of a publication named `maven` that a script makes itself, so a gating test is to check it as well. The test check ran 1 test class, and all 5 tests passed (5 gating). The fix is made on the spot, and the Document step follows with no additional review.",
+                "inPlace": "fixed"
+              }
+            ],
+            "qaMax": 3,
+            "status": "landed",
+            "fixOf": null,
+            "landed": {
+              "pr": 41,
+              "merge": "007976ccfb86a6c3effb5449ce22853572623de4",
+              "version": null,
+              "date": "2026-12-15"
+            },
+            "reconciliation": {
+              "state": "as-built",
+              "landed": null,
+              "total": null
+            },
             "active": false,
-            "next": true,
-            "blockedBy": [],
             "systemName": "Publishing plugin",
-            "run": null,
+            "run": {
+              "visits": [
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 1",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-14T17:43:48Z",
+                  "to": "2026-12-14T18:38:57Z",
+                  "ms": 3309000
+                },
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 2",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-14T18:41:53Z",
+                  "to": "2026-12-14T18:42:30Z",
+                  "ms": 37000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 67,
+                  "from": "2026-12-14T18:42:30Z",
+                  "to": "2026-12-14T19:10:32Z",
+                  "ms": 1682000
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-14T19:10:32Z",
+                  "to": "2026-12-14T21:09:26Z",
+                  "ms": 7134000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-14T21:09:26Z",
+                  "to": "2026-12-14T21:10:45Z",
+                  "ms": 79000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-14T21:10:45Z",
+                  "to": "2026-12-14T21:28:03Z",
+                  "ms": 1038000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-14T21:28:03Z",
+                  "to": "2026-12-14T21:47:25Z",
+                  "ms": 1162000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Resolution",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-14T21:47:25Z",
+                  "to": "2026-12-14T22:58:15Z",
+                  "ms": 4250000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-14T22:58:15Z",
+                  "to": "2026-12-14T23:22:04Z",
+                  "ms": 1429000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Resolution of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-14T23:22:04Z",
+                  "to": "2026-12-14T23:56:55Z",
+                  "ms": 2091000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-14T23:56:55Z",
+                  "to": "2026-12-15T00:17:26Z",
+                  "ms": 1231000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Resolution of Quality Review 3",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-15T00:17:26Z",
+                  "to": "2026-12-15T01:22:09Z",
+                  "ms": 3883000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 4",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-15T01:22:09Z",
+                  "to": "2026-12-15T01:42:00Z",
+                  "ms": 1191000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Resolution of Quality Review 4",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-15T01:42:00Z",
+                  "to": "2026-12-15T02:33:38Z",
+                  "ms": 3098000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 5",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-15T02:33:38Z",
+                  "to": "2026-12-15T02:53:12Z",
+                  "ms": 1174000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Resolution of Quality Review 5",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-15T02:53:12Z",
+                  "to": "2026-12-15T04:16:27Z",
+                  "ms": 4995000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 6",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-15T04:16:27Z",
+                  "to": "2026-12-15T04:37:16Z",
+                  "ms": 1249000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Resolution of Quality Review 6",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-15T04:37:16Z",
+                  "to": "2026-12-15T05:15:41Z",
+                  "ms": 2305000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 7",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-15T05:15:41Z",
+                  "to": "2026-12-15T05:36:47Z",
+                  "ms": 1266000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Resolution of Quality Review 7",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-15T05:36:47Z",
+                  "to": "2026-12-15T06:05:16Z",
+                  "ms": 1709000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 8",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-15T06:05:16Z",
+                  "to": "2026-12-15T06:30:19Z",
+                  "ms": 1503000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Resolution of Quality Review 8",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-15T06:30:19Z",
+                  "to": "2026-12-15T07:11:22Z",
+                  "ms": 2463000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 9",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-15T07:11:22Z",
+                  "to": "2026-12-15T07:26:33Z",
+                  "ms": 911000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Resolution of Quality Review 9",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-15T07:26:33Z",
+                  "to": "2026-12-15T07:56:17Z",
+                  "ms": 1784000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 10",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-15T07:56:17Z",
+                  "to": "2026-12-15T08:15:01Z",
+                  "ms": 1124000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Resolution of Quality Review 10",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-15T08:15:01Z",
+                  "to": "2026-12-15T08:50:42Z",
+                  "ms": 2141000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 11",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-15T08:50:42Z",
+                  "to": "2026-12-15T09:07:36Z",
+                  "ms": 1014000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 11",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-15T09:07:36Z",
+                  "to": "2026-12-15T09:52:33Z",
+                  "ms": 2697000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 12",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-15T09:52:33Z",
+                  "to": "2026-12-15T10:09:49Z",
+                  "ms": 1036000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 12",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-15T10:09:49Z",
+                  "to": "2026-12-15T10:14:52Z",
+                  "ms": 303000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 13",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-15T10:14:52Z",
+                  "to": "2026-12-15T10:30:37Z",
+                  "ms": 945000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 13",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-15T10:30:37Z",
+                  "to": "2026-12-15T10:32:45Z",
+                  "ms": 128000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-15T10:32:45Z",
+                  "to": "2026-12-15T12:18:22Z",
+                  "ms": 6337000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing · visit 1",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-15T12:18:22Z",
+                  "to": "2026-12-15T12:18:46Z",
+                  "ms": 24000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge · visit 1",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-15T12:18:46Z",
+                  "to": "2026-12-15T12:28:03Z",
+                  "ms": 557000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing · visit 2",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-15T12:28:03Z",
+                  "to": "2026-12-15T12:30:44Z",
+                  "ms": 161000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge · visit 2",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-15T12:30:44Z",
+                  "to": "2026-12-15T12:30:53Z",
+                  "ms": 9000
+                }
+              ],
+              "activeMs": 67449000,
+              "untimed": 1,
+              "rows": 12,
+              "asBuilt": {
+                "amended": 7,
+                "as-planned": 5
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-14T21:47:25Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 13,
+                    "code": 3
+                  },
+                  "route": "re-plan-then-remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-14T23:22:04Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 6,
+                    "code": 2
+                  },
+                  "route": "re-plan-then-remediation"
+                },
+                {
+                  "pass": 3,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-15T00:17:26Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 5,
+                    "code": 1
+                  },
+                  "route": "re-plan-then-remediation"
+                },
+                {
+                  "pass": 4,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-15T01:42:00Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 3,
+                    "code": 1
+                  },
+                  "route": "re-plan-then-remediation"
+                },
+                {
+                  "pass": 5,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-15T02:53:12Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 4,
+                    "code": 1
+                  },
+                  "route": "re-plan-then-remediation"
+                },
+                {
+                  "pass": 6,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-15T04:37:16Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 1,
+                    "code": 0
+                  },
+                  "route": "re-plan-then-remediation"
+                },
+                {
+                  "pass": 7,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-15T05:36:47Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 2,
+                    "code": 0
+                  },
+                  "route": "re-plan-then-remediation"
+                },
+                {
+                  "pass": 8,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-15T06:30:19Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 4,
+                    "code": 1
+                  },
+                  "route": "re-plan-then-remediation"
+                },
+                {
+                  "pass": 9,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-15T07:26:33Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 0,
+                    "code": 1
+                  },
+                  "route": "re-plan-then-remediation"
+                },
+                {
+                  "pass": 10,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-15T08:15:01Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 1,
+                    "code": 0
+                  },
+                  "route": "on-the-spot"
+                },
+                {
+                  "pass": 11,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-15T09:07:36Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 2,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 12,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-15T10:09:49Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 1,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 13,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-15T10:30:37Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 0,
+                    "code": 1
+                  },
+                  "route": "on-the-spot"
+                }
+              ],
+              "sized": "2026-12-14T17:43:48Z",
+              "merged": "2026-12-15T12:30:53Z"
+            },
             "group": "1",
             "order": 6
           },
@@ -13827,8 +14556,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "waitsOn": [
               {
                 "issue": 8,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-15T12:30:54Z",
+                "build": "clear",
                 "locality": "local-repository"
               }
             ],
@@ -13852,10 +14583,12 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "detail": "Filed as #9; its run has not started. It starts once #8 has landed.",
             "qa": [],
             "qaMax": null,
-            "status": "not-started",
+            "status": "next",
             "landed": null,
             "reconciliation": null,
             "active": false,
+            "next": true,
+            "blockedBy": [],
             "systemName": "Published-output checks",
             "run": null,
             "group": "1",
@@ -14101,8 +14834,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "issue": 8,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-15T12:30:54Z",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -14251,7 +14986,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 8,
                 "title": "The publishing plugin: publication and API documentation",
-                "state": "OPEN"
+                "state": "CLOSED",
+                "stateReason": "COMPLETED"
               },
               {
                 "issue": 9,
@@ -14287,6 +15023,69 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           }
         ],
         "unscheduled": [
+          {
+            "issue": 40,
+            "title": "BuildFeaturesIntegrationTest's first build at times prints none of its scripts' lines",
+            "labels": [],
+            "created": "2026-12-15",
+            "system": "publishing-plugin"
+          },
+          {
+            "issue": 39,
+            "title": "The publication convention's Kotlin/JVM branch does not name its Javadoc jar",
+            "labels": [],
+            "created": "2026-12-15",
+            "system": "repository-build"
+          },
+          {
+            "issue": 38,
+            "title": "test-harness's in-memory project helper is tested in build-base, because the harness's test JVMs bind logback",
+            "labels": [],
+            "created": "2026-12-15",
+            "system": "test-harness"
+          },
+          {
+            "issue": 37,
+            "title": "With isolated projects, the JVM library plugin fails in a root project with any project below it",
+            "labels": [],
+            "created": "2026-12-15",
+            "system": "jvm-library-plugin"
+          },
+          {
+            "issue": 36,
+            "title": "The framework's own publication can release on upload through a Gradle property",
+            "labels": [],
+            "created": "2026-12-15",
+            "system": "repository-build"
+          },
+          {
+            "issue": 35,
+            "title": "The gating sets of build-base and build-jvm-library test no behaviour of their plugin",
+            "labels": [],
+            "created": "2026-12-15",
+            "system": null
+          },
+          {
+            "issue": 34,
+            "title": "A library's own convention plugin cannot compile spartanBuild with the JVM library plugin alone",
+            "labels": [],
+            "created": "2026-12-14",
+            "system": "jvm-library-plugin"
+          },
+          {
+            "issue": 33,
+            "title": "The framework's own POMs state a git:// address that GitHub no longer serves",
+            "labels": [],
+            "created": "2026-12-14",
+            "system": "repository-build"
+          },
+          {
+            "issue": 32,
+            "title": "A test publication is signed with the machine's own signing key",
+            "labels": [],
+            "created": "2026-12-14",
+            "system": "repository-build"
+          },
           {
             "issue": 29,
             "title": "Record the system type and adoption state of each system",
@@ -14391,7 +15190,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "53cb04302afb740fe7b1277b247c4ea1bef692b8",
+      "head": "88add740a8f4a28ce2b1a811a3588e3fe925aec4",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
