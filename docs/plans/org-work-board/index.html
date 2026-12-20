@@ -613,7 +613,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-20T20:43:06Z",
+  "generated": "2026-12-20T20:54:58Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -12049,11 +12049,11 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "SpartanLabsBuildFramework",
       "url": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
       "defaultBranch": "main",
-      "head": "47d90bfd337eb1e34dcf0c88f0bc7da303ed9c6b",
+      "head": "87bc02887245ee62b37dff845c1598757165a072",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-20T20:34:58Z",
+        "generated": "2026-12-20T20:53:03Z",
         "asOf": "2026-12-20"
       },
       "links": {
@@ -12091,7 +12091,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         },
         "40": {
           "path": "docs/plans/40-build-features-test-first-build-output/dashboard.html",
-          "ref": "fix/issue-40-build-features-test-first-build-output"
+          "ref": "main"
         },
         "42": {
           "path": "docs/plans/42-ci-api-docs-dokka-plugin-resolution/dashboard.html",
@@ -12102,7 +12102,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-20T20:34:58Z",
+        "generated": "2026-12-20T20:53:03Z",
         "asOf": "2026-12-20",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -14968,19 +14968,20 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           {
             "issue": 40,
             "title": "BuildFeaturesIntegrationTest's first build at times prints none of its scripts' lines",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-12-15",
             "parent": null,
             "waitsOn": [],
             "blocks": [],
             "board": "view/40-build-features-test-first-build-output/dashboard.html",
             "folder": "../40-build-features-test-first-build-output/",
-            "branch": "fix/issue-40-build-features-test-first-build-output",
+            "branch": null,
             "system": "publishing-plugin",
-            "step": "merge",
-            "detail": "Merge: merging it.",
-            "since": "2026-12-20T20:34:55Z",
-            "updated": "2026-12-20T20:34:55Z",
+            "step": "landed",
+            "detail": "Landed in PR #44.",
+            "since": "2026-12-20T20:52:59Z",
+            "updated": "2026-12-20T20:52:59Z",
             "qa": [
               {
                 "pass": 1,
@@ -14991,15 +14992,20 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               }
             ],
             "qaMax": 3,
-            "status": "building",
+            "status": "landed",
             "fixOf": null,
-            "landed": null,
+            "landed": {
+              "pr": 44,
+              "merge": "87bc02887245ee62b37dff845c1598757165a072",
+              "version": null,
+              "date": "2026-12-20"
+            },
             "reconciliation": {
-              "state": "planned",
+              "state": "as-built",
               "landed": null,
               "total": null
             },
-            "active": true,
+            "active": false,
             "systemName": "Publishing plugin",
             "run": {
               "visits": [
@@ -15056,9 +15062,18 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-20T20:34:25Z",
                   "to": "2026-12-20T20:34:55Z",
                   "ms": 30000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-20T20:34:55Z",
+                  "to": "2026-12-20T20:44:14Z",
+                  "ms": 559000
                 }
               ],
-              "activeMs": 6379000,
+              "activeMs": 6938000,
               "untimed": 1,
               "rows": 4,
               "asBuilt": {
@@ -15074,7 +15089,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 }
               ],
               "sized": "2026-12-20T18:48:36Z",
-              "merged": null
+              "merged": "2026-12-20T20:44:14Z"
             },
             "group": "other",
             "order": 0
@@ -15302,13 +15317,6 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         ],
         "unscheduled": [
           {
-            "issue": 40,
-            "title": "BuildFeaturesIntegrationTest's first build at times prints none of its scripts' lines",
-            "labels": [],
-            "created": "2026-12-15",
-            "system": "publishing-plugin"
-          },
-          {
             "issue": 39,
             "title": "The publication convention's Kotlin/JVM branch does not name its Javadoc jar",
             "labels": [],
@@ -15468,7 +15476,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "ed1f7b610fe5f170b304c709e63ecce9b8fe3bc9",
+      "head": "8e4f2e55f0fc602777aa21938636776c6ac73a58",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
