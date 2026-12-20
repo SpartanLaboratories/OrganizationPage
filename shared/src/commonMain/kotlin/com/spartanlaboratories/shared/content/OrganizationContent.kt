@@ -61,6 +61,17 @@ object OrganizationContent {
                     "screenshots, published as three independent artifacts.",
                 tags = listOf("Kotlin", "UDP", "Scraping", "Selenium"),
                 url = "$GITHUB_URL/WebTools",
+                apiDocsUrl = "https://spartanlaboratories.github.io/WebTools/api/",
+                status = ProjectStatus.Active,
+            ),
+            Project(
+                name = "MyGameTools",
+                description = "Kotlin/JVM engine layer for 2D multiplayer games, built by Spartan " +
+                    "Gaming: game objects, stats, spatial indexing and UDP networking, published " +
+                    "to Maven Central.",
+                tags = listOf("Kotlin", "Game engine", "Multiplayer", "UDP"),
+                url = "$SPARTAN_GAMING_GITHUB_URL/MyGameTools",
+                apiDocsUrl = "https://spartanlabsgaming.github.io/MyGameTools/api/",
                 status = ProjectStatus.Active,
             ),
         ),
