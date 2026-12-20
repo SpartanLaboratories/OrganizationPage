@@ -15,7 +15,8 @@ import kotlin.test.assertTrue
 /**
  * Integration: the web distribution packaged on the server's classpath carries the API reference
  * at /docs/api/ and the organization logo, and no longer carries the old favicon; the home page and
- * the bundle reference the logo and the reference link.
+ * the bundle reference the logo and the reference link. The bundle also carries the text of
+ * both links of the project cards, `View project →` and `API docs →`.
  */
 class ApiReferenceServingTest {
     private fun testApp(block: suspend ApplicationTestBuilder.() -> Unit) = testApplication {
@@ -101,5 +102,16 @@ class ApiReferenceServingTest {
         val body = response.bodyAsText()
         assertTrue(body.contains("\"spartan-laboratories-logo.png\""))
         assertTrue(body.contains("\"docs/api/\""))
+    }
+
+    @Test
+    fun webBundleCarriesTheProjectCardsLinks() = testApp {
+        val response = client.get("/web.js")
+        assertEquals(HttpStatusCode.OK, response.status)
+        val body = response.bodyAsText()
+        // The bundle keeps the arrow as a literal character, so the header's "API docs", which has none,
+        // cannot satisfy the match. The quotes pin each match to a whole string literal.
+        assertTrue(body.contains("\"View project →\""))
+        assertTrue(body.contains("\"API docs →\""))
     }
 }

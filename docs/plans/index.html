@@ -631,21 +631,21 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/OrganizationPage",
-  "generated": "2026-12-13T21:25:35Z",
-  "asOf": "2026-12-13",
+  "generated": "2026-12-20T20:19:51Z",
+  "asOf": "2026-12-20",
   "tree": {
-    "ref": "docs/issue-12-locked-resilient-dependencies",
-    "sha": "0760ce8"
+    "ref": "main",
+    "sha": "1815b69"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
   },
   "systems": [
     {
-      "slug": "shared",
-      "name": "shared",
-      "slot": 1,
-      "top": "shared",
+      "slug": "web",
+      "name": "web",
+      "slot": 3,
+      "top": "web",
       "status": "built",
       "board": null
     },
@@ -658,18 +658,18 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "board": null
     },
     {
-      "slug": "server",
-      "name": "server",
-      "slot": 2,
-      "top": "server",
+      "slug": "shared",
+      "name": "shared",
+      "slot": 1,
+      "top": "shared",
       "status": "built",
       "board": null
     },
     {
-      "slug": "web",
-      "name": "web",
-      "slot": 3,
-      "top": "web",
+      "slug": "server",
+      "name": "server",
+      "slot": 2,
+      "top": "server",
       "status": "built",
       "board": null
     }
@@ -699,12 +699,12 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "blocks": [],
       "board": "12-untracked-yarn-lock/dashboard.html",
       "folder": "12-untracked-yarn-lock/",
-      "branch": "docs/issue-12-locked-resilient-dependencies",
+      "branch": null,
       "system": null,
-      "step": "document",
-      "detail": "Document: 1 of 3 stages done; State boards current.",
-      "since": "2026-12-13T21:05:13Z",
-      "updated": "2026-12-13T21:19:15Z",
+      "step": "sub-issues",
+      "detail": "3 of 3 units filed as sub-issues; each unit's board appears when its run starts.",
+      "since": "2026-12-13T22:36:34Z",
+      "updated": "2026-12-13T22:36:59Z",
       "qa": [],
       "qaMax": 3,
       "status": "planning",
@@ -726,26 +726,26 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "done": false,
         "current": [],
         "next": {
-          "issue": null,
+          "issue": 58,
           "slug": "locked-npm-packages",
           "blockedBy": []
         },
         "units": [
           {
             "n": 1,
-            "issue": null,
+            "issue": 58,
             "name": "Commit the yarn lock file and fail the build when it is missing or stale",
             "state": "todo"
           },
           {
             "n": 2,
-            "issue": null,
+            "issue": 59,
             "name": "Run the three Gradle jobs through one definition that fetches first and tries a failed download again",
             "state": "todo"
           },
           {
             "n": 3,
-            "issue": null,
+            "issue": 60,
             "name": "Store what the Gradle jobs download, and check that they build with every host out of reach",
             "state": "todo"
           }
@@ -755,6 +755,120 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "run": null,
       "group": "12",
       "order": 0
+    },
+    {
+      "issue": 58,
+      "title": "Commit the yarn lock file and fail the build when it is missing or stale",
+      "state": "OPEN",
+      "created": "2026-12-13",
+      "parent": 12,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 60,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 59,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "web",
+      "step": null,
+      "detail": "Filed as #58; its run has not started. It starts first.",
+      "qa": [],
+      "qaMax": null,
+      "status": "next",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "next": true,
+      "blockedBy": [],
+      "systemName": "web",
+      "run": null,
+      "group": "12",
+      "order": 1
+    },
+    {
+      "issue": 59,
+      "title": "Run the three Gradle jobs through one definition that fetches first and tries a failed download again",
+      "state": "OPEN",
+      "created": "2026-12-13",
+      "parent": 12,
+      "waitsOn": [
+        {
+          "issue": 58,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 60,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "deployment",
+      "step": null,
+      "detail": "Filed as #59; its run has not started. It starts once #58 has landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "deployment",
+      "run": null,
+      "group": "12",
+      "order": 2
+    },
+    {
+      "issue": 60,
+      "title": "Store what the Gradle jobs download, and check that they build with every host out of reach",
+      "state": "OPEN",
+      "created": "2026-12-13",
+      "parent": 12,
+      "waitsOn": [
+        {
+          "issue": 59,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 58,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "deployment",
+      "step": null,
+      "detail": "Filed as #60; its run has not started. It starts once #58 and #59 have landed.",
+      "qa": [],
+      "qaMax": null,
+      "status": "not-started",
+      "landed": null,
+      "reconciliation": null,
+      "active": false,
+      "systemName": "deployment",
+      "run": null,
+      "group": "12",
+      "order": 3
     },
     {
       "issue": 7,
@@ -1439,6 +1553,184 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       "group": "other",
       "order": 2
+    },
+    {
+      "issue": 13,
+      "title": "Link other projects' API documentation from the project cards",
+      "state": "OPEN",
+      "created": "2026-11-09",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": "13-project-api-docs-links/dashboard.html",
+      "folder": "13-project-api-docs-links/",
+      "branch": "feat/issue-13-project-api-docs-links",
+      "system": "shared",
+      "step": "document",
+      "detail": "Document: 5 of 7 stages done; State boards current.",
+      "since": "2026-12-20T19:39:41Z",
+      "updated": "2026-12-20T20:16:31Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-20",
+          "at": "2026-12-20T19:33:30Z",
+          "findings": {
+            "documentation": 0,
+            "test": 2,
+            "code": 0
+          },
+          "severity": {
+            "minor": 1,
+            "other": 1
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "13-project-api-docs-links/ca070e8d/tests/index.html",
+          "note": "No findings in the code or its documentation, and all 37 test runs pass across the shared and server modules. Two test gaps, one minor: no test held the project link the change draws in a new way beside the API docs link, and the shared module had no task that runs its new gating or component tests on their own. Both go to the Correction, which touches the project card's links, the API docs address and the content link test."
+        },
+        {
+          "pass": 2,
+          "verdict": "approved",
+          "date": "2026-12-20",
+          "at": "2026-12-20T19:39:41Z",
+          "findings": {
+            "documentation": 0,
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          },
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "13-project-api-docs-links/949b5d33/tests/index.html"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "shared",
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-20T18:50:54Z",
+            "to": "2026-12-20T19:02:04Z",
+            "ms": 670000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-20T19:02:04Z",
+            "to": "2026-12-20T19:02:04Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-20T19:02:04Z",
+            "to": "2026-12-20T19:20:42Z",
+            "ms": 1118000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-20T19:20:42Z",
+            "to": "2026-12-20T19:23:07Z",
+            "ms": 145000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-20T19:23:07Z",
+            "to": "2026-12-20T19:27:42Z",
+            "ms": 275000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-20T19:27:42Z",
+            "to": "2026-12-20T19:33:30Z",
+            "ms": 348000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-20T19:33:30Z",
+            "to": "2026-12-20T19:34:40Z",
+            "ms": 70000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-20T19:34:40Z",
+            "to": "2026-12-20T19:39:41Z",
+            "ms": 301000
+          }
+        ],
+        "activeMs": 2927000,
+        "untimed": 1,
+        "rows": 6,
+        "asBuilt": {
+          "amended": 3,
+          "as-planned": 2,
+          "pending": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-20T19:33:30Z",
+            "findings": {
+              "documentation": 0,
+              "test": 2,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "approved",
+            "at": "2026-12-20T19:39:41Z",
+            "findings": {
+              "documentation": 0,
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-20T18:50:54Z",
+        "merged": null
+      },
+      "group": "other",
+      "order": 3
     }
   ],
   "roadmap": [
@@ -1447,10 +1739,54 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "title": "Local JS builds leave an untracked kotlin-js-store/yarn.lock",
       "state": "OPEN",
       "board": "12-untracked-yarn-lock/dashboard.html",
-      "items": []
+      "items": [
+        {
+          "issue": 58,
+          "title": "Commit the yarn lock file and fail the build when it is missing or stale",
+          "state": "OPEN"
+        },
+        {
+          "issue": 59,
+          "title": "Run the three Gradle jobs through one definition that fetches first and tries a failed download again",
+          "state": "OPEN"
+        },
+        {
+          "issue": 60,
+          "title": "Store what the Gradle jobs download, and check that they build with every host out of reach",
+          "state": "OPEN"
+        }
+      ]
     }
   ],
   "unscheduled": [
+    {
+      "issue": 68,
+      "title": "The header nav shrinks to a narrow strip on a phone",
+      "labels": [],
+      "created": "2026-12-20",
+      "system": "web"
+    },
+    {
+      "issue": 67,
+      "title": "The contact card's email address runs off a narrow screen at larger text sizes",
+      "labels": [],
+      "created": "2026-12-20",
+      "system": "web"
+    },
+    {
+      "issue": 66,
+      "title": "Two test classes sit outside the packages of the test sets",
+      "labels": [],
+      "created": "2026-12-20",
+      "system": "shared"
+    },
+    {
+      "issue": 65,
+      "title": "The WebTools card describes three artifacts, but WebTools publishes five",
+      "labels": [],
+      "created": "2026-12-20",
+      "system": "shared"
+    },
     {
       "issue": 56,
       "title": "The documents give 90 days for a site rollback, but GitHub allows a re-run for 30",
@@ -1494,7 +1830,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "title": "JVM tests run on JUnit 4, not JUnit 5",
       "labels": [],
       "created": "2026-11-22",
-      "system": null
+      "system": "server"
     },
     {
       "issue": 36,
@@ -1519,14 +1855,16 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "title": "Group imports as the Commenting page sets out",
       "labels": [],
       "created": "2026-11-21",
-      "system": null
+      "system": null,
+      "unassigned": true
     },
     {
       "issue": 33,
       "title": "Set a Java floor apart from the toolchain",
       "labels": [],
       "created": "2026-11-21",
-      "system": null
+      "system": null,
+      "unassigned": true
     },
     {
       "issue": 32,
@@ -1547,7 +1885,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "title": "Link other projects' API documentation from the project cards",
       "labels": [],
       "created": "2026-11-09",
-      "system": null
+      "system": "shared"
     }
   ]
 }

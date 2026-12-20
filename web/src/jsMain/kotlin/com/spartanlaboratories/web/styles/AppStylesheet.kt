@@ -244,6 +244,13 @@ object AppStylesheet : StyleSheet() {
         self + hover style { property("text-decoration", "underline") }
     }
 
+    /** The links of a project card: side by side, on further lines when the card is too narrow. */
+    val cardLinks by style {
+        display(DisplayStyle.Flex)
+        flexWrap(FlexWrap.Wrap)
+        gap(8.px, 20.px)
+    }
+
     val status by style {
         padding(2.px, 10.px)
         borderRadius(999.px)

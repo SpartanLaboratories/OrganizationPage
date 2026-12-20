@@ -85,8 +85,14 @@ private fun ProjectCard(project: Project) {
                 project.tags.forEach { tag -> Li({ classes(AppStylesheet.tag) }) { Text(tag) } }
             }
         }
-        project.url?.let { url ->
-            ExternalLink(url, AppStylesheet.cardLink) { Text("View project →") }
+        val links = listOfNotNull(
+            project.url?.let { it to "View project →" },
+            project.apiDocsUrl?.let { it to "API docs →" },
+        )
+        if (links.isNotEmpty()) {
+            Div({ classes(AppStylesheet.cardLinks) }) {
+                links.forEach { (url, label) -> ExternalLink(url, AppStylesheet.cardLink) { Text(label) } }
+            }
         }
     }
 }

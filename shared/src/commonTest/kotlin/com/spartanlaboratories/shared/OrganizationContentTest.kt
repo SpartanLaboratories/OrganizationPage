@@ -34,7 +34,7 @@ class OrganizationContentTest {
 
     @Test
     fun allLinksAreHttps() {
-        val urls = organization.projects.mapNotNull { it.url } +
+        val urls = organization.projects.flatMap { listOfNotNull(it.url, it.apiDocsUrl) } +
             organization.subsidiaries.map { it.url } +
             organization.contact.links.map { it.url }
         assertTrue(urls.all { it.startsWith("https://") }, "Non-HTTPS link in $urls")

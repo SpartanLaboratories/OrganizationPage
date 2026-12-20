@@ -40,10 +40,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-13T21:05:13Z",
-    "updated": "2026-12-13T22:02:07Z",
-    "detail": "Document: 3 of 3 stages done; every stage done.",
+    "step": "sub-issues",
+    "since": "2026-12-13T22:36:34Z",
+    "updated": "2026-12-13T22:36:59Z",
+    "detail": "3 of 3 units filed as sub-issues; each unit's board appears when its run starts.",
     "steps": [
       "sizing",
       "interview",
@@ -56,9 +56,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "implementation",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -87,9 +85,9 @@ window.dashboardLive&&window.dashboardLive("plan",
       }
     ],
     "event": {
-      "name": "document",
-      "at": "2026-12-13T22:02:07Z",
-      "note": "3 of 3 stages done"
+      "name": "sub-issues-filed",
+      "at": "2026-12-13T22:36:59Z",
+      "note": "final: filing done"
     },
     "history": {
       "sizing": [
@@ -352,6 +350,119 @@ window.dashboardLive&&window.dashboardLive("plan",
             ]
           }
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-13T21:05:13Z",
+          "ended": "2026-12-13T22:09:25Z",
+          "endedBy": "halted",
+          "to": "document",
+          "event": {
+            "name": "document",
+            "at": "2026-12-13T22:02:07Z",
+            "note": "3 of 3 stages done"
+          },
+          "detail": "Document: 3 of 3 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-13T21:08:35Z",
+                "finished": "2026-12-13T21:18:42Z",
+                "report": "Both documents are final: a few passages were corrected, the three parts are unchanged, and no open point is left."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-13T21:19:15Z",
+                "finished": "2026-12-13T21:59:05Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-13T21:59:05Z",
+                "finished": "2026-12-13T22:02:07Z"
+              }
+            ]
+          },
+          "held": true,
+          "asked": [
+            {
+              "text": "Run the API docs check of pull request 57 again, after Maven Central refused one of its downloads?",
+              "answer": null,
+              "asked": "2026-12-13T22:09:25Z",
+              "answered": "2026-12-13T22:29:18Z"
+            }
+          ]
+        },
+        {
+          "since": "2026-12-13T22:29:18Z",
+          "ended": "2026-12-13T22:31:01Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "resumed",
+            "at": "2026-12-13T22:29:18Z"
+          },
+          "detail": "The API docs check of pull request 57 is run again once, and the plan lands when all four checks pass.",
+          "document": {
+            "tasks": [
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-13T21:08:35Z",
+                "finished": "2026-12-13T21:18:42Z",
+                "report": "Both documents are final: a few passages were corrected, the three parts are unchanged, and no open point is left."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-13T21:19:15Z",
+                "finished": "2026-12-13T21:59:05Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-13T21:59:05Z",
+                "finished": "2026-12-13T22:02:07Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-13T22:31:01Z",
+          "ended": "2026-12-13T22:31:14Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-13T22:31:01Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-13T22:31:14Z",
+          "ended": "2026-12-13T22:36:34Z",
+          "endedBy": "sub-issues-filed",
+          "to": "sub-issues",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-13T22:34:15Z"
+          },
+          "detail": "The plan landed in PR #57; its units are filed next."
+        }
       ]
     },
     "next": "locked-npm-packages",
@@ -363,7 +474,10 @@ window.dashboardLive&&window.dashboardLive("plan",
       "waitsOn": [],
       "blocks": []
     },
-    "landing": null,
+    "landing": {
+      "pr": 57,
+      "merge": "31d62115156a868b780a6b466bff5c436d0bcdc9"
+    },
     "waits": [
       {
         "step": "interview",
@@ -375,6 +489,12 @@ window.dashboardLive&&window.dashboardLive("plan",
         "step": "architecture",
         "since": "2026-12-13T20:08:46Z",
         "ended": "2026-12-13T20:27:12Z",
+        "by": "halted"
+      },
+      {
+        "step": "document",
+        "since": "2026-12-13T22:09:25Z",
+        "ended": "2026-12-13T22:29:18Z",
         "by": "halted"
       }
     ],
@@ -415,6 +535,13 @@ window.dashboardLive&&window.dashboardLive("plan",
         "answer": "The design stands in three parts that land one by one on main.",
         "asked": "2026-12-13T20:08:46Z",
         "answered": "2026-12-13T20:27:12Z"
+      },
+      {
+        "step": "document",
+        "text": "Run the API docs check of pull request 57 again, after Maven Central refused one of its downloads?",
+        "answer": null,
+        "asked": "2026-12-13T22:09:25Z",
+        "answered": "2026-12-13T22:29:18Z"
       }
     ],
     "document": {
@@ -618,6 +745,52 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-13",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "Halted at the Document step: waiting on you (the go-ahead to run the API docs check of pull request 57 again)"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "Resumed at the Document step"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "built",
+      "label": "The plan landed in PR #57, merge 31d6211",
+      "ref": "PR #57"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "considered",
+      "label": "1 of 3 units filed as sub-issues"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "considered",
+      "label": "2 of 3 units filed as sub-issues"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "considered",
+      "label": "3 of 3 units filed as sub-issues"
+    },
+    {
+      "date": "2026-12-13",
+      "column": "considered",
+      "label": "3 of 3 units filed as sub-issues; filing done"
     }
   ],
   "rows": [
@@ -631,7 +804,8 @@ window.dashboardLive&&window.dashboardLive("plan",
         "n": 1,
         "slug": "locked-npm-packages",
         "title": "Commit the yarn lock file and fail the build when it is missing or stale",
-        "blockedBy": []
+        "blockedBy": [],
+        "issue": 58
       },
       "gap": {
         "kind": "bug",
@@ -680,10 +854,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "architecture.md#4-non-goals"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet: it is filed as a sub-issue once the plan has landed. It starts first."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -765,6 +935,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "architecture.md §11.1, §6.1",
         "link": "architecture.md#111-locked-npm-packages"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #58; its run has not started. It starts first."
       }
     },
     {
@@ -778,10 +952,9 @@ window.dashboardLive&&window.dashboardLive("plan",
         "slug": "gradle-job",
         "title": "Run the three Gradle jobs through one definition that fetches first and tries a failed download again",
         "blockedBy": [
-          {
-            "unit": 1
-          }
-        ]
+          58
+        ],
+        "issue": 59
       },
       "gap": {
         "kind": "missing",
@@ -855,10 +1028,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet: it is filed as a sub-issue once the plan has landed. It starts once unit 1 has landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -951,6 +1120,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "architecture.md §11.2, §6.2",
         "link": "architecture.md#112-gradle-job"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #59; its run has not started. It starts once #58 has landed."
       }
     },
     {
@@ -964,13 +1137,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         "slug": "dependency-store",
         "title": "Store what the Gradle jobs download, and check that they build with every host out of reach",
         "blockedBy": [
-          {
-            "unit": 1
-          },
-          {
-            "unit": 2
-          }
-        ]
+          58,
+          59
+        ],
+        "issue": 60
       },
       "gap": {
         "kind": "missing",
@@ -1157,10 +1327,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "link": "architecture.md#10-alternatives-considered"
         }
       ],
-      "asBuilt": {
-        "state": "pending",
-        "summary": "Not filed yet: it is filed as a sub-issue once the plan has landed. It starts once units 1 and 2 have landed."
-      },
       "verdict": {
         "kind": "build",
         "statements": [
@@ -1288,6 +1454,10 @@ window.dashboardLive&&window.dashboardLive("plan",
         ],
         "source": "architecture.md §11.3, §6.3, §12",
         "link": "architecture.md#113-dependency-store"
+      },
+      "asBuilt": {
+        "state": "pending",
+        "summary": "Filed as #60; its run has not started. It starts once #58 and #59 have landed."
       }
     }
   ],
