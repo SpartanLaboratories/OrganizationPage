@@ -2,14 +2,14 @@
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-20T18:45:28Z",
+  "generated": "2026-12-20T20:43:06Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
       "name": "WebTools",
       "url": "https://github.com/SpartanLaboratories/WebTools",
       "defaultBranch": "master",
-      "head": "3cbbd37a02df530beffb0455ce4c2ee53fc6e2dc",
+      "head": "91c53fc512524d292e49d3af7cd8cf1f09a0fbbf",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
@@ -9974,8 +9974,8 @@
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-13T09:20:16Z",
-        "asOf": "2026-12-13"
+        "generated": "2026-12-20T20:13:43Z",
+        "asOf": "2026-12-20"
       },
       "links": {},
       "boards": {
@@ -10004,8 +10004,8 @@
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/GeneralTools",
-        "generated": "2026-12-13T09:20:16Z",
-        "asOf": "2026-12-13",
+        "generated": "2026-12-20T20:13:43Z",
+        "asOf": "2026-12-20",
         "links": {
           "repoBoard": "../../dashboards/index.html"
         },
@@ -11442,7 +11442,7 @@
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-20T18:43:25Z",
+        "generated": "2026-12-20T20:34:58Z",
         "asOf": "2026-12-20"
       },
       "links": {
@@ -11478,6 +11478,10 @@
           "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/dashboard.html",
           "ref": "main"
         },
+        "40": {
+          "path": "docs/plans/40-build-features-test-first-build-output/dashboard.html",
+          "ref": "fix/issue-40-build-features-test-first-build-output"
+        },
         "42": {
           "path": "docs/plans/42-ci-api-docs-dokka-plugin-resolution/dashboard.html",
           "ref": "main"
@@ -11487,7 +11491,7 @@
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-20T18:43:25Z",
+        "generated": "2026-12-20T20:34:58Z",
         "asOf": "2026-12-20",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -14351,6 +14355,120 @@
             "order": 12
           },
           {
+            "issue": 40,
+            "title": "BuildFeaturesIntegrationTest's first build at times prints none of its scripts' lines",
+            "state": "OPEN",
+            "created": "2026-12-15",
+            "parent": null,
+            "waitsOn": [],
+            "blocks": [],
+            "board": "view/40-build-features-test-first-build-output/dashboard.html",
+            "folder": "../40-build-features-test-first-build-output/",
+            "branch": "fix/issue-40-build-features-test-first-build-output",
+            "system": "publishing-plugin",
+            "step": "merge",
+            "detail": "Merge: merging it.",
+            "since": "2026-12-20T20:34:55Z",
+            "updated": "2026-12-20T20:34:55Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "running",
+                "date": "2026-12-20",
+                "at": "2026-12-20T19:42:40Z",
+                "findings": {}
+              }
+            ],
+            "qaMax": 3,
+            "status": "building",
+            "fixOf": null,
+            "landed": null,
+            "reconciliation": {
+              "state": "planned",
+              "landed": null,
+              "total": null
+            },
+            "active": true,
+            "systemName": "Publishing plugin",
+            "run": {
+              "visits": [
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-20T18:48:36Z",
+                  "to": "2026-12-20T19:40:35Z",
+                  "ms": 3119000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-20T19:40:35Z",
+                  "to": "2026-12-20T19:40:35Z",
+                  "ms": 0
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-20T19:40:35Z",
+                  "to": "2026-12-20T19:42:40Z",
+                  "ms": 125000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 50,
+                  "from": "2026-12-20T19:42:40Z",
+                  "to": "2026-12-20T19:50:10Z",
+                  "ms": 450000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-20T19:50:10Z",
+                  "to": "2026-12-20T20:34:25Z",
+                  "ms": 2655000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-20T20:34:25Z",
+                  "to": "2026-12-20T20:34:55Z",
+                  "ms": 30000
+                }
+              ],
+              "activeMs": 6379000,
+              "untimed": 1,
+              "rows": 4,
+              "asBuilt": {
+                "as-planned": 4
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "running",
+                  "at": "2026-12-20T19:42:40Z",
+                  "findings": {},
+                  "route": null
+                }
+              ],
+              "sized": "2026-12-20T18:48:36Z",
+              "merged": null
+            },
+            "group": "other",
+            "order": 0
+          },
+          {
             "issue": 42,
             "title": "CI's API docs job fails to resolve the Dokka 2.3.1 plugin from Maven Central",
             "state": "CLOSED",
@@ -14359,7 +14477,7 @@
             "parent": null,
             "waitsOn": [],
             "blocks": [],
-            "board": "view/42-ci-api-docs-dokka-plugin-resolution/dashboard.html",
+            "board": "../42-ci-api-docs-dokka-plugin-resolution/dashboard.html",
             "folder": "../42-ci-api-docs-dokka-plugin-resolution/",
             "branch": null,
             "system": "continuous-integration",
@@ -14492,7 +14610,7 @@
               "merged": "2026-12-20T18:16:29Z"
             },
             "group": "other",
-            "order": 0
+            "order": 1
           }
         ],
         "roadmap": [
@@ -14739,12 +14857,12 @@
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "321960388a02a3491878a3ad9769790f9fa4dfbb",
+      "head": "ed1f7b610fe5f170b304c709e63ecce9b8fe3bc9",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-13T22:37:01Z",
-        "asOf": "2026-12-13"
+        "generated": "2026-12-20T20:41:07Z",
+        "asOf": "2026-12-20"
       },
       "links": {
         "workBoard": "docs/plans/index.html",
@@ -14766,14 +14884,18 @@
         "12": {
           "path": "docs/plans/12-untracked-yarn-lock/dashboard.html",
           "ref": "main"
+        },
+        "13": {
+          "path": "docs/plans/13-project-api-docs-links/dashboard.html",
+          "ref": "main"
         }
       },
       "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/OrganizationPage",
-        "generated": "2026-12-13T22:37:01Z",
-        "asOf": "2026-12-13",
+        "generated": "2026-12-20T20:41:07Z",
+        "asOf": "2026-12-20",
         "links": {
           "repoBoard": "../../dashboards/index.html"
         },
@@ -14817,7 +14939,7 @@
             "key": "12",
             "issue": 12,
             "title": "Local JS builds leave an untracked kotlin-js-store/yarn.lock",
-            "board": "view/12-untracked-yarn-lock/dashboard.html"
+            "board": "../12-untracked-yarn-lock/dashboard.html"
           },
           {
             "key": "other",
@@ -14835,7 +14957,7 @@
             "parent": null,
             "waitsOn": [],
             "blocks": [],
-            "board": "view/12-untracked-yarn-lock/dashboard.html",
+            "board": "../12-untracked-yarn-lock/dashboard.html",
             "folder": "../12-untracked-yarn-lock/",
             "branch": null,
             "system": null,
@@ -15691,6 +15813,234 @@
             },
             "group": "other",
             "order": 2
+          },
+          {
+            "issue": 13,
+            "title": "Link other projects' API documentation from the project cards",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
+            "created": "2026-11-09",
+            "parent": null,
+            "waitsOn": [],
+            "blocks": [],
+            "board": "view/13-project-api-docs-links/dashboard.html",
+            "folder": "../13-project-api-docs-links/",
+            "branch": null,
+            "system": "shared",
+            "step": "landed",
+            "detail": "Landed in PR #69.",
+            "since": "2026-12-20T20:41:04Z",
+            "updated": "2026-12-20T20:41:04Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-20",
+                "at": "2026-12-20T19:33:30Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 2,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 1,
+                  "other": 1
+                },
+                "route": "remediation",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "13-project-api-docs-links/ca070e8d/tests/index.html",
+                "note": "No findings in the code or its documentation, and all 37 test runs pass across the shared and server modules. Two test gaps, one minor: no test held the project link the change draws in a new way beside the API docs link, and the shared module had no task that runs its new gating or component tests on their own. Both go to the Correction, which touches the project card's links, the API docs address and the content link test."
+              },
+              {
+                "pass": 2,
+                "verdict": "approved",
+                "date": "2026-12-20",
+                "at": "2026-12-20T19:39:41Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 0,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 0
+                },
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "13-project-api-docs-links/949b5d33/tests/index.html"
+              }
+            ],
+            "qaMax": 3,
+            "status": "landed",
+            "fixOf": null,
+            "landed": {
+              "pr": 69,
+              "merge": "ed1f7b610fe5f170b304c709e63ecce9b8fe3bc9",
+              "version": null,
+              "date": "2026-12-20"
+            },
+            "reconciliation": {
+              "state": "as-built",
+              "landed": null,
+              "total": null
+            },
+            "active": false,
+            "systemName": "shared",
+            "run": {
+              "visits": [
+                {
+                  "step": "interview",
+                  "label": "Interview",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-20T18:50:54Z",
+                  "to": "2026-12-20T19:02:04Z",
+                  "ms": 670000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 67,
+                  "from": "2026-12-20T19:02:04Z",
+                  "to": "2026-12-20T19:02:04Z",
+                  "ms": 0
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-20T19:02:04Z",
+                  "to": "2026-12-20T19:20:42Z",
+                  "ms": 1118000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-20T19:20:42Z",
+                  "to": "2026-12-20T19:23:07Z",
+                  "ms": 145000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-20T19:23:07Z",
+                  "to": "2026-12-20T19:27:42Z",
+                  "ms": 275000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-20T19:27:42Z",
+                  "to": "2026-12-20T19:33:30Z",
+                  "ms": 348000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-20T19:33:30Z",
+                  "to": "2026-12-20T19:34:40Z",
+                  "ms": 70000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-20T19:34:40Z",
+                  "to": "2026-12-20T19:39:41Z",
+                  "ms": 301000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-20T19:39:41Z",
+                  "to": "2026-12-20T20:25:02Z",
+                  "ms": 2721000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing · visit 1",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-20T20:25:02Z",
+                  "to": "2026-12-20T20:25:42Z",
+                  "ms": 40000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge · visit 1",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-20T20:25:42Z",
+                  "to": "2026-12-20T20:30:13Z",
+                  "ms": 271000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing · visit 2",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-20T20:30:13Z",
+                  "to": "2026-12-20T20:38:00Z",
+                  "ms": 467000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge · visit 2",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-20T20:38:00Z",
+                  "to": "2026-12-20T20:41:04Z",
+                  "ms": 184000
+                }
+              ],
+              "activeMs": 6610000,
+              "untimed": 1,
+              "rows": 6,
+              "asBuilt": {
+                "amended": 3,
+                "as-planned": 3
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-20T19:33:30Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 2,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "approved",
+                  "at": "2026-12-20T19:39:41Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 0,
+                    "code": 0
+                  },
+                  "route": null
+                }
+              ],
+              "sized": "2026-12-20T18:50:54Z",
+              "merged": "2026-12-20T20:35:10Z"
+            },
+            "group": "other",
+            "order": 3
           }
         ],
         "roadmap": [
@@ -15698,7 +16048,7 @@
             "issue": 12,
             "title": "Local JS builds leave an untracked kotlin-js-store/yarn.lock",
             "state": "OPEN",
-            "board": "view/12-untracked-yarn-lock/dashboard.html",
+            "board": "../12-untracked-yarn-lock/dashboard.html",
             "items": [
               {
                 "issue": 58,
@@ -15719,6 +16069,34 @@
           }
         ],
         "unscheduled": [
+          {
+            "issue": 68,
+            "title": "The header nav shrinks to a narrow strip on a phone",
+            "labels": [],
+            "created": "2026-12-20",
+            "system": "web"
+          },
+          {
+            "issue": 67,
+            "title": "The contact card's email address runs off a narrow screen at larger text sizes",
+            "labels": [],
+            "created": "2026-12-20",
+            "system": "web"
+          },
+          {
+            "issue": 66,
+            "title": "Two test classes sit outside the packages of the test sets",
+            "labels": [],
+            "created": "2026-12-20",
+            "system": "shared"
+          },
+          {
+            "issue": 65,
+            "title": "The WebTools card describes three artifacts, but WebTools publishes five",
+            "labels": [],
+            "created": "2026-12-20",
+            "system": "shared"
+          },
           {
             "issue": 56,
             "title": "The documents give 90 days for a site rollback, but GitHub allows a re-run for 30",
@@ -15762,7 +16140,7 @@
             "title": "JVM tests run on JUnit 4, not JUnit 5",
             "labels": [],
             "created": "2026-11-22",
-            "system": null
+            "system": "server"
           },
           {
             "issue": 36,
@@ -15787,14 +16165,16 @@
             "title": "Group imports as the Commenting page sets out",
             "labels": [],
             "created": "2026-11-21",
-            "system": null
+            "system": null,
+            "unassigned": true
           },
           {
             "issue": 33,
             "title": "Set a Java floor apart from the toolchain",
             "labels": [],
             "created": "2026-11-21",
-            "system": null
+            "system": null,
+            "unassigned": true
           },
           {
             "issue": 32,
@@ -15809,13 +16189,6 @@
             "labels": [],
             "created": "2026-11-09",
             "system": "web"
-          },
-          {
-            "issue": 13,
-            "title": "Link other projects' API documentation from the project cards",
-            "labels": [],
-            "created": "2026-11-09",
-            "system": null
           }
         ]
       }
@@ -16371,6 +16744,11 @@
       "repository": "SpartanLabsGaming/.github",
       "url": "https://github.com/SpartanLabsGaming/.github",
       "why": "the organization's .github repository"
+    },
+    {
+      "repository": "SpartanLaboratories/claude-global",
+      "url": "https://github.com/SpartanLaboratories/claude-global",
+      "why": "reference only"
     },
     {
       "repository": "SpartanLaboratories/BotTools",
