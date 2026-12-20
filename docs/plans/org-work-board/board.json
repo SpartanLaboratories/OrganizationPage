@@ -2,7 +2,7 @@
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-20T20:54:58Z",
+  "generated": "2026-12-20T21:48:27Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -11438,11 +11438,11 @@
       "name": "SpartanLabsBuildFramework",
       "url": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
       "defaultBranch": "main",
-      "head": "87bc02887245ee62b37dff845c1598757165a072",
+      "head": "a66ec8bbba9f3b35b99b3a1b3fd051e415d60879",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-20T20:53:03Z",
+        "generated": "2026-12-20T21:34:57Z",
         "asOf": "2026-12-20"
       },
       "links": {
@@ -11487,11 +11487,18 @@
           "ref": "main"
         }
       },
-      "unlinked": [],
+      "unlinked": [
+        {
+          "issue": 9,
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/dashboard.html",
+          "branch": "docs/issue-1-jvm-build-framework",
+          "why": "on docs/issue-1-jvm-build-framework, not on GitHub yet"
+        }
+      ],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-20T20:53:03Z",
+        "generated": "2026-12-20T21:34:57Z",
         "asOf": "2026-12-20",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -11615,9 +11622,9 @@
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "6 of 12 units landed; #9 up next.",
+            "detail": "6 of 12 units landed; #9 in progress; #10 up next.",
             "since": "2026-12-06T23:41:43Z",
-            "updated": "2026-12-15T12:44:10Z",
+            "updated": "2026-12-20T21:08:58Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -11637,10 +11644,16 @@
               "left": 0,
               "planned": false,
               "done": false,
-              "current": [],
+              "current": [
+                {
+                  "issue": 9,
+                  "slug": "publication-checks",
+                  "step": "plan"
+                }
+              ],
               "next": {
-                "issue": 9,
-                "slug": "publication-checks",
+                "issue": 10,
+                "slug": "version-catalog",
                 "blockedBy": []
               },
               "units": [
@@ -11684,7 +11697,7 @@
                   "n": 7,
                   "issue": 9,
                   "name": "The published-output checks",
-                  "state": "todo"
+                  "state": "current"
                 },
                 {
                   "n": 8,
@@ -13978,22 +13991,44 @@
                 "hold": "blocks"
               }
             ],
-            "board": null,
-            "folder": null,
+            "board": "../1-jvm-build-framework/9-published-output-checks/dashboard.html",
+            "folder": "../1-jvm-build-framework/9-published-output-checks/",
             "branch": null,
             "system": "published-output-checks",
-            "step": null,
-            "detail": "Filed as #9; its run has not started. It starts once #8 has landed.",
+            "step": "plan",
+            "detail": "The slice holds against the code as built: the block `checks` is an empty shell, `check` already makes the POMs and the API reference, the publication `maven` is made after the script, and no cited line has moved.",
+            "since": "2026-12-20T21:30:08Z",
+            "updated": "2026-12-20T21:34:47Z",
             "qa": [],
-            "qaMax": null,
-            "status": "next",
+            "qaMax": 3,
+            "status": "planning",
+            "fixOf": null,
             "landed": null,
             "reconciliation": null,
-            "active": false,
-            "next": true,
-            "blockedBy": [],
+            "active": true,
             "systemName": "Published-output checks",
-            "run": null,
+            "run": {
+              "visits": [
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 1",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-20T21:08:58Z",
+                  "to": "2026-12-20T21:29:17Z",
+                  "ms": 1219000
+                }
+              ],
+              "activeMs": 1219000,
+              "untimed": 2,
+              "rows": 8,
+              "asBuilt": {
+                "pending": 8
+              },
+              "qa": [],
+              "sized": "2026-12-20T21:08:58Z",
+              "merged": null
+            },
             "group": "1",
             "order": 7
           },
@@ -14033,10 +14068,12 @@
             "detail": "Filed as #10; its run has not started. It starts once #3 has landed.",
             "qa": [],
             "qaMax": null,
-            "status": "not-started",
+            "status": "next",
             "landed": null,
             "reconciliation": null,
             "active": false,
+            "next": true,
+            "blockedBy": [],
             "systemName": "Version catalog",
             "run": null,
             "group": "1",
@@ -14363,7 +14400,7 @@
             "parent": null,
             "waitsOn": [],
             "blocks": [],
-            "board": "view/40-build-features-test-first-build-output/dashboard.html",
+            "board": "../40-build-features-test-first-build-output/dashboard.html",
             "folder": "../40-build-features-test-first-build-output/",
             "branch": null,
             "system": "publishing-plugin",
@@ -14865,7 +14902,7 @@
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "8e4f2e55f0fc602777aa21938636776c6ac73a58",
+      "head": "a416cb0db76be26893b47df6af0d3abc25350261",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
@@ -16200,6 +16237,21 @@
           }
         ]
       }
+    },
+    {
+      "owner": "SpartanLaboratories",
+      "name": ".dashboards",
+      "url": "https://github.com/SpartanLaboratories/.dashboards",
+      "defaultBranch": "main",
+      "head": "0b137e82b51ca0d702c95865bc3556a45ab3e7c7",
+      "source": null,
+      "links": {
+        "workBoard": "docs/plans/index.html",
+        "repoBoard": "docs/dashboards/index.html"
+      },
+      "boards": {},
+      "unlinked": [],
+      "board": null
     }
   ],
   "organizations": [
