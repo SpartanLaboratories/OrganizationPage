@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Spartan Laboratories logo in `docs/brand/` and a Dokka theme in the site's navy and amber in `docs/dokka/styles/`.
 - "API docs" link in the site header.
 - `workflow-checks`, a test-only module with regression tests of the deploy workflow's staging marking and push filter.
+- `API docs →` links on the project cards: the WebTools card and a new MyGameTools card link to the API reference each project publishes. `Project` carries the address in the optional `apiDocsUrl`, which `/api/organization` includes when it is set.
 
 ### Changed
 
@@ -22,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `OrganizationPage Deploy` also starts for a push that changes `docs/brand/` or `docs/dokka/`, the two folders the site build reads; it still starts nothing for a push that changes only other files under `docs/`.
 - Staging marking covers every page of the site, including the API reference, and fails if the artifact has no reference.
 - `./gradlew build`, `check` and `:web:jsBrowserDistribution` generate the API reference, so a Dokka warning, such as a broken KDoc link, fails them.
+- The links of every project card sit in a row of their own, so the clickable area of each is its text and no longer the card's whole width.
 
 ### Fixed
 

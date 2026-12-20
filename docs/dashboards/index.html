@@ -352,6 +352,10 @@ pre.dsl .c{color:var(--muted)} pre.dsl .k{color:var(--server);font-weight:600} p
 .st-state i{font-style:normal;color:var(--ink-2)}
 .st-state.warn{border-bottom:2px solid var(--warning)}
 .st-state.warn i{background:color-mix(in srgb,var(--warning) 35%,transparent);border-radius:3px;padding:0 2px;color:var(--ink)}
+/* in a Legend, the state keeps its own look: its glyph is text, not one of the Legend's swatches (.legend i) */
+.legend .st-state{gap:4px;align-items:baseline}
+.legend .st-state i{display:inline;width:auto;height:auto;border:0}
+.legend .st-state:not(.warn) i{background:none;border-radius:0}
 .st-facts{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0}
 .st-facts dt{font:11px/1.5 var(--mono);color:var(--muted)}
 .st-facts dd{margin:0;color:var(--ink)}
@@ -359,6 +363,8 @@ pre.dsl .c{color:var(--muted)} pre.dsl .k{color:var(--server);font-weight:600} p
 .st-rows th,.st-rows td{text-align:left;font-weight:400;padding:3px 8px 3px 0;border-top:1px solid var(--line);vertical-align:top}
 .st-rows thead th{font:11px/1.4 var(--mono);color:var(--muted);border-top:0}
 .st-typechip{font:600 11px/1 var(--mono);color:var(--ink-2)}
+/* a type's group inside its supertype's, when the Systems tab is grouped by system type: indented and ruled at the left, kept narrow for a phone */
+#syscards .sysnest{margin-left:6px;padding-left:10px;border-left:2px solid var(--line)}
 /* the Systems tab's group by switch: in the topbar's Switch look, right of the tab's heading */
 #p-systems>h2 .switch{margin-left:10px;vertical-align:middle;font-weight:600;text-transform:none;letter-spacing:0}
 /* guarantees — always visible under the tab stage, whatever tab is open; one compact titled guarantee card per guarantee */
@@ -937,7 +943,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
   <div class="guarantee-cards">
     <div class="guarantee-card"><h3>Failure model</h3>
       <table class="gtbl"><tbody>
-        <tr><th><span class="sw" data-sys="shared"></span>shared</th><td>no failure channel of its own; a decoding error from <code>ApiJson</code> reaches the caller; unknown keys are ignored</td></tr>
+        <tr><th><span class="sw" data-sys="shared"></span>shared</th><td>no failure channel of its own; a decoding error from <code>ApiJson</code> reaches the caller; unknown keys are ignored, a null property is left out of the JSON and a missing key takes its default, so a payload without <code>Project.apiDocsUrl</code> still decodes</td></tr>
         <tr><th><span class="sw" data-sys="server"></span>server</th><td>any uncaught <code>Throwable</code> is logged and answered 500 with <code>ApiError</code>; an unknown <code>/api</code> path is a 404; no retries</td></tr>
         <tr><th><span class="sw" data-sys="web"></span>web</th><td><code>refresh()</code> catches every failure and returns <code>null</code>, so the bundled copy stays; no retries</td></tr>
         <tr><th><span class="sw" data-sys="deployment"></span>deployment</th><td>fails closed: a bad target (a staging folder that resolves to production or to the FTP root, however written, among them), a missing approval gate, a refused file name or a site artifact without its API reference stops the job; a documentation warning fails the build that makes the site; the live-site check retries its request 3 times</td></tr>
@@ -952,14 +958,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr><th><span class="sw" data-sys="web"></span>web</th><td>the site's text, through <code>OrganizationContent</code> in shared</td></tr>
         <tr><th><span class="sw" data-sys="deployment"></span>deployment</th><td>the <code>SPACESHIP_*</code> repository variables and secrets; the <code>spaceship-deploy</code> action's inputs</td></tr>
       </tbody></table></div>
-    <div class="guarantee-card"><h3>Test sets <small>7 classes</small></h3>
+    <div class="guarantee-card"><h3>Test sets <small>9 classes</small></h3>
       <div class="scroll"><table class="gtbl"><thead><tr><th>System</th><th class="n">gating</th><th class="n">component</th><th class="n">integration</th><th class="n">deterministic</th><th class="n">e2e</th><th class="n">nonfunctional</th><th class="n">uat</th><th class="n">no set package</th></tr></thead><tbody>
-        <tr><th><span class="sw" data-sys="shared"></span>shared</th><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">1</td></tr>
+        <tr><th><span class="sw" data-sys="shared"></span>shared</th><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">1</td></tr>
         <tr><th><span class="sw" data-sys="server"></span>server</th><td class="n">0</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">1</td></tr>
         <tr><th><span class="sw" data-sys="web"></span>web</th><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
         <tr><th><span class="sw" data-sys="deployment"></span>deployment</th><td class="n">2</td><td class="n">0</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
       </tbody></table></div>
-      <p>deployment's four classes are the test-only <code>workflow-checks</code> module's, which ships nothing: the push filter and the staging target check in gating, the staging marking step and the staging target check in integration. The test report is <code>build/reports/tests/index.html</code>, a build output.</p>
+      <p>deployment's four classes are the test-only <code>workflow-checks</code> module's, which ships nothing: the push filter and the staging target check in gating, the staging marking step and the staging target check in integration. shared's <code>gatingTest</code> and <code>componentTest</code> tasks run its two sets on the JVM; <code>check</code> runs every test on the JVM and on Node. The test report is <code>build/reports/tests/index.html</code>, a build output.</p>
       <p><span class="gap"><code>ApplicationTest</code> and <code>OrganizationContentTest</code> still sit in their module's own package, outside the <code>testing.&lt;set&gt;</code> packages.</span></p></div>
     <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
       <table class="gtbl"><tbody>
@@ -1005,12 +1011,21 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <section class="context">
   <h2>Context</h2>
   <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-12-13</small></h3>
+    <div class="card"><h3>Roadmap <small>1 item · 2026-12-20</small></h3>
       <ol class="roadmap">
-        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/12" target="_blank" rel="noopener">#12</a><span><a data-board="12">Local JS builds leave an untracked kotlin-js-store/yarn.lock</a> <small>tracking issue · its units in landing order, filed as sub-issues once its plan lands</small> <span class="chainprog" data-landed="0" data-total="3"><span data-unit="todo">Commit the yarn lock file and fail the build when it is missing or stale</span><span data-unit="todo">Run the three Gradle jobs through one definition that fetches first and tries a failed download again</span><span data-unit="todo">Store what the Gradle jobs download, and check that they build with every host out of reach</span></span></span><span class="tags"><span class="badge" data-sys="web">web</span><span class="badge" data-sys="deployment">deployment</span><span class="badge">open</span></span></div></li>
+        <li><div class="ri"><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/12" target="_blank" rel="noopener">#12</a><span><a data-board="12">Local JS builds leave an untracked kotlin-js-store/yarn.lock</a> <small>tracking issue · its units in landing order, filed as sub-issues #58, #59 and #60</small> <span class="chainprog" data-landed="0" data-total="3"><span data-unit="todo">Commit the yarn lock file and fail the build when it is missing or stale</span><span data-unit="todo">Run the three Gradle jobs through one definition that fetches first and tries a failed download again</span><span data-unit="todo">Store what the Gradle jobs download, and check that they build with every host out of reach</span></span></span><span class="tags"><span class="badge" data-sys="web">web</span><span class="badge" data-sys="deployment">deployment</span><span class="badge">open</span></span></div>
+          <ul class="issues">
+            <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/58" target="_blank" rel="noopener">#58</a><span><a data-board="58">Commit the yarn lock file and fail the build when it is missing or stale</a></span><span class="tags"><span class="badge" data-sys="web">web</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/59" target="_blank" rel="noopener">#59</a><span><a data-board="59">Run the three Gradle jobs through one definition that fetches first and tries a failed download again</a></span><span class="tags"><span class="badge" data-sys="deployment">deployment</span></span></li>
+            <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/60" target="_blank" rel="noopener">#60</a><span><a data-board="60">Store what the Gradle jobs download, and check that they build with every host out of reach</a></span><span class="tags"><span class="badge" data-sys="deployment">deployment</span></span></li>
+          </ul></li>
       </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>13 open · 2026-12-13</small></h3>
+    <div class="card"><h3>Unscheduled issues <small>17 open · 2026-12-20</small></h3>
       <ul class="issues">
+        <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/68" target="_blank" rel="noopener">#68</a><span><a data-board="68">The header nav shrinks to a narrow strip on a phone</a></span><span class="tags"><span class="badge" data-sys="web">web</span></span></li>
+        <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/67" target="_blank" rel="noopener">#67</a><span><a data-board="67">The contact card's email address runs off a narrow screen at larger text sizes</a></span><span class="tags"><span class="badge" data-sys="web">web</span></span></li>
+        <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/66" target="_blank" rel="noopener">#66</a><span><a data-board="66">Two test classes sit outside the packages of the test sets</a></span><span class="tags"><span class="badge" data-sys="shared">shared</span><span class="badge" data-sys="server">server</span></span></li>
+        <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/65" target="_blank" rel="noopener">#65</a><span><a data-board="65">The WebTools card describes three artifacts, but WebTools publishes five</a></span><span class="tags"><span class="badge" data-sys="shared">shared</span></span></li>
         <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/56" target="_blank" rel="noopener">#56</a><span><a data-board="56">The documents give 90 days for a site rollback, but GitHub allows a re-run for 30</a></span><span class="tags"><span class="badge" data-sys="deployment">deployment</span></span></li>
         <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/55" target="_blank" rel="noopener">#55</a><span><a data-board="55">The staging, production and documents publish jobs have no time limit</a></span><span class="tags"><span class="badge" data-sys="deployment">deployment</span></span></li>
         <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/54" target="_blank" rel="noopener">#54</a><span><a data-board="54">Record the system type and adoption state of each system</a></span></li>
@@ -1023,7 +1038,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/33" target="_blank" rel="noopener">#33</a><span><a data-board="33">Set a Java floor apart from the toolchain</a></span></li>
         <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/32" target="_blank" rel="noopener">#32</a><span><a data-board="32">Log the server's unhandled errors through kotlin-logging</a></span><span class="tags"><span class="badge" data-sys="server">server</span></span></li>
         <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/14" target="_blank" rel="noopener">#14</a><span><a data-board="14">Link the published boards from the site footer</a></span><span class="tags"><span class="badge" data-sys="web">web</span></span></li>
-        <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/13" target="_blank" rel="noopener">#13</a><span><a data-board="13">Link other projects' API documentation from the project cards</a></span></li>
+        <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/13" target="_blank" rel="noopener">#13</a><span><a data-board="13">Link other projects' API documentation from the project cards</a></span><span class="tags"><span class="badge" data-sys="shared">shared</span><span class="badge" data-sys="web">web</span></span></li>
       </ul></div>
     <div class="card"><h3>Plans and documents</h3>
       <ul class="docs">
@@ -1031,7 +1046,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <li><a href="../DEPLOYMENT.md">Deployment reference</a>: the policy and how the workflows implement it</li>
         <li><code>systems.json</code>: the registry this board is built from</li>
         <li><a href="../plans/12-untracked-yarn-lock/architecture.md">Systems design</a> of the locked npm packages and the Gradle jobs that outlast a download outage: the parts drawn dashed</li>
-        <li>Issue boards: <a data-issue="7">#7</a>, <a data-issue="8">#8</a>, <a data-issue="9">#9</a>, <a data-issue="12">#12</a></li>
+        <li>Issue boards: <a data-issue="7">#7</a>, <a data-issue="8">#8</a>, <a data-issue="9">#9</a>, <a data-issue="12">#12</a>, <a data-issue="13">#13</a></li>
         <li><a data-workboard>Repository work board</a>: every planning and development run in the repository</li>
       </ul></div>
   </div>
@@ -1044,21 +1059,21 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <script type="application/json" id="systems">
 {
   "repo": "SpartanLaboratories/OrganizationPage",
-  "updated": "2026-12-13",
+  "updated": "2026-12-20",
   "systems": [
     {"slug": "organizationpage", "name": "OrganizationPage", "kind": "repo", "parent": null, "status": "built",
      "function": "The Spartan Laboratories website: a Kotlin multi-module build whose shared models and copy feed a Compose HTML frontend and a Ktor server, and the deployment system that moves it to the live host.",
      "paths": ["."], "version": null,
-     "asIs": {"ref": "docs/issue-12-locked-resilient-dependencies", "sha": "0760ce8", "date": "2026-12-13T21:08:09Z"},
-     "lastAmended": {"issue": 12, "sha": "0760ce8"},
+     "asIs": {"ref": "feat/issue-13-project-api-docs-links", "sha": "1815b69", "date": "2026-12-20T19:40:41Z"},
+     "lastAmended": {"issue": 13, "sha": "1815b69"},
      "board": "index.html", "dsl": "workspace.dsl",
      "partPaths": {"repo.web.lockRule": ["kotlin-js-store/yarn.lock"], "repo.deploy.gradleJob": [".github/actions/gradle-job/"], "repo.deploy.storeDefinition": [".github/actions/dependency-store/"], "repo.deploy.dependenciesWorkflow": [".github/workflows/dependencies.yml"]}},
 
     {"slug": "shared", "name": "shared", "kind": "system", "parent": null, "status": "built",
      "function": "Data models, API routes, JSON configuration and the site copy, the single contract between the backend and the frontend.",
      "paths": ["shared/"], "version": "0.1.0",
-     "asIs": {"ref": "feat/issue-7-dokka-and-project-site", "sha": "38477af", "date": "2026-11-09T05:28:21Z"},
-     "lastAmended": {"issue": 7, "sha": "38477af"}},
+     "asIs": {"ref": "feat/issue-13-project-api-docs-links", "sha": "1815b69", "date": "2026-12-20T19:40:41Z"},
+     "lastAmended": {"issue": 13, "sha": "1815b69"}},
 
     {"slug": "server", "name": "server", "kind": "system", "parent": null, "status": "built",
      "function": "Ktor backend on Netty: the JSON API under /api and the compiled frontend with its API reference, packaged as one runnable jar.",
@@ -1069,8 +1084,8 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {"slug": "web", "name": "web", "kind": "system", "parent": null, "status": "built",
      "function": "Compose HTML frontend in Kotlin/JS: builds to a static site that renders its bundled copy and, when the Ktor server hosts it, the live copy from the API, and carries the generated API reference at docs/api/.",
      "paths": ["web/"], "version": "0.1.0",
-     "asIs": {"ref": "docs/issue-12-locked-resilient-dependencies", "sha": "0760ce8", "date": "2026-12-13T21:08:09Z"},
-     "lastAmended": {"issue": 12, "sha": "0760ce8"}},
+     "asIs": {"ref": "feat/issue-13-project-api-docs-links", "sha": "1815b69", "date": "2026-12-20T19:40:41Z"},
+     "lastAmended": {"issue": 13, "sha": "1815b69"}},
 
     {"slug": "deployment", "name": "deployment", "kind": "system", "parent": null, "status": "built",
      "function": "Moves repository content to the live host on two paths: the site through staging and a person's approval to production, and docs/ straight to the documents folder; the test-only workflow-checks module holds its workflows' regression tests.",
@@ -1087,18 +1102,18 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "organizationpage",
   "version": null,
-  "asIs": {"ref": "docs/issue-12-locked-resilient-dependencies", "sha": "0760ce8", "date": "2026-12-13T21:08:09Z"},
-  "lastAmended": {"issue": 12, "title": "Local JS builds leave an untracked kotlin-js-store/yarn.lock", "sha": "0760ce8"},
-  "written": {"sha": "0760ce8"},
-  "consumers": {"computed": {"sha": "0760ce8", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-13T21:23:47Z", "scanned": {"read": 8, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}, "systems": []},
-  "figures": {"computed": {"sha": "0760ce8", "from": "git"}, "systems": [{"slug": "shared", "source": {"files": 5, "lines": 187}, "types": {"public": 11, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 1, "tests": 4}}, {"slug": "server", "source": {"files": 5, "lines": 138}, "types": {"public": 1, "internal": 1}, "seams": 0, "dump": null, "tests": {"classes": 2, "tests": 16}}, {"slug": "web", "source": {"files": 6, "lines": 582}, "types": {"public": 3, "internal": 1}, "seams": 0, "dump": null, "tests": null}, {"slug": "deployment", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 4, "tests": 21}}]}
+  "asIs": {"ref": "feat/issue-13-project-api-docs-links", "sha": "1815b69", "date": "2026-12-20T19:40:41Z"},
+  "lastAmended": {"issue": 13, "title": "Link other projects' API documentation from the project cards", "sha": "1815b69"},
+  "written": {"sha": "1815b69"},
+  "consumers": {"computed": {"sha": "1815b69", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-20T20:17:05Z", "scanned": {"read": 8, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}, "systems": []},
+  "figures": {"computed": {"sha": "1815b69", "from": "git"}, "systems": [{"slug": "shared", "source": {"files": 5, "lines": 213}, "types": {"public": 11, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 3, "tests": 10}}, {"slug": "server", "source": {"files": 5, "lines": 138}, "types": {"public": 1, "internal": 1}, "seams": 0, "dump": null, "tests": {"classes": 2, "tests": 17}}, {"slug": "web", "source": {"files": 6, "lines": 595}, "types": {"public": 3, "internal": 1}, "seams": 0, "dump": null, "tests": null}, {"slug": "deployment", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 4, "tests": 21}}]}
 }
 </script>
 
 <!-- A verbatim copy of workspace.dsl (scripts/embed.js … dsl). -->
 <script type="text/plain" id="dsl">
 // OrganizationPage — C4 model as code (Structurizr DSL): the repository's systems and how they interact. Source of truth for docs/dashboards/index.html.
-// As-is at OrganizationPage docs/issue-12-locked-resilient-dependencies 0760ce8 (2026-12-13), the three Gradle modules at 0.1.0. Code is authoritative on any conflict.
+// As-is at OrganizationPage feat/issue-13-project-api-docs-links 1815b69 (2026-12-20), the three Gradle modules at 0.1.0. Code is authoritative on any conflict.
 // The parts tagged Planned are designed in docs/plans/12-untracked-yarn-lock/architecture.md and not built: they are drawn dashed. The containers' built pieces are the containers themselves.
 workspace "OrganizationPage" "The Spartan Laboratories website and the deployment system that puts it live." {
 
@@ -1148,11 +1163,11 @@ workspace "OrganizationPage" "The Spartan Laboratories website and the deploymen
     }
 
     views {
-        systemContext repo "Context" "OrganizationPage and who touches it, as built at docs/issue-12-locked-resilient-dependencies 0760ce8." {
+        systemContext repo "Context" "OrganizationPage and who touches it, as built at feat/issue-13-project-api-docs-links 1815b69." {
             include *
             autoLayout lr
         }
-        container repo "Containers" "The systems in the repository, as built at docs/issue-12-locked-resilient-dependencies 0760ce8." {
+        container repo "Containers" "The systems in the repository, as built at feat/issue-13-project-api-docs-links 1815b69." {
             include *
             autoLayout lr
         }
@@ -1160,7 +1175,7 @@ workspace "OrganizationPage" "The Spartan Laboratories website and the deploymen
             include *
             autoLayout lr
         }
-        dynamic repo "SitePush" "A push to main that changes the site, from build to production, as built at docs/issue-12-locked-resilient-dependencies 0760ce8." {
+        dynamic repo "SitePush" "A push to main that changes the site, from build to production, as built at feat/issue-13-project-api-docs-links 1815b69." {
             maintainer -> repo.deploy "push to main, outside docs/ or under docs/brand/ or docs/dokka/"
             repo.deploy -> repo.web "jsBrowserDistribution with the API reference, then the site artifact"
             repo.deploy -> spaceship "mark every page, then upload to the staging folder"
@@ -1214,7 +1229,7 @@ const REPO="https://github.com/"+REG.repo;
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"7":"../plans/7-dokka-and-project-site/dashboard.html","8":"../plans/8-docs-only-deploy-skip/dashboard.html","9":"../plans/9-staging-target-check/dashboard.html","12":"../plans/12-untracked-yarn-lock/dashboard.html"}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
+const BOARDS={"7":"../plans/7-dokka-and-project-site/dashboard.html","8":"../plans/8-docs-only-deploy-skip/dashboard.html","9":"../plans/9-staging-target-check/dashboard.html","12":"../plans/12-untracked-yarn-lock/dashboard.html","13":"../plans/13-project-api-docs-links/dashboard.html"}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1300,8 +1315,11 @@ function sysKey(slugs,cls){ const hs=[...new Set(slugs.map(sysTop).filter(Boolea
    The same block in the system and the supersystem templates, its values those of system/scripts/systemtypes.js (verify/cases-system-types.js
    holds them equal); the terms are R-151 (Systems — the system types and the adoption state). A system's type is one node of the tree, drawn
    as its path from the top. A system of a Traditional type has an adoption state, each drawn with its glyph in the neutral ramp, delinquent
-   alone in the warning colour. Delinquent is never recorded: the board works it out, an intended standard at a stable version (1.0 or above,
-   with no pre-release suffix). A type's property sheet names each property by its term (ST_PROPERTIES), never by its registry key. An
+   alone in the warning colour. Delinquent is never recorded: the board works it out, an intended record whose standard system's latest
+   stable release (the latest GitHub release, no draft and no pre-release, whose tagged commit's build files move the record's artifact's
+   version; its tag's wording decides nothing), at the version those build files give it, as the stamp read it into state.json
+   (standardReleases), is at 1.0 or above with no pre-release suffix; with no reading or a failed one, it draws intended with a gap, never
+   delinquent; the card says when the stamp read it. A type's property sheet names each property by its term (ST_PROPERTIES), never by its registry key. An
    addition's augmentation class is a neutral Badge, a planned one dashed; its ref links where the standard records it. */
 const ST_TYPES=[{id:"traditional",name:"Traditional",parent:null},{id:"novel",name:"Novel",parent:null},{id:"meta",name:"Meta",parent:"traditional"},{id:"build",name:"Build",parent:"meta"},{id:"failure",name:"Failure",parent:"meta"},{id:"logging",name:"Logging",parent:"meta"},{id:"testing",name:"Testing",parent:"meta"},{id:"primitive",name:"Primitive",parent:"traditional"},{id:"common",name:"Common",parent:"traditional"},{id:"networking",name:"Networking",parent:"common"}];
 const ST_CARDS={networking:["dataFormat","apiStyle","protocol"]};
@@ -1313,29 +1331,52 @@ const stPath=id=>{ const out=[]; let t=stType(id); while(t&&out.length<ST_TYPES.
 const stPathText=id=>stPath(id).map(t=>t.name).join(" › ");
 const stTraditional=id=>stPath(id).some(t=>t.id==="traditional");
 const stEsc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-const stStable=v=>{ const m=/^(\d+)\.(\d+)(?:\.(\d+))?([-+].*)?$/.exec(String(v==null?"":v).trim()); return !!m&&Number(m[1])>=1&&!(m[4]&&m[4].startsWith("-")); };
-/* the state the board shows: the recorded one, but intended toward a stable standard is delinquent */
-const stShown=a=>{ if(!a||typeof a!=="object"||!ST_STATES.some(S=>S.k===a.state&&!S.derived)) return null; return a.state==="intended"&&a.standard&&stStable(a.standard.version)?"delinquent":a.state; };
+const stStable=v=>{ const m=/^(\d+)\.(\d+)(?:\.(\d+))?([a-z])?([-+].*)?$/.exec(String(v==null?"":v).trim()); return !!m&&Number(m[1])>=1&&!(m[5]&&m[5].startsWith("-")); };
+/* the standard system's latest stable release as the board's stamp read it (state.json standardReleases, by repo, then by artifact): {tag,
+   version} (the version its build files give the system), {tag:null} (none published), {error}, or null */
+const stReleaseOf=a=>{ const B=typeof STATE==="object"&&STATE&&STATE.standardReleases, rs=B&&typeof B==="object"&&B.repos&&typeof B.repos==="object"?B.repos:null, sd=a&&a.standard&&typeof a.standard==="object"?a.standard:null, sys=rs&&sd?rs[sd.repo]:null;
+  const r=sys&&typeof sys==="object"&&!Array.isArray(sys)&&typeof sd.artifact==="string"&&Object.prototype.hasOwnProperty.call(sys,sd.artifact)?sys[sd.artifact]:null; return r&&typeof r==="object"&&!Array.isArray(r)?r:null; };
+/* stable (at 1.0 or above), below (below 1.0, a pre-release, or none published) or unread (no reading, a failed one, no version) */
+const stStanding=r=>{ if(!r||typeof r.error==="string"||!Object.prototype.hasOwnProperty.call(r,"tag")) return "unread"; if(r.tag===null) return "below"; return typeof r.version!=="string"||!r.version.trim()?"unread":stStable(r.version)?"stable":"below"; };
+/* the state the board shows: the recorded one, but intended toward a standard system whose latest stable release is at 1.0 or above is delinquent */
+const stShown=a=>{ if(!a||typeof a!=="object"||!ST_STATES.some(S=>S.k===a.state&&!S.derived)) return null; return a.state==="intended"&&a.standard&&stStanding(stReleaseOf(a))==="stable"?"delinquent":a.state; };
+/* what an intended or delinquent record was worked out from: the standard system's latest stable release, or a gap where the stamp did not read it */
+const stReleaseNote=a=>{ const r=stReleaseOf(a), st=stStanding(r), v=r&&typeof r.version==="string"?r.version:null;
+  if(st==="stable") return ` <small>recorded intended; the standard's latest stable release, ${stEsc(v)}, is at 1.0 or above</small>`;
+  if(st==="below") return r.tag===null?` <small>the standard has published no stable release</small>`:` <small>the standard's latest stable release: ${stEsc(v)}</small>`;
+  return ` <span class="gap">the standard's latest stable release not read at the stamp</span>`; };
+/* when the stamp read the latest stable releases of the standard systems a card's intended records name (state.json standardReleases
+   checkedAt), said as the consumers reading says its own; "" where none of them was read */
+const stReleaseRead=recs=>{ const B=typeof STATE==="object"&&STATE&&STATE.standardReleases, t=B&&typeof B==="object"&&typeof B.checkedAt==="string"&&!isNaN(Date.parse(B.checkedAt))?B.checkedAt:null; if(!t) return "";
+  const n=new Set((recs||[]).filter(a=>{ if(!a||typeof a!=="object"||a.state!=="intended"||!a.standard) return false; return stStanding(stReleaseOf(a))!=="unread"; }).map(a=>`${a.standard.repo} ${a.standard.artifact}`)).size; if(!n) return "";
+  return `<p class="st-read"><small>${n===1?"the standard's latest stable release":"the standards' latest stable releases"} read ${typeof when==="function"?when(t):stEsc(t)}</small></p>`; };
 const stStateHtml=k=>{ const S=ST_STATES.find(x=>x.k===k); return S?`<span class="st-state${S.warn?" warn":""}"><i aria-hidden="true">${S.g}</i> ${S.k}</span>`:""; };
-const stStandard=a=>a&&a.standard&&typeof a.standard==="object"?`<code>${stEsc(String(a.standard.repo||"").split("/").pop())}</code> ${stEsc(a.standard.version)}`:"";
+/* the standard system as a record names it: its artifact (the repository's name where none is recorded), then its version where one is */
+const stStandard=a=>{ const sd=a&&a.standard&&typeof a.standard==="object"?a.standard:null; if(!sd) return "";
+  const nm=typeof sd.artifact==="string"&&sd.artifact.trim()?sd.artifact:String(sd.repo||"").split("/").pop(); return `<code>${stEsc(nm)}</code>${typeof sd.version==="string"&&sd.version.trim()?` ${stEsc(sd.version)}`:""}`; };
 /* a ref: owner/repo#n opens that issue, an https URL itself; anything else is said as written */
 const stRef=(r,words)=>{ const s=String(r==null?"":r).trim(), m=/^([\w.-]+\/[\w.-]+)#(\d+)$/.exec(s), url=m?`https://github.com/${m[1]}/issues/${m[2]}`:/^https:\/\//.test(s)?s:null;
   return url?`<a href="${stEsc(url)}" target="_blank" rel="noopener">${stEsc(words)}</a>`:`<code>${stEsc(s)}</code>`; };
-/* an adoption record drawn: its state and the standard with its version, then the justification or the additions; "" when none is in its form */
+/* an adoption record drawn: its state and the standard system with its version, then the justification or the additions; "" when none is in its form */
 function stAdoptionHtml(a,full){ const k=stShown(a); if(!k) return "";
-  let h=`<p>${stStateHtml(k)}${a.standard?` · ${stStandard(a)}`:""}${k==="delinquent"?` <small>recorded intended; the standard's version is stable</small>`:""}</p>`;
+  let h=`<p>${stStateHtml(k)}${a.standard?` · ${stStandard(a)}`:""}${a.state==="intended"&&a.standard?stReleaseNote(a):""}</p>`;
   if(a.state==="declined"&&a.justification) h+=full?`<p>${stEsc(a.justification)}</p>`:"";
   if(a.state==="augmented"&&Array.isArray(a.additions)&&a.additions.length) h+=full?`<p>additions <small>${a.additions.length}</small></p><ul>${a.additions.map(x=>{ const pl=x&&x.augmentationClass==="planned";
     return `<li${pl?' class="planned"':""}>${stEsc(x&&x.what)} <span class="badge st-cls${pl?" planned":""}">${stEsc(x&&x.augmentationClass)}</span>${x&&x.ref?` ${stRef(x.ref,pl?"its plan":"its record")}`:""}</li>`; }).join("")}</ul>`:` <small>${a.additions.length} addition${a.additions.length===1?"":"s"}</small>`;
   return h; }
 /* the Guarantees' Legend entries for what the block drew in the section */
 function stLegend(sec){ if(!sec) return []; const shown=[...new Set([...sec.querySelectorAll(".st-state")].map(e=>e.textContent.trim().split(/\s+/).pop()))];
-  return [shown.length?`<span>${ST_STATES.filter(S=>shown.includes(S.k)).map(S=>stStateHtml(S.k)).join(" ")} the adoption state: where the repository stands on the standard system of its type${shown.includes("delinquent")?"; delinquent, in the warning colour, is worked out by the board: an intended standard at a stable version":""}</span>`:"",
+  return [shown.length?`<span>${ST_STATES.filter(S=>shown.includes(S.k)).map(S=>stStateHtml(S.k)).join(" ")} the adoption state: where the repository stands on the standard system of its type${shown.includes("delinquent")?"; delinquent, in the warning colour, is worked out by the board: an intended record whose standard system's latest stable release, read at the stamp, is at 1.0 or above":""}</span>`:"",
     sec.querySelector(".st-cls")?`<span><span class="badge st-cls">augmentation class</span> an addition's augmentation class: where the standard system stands on it, not the repository's own code${sec.querySelector(".st-cls.planned")?"; dashed: planned":""}</span>`:""]; }
 /* ---------- System types and adoption states: end ---------- */
 /* a system's own field or its nearest parent system's (the repository's own entry gives none); whether any system records a type */
 const stOf=(s,k)=>{ let x=s, n=0; while(x&&x[k]==null&&bySlug(x.parent)&&bySlug(x.parent).kind!=="repo"&&n++<64) x=bySlug(x.parent); return x&&x.kind!=="repo"?x[k]:undefined; };
 const stAny=()=>SYSTEMS.some(s=>s.systemType!=null);
+/* what the Adoption state card draws (systemtypes.js adoptionRows(), the same rule): me, the board's supersystem, or null on the repository
+   state board; rows, the live systems under it (on the repository state board, every live one) that record an adoption state of their own */
+const stAdoptionRows=(all,state)=>{ const by=x=>all.find(s=>s.slug===x), me=state&&by(state.slug), sup=me&&me.kind!=="repo"?me:null;
+  const under=s=>{ let x=s, n=0; while(x&&x.parent&&n++<64){ if(x.parent===sup.slug) return true; x=by(x.parent); } return false; };
+  return { me:sup, rows:all.filter(s=>s&&s.kind!=="repo"&&s.status!=="archived"&&s.adoption!=null&&(!sup||under(s))) }; };
 /* The Systems tab (system/RULES.md §3, §7): the systems
    grouped by their visibility (the registry's "visibility": public, consumed by another organization; internal-org, consumed only by other
    repositories of the same GitHub organization; internal-repo, consumed only inside the repository; a system with none yet in an "unset"
@@ -1384,13 +1425,20 @@ function renderSystems(){
   if(typeof sysGroupSwitch==="function") sysGroupSwitch();
   const top=s=>s.kind!=="repo"&&!(bySlug(s.parent)&&bySlug(s.parent).kind!=="repo");
   /* an archived system leaves the visibility grouping: it sits in an Archived group of its own, last (its visibility may be unset) */
-  /* grouped by system type (the tab's group by switch, SYS_BY_TYPE): the types in the tree's order, a part with its top-level system, a system
-     whose type is not recorded last; each group headed by the type's path */
+  /* grouped by system type (the tab's group by switch, SYS_BY_TYPE), nested along the type tree (system/RULES.md §3): a system
+     sits under its own type's heading, that heading inside its direct supertype's group, and so on up to Traditional or Novel; every level
+     drawn, a type with no system under it left out; at each level the systems of that type itself first, then its subtypes in the tree's
+     order; a part with its top-level system; a system whose type is not recorded last, outside the tree; each heading the type's name and
+     path, and the systems under it, its subtypes' included */
   const byType=SYS_BY_TYPE&&typeof ST_TYPES!=="undefined", tyOf=s=>{ let x=s, n=0; while(x&&x.systemType==null&&bySlug(x.parent)&&bySlug(x.parent).kind!=="repo"&&n++<64) x=bySlug(x.parent); return x&&stType(x.systemType)?x.systemType:"unset"; };
-  const groups=byType?[...ST_TYPES.map(t=>t.id),"unset"].map(k=>[{k,type:true,desc:k==="unset"?"no system type recorded":stPathText(k)},SYSTEMS.filter(s=>top(s)&&s.status!=="archived"&&tyOf(s)===k)]).filter(g=>g[1].length)
-    :VISIBILITY.map(V=>[V,SYSTEMS.filter(s=>top(s)&&s.status!=="archived"&&visOf(s)===V.k)]).filter(g=>g[1].length), arch=SYSTEMS.filter(s=>top(s)&&s.status==="archived");
-  const headOf=V=>V.type?`<span class="st-typechip">${V.k==="unset"?"system type not set":stEsc(stType(V.k).name)}</span>`:visChip(V.k);
-  $("#syscards").outerHTML=`<div id="syscards">${groups.map(([V,list])=>`<div class="sysgroup">${headOf(V)} <small>${esc(V.desc)} · ${list.length} system${list.length===1?"":"s"}</small></div><div class="syscards">${list.map(sysBlock).join("")}</div>`).join("")}${arch.length?`<div class="sysgroup"><span class="archtag">⊟ archived</span> <small>no longer developed · ${arch.length} system${arch.length===1?"":"s"}</small></div><div class="syscards">${arch.map(sysBlock).join("")}</div>`:""}</div>`;
+  const live=SYSTEMS.filter(s=>top(s)&&s.status!=="archived"), within=(k,id)=>stPath(id).some(t=>t.id===k);
+  const tyNode=k=>{ const n=live.filter(s=>within(k,tyOf(s))).length; return n?{k,n,own:live.filter(s=>tyOf(s)===k),kids:ST_TYPES.filter(t=>t.parent===k).map(t=>tyNode(t.id)).filter(Boolean)}:null; };
+  const unsetOnes=byType?live.filter(s=>tyOf(s)==="unset"):[];
+  const tyTree=byType?[...ST_TYPES.filter(t=>t.parent==null).map(t=>tyNode(t.id)).filter(Boolean),...(unsetOnes.length?[{k:"unset",n:unsetOnes.length,own:unsetOnes,kids:[]}]:[])]:[];
+  const groups=byType?[]:VISIBILITY.map(V=>[V,live.filter(s=>visOf(s)===V.k)]).filter(g=>g[1].length), arch=SYSTEMS.filter(s=>top(s)&&s.status==="archived");
+  const count=n=>`${n} system${n===1?"":"s"}`;
+  const tyHtml=g=>`<div class="sysgroup"><span class="st-typechip">${g.k==="unset"?"system type not set":stEsc(stType(g.k).name)}</span> <small>${esc(g.k==="unset"?"no system type recorded":stPathText(g.k))} · ${count(g.n)}</small></div>${g.own.length?`<div class="syscards">${g.own.map(sysBlock).join("")}</div>`:""}${g.kids.length?`<div class="sysnest">${g.kids.map(tyHtml).join("")}</div>`:""}`;
+  $("#syscards").outerHTML=`<div id="syscards">${byType?tyTree.map(tyHtml).join(""):groups.map(([V,list])=>`<div class="sysgroup">${visChip(V.k)} <small>${esc(V.desc)} · ${count(list.length)}</small></div><div class="syscards">${list.map(sysBlock).join("")}</div>`).join("")}${arch.length?`<div class="sysgroup"><span class="archtag">⊟ archived</span> <small>no longer developed · ${arch.length} system${arch.length===1?"":"s"}</small></div><div class="syscards">${arch.map(sysBlock).join("")}</div>`:""}</div>`;
   document.querySelectorAll(".syscard").forEach(c=>{ const show=()=>{ const s=SYSTEMS.find(x=>x.slug===c.dataset.slug), pb=s.plannedBy, plan=pb&&pb.issue&&boardOf(pb.issue), role=roleOf(s);
     inspect(`<div class="kicker">${(s.kind==="supersystem"?"SUPERSYSTEM":"SYSTEM")} · ${s.status.toUpperCase()}</div><div class="name">${esc(s.name)}</div><div class="vis">${esc((s.paths||[]).join(" · ")||"no code paths yet")}</div><p>${esc(s.function||"")}</p><dl>`
       +`<dt>Visibility</dt><dd>${visChip(visOf(s))}${!s.visibility&&visOf(s)!=="unset"?" · its parent's":""}</dd>`
@@ -1403,7 +1451,7 @@ function renderSystems(){
       +(unitsOf(s).length?`<dt>Units</dt><dd>${unitsOf(s).map(unitLink).join("<br>")}</dd>`:"")
       +`</dl>`); }; c.addEventListener("mouseenter",show); c.addEventListener("focus",show); });
   const subs=SYSTEMS.filter(s=>bySlug(s.parent)&&bySlug(s.parent).kind==="supersystem"), drawn=groups.map(g=>g[0]);
-  $("#systems-key").innerHTML=(byType?`<span><span class="st-typechip">system type</span> grouped by system type, as the switch above sets; a part sits with its system</span>`:drawn.map(V=>`<span>${visChip(V.k)} ${esc(V.desc)}</span>`).join(""))+sysKey(SYSTEMS.map(s=>s.slug))+`<span><i></i>built: opens its board, or says no board yet</span>`+(()=>{ const pl=SYSTEMS.filter(s=>s.status==="planned"), pp=pl.filter(s=>s.kind==="supersystem"&&!!(s.board||s.page));
+  $("#systems-key").innerHTML=(byType?`<span><span class="st-typechip">system type</span> grouped by system type, as the switch above sets, each type's group inside its supertype's (indented, ruled at the left); a part sits with its system</span>`:drawn.map(V=>`<span>${visChip(V.k)} ${esc(V.desc)}</span>`).join(""))+sysKey(SYSTEMS.map(s=>s.slug))+`<span><i></i>built: opens its board, or says no board yet</span>`+(()=>{ const pl=SYSTEMS.filter(s=>s.status==="planned"), pp=pl.filter(s=>s.kind==="supersystem"&&!!(s.board||s.page));
     return (SYSTEMS.some(s=>s.status==="archived")?`<span><span class="archtag">⊟ archived</span> no longer developed: a solid, faded card in its own group</span>`:"")+(pl.length?`<span><i class="pln"></i>planned: ${pp.length?(pp.length<pl.length?"no board yet, or built in part: links its built parts' board":"built in part: links its built parts' board"):"no board yet"}</span>`:""); })()
     +(SYSTEMS.some(s=>kidsOf(s).length)?`<span><span class="k">a system's parts sit inside its panel, in its colour</span></span>`:"")+(subs.some(s=>s.core===true)?`<span><b class="role">core subsystem</b> its supersystem cannot exist without it; built once every core one is</span>`:"")+(subs.some(s=>s.core===false)?`<span><b class="role">optional subsystem</b> additive: its supersystem exists without it</span>`:"")+(subs.some(s=>s.core!==true&&s.core!==false)?`<span><b class="role">subsystem · not classified yet</b> its architecture has not been read for it</span>`:"");
 }
@@ -1955,8 +2003,14 @@ function renderTypeCards(){ const G=document.querySelector("section.guarantees .
   const live=SYSTEMS.filter(s=>s.status!=="archived"), nm=s=>`<span data-sys="${stEsc(s.slug)}">${stEsc(s.name||s.slug)}</span>`;
   Object.keys(ST_CARDS).forEach(t=>{ const of=live.filter(s=>stOf(s,"systemType")===t); if(!of.length) return; const fields=ST_CARDS[t];
     G.insertAdjacentHTML("beforeend",`<div class="guarantee-card st-card"><h3>${stEsc(stType(t).name)} property sheet <small>${of.length}</small></h3><table class="st-rows"><thead><tr><th scope="col">system</th>${fields.map(k=>`<th scope="col">${stEsc(ST_PROPERTIES[k]||k)}</th>`).join("")}</tr></thead><tbody>${of.map(s=>{ const f=stOf(s,"propertySheet")||{}; return `<tr><th scope="row">${nm(s)}</th>${fields.map(k=>`<td>${typeof f[k]==="string"&&f[k].trim()?stEsc(f[k]):'<span class="gap">not recorded</span>'}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div>`); });
-  G.insertAdjacentHTML("beforeend",`<div class="guarantee-card st-card" id="st-adoption-card"><h3>Adoption state <small>${live.length}</small></h3><table class="st-rows"><tbody>${live.map(s=>{ const t=stOf(s,"systemType"), a=stOf(s,"adoption");
-    return `<tr><th scope="row">${nm(s)}</th><td>${!stTraditional(t)?'<small>no adoption state applies</small>':stAdoptionHtml(a,false)||'<span class="gap">no adoption state recorded</span>'}</td></tr>`; }).join("")}</tbody></table></div>`);
+  /* the Adoption state card (system/RULES.md §5): a system has one type and so adopts one standard. A
+     supersystem's board shows its own single state, as a system board does, where its type is Traditional, and lists only the subsystems under
+     it that record an adoption state of their own; the repository state board, which is not a system, lists the systems that record one. A
+     part that only takes its parent's state is not listed, nor a Novel system, which has none; an archived system is left out */
+  const ad=stAdoptionRows(SYSTEMS,STATE), rows=ad.rows.map(s=>`<tr><th scope="row">${nm(s)}</th><td>${stAdoptionHtml(s.adoption,false)}</td></tr>`).join("");
+  const own=ad.me&&stTraditional(stOf(ad.me,"systemType"))?(stAdoptionHtml(stOf(ad.me,"adoption"),true)||'<p><span class="gap">no adoption state recorded</span></p>'):"";
+  const none=!ad.me&&!rows&&live.some(s=>stTraditional(stOf(s,"systemType")))?'<p><span class="gap">no system records an adoption state</span></p>':"";
+  if(own||rows||none) G.insertAdjacentHTML("beforeend",`<div class="guarantee-card st-card" id="st-adoption-card"><h3>Adoption state${ad.me?"":` <small>${ad.rows.length}</small>`}</h3>${own}${none}${rows?`${ad.me?`<p><small>subsystems with an adoption state of their own · ${ad.rows.length}</small></p>`:""}<table class="st-rows"><tbody>${rows}</tbody></table>`:""}${stReleaseRead([own?stOf(ad.me,"adoption"):null,...ad.rows.map(s=>s.adoption)])}</div>`);
   if(typeof paintSystems==="function") paintSystems(G); }
 renderTypeCards();
 
