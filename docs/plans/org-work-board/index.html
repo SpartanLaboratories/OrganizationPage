@@ -613,7 +613,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-15T12:46:09Z",
+  "generated": "2026-12-20T18:45:28Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -12049,12 +12049,12 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "SpartanLabsBuildFramework",
       "url": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
       "defaultBranch": "main",
-      "head": "007976ccfb86a6c3effb5449ce22853572623de4",
+      "head": "47d90bfd337eb1e34dcf0c88f0bc7da303ed9c6b",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-15T12:44:15Z",
-        "asOf": "2026-12-15"
+        "generated": "2026-12-20T18:43:25Z",
+        "asOf": "2026-12-20"
       },
       "links": {
         "workBoard": "docs/plans/index.html",
@@ -12088,14 +12088,18 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         "8": {
           "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/dashboard.html",
           "ref": "main"
+        },
+        "42": {
+          "path": "docs/plans/42-ci-api-docs-dokka-plugin-resolution/dashboard.html",
+          "ref": "main"
         }
       },
       "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-15T12:44:15Z",
-        "asOf": "2026-12-15",
+        "generated": "2026-12-20T18:43:25Z",
+        "asOf": "2026-12-20",
         "links": {
           "repoBoard": "../../dashboards/index.html"
         },
@@ -12195,7 +12199,13 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "key": "1",
             "issue": 1,
             "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
-            "board": "view/1-jvm-build-framework/dashboard.html"
+            "board": "../1-jvm-build-framework/dashboard.html"
+          },
+          {
+            "key": "other",
+            "issue": null,
+            "title": "Other runs, oldest first",
+            "board": null
           }
         ],
         "rows": [
@@ -12207,7 +12217,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "parent": null,
             "waitsOn": [],
             "blocks": [],
-            "board": "view/1-jvm-build-framework/dashboard.html",
+            "board": "../1-jvm-build-framework/dashboard.html",
             "folder": "../1-jvm-build-framework/",
             "branch": null,
             "system": null,
@@ -13806,7 +13816,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "hold": "enables"
               }
             ],
-            "board": "view/1-jvm-build-framework/8-publishing-plugin/dashboard.html",
+            "board": "../1-jvm-build-framework/8-publishing-plugin/dashboard.html",
             "folder": "../1-jvm-build-framework/8-publishing-plugin/",
             "branch": null,
             "system": "publishing-plugin",
@@ -14883,6 +14893,12 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             ],
             "blocks": [
               {
+                "issue": 14,
+                "repo": "SpartanLaboratories/.dashboards",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
                 "issue": 23,
                 "state": "OPEN",
                 "hold": "blocks"
@@ -14944,6 +14960,150 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "run": null,
             "group": "1",
             "order": 12
+          },
+          {
+            "issue": 42,
+            "title": "CI's API docs job fails to resolve the Dokka 2.3.1 plugin from Maven Central",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
+            "created": "2026-12-15",
+            "parent": null,
+            "waitsOn": [],
+            "blocks": [],
+            "board": "view/42-ci-api-docs-dokka-plugin-resolution/dashboard.html",
+            "folder": "../42-ci-api-docs-dokka-plugin-resolution/",
+            "branch": null,
+            "system": "continuous-integration",
+            "step": "landed",
+            "detail": "Landed in PR #43.",
+            "since": "2026-12-20T18:43:22Z",
+            "updated": "2026-12-20T18:43:22Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-20",
+                "at": "2026-12-20T16:48:30Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 0,
+                  "code": 1
+                },
+                "severity": {
+                  "minor": 1,
+                  "other": 0
+                },
+                "route": "on-the-spot",
+                "note": "One minor code finding: the class KDoc of `RootBuildFilesGatingTest`, which gained Gradle's retries of a failing repository among the subjects of `gradle.properties`, was re-wrapped. Fixed on the spot; the gating test ran again green, 16 of 16.",
+                "inPlace": "fixed"
+              }
+            ],
+            "qaMax": 3,
+            "status": "landed",
+            "fixOf": null,
+            "landed": {
+              "pr": 43,
+              "merge": "47d90bfd337eb1e34dcf0c88f0bc7da303ed9c6b",
+              "version": null,
+              "date": "2026-12-20"
+            },
+            "reconciliation": {
+              "state": "as-built",
+              "landed": null,
+              "total": null
+            },
+            "active": false,
+            "systemName": "Continuous integration",
+            "run": {
+              "visits": [
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-20T16:12:30Z",
+                  "to": "2026-12-20T16:43:00Z",
+                  "ms": 1830000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 50,
+                  "from": "2026-12-20T16:43:00Z",
+                  "to": "2026-12-20T16:47:00Z",
+                  "ms": 240000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-20T16:47:00Z",
+                  "to": "2026-12-20T16:48:30Z",
+                  "ms": 90000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-20T16:48:30Z",
+                  "to": "2026-12-20T16:50:00Z",
+                  "ms": 90000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-20T16:50:00Z",
+                  "to": "2026-12-20T18:09:24Z",
+                  "ms": 4764000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-20T18:09:24Z",
+                  "to": "2026-12-20T18:09:54Z",
+                  "ms": 30000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-20T18:09:54Z",
+                  "to": "2026-12-20T18:16:29Z",
+                  "ms": 395000
+                }
+              ],
+              "activeMs": 7439000,
+              "untimed": 2,
+              "rows": 7,
+              "asBuilt": {
+                "as-planned": 7
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-20T16:48:30Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 0,
+                    "code": 1
+                  },
+                  "route": "on-the-spot"
+                }
+              ],
+              "sized": "2026-12-20T16:12:30Z",
+              "merged": "2026-12-20T18:16:29Z"
+            },
+            "group": "other",
+            "order": 0
           }
         ],
         "roadmap": [
@@ -14951,7 +15111,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "issue": 1,
             "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
             "state": "OPEN",
-            "board": "view/1-jvm-build-framework/dashboard.html",
+            "board": "../1-jvm-build-framework/dashboard.html",
             "items": [
               {
                 "issue": 3,
@@ -15190,7 +15350,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "88add740a8f4a28ce2b1a811a3588e3fe925aec4",
+      "head": "321960388a02a3491878a3ad9769790f9fa4dfbb",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
