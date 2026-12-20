@@ -38,6 +38,7 @@ class ProjectTest {
             apiDocsUrl = "https://example.org/api/",
         )
         val json = ApiJson.encodeToString(Project.serializer(), project)
+        //language=JSON prefix={ suffix=}
         assertTrue(json.contains("\"apiDocsUrl\":\"https://example.org/api/\""), "Address missing from $json")
         assertEquals(project, ApiJson.decodeFromString(Project.serializer(), json))
     }

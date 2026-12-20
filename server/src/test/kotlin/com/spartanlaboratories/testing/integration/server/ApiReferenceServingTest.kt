@@ -109,6 +109,8 @@ class ApiReferenceServingTest {
         val response = client.get("/web.js")
         assertEquals(HttpStatusCode.OK, response.status)
         val body = response.bodyAsText()
+        // The bundle keeps the arrow as a literal character, so the header's "API docs", which has none,
+        // cannot satisfy the match. The quotes pin each match to a whole string literal.
         assertTrue(body.contains("\"View project →\""))
         assertTrue(body.contains("\"API docs →\""))
     }

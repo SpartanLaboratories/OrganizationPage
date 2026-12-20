@@ -29,16 +29,21 @@ data class FocusArea(
 /**
  * A project of the organization or of one of its companies, shown as a card in the Projects section.
  *
+ * The properties are read-only, and an instance can be shared between threads as long as the list given
+ * as [tags] is not changed afterwards.
+ *
  * Serialized with [com.spartanlaboratories.shared.api.ApiJson]: a property that is null is left out of
- * the JSON, and a key that is missing takes the property's default.
+ * the JSON, and any other is written even at its default, so [tags] and [status] are always there. When
+ * read, [name] and [description] must be present; any other key that is missing takes the property's
+ * default, and an unknown key is ignored.
  *
  * @property name the project's name, the title of its card.
  * @property description what the project is, in a sentence or two.
  * @property tags short keywords shown under the description; empty for none.
  * @property url absolute HTTPS address of the project's repository or home page, or null for none.
- * @property apiDocsUrl absolute HTTPS address of the project's published API reference, or null when it
- * publishes none or the site links to it elsewhere.
- * @property status where the project stands.
+ * @property apiDocsUrl absolute HTTPS address of the project's published API reference, or null when there
+ * is no address to link to.
+ * @property status where the project stands; [ProjectStatus.Active] by default.
  */
 @Serializable
 data class Project(

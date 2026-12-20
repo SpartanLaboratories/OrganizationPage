@@ -13,7 +13,10 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 //endregion
 
-/** Gating: the project cards carry the addresses of the API references the projects publish. */
+/**
+ * Gating: the project cards carry the addresses of the API references the projects publish, and the
+ * MyGameTools card that of its repository.
+ */
 class ProjectApiDocsTest {
     private fun project(name: String): Project =
         OrganizationContent.organization.projects.single { it.name == name }
