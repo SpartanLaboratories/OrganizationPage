@@ -2,7 +2,7 @@
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-21T01:25:58Z",
+  "generated": "2026-12-21T16:03:10Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -11438,11 +11438,11 @@
       "name": "SpartanLabsBuildFramework",
       "url": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
       "defaultBranch": "main",
-      "head": "96a55d3c9665e9188c9a54f8d6405c0860ad66c0",
+      "head": "3571fa9982ef0487e03462c95b307f92a817abed",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-21T01:23:39Z",
+        "generated": "2026-12-21T15:59:22Z",
         "asOf": "2026-12-21"
       },
       "links": {
@@ -11482,6 +11482,10 @@
           "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/dashboard.html",
           "ref": "main"
         },
+        "10": {
+          "path": "docs/plans/1-jvm-build-framework/10-published-version-catalog/dashboard.html",
+          "ref": "main"
+        },
         "40": {
           "path": "docs/plans/40-build-features-test-first-build-output/dashboard.html",
           "ref": "main"
@@ -11495,7 +11499,7 @@
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-21T01:23:39Z",
+        "generated": "2026-12-21T15:59:22Z",
         "asOf": "2026-12-21",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -11619,9 +11623,9 @@
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "7 of 12 units landed; #10 up next.",
+            "detail": "8 of 12 units landed; #11 up next.",
             "since": "2026-12-06T23:41:43Z",
-            "updated": "2026-12-21T01:13:34Z",
+            "updated": "2026-12-21T15:59:16Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -11629,13 +11633,13 @@
             "landed": null,
             "reconciliation": {
               "state": "partial",
-              "landed": 7,
+              "landed": 8,
               "total": 12
             },
             "active": false,
             "chain": {
               "total": 12,
-              "landed": 7,
+              "landed": 8,
               "dropped": 0,
               "deferred": 0,
               "left": 0,
@@ -11643,8 +11647,8 @@
               "done": false,
               "current": [],
               "next": {
-                "issue": 10,
-                "slug": "version-catalog",
+                "issue": 11,
+                "slug": "markers",
                 "blockedBy": []
               },
               "units": [
@@ -11694,7 +11698,7 @@
                   "n": 8,
                   "issue": 10,
                   "name": "The published version catalog",
-                  "state": "todo"
+                  "state": "done"
                 },
                 {
                   "n": 9,
@@ -11748,7 +11752,9 @@
               },
               {
                 "issue": 10,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-21T15:53:46Z",
                 "hold": "enables"
               },
               {
@@ -13965,6 +13971,22 @@
             "parent": 1,
             "waitsOn": [
               {
+                "issue": 42,
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-20T18:16:30Z",
+                "build": "clear",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 40,
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-20T20:44:15Z",
+                "build": "clear",
+                "locality": "local-repository"
+              },
+              {
                 "issue": 8,
                 "state": "CLOSED",
                 "stateReason": "COMPLETED",
@@ -13985,7 +14007,7 @@
                 "hold": "enables"
               }
             ],
-            "board": "view/1-jvm-build-framework/9-published-output-checks/dashboard.html",
+            "board": "../1-jvm-build-framework/9-published-output-checks/dashboard.html",
             "folder": "../1-jvm-build-framework/9-published-output-checks/",
             "branch": null,
             "system": "published-output-checks",
@@ -14176,7 +14198,8 @@
           {
             "issue": 10,
             "title": "The published version catalog",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-12-06",
             "parent": 1,
             "waitsOn": [
@@ -14193,30 +14216,229 @@
               {
                 "issue": 14,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               },
               {
                 "issue": 12,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               }
             ],
-            "board": null,
-            "folder": null,
+            "board": "view/1-jvm-build-framework/10-published-version-catalog/dashboard.html",
+            "folder": "../1-jvm-build-framework/10-published-version-catalog/",
             "branch": null,
             "system": "version-catalog",
-            "step": null,
-            "detail": "Filed as #10; its run has not started. It starts once #3 has landed.",
-            "qa": [],
-            "qaMax": null,
-            "status": "next",
-            "landed": null,
-            "reconciliation": null,
+            "step": "landed",
+            "detail": "Landed in PR #49.",
+            "since": "2026-12-21T15:59:16Z",
+            "updated": "2026-12-21T15:59:16Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-21",
+                "at": "2026-12-21T14:42:52Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 2,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 1,
+                  "other": 1
+                },
+                "route": "remediation",
+                "note": "The code review found nothing, and all 165 tests that ran pass. Two test findings, one minor: three refusals of the catalog reader had no test, and five gating tests of the catalog had names that state no outcome. Both touch the catalog's tests and go to the Correction."
+              },
+              {
+                "pass": 2,
+                "verdict": "changes-requested",
+                "date": "2026-12-21",
+                "at": "2026-12-21T14:53:42Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 2,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 2,
+                  "other": 0
+                },
+                "route": "on-the-spot",
+                "note": "The code check found nothing, and all 205 tests that ran pass. Two test findings, both minor: two refusal tests of the catalog reader did not pin the check they are named for, and one component test of the publication convention had a name the change made untrue. They touch the catalog's tests and the module's row, and go to the Correction, on the spot.",
+                "inPlace": "fixed"
+              }
+            ],
+            "qaMax": 3,
+            "status": "landed",
+            "fixOf": null,
+            "landed": {
+              "pr": 49,
+              "merge": "3571fa9982ef0487e03462c95b307f92a817abed",
+              "version": null,
+              "date": "2026-12-21"
+            },
+            "reconciliation": {
+              "state": "as-built",
+              "landed": null,
+              "total": null
+            },
             "active": false,
-            "next": true,
-            "blockedBy": [],
             "systemName": "Version catalog",
-            "run": null,
+            "run": {
+              "visits": [
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 1",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-21T03:06:19Z",
+                  "to": "2026-12-21T03:19:03Z",
+                  "ms": 764000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 50,
+                  "from": "2026-12-21T03:19:03Z",
+                  "to": "2026-12-21T03:41:13Z",
+                  "ms": 1330000
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 2",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-21T03:41:13Z",
+                  "to": "2026-12-21T04:12:16Z",
+                  "ms": 1863000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-21T04:12:16Z",
+                  "to": "2026-12-21T04:12:30Z",
+                  "ms": 14000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-21T04:12:30Z",
+                  "to": "2026-12-21T04:29:30Z",
+                  "ms": 1020000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1 · visit 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-21T04:29:30Z",
+                  "to": "2026-12-21T04:33:59Z",
+                  "ms": 269000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1 · visit 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-21T14:32:12Z",
+                  "to": "2026-12-21T14:42:52Z",
+                  "ms": 640000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-21T14:42:52Z",
+                  "to": "2026-12-21T14:43:46Z",
+                  "ms": 54000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-21T14:43:46Z",
+                  "to": "2026-12-21T14:53:42Z",
+                  "ms": 596000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-21T14:53:42Z",
+                  "to": "2026-12-21T14:55:34Z",
+                  "ms": 112000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-21T14:55:34Z",
+                  "to": "2026-12-21T15:43:43Z",
+                  "ms": 2889000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-21T15:43:43Z",
+                  "to": "2026-12-21T15:44:21Z",
+                  "ms": 38000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-21T15:44:21Z",
+                  "to": "2026-12-21T15:53:45Z",
+                  "ms": 564000
+                }
+              ],
+              "activeMs": 10153000,
+              "untimed": 1,
+              "rows": 6,
+              "asBuilt": {
+                "amended": 2,
+                "as-planned": 4
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-21T14:42:52Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 2,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-21T14:53:42Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 2,
+                    "code": 0
+                  },
+                  "route": "on-the-spot"
+                }
+              ],
+              "sized": "2026-12-21T03:06:19Z",
+              "merged": "2026-12-21T15:53:45Z"
+            },
             "group": "1",
             "order": 8
           },
@@ -14259,10 +14481,12 @@
             "detail": "Filed as #11; its run has not started. It starts once #3 and #4 have landed.",
             "qa": [],
             "qaMax": null,
-            "status": "not-started",
+            "status": "next",
             "landed": null,
             "reconciliation": null,
             "active": false,
+            "next": true,
+            "blockedBy": [],
             "systemName": "Markers",
             "run": null,
             "group": "1",
@@ -14285,8 +14509,10 @@
               },
               {
                 "issue": 10,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-21T15:53:46Z",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -14405,8 +14631,10 @@
               },
               {
                 "issue": 10,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-21T15:53:46Z",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -14544,7 +14772,15 @@
             "created": "2026-12-15",
             "parent": null,
             "waitsOn": [],
-            "blocks": [],
+            "blocks": [
+              {
+                "issue": 9,
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-21T01:12:48Z",
+                "hold": "enables"
+              }
+            ],
             "board": "../40-build-features-test-first-build-output/dashboard.html",
             "folder": "../40-build-features-test-first-build-output/",
             "branch": null,
@@ -14673,7 +14909,15 @@
             "created": "2026-12-15",
             "parent": null,
             "waitsOn": [],
-            "blocks": [],
+            "blocks": [
+              {
+                "issue": 9,
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-21T01:12:48Z",
+                "hold": "enables"
+              }
+            ],
             "board": "../42-ci-api-docs-dokka-plugin-resolution/dashboard.html",
             "folder": "../42-ci-api-docs-dokka-plugin-resolution/",
             "branch": null,
@@ -14862,7 +15106,8 @@
               {
                 "issue": 10,
                 "title": "The published version catalog",
-                "state": "OPEN"
+                "state": "CLOSED",
+                "stateReason": "COMPLETED"
               },
               {
                 "issue": 11,
@@ -15055,7 +15300,7 @@
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "0e6e51ddaf5a49fb1aa7bd4e6ba88c2b95f8080a",
+      "head": "281321b695dd368814b99fa5bc953901de6138b2",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
@@ -16402,6 +16647,18 @@
         "workBoard": "docs/plans/index.html",
         "repoBoard": "docs/dashboards/index.html"
       },
+      "boards": {},
+      "unlinked": [],
+      "board": null
+    },
+    {
+      "owner": "SpartanLaboratories",
+      "name": ".scripts",
+      "url": "https://github.com/SpartanLaboratories/.scripts",
+      "defaultBranch": "main",
+      "head": null,
+      "source": null,
+      "links": {},
       "boards": {},
       "unlinked": [],
       "board": null
