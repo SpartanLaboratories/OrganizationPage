@@ -2,7 +2,7 @@
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-20T21:48:27Z",
+  "generated": "2026-12-21T01:25:58Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -11438,12 +11438,12 @@
       "name": "SpartanLabsBuildFramework",
       "url": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
       "defaultBranch": "main",
-      "head": "a66ec8bbba9f3b35b99b3a1b3fd051e415d60879",
+      "head": "96a55d3c9665e9188c9a54f8d6405c0860ad66c0",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-20T21:34:57Z",
-        "asOf": "2026-12-20"
+        "generated": "2026-12-21T01:23:39Z",
+        "asOf": "2026-12-21"
       },
       "links": {
         "workBoard": "docs/plans/index.html",
@@ -11478,6 +11478,10 @@
           "path": "docs/plans/1-jvm-build-framework/8-publishing-plugin/dashboard.html",
           "ref": "main"
         },
+        "9": {
+          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/dashboard.html",
+          "ref": "main"
+        },
         "40": {
           "path": "docs/plans/40-build-features-test-first-build-output/dashboard.html",
           "ref": "main"
@@ -11487,19 +11491,12 @@
           "ref": "main"
         }
       },
-      "unlinked": [
-        {
-          "issue": 9,
-          "path": "docs/plans/1-jvm-build-framework/9-published-output-checks/dashboard.html",
-          "branch": "docs/issue-1-jvm-build-framework",
-          "why": "on docs/issue-1-jvm-build-framework, not on GitHub yet"
-        }
-      ],
+      "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-20T21:34:57Z",
-        "asOf": "2026-12-20",
+        "generated": "2026-12-21T01:23:39Z",
+        "asOf": "2026-12-21",
         "links": {
           "repoBoard": "../../dashboards/index.html"
         },
@@ -11558,7 +11555,7 @@
             "name": "Published-output checks",
             "slot": 6,
             "top": "Published-output checks",
-            "status": "planned",
+            "status": "built",
             "board": null
           },
           {
@@ -11599,7 +11596,7 @@
             "key": "1",
             "issue": 1,
             "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
-            "board": "../1-jvm-build-framework/dashboard.html"
+            "board": "view/1-jvm-build-framework/dashboard.html"
           },
           {
             "key": "other",
@@ -11617,14 +11614,14 @@
             "parent": null,
             "waitsOn": [],
             "blocks": [],
-            "board": "../1-jvm-build-framework/dashboard.html",
+            "board": "view/1-jvm-build-framework/dashboard.html",
             "folder": "../1-jvm-build-framework/",
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "6 of 12 units landed; #9 in progress; #10 up next.",
+            "detail": "7 of 12 units landed; #10 up next.",
             "since": "2026-12-06T23:41:43Z",
-            "updated": "2026-12-20T21:08:58Z",
+            "updated": "2026-12-21T01:13:34Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -11632,25 +11629,19 @@
             "landed": null,
             "reconciliation": {
               "state": "partial",
-              "landed": 6,
+              "landed": 7,
               "total": 12
             },
             "active": false,
             "chain": {
               "total": 12,
-              "landed": 6,
+              "landed": 7,
               "dropped": 0,
               "deferred": 0,
               "left": 0,
               "planned": false,
               "done": false,
-              "current": [
-                {
-                  "issue": 9,
-                  "slug": "publication-checks",
-                  "step": "plan"
-                }
-              ],
+              "current": [],
               "next": {
                 "issue": 10,
                 "slug": "version-catalog",
@@ -11697,7 +11688,7 @@
                   "n": 7,
                   "issue": 9,
                   "name": "The published-output checks",
-                  "state": "current"
+                  "state": "done"
                 },
                 {
                   "n": 8,
@@ -13218,7 +13209,9 @@
               },
               {
                 "issue": 9,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-21T01:12:48Z",
                 "hold": "enables"
               }
             ],
@@ -13966,7 +13959,8 @@
           {
             "issue": 9,
             "title": "The published-output checks",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-12-06",
             "parent": 1,
             "waitsOn": [
@@ -13983,29 +13977,73 @@
               {
                 "issue": 14,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               },
               {
                 "issue": 12,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               }
             ],
-            "board": "../1-jvm-build-framework/9-published-output-checks/dashboard.html",
+            "board": "view/1-jvm-build-framework/9-published-output-checks/dashboard.html",
             "folder": "../1-jvm-build-framework/9-published-output-checks/",
             "branch": null,
             "system": "published-output-checks",
-            "step": "plan",
-            "detail": "The slice holds against the code as built: the block `checks` is an empty shell, `check` already makes the POMs and the API reference, the publication `maven` is made after the script, and no cited line has moved.",
-            "since": "2026-12-20T21:30:08Z",
-            "updated": "2026-12-20T21:34:47Z",
-            "qa": [],
+            "step": "landed",
+            "detail": "Landed in PR #47.",
+            "since": "2026-12-21T01:23:34Z",
+            "updated": "2026-12-21T01:23:34Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-20",
+                "at": "2026-12-20T23:30:08Z",
+                "findings": {
+                  "test": 2,
+                  "code": 1
+                },
+                "severity": {
+                  "minor": 1,
+                  "other": 2
+                },
+                "route": "remediation",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-jvm-build-framework/9-published-output-checks/ca070e8d/tests/index.html"
+              },
+              {
+                "pass": 2,
+                "verdict": "approved",
+                "date": "2026-12-20",
+                "at": "2026-12-20T23:45:22Z",
+                "findings": {
+                  "test": 0,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 0
+                },
+                "startUnrecorded": true,
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-jvm-build-framework/9-published-output-checks/949b5d33/tests/index.html"
+              }
+            ],
             "qaMax": 3,
-            "status": "planning",
+            "status": "landed",
             "fixOf": null,
-            "landed": null,
-            "reconciliation": null,
-            "active": true,
+            "landed": {
+              "pr": 47,
+              "merge": "96a55d3c9665e9188c9a54f8d6405c0860ad66c0",
+              "version": null,
+              "date": "2026-12-21"
+            },
+            "reconciliation": {
+              "state": "as-built",
+              "landed": null,
+              "total": null
+            },
+            "active": false,
             "systemName": "Published-output checks",
             "run": {
               "visits": [
@@ -14017,17 +14055,120 @@
                   "from": "2026-12-20T21:08:58Z",
                   "to": "2026-12-20T21:29:17Z",
                   "ms": 1219000
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 2",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-20T21:30:08Z",
+                  "to": "2026-12-20T22:26:00Z",
+                  "ms": 3352000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-20T22:26:00Z",
+                  "to": "2026-12-20T22:26:30Z",
+                  "ms": 30000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-20T22:26:30Z",
+                  "to": "2026-12-20T23:20:53Z",
+                  "ms": 3263000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-20T23:20:53Z",
+                  "to": "2026-12-20T23:30:08Z",
+                  "ms": 555000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-20T23:30:08Z",
+                  "to": "2026-12-20T23:45:22Z",
+                  "ms": 914000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-20T23:30:08Z",
+                  "to": "2026-12-20T23:45:22Z",
+                  "ms": 914000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-20T23:45:22Z",
+                  "to": "2026-12-21T01:02:55Z",
+                  "ms": 4653000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-21T01:02:55Z",
+                  "to": "2026-12-21T01:03:32Z",
+                  "ms": 37000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-21T01:03:32Z",
+                  "to": "2026-12-21T01:12:47Z",
+                  "ms": 555000
                 }
               ],
-              "activeMs": 1219000,
+              "activeMs": 15492000,
               "untimed": 2,
               "rows": 8,
               "asBuilt": {
-                "pending": 8
+                "amended": 7,
+                "as-planned": 1
               },
-              "qa": [],
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-20T23:30:08Z",
+                  "findings": {
+                    "test": 2,
+                    "code": 1
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "approved",
+                  "at": "2026-12-20T23:45:22Z",
+                  "findings": {
+                    "test": 0,
+                    "code": 0
+                  },
+                  "route": null
+                }
+              ],
               "sized": "2026-12-20T21:08:58Z",
-              "merged": null
+              "merged": "2026-12-21T01:12:47Z"
             },
             "group": "1",
             "order": 7
@@ -14150,8 +14291,10 @@
               },
               {
                 "issue": 9,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-21T01:12:48Z",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -14268,8 +14411,10 @@
               },
               {
                 "issue": 9,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-21T01:12:48Z",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -14670,7 +14815,7 @@
             "issue": 1,
             "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
             "state": "OPEN",
-            "board": "../1-jvm-build-framework/dashboard.html",
+            "board": "view/1-jvm-build-framework/dashboard.html",
             "items": [
               {
                 "issue": 3,
@@ -14711,7 +14856,8 @@
               {
                 "issue": 9,
                 "title": "The published-output checks",
-                "state": "OPEN"
+                "state": "CLOSED",
+                "stateReason": "COMPLETED"
               },
               {
                 "issue": 10,
@@ -14742,6 +14888,13 @@
           }
         ],
         "unscheduled": [
+          {
+            "issue": 46,
+            "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
+            "labels": [],
+            "created": "2026-12-20",
+            "system": null
+          },
           {
             "issue": 39,
             "title": "The publication convention's Kotlin/JVM branch does not name its Javadoc jar",
@@ -14902,7 +15055,7 @@
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "a416cb0db76be26893b47df6af0d3abc25350261",
+      "head": "0e6e51ddaf5a49fb1aa7bd4e6ba88c2b95f8080a",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
@@ -16243,7 +16396,7 @@
       "name": ".dashboards",
       "url": "https://github.com/SpartanLaboratories/.dashboards",
       "defaultBranch": "main",
-      "head": "0b137e82b51ca0d702c95865bc3556a45ab3e7c7",
+      "head": "405e6ac7a551a2d695305948a09c62cb4cbef61b",
       "source": null,
       "links": {
         "workBoard": "docs/plans/index.html",
