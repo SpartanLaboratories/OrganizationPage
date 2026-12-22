@@ -1,7 +1,12 @@
 package com.spartanlaboratories.web.components
 
-import androidx.compose.runtime.Composable
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlaboratories.web.styles.AppStylesheet
+//endregion
+
+//region 2. Intended Function
+import androidx.compose.runtime.Composable
 import org.jetbrains.compose.web.attributes.ATarget
 import org.jetbrains.compose.web.attributes.target
 import org.jetbrains.compose.web.dom.A
@@ -13,8 +18,15 @@ import org.jetbrains.compose.web.dom.Img
 import org.jetbrains.compose.web.dom.Nav
 import org.jetbrains.compose.web.dom.P
 import org.jetbrains.compose.web.dom.Section
+import org.jetbrains.compose.web.dom.Span
 import org.jetbrains.compose.web.dom.Text
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.2 Kotlin
+// 3.2.1 Standard library
 import kotlin.js.Date
+//endregion
 
 /** Anchor targets for the in-page navigation. */
 enum class PageSection(val id: String, val label: String) {
@@ -73,11 +85,24 @@ fun ExternalLink(href: String, vararg classNames: String, content: @Composable (
     }) { content() }
 }
 
+// The full address, not a relative one: the documents are published once, outside the site, so the
+// same address serves production, staging and the site the Ktor server serves. It is the default of
+// `DOCS_URL` in `.github/workflows/publish-docs.yml`; the server's `ApiReferenceServingTest` keeps
+// the two in step.
+private const val BOARDS_URL = "https://spartanlaboratories.org/OrganizationPage/docs/"
+
+/**
+ * The page footer: the copyright line for [name], then a `Boards` link to the published state and
+ * work boards, which opens in a new tab.
+ *
+ * @param name the organization's name, shown in the copyright line.
+ */
 @Composable
 fun SiteFooter(name: String) {
     Footer({ classes(AppStylesheet.footer) }) {
-        Div({ classes(AppStylesheet.container) }) {
-            Text("© ${Date().getFullYear()} $name. Built with Kotlin, Ktor and Compose HTML.")
+        Div({ classes(AppStylesheet.container, AppStylesheet.footerInner) }) {
+            Span { Text("© ${Date().getFullYear()} $name. Built with Kotlin, Ktor and Compose HTML.") }
+            ExternalLink(BOARDS_URL, AppStylesheet.footerLink) { Text("Boards") }
         }
     }
 }

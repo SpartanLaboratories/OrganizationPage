@@ -284,4 +284,24 @@ object AppStylesheet : StyleSheet() {
         color(Palette.muted)
         property("border-top", "1px solid ${Palette.border}")
     }
+
+    /**
+     * The footer's content row: the copyright line, then the boards link, which wraps onto a line of
+     * its own when the two do not fit.
+     */
+    val footerInner by style {
+        display(DisplayStyle.Flex)
+        flexWrap(FlexWrap.Wrap)
+        gap(8.px, 20.px)
+    }
+
+    /**
+     * The footer's link, in the look of the cards' links (`cardLink`): the accent colour every anchor
+     * takes, semibold, and underlined on hover.
+     */
+    val footerLink by style {
+        fontWeight(600)
+        property("text-decoration", "none")
+        self + hover style { property("text-decoration", "underline") }
+    }
 }

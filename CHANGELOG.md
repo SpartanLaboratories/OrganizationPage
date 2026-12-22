@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - "API docs" link in the site header.
 - `workflow-checks`, a test-only module with regression tests of the deploy workflow's staging marking and push filter.
 - `API docs →` links on the project cards: the WebTools card and a new MyGameTools card link to the API reference each project publishes. `Project` carries the address in the optional `apiDocsUrl`, which `/api/organization` includes when it is set.
+- `Boards` link in the site footer, to the published state and work boards at https://spartanlaboratories.org/OrganizationPage/docs/. It opens in a new tab and leads to the same address from production, staging and the site the server serves.
 
 ### Changed
 

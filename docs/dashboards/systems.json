@@ -1,12 +1,12 @@
 {
   "repo": "SpartanLaboratories/OrganizationPage",
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "systems": [
     {"slug": "organizationpage", "name": "OrganizationPage", "kind": "repo", "parent": null, "status": "built",
      "function": "The Spartan Laboratories website: a Kotlin multi-module build whose shared models and copy feed a Compose HTML frontend and a Ktor server, and the deployment system that moves it to the live host.",
      "paths": ["."], "version": null,
-     "asIs": {"ref": "feat/issue-13-project-api-docs-links", "sha": "1815b69", "date": "2026-12-20T19:40:41Z"},
-     "lastAmended": {"issue": 13, "sha": "1815b69"},
+     "asIs": {"ref": "feat/issue-14-link-boards-from-footer", "sha": "a99b064", "date": "2026-12-22T00:46:02Z"},
+     "lastAmended": {"issue": 14, "sha": "a99b064"},
      "board": "index.html", "dsl": "workspace.dsl",
      "partPaths": {"repo.web.lockRule": ["kotlin-js-store/yarn.lock"], "repo.deploy.gradleJob": [".github/actions/gradle-job/"], "repo.deploy.storeDefinition": [".github/actions/dependency-store/"], "repo.deploy.dependenciesWorkflow": [".github/workflows/dependencies.yml"]}},
 
@@ -19,14 +19,14 @@
     {"slug": "server", "name": "server", "kind": "system", "parent": null, "status": "built",
      "function": "Ktor backend on Netty: the JSON API under /api and the compiled frontend with its API reference, packaged as one runnable jar.",
      "paths": ["server/"], "version": "0.1.0",
-     "asIs": {"ref": "feat/issue-7-dokka-and-project-site", "sha": "38477af", "date": "2026-11-09T05:28:21Z"},
-     "lastAmended": {"issue": 7, "sha": "38477af"}},
+     "asIs": {"ref": "feat/issue-14-link-boards-from-footer", "sha": "a99b064", "date": "2026-12-22T00:46:02Z"},
+     "lastAmended": {"issue": 14, "sha": "a99b064"}},
 
     {"slug": "web", "name": "web", "kind": "system", "parent": null, "status": "built",
      "function": "Compose HTML frontend in Kotlin/JS: builds to a static site that renders its bundled copy and, when the Ktor server hosts it, the live copy from the API, and carries the generated API reference at docs/api/.",
      "paths": ["web/"], "version": "0.1.0",
-     "asIs": {"ref": "feat/issue-13-project-api-docs-links", "sha": "1815b69", "date": "2026-12-20T19:40:41Z"},
-     "lastAmended": {"issue": 13, "sha": "1815b69"}},
+     "asIs": {"ref": "feat/issue-14-link-boards-from-footer", "sha": "a99b064", "date": "2026-12-22T00:46:02Z"},
+     "lastAmended": {"issue": 14, "sha": "a99b064"}},
 
     {"slug": "deployment", "name": "deployment", "kind": "system", "parent": null, "status": "built",
      "function": "Moves repository content to the live host on two paths: the site through staging and a person's approval to production, and docs/ straight to the documents folder; the test-only workflow-checks module holds its workflows' regression tests.",
