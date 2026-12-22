@@ -38,7 +38,7 @@ None: this is the only unit of the work.
 - **#68**, the header navigation shrinks to a narrow strip on a phone. This change leaves the header alone and adds nothing to it.
 - **#67**, the contact card's email address runs off a narrow screen at larger text sizes. It concerns the contact section, which this change does not touch; the two can land in either order.
 - **#75**, `staging.spartanlaboratories.org` does not lead to the staging site. The staged site is viewed at https://spartanlaboratories.org/staging/, which works, and the link does not depend on the subdomain.
-- **#34**, grouped imports in every Kotlin file. `Layout.kt` gains one import in its existing order; the grouping of the files this change edits is left to that issue.
+- **#34**, grouped imports in every Kotlin file. The two Kotlin files this change edits, `Layout.kt` and `ApiReferenceServingTest.kt`, group their imports as the organization's Commenting page sets out ([as built](final-implementation.md#deviations)); the repository's other Kotlin files are left to that issue.
 - **#37**, JVM tests on JUnit 5. The new tests use `kotlin.test`, like the rest of their class, so they move with the server's other tests.
 - **#66**, two test classes outside the test sets' packages. The new tests sit in the integration set's package, and the two classes stay as they are.
 - **#12** and **#58**, the JavaScript lock file a local build leaves untracked. This change carries no lock file.
@@ -54,7 +54,17 @@ None: this is the only unit of the work.
 
 What no automated check covers is in the [known gaps](#known-gaps).
 
+## Outcome of the plan's assumptions
+
+None of the [plan's assumptions](plan.md#3-assumptions) failed.
+
+- **The documents keep their address.** The landing page answers 200 at `https://spartanlaboratories.org/OrganizationPage/docs/` (checked 2026-12-21).
+- **The publish's variables stay unset.** The repository sets neither `SPACESHIP_DOCS_URL` nor `SPACESHIP_DOCS_REMOTE_DIR` (`gh variable list`, 2026-12-21). Setting either is not checked ([known gaps](#known-gaps)).
+- **The footer's widths.** On the built page the copyright line and the link share a row at 1280 and 700 px, and the link takes a line of its own at 390 and 320 px, as estimated; at none of the four widths is the page wider than the screen ([measurements](final-implementation.md#measurements)).
+- **One machine's fonts.** The widths were measured in one browser on Windows. At each of them the row wraps rather than overflows.
+
 ## Known gaps
 
-- **No automated test draws the footer.** Nothing automated checks that the footer draws the link, that it opens in a new tab, how the row lays out, or whether the link reads as a link, shows its focus ring and keeps its contrast: the integration tests find the label and the address in the bundle, each on its own, and `web` has no test source set ([plan, non-goals](plan.md#4-non-goals)). The tests that would are deferred to #76 ([follow-ups](#follow-ups)). The built page and the staged site are viewed instead ([plan, test plan](plan.md#8-test-plan); [plan section 11](plan.md#11-staging-and-release)).
+- **No automated test draws the footer.** Nothing automated checks that the footer draws the link, that it opens in a new tab, how the row lays out, or whether the link reads as a link, shows its focus ring and keeps its contrast, or how large a target it gives: the integration tests find the label and the address in the bundle, each on its own, and `web` has no test source set ([plan, non-goals](plan.md#4-non-goals)). The tests that would are deferred to #76 ([follow-ups](#follow-ups)). The built page and the staged site are viewed instead ([plan, test plan](plan.md#8-test-plan); [as built, measurements](final-implementation.md#measurements); [plan section 11](plan.md#11-staging-and-release)).
+- **The link is a one-line touch target.** It is 43.5 by 22.4 px, one line of the footer's 14 px text; a larger target is not part of this change ([plan, risks](plan.md#9-risks-and-edge-cases); [as built, measurements](final-implementation.md#measurements)).
 - **The publish's variables are not checked.** The address check reads the default of `DOCS_URL` from the workflow file, so it catches a change to that default or to the constant alone. Setting the repository variable `SPACESHIP_DOCS_URL` or `SPACESHIP_DOCS_REMOTE_DIR`, or moving the documents outside the repository, leaves the link on the old address until the constant in `Layout.kt` changes, and no automated check notices ([plan, non-goals](plan.md#4-non-goals); [plan, risks](plan.md#9-risks-and-edge-cases)).

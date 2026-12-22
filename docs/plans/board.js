@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/OrganizationPage",
-  "generated": "2026-12-20T20:19:51Z",
-  "asOf": "2026-12-20",
+  "generated": "2026-12-22T01:17:42Z",
+  "asOf": "2026-12-22",
   "tree": {
-    "ref": "main",
-    "sha": "1815b69"
+    "ref": "feat/issue-14-link-boards-from-footer",
+    "sha": "a99b064"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -929,19 +929,20 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 13,
       "title": "Link other projects' API documentation from the project cards",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-11-09",
       "parent": null,
       "waitsOn": [],
       "blocks": [],
       "board": "13-project-api-docs-links/dashboard.html",
       "folder": "13-project-api-docs-links/",
-      "branch": "feat/issue-13-project-api-docs-links",
+      "branch": null,
       "system": "shared",
-      "step": "document",
-      "detail": "Document: 5 of 7 stages done; State boards current.",
-      "since": "2026-12-20T19:39:41Z",
-      "updated": "2026-12-20T20:16:31Z",
+      "step": "landed",
+      "detail": "Landed in PR #69.",
+      "since": "2026-12-20T20:41:04Z",
+      "updated": "2026-12-20T20:41:04Z",
       "qa": [
         {
           "pass": 1,
@@ -981,15 +982,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 69,
+        "merge": "ed1f7b610fe5f170b304c709e63ecce9b8fe3bc9",
+        "version": null,
+        "date": "2026-12-20"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "shared",
       "run": {
         "visits": [
@@ -1064,15 +1070,59 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-20T19:34:40Z",
             "to": "2026-12-20T19:39:41Z",
             "ms": 301000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-20T19:39:41Z",
+            "to": "2026-12-20T20:25:02Z",
+            "ms": 2721000
+          },
+          {
+            "step": "landing",
+            "label": "Landing · visit 1",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-20T20:25:02Z",
+            "to": "2026-12-20T20:25:42Z",
+            "ms": 40000
+          },
+          {
+            "step": "merge",
+            "label": "Merge · visit 1",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-20T20:25:42Z",
+            "to": "2026-12-20T20:30:13Z",
+            "ms": 271000
+          },
+          {
+            "step": "landing",
+            "label": "Landing · visit 2",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-20T20:30:13Z",
+            "to": "2026-12-20T20:38:00Z",
+            "ms": 467000
+          },
+          {
+            "step": "merge",
+            "label": "Merge · visit 2",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-20T20:38:00Z",
+            "to": "2026-12-20T20:41:04Z",
+            "ms": 184000
           }
         ],
-        "activeMs": 2927000,
+        "activeMs": 6610000,
         "untimed": 1,
         "rows": 6,
         "asBuilt": {
           "amended": 3,
-          "as-planned": 2,
-          "pending": 1
+          "as-planned": 3
         },
         "qa": [
           {
@@ -1099,10 +1149,237 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-20T18:50:54Z",
-        "merged": null
+        "merged": "2026-12-20T20:35:10Z"
       },
       "group": "other",
       "order": 3
+    },
+    {
+      "issue": 14,
+      "title": "Link the published boards from the site footer",
+      "state": "OPEN",
+      "created": "2026-11-09",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": "14-link-boards-from-footer/dashboard.html",
+      "folder": "14-link-boards-from-footer/",
+      "branch": "feat/issue-14-link-boards-from-footer",
+      "system": "web",
+      "step": "document",
+      "detail": "Document: 5 of 7 stages done; State boards current.",
+      "since": "2026-12-22T00:44:20Z",
+      "updated": "2026-12-22T01:14:56Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-21",
+          "at": "2026-12-21T22:56:47Z",
+          "findings": {
+            "test": 2,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 2
+          },
+          "route": "re-plan-then-remediation",
+          "note": "The code check found nothing. The test check asks the test plan to settle two test sets for the footer link: no fast gating check pins its `Boards` label and its address, and its new-tab target and its look have no nonfunctional check, while the plan records neither set as not applicable or as checked by hand. The integration tests pass, 14 of 14, and the server's 4 unclassified tests pass too. The plan is revised first, then the fixes, then the next Quality Review."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-21",
+          "at": "2026-12-21T23:33:40Z",
+          "findings": {
+            "test": 2,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 2
+          },
+          "route": "re-plan-then-remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "14-link-boards-from-footer/949b5d33/tests/index.html",
+          "note": "The code check found nothing again. The test check keeps both findings of the first Quality Review: no fast gating check pins the footer link's `Boards` label and its address, and its new-tab attributes, its weight, its focus and its contrast have no automated nonfunctional check. The revised plan leaves both to a test source set for the web module, which this change does not add, so neither can be closed in it as planned. The server's tests pass: the integration tests 14 of 14, and its 4 unclassified tests too. The plan is revised again first, then the fixes, then the next Quality Review."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-21",
+          "at": "2026-12-21T23:51:28Z",
+          "findings": {
+            "test": 3,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 3
+          },
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "14-link-boards-from-footer/dda89436/tests/index.html",
+          "note": "The code check found nothing again. The test check keeps the two findings the plan defers to #76, which brings a test source set for the web module: no fast gating check pins the footer link's `Boards` label and its address, and its new-tab attributes, its weight, its focus and its contrast have no automated nonfunctional check. It adds a third, an integration finding: no test keeps the link's address in step with the documents publish's default address, which the address repeats by hand. The server's tests pass: the integration tests 14 of 14, and its 4 unclassified tests too. This was the last of the three Quality Reviews, so the run is waiting on you for how the issue goes on.",
+          "route": "re-plan-then-remediation"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "web",
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-21T22:13:44Z",
+            "to": "2026-12-21T22:27:42Z",
+            "ms": 838000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-21T22:27:42Z",
+            "to": "2026-12-21T22:27:42Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-21T22:27:42Z",
+            "to": "2026-12-21T22:39:55Z",
+            "ms": 733000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-21T22:39:55Z",
+            "to": "2026-12-21T22:41:09Z",
+            "ms": 74000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-21T22:41:09Z",
+            "to": "2026-12-21T22:47:04Z",
+            "ms": 355000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-21T22:47:04Z",
+            "to": "2026-12-21T22:56:47Z",
+            "ms": 583000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-21T22:56:47Z",
+            "to": "2026-12-21T23:23:12Z",
+            "ms": 1585000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-21T23:23:12Z",
+            "to": "2026-12-21T23:33:40Z",
+            "ms": 628000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-21T23:33:40Z",
+            "to": "2026-12-21T23:41:49Z",
+            "ms": 489000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-21T23:41:49Z",
+            "to": "2026-12-21T23:51:28Z",
+            "ms": 579000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-22T00:24:22Z",
+            "to": "2026-12-22T00:44:20Z",
+            "ms": 1198000
+          }
+        ],
+        "activeMs": 7062000,
+        "untimed": 1,
+        "rows": 2,
+        "asBuilt": {
+          "deviated": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-21T22:56:47Z",
+            "findings": {
+              "test": 2,
+              "code": 0
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-21T23:33:40Z",
+            "findings": {
+              "test": 2,
+              "code": 0
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-21T23:51:28Z",
+            "findings": {
+              "test": 3,
+              "code": 0
+            },
+            "route": "re-plan-then-remediation"
+          }
+        ],
+        "sized": "2026-12-21T22:13:44Z",
+        "merged": null
+      },
+      "group": "other",
+      "order": 4
     }
   ],
   "roadmap": [
@@ -1131,6 +1408,20 @@ window.dashboardLive&&window.dashboardLive("board",
     }
   ],
   "unscheduled": [
+    {
+      "issue": 76,
+      "title": "The web module has no test source set",
+      "labels": [],
+      "created": "2026-12-21",
+      "system": "web"
+    },
+    {
+      "issue": 75,
+      "title": "staging.spartanlaboratories.org does not lead to the staging site",
+      "labels": [],
+      "created": "2026-12-21",
+      "system": "deployment"
+    },
     {
       "issue": 68,
       "title": "The header nav shrinks to a narrow strip on a phone",
@@ -1251,13 +1542,6 @@ window.dashboardLive&&window.dashboardLive("board",
       "labels": [],
       "created": "2026-11-09",
       "system": "web"
-    },
-    {
-      "issue": 13,
-      "title": "Link other projects' API documentation from the project cards",
-      "labels": [],
-      "created": "2026-11-09",
-      "system": "shared"
     }
   ]
 }

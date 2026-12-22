@@ -965,7 +965,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <tr><th><span class="sw" data-sys="web"></span>web</th><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
         <tr><th><span class="sw" data-sys="deployment"></span>deployment</th><td class="n">2</td><td class="n">0</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
       </tbody></table></div>
-      <p>deployment's four classes are the test-only <code>workflow-checks</code> module's, which ships nothing: the push filter and the staging target check in gating, the staging marking step and the staging target check in integration. shared's <code>gatingTest</code> and <code>componentTest</code> tasks run its two sets on the JVM; <code>check</code> runs every test on the JVM and on Node. The test report is <code>build/reports/tests/index.html</code>, a build output.</p>
+      <p>deployment's four classes are the test-only <code>workflow-checks</code> module's, which ships nothing: the push filter and the staging target check in gating, the staging marking step and the staging target check in integration. shared's <code>gatingTest</code> and <code>componentTest</code> tasks run its two sets on the JVM; <code>check</code> runs every test on the JVM and on Node. server's integration test checks that the served <code>web.js</code> carries the footer's boards address, the default <code>publish-docs.yml</code> gives <code>DOCS_URL</code>, and that workflow is an input of server's test tasks. The test report is <code>build/reports/tests/index.html</code>, a build output.</p>
       <p><span class="gap"><code>ApplicationTest</code> and <code>OrganizationContentTest</code> still sit in their module's own package, outside the <code>testing.&lt;set&gt;</code> packages.</span></p></div>
     <div class="guarantee-card"><h3>Compatibility &amp; versioning</h3>
       <table class="gtbl"><tbody>
@@ -1011,7 +1011,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <section class="context">
   <h2>Context</h2>
   <div class="cards">
-    <div class="card"><h3>Roadmap <small>1 item · 2026-12-20</small></h3>
+    <div class="card"><h3>Roadmap <small>1 item · 2026-12-21</small></h3>
       <ol class="roadmap">
         <li><div class="ri"><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/12" target="_blank" rel="noopener">#12</a><span><a data-board="12">Local JS builds leave an untracked kotlin-js-store/yarn.lock</a> <small>tracking issue · its units in landing order, filed as sub-issues #58, #59 and #60</small> <span class="chainprog" data-landed="0" data-total="3"><span data-unit="todo">Commit the yarn lock file and fail the build when it is missing or stale</span><span data-unit="todo">Run the three Gradle jobs through one definition that fetches first and tries a failed download again</span><span data-unit="todo">Store what the Gradle jobs download, and check that they build with every host out of reach</span></span></span><span class="tags"><span class="badge" data-sys="web">web</span><span class="badge" data-sys="deployment">deployment</span><span class="badge">open</span></span></div>
           <ul class="issues">
@@ -1020,8 +1020,10 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
             <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/60" target="_blank" rel="noopener">#60</a><span><a data-board="60">Store what the Gradle jobs download, and check that they build with every host out of reach</a></span><span class="tags"><span class="badge" data-sys="deployment">deployment</span></span></li>
           </ul></li>
       </ol></div>
-    <div class="card"><h3>Unscheduled issues <small>17 open · 2026-12-20</small></h3>
+    <div class="card"><h3>Unscheduled issues <small>18 open · 2026-12-21</small></h3>
       <ul class="issues">
+        <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/76" target="_blank" rel="noopener">#76</a><span><a data-board="76">The web module has no test source set</a></span><span class="tags"><span class="badge" data-sys="web">web</span></span></li>
+        <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/75" target="_blank" rel="noopener">#75</a><span><a data-board="75">staging.spartanlaboratories.org does not lead to the staging site</a></span><span class="tags"><span class="badge" data-sys="deployment">deployment</span></span></li>
         <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/68" target="_blank" rel="noopener">#68</a><span><a data-board="68">The header nav shrinks to a narrow strip on a phone</a></span><span class="tags"><span class="badge" data-sys="web">web</span></span></li>
         <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/67" target="_blank" rel="noopener">#67</a><span><a data-board="67">The contact card's email address runs off a narrow screen at larger text sizes</a></span><span class="tags"><span class="badge" data-sys="web">web</span></span></li>
         <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/66" target="_blank" rel="noopener">#66</a><span><a data-board="66">Two test classes sit outside the packages of the test sets</a></span><span class="tags"><span class="badge" data-sys="shared">shared</span><span class="badge" data-sys="server">server</span></span></li>
@@ -1038,7 +1040,6 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/33" target="_blank" rel="noopener">#33</a><span><a data-board="33">Set a Java floor apart from the toolchain</a></span></li>
         <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/32" target="_blank" rel="noopener">#32</a><span><a data-board="32">Log the server's unhandled errors through kotlin-logging</a></span><span class="tags"><span class="badge" data-sys="server">server</span></span></li>
         <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/14" target="_blank" rel="noopener">#14</a><span><a data-board="14">Link the published boards from the site footer</a></span><span class="tags"><span class="badge" data-sys="web">web</span></span></li>
-        <li><a href="https://github.com/SpartanLaboratories/OrganizationPage/issues/13" target="_blank" rel="noopener">#13</a><span><a data-board="13">Link other projects' API documentation from the project cards</a></span><span class="tags"><span class="badge" data-sys="shared">shared</span><span class="badge" data-sys="web">web</span></span></li>
       </ul></div>
     <div class="card"><h3>Plans and documents</h3>
       <ul class="docs">
@@ -1046,7 +1047,7 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
         <li><a href="../DEPLOYMENT.md">Deployment reference</a>: the policy and how the workflows implement it</li>
         <li><code>systems.json</code>: the registry this board is built from</li>
         <li><a href="../plans/12-untracked-yarn-lock/architecture.md">Systems design</a> of the locked npm packages and the Gradle jobs that outlast a download outage: the parts drawn dashed</li>
-        <li>Issue boards: <a data-issue="7">#7</a>, <a data-issue="8">#8</a>, <a data-issue="9">#9</a>, <a data-issue="12">#12</a>, <a data-issue="13">#13</a></li>
+        <li>Issue boards: <a data-issue="7">#7</a>, <a data-issue="8">#8</a>, <a data-issue="9">#9</a>, <a data-issue="12">#12</a>, <a data-issue="13">#13</a>, <a data-issue="14">#14</a></li>
         <li><a data-workboard>Repository work board</a>: every planning and development run in the repository</li>
       </ul></div>
   </div>
@@ -1059,13 +1060,13 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 <script type="application/json" id="systems">
 {
   "repo": "SpartanLaboratories/OrganizationPage",
-  "updated": "2026-12-20",
+  "updated": "2026-12-22",
   "systems": [
     {"slug": "organizationpage", "name": "OrganizationPage", "kind": "repo", "parent": null, "status": "built",
      "function": "The Spartan Laboratories website: a Kotlin multi-module build whose shared models and copy feed a Compose HTML frontend and a Ktor server, and the deployment system that moves it to the live host.",
      "paths": ["."], "version": null,
-     "asIs": {"ref": "feat/issue-13-project-api-docs-links", "sha": "1815b69", "date": "2026-12-20T19:40:41Z"},
-     "lastAmended": {"issue": 13, "sha": "1815b69"},
+     "asIs": {"ref": "feat/issue-14-link-boards-from-footer", "sha": "a99b064", "date": "2026-12-22T00:46:02Z"},
+     "lastAmended": {"issue": 14, "sha": "a99b064"},
      "board": "index.html", "dsl": "workspace.dsl",
      "partPaths": {"repo.web.lockRule": ["kotlin-js-store/yarn.lock"], "repo.deploy.gradleJob": [".github/actions/gradle-job/"], "repo.deploy.storeDefinition": [".github/actions/dependency-store/"], "repo.deploy.dependenciesWorkflow": [".github/workflows/dependencies.yml"]}},
 
@@ -1078,14 +1079,14 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {"slug": "server", "name": "server", "kind": "system", "parent": null, "status": "built",
      "function": "Ktor backend on Netty: the JSON API under /api and the compiled frontend with its API reference, packaged as one runnable jar.",
      "paths": ["server/"], "version": "0.1.0",
-     "asIs": {"ref": "feat/issue-7-dokka-and-project-site", "sha": "38477af", "date": "2026-11-09T05:28:21Z"},
-     "lastAmended": {"issue": 7, "sha": "38477af"}},
+     "asIs": {"ref": "feat/issue-14-link-boards-from-footer", "sha": "a99b064", "date": "2026-12-22T00:46:02Z"},
+     "lastAmended": {"issue": 14, "sha": "a99b064"}},
 
     {"slug": "web", "name": "web", "kind": "system", "parent": null, "status": "built",
      "function": "Compose HTML frontend in Kotlin/JS: builds to a static site that renders its bundled copy and, when the Ktor server hosts it, the live copy from the API, and carries the generated API reference at docs/api/.",
      "paths": ["web/"], "version": "0.1.0",
-     "asIs": {"ref": "feat/issue-13-project-api-docs-links", "sha": "1815b69", "date": "2026-12-20T19:40:41Z"},
-     "lastAmended": {"issue": 13, "sha": "1815b69"}},
+     "asIs": {"ref": "feat/issue-14-link-boards-from-footer", "sha": "a99b064", "date": "2026-12-22T00:46:02Z"},
+     "lastAmended": {"issue": 14, "sha": "a99b064"}},
 
     {"slug": "deployment", "name": "deployment", "kind": "system", "parent": null, "status": "built",
      "function": "Moves repository content to the live host on two paths: the site through staging and a person's approval to production, and docs/ straight to the documents folder; the test-only workflow-checks module holds its workflows' regression tests.",
@@ -1102,18 +1103,18 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "organizationpage",
   "version": null,
-  "asIs": {"ref": "feat/issue-13-project-api-docs-links", "sha": "1815b69", "date": "2026-12-20T19:40:41Z"},
-  "lastAmended": {"issue": 13, "title": "Link other projects' API documentation from the project cards", "sha": "1815b69"},
-  "written": {"sha": "1815b69"},
-  "consumers": {"computed": {"sha": "1815b69", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-20T20:17:05Z", "scanned": {"read": 8, "noCheckout": 3, "noCheckoutPublic": ["MagicBot", "MyGameClient", "RivenFell"]}, "systems": []},
-  "figures": {"computed": {"sha": "1815b69", "from": "git"}, "systems": [{"slug": "shared", "source": {"files": 5, "lines": 213}, "types": {"public": 11, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 3, "tests": 10}}, {"slug": "server", "source": {"files": 5, "lines": 138}, "types": {"public": 1, "internal": 1}, "seams": 0, "dump": null, "tests": {"classes": 2, "tests": 17}}, {"slug": "web", "source": {"files": 6, "lines": 595}, "types": {"public": 3, "internal": 1}, "seams": 0, "dump": null, "tests": null}, {"slug": "deployment", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 4, "tests": 21}}]}
+  "asIs": {"ref": "feat/issue-14-link-boards-from-footer", "sha": "a99b064", "date": "2026-12-22T00:46:02Z"},
+  "lastAmended": {"issue": 14, "title": "Link the published boards from the site footer", "sha": "a99b064"},
+  "written": {"sha": "a99b064"},
+  "consumers": {"computed": {"sha": "a99b064", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-22T01:15:31Z", "scanned": {"read": 8, "noCheckout": 5, "noCheckoutPublic": ["MagicBot", ".dashboards", ".scripts", "MyGameClient", "RivenFell"]}, "systems": []},
+  "figures": {"computed": {"sha": "a99b064", "from": "git"}, "systems": [{"slug": "shared", "source": {"files": 5, "lines": 220}, "types": {"public": 11, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 3, "tests": 10}}, {"slug": "server", "source": {"files": 5, "lines": 138}, "types": {"public": 1, "internal": 1}, "seams": 0, "dump": null, "tests": {"classes": 2, "tests": 19}}, {"slug": "web", "source": {"files": 6, "lines": 627}, "types": {"public": 3, "internal": 1}, "seams": 0, "dump": null, "tests": null}, {"slug": "deployment", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 4, "tests": 21}}]}
 }
 </script>
 
 <!-- A verbatim copy of workspace.dsl (scripts/embed.js … dsl). -->
 <script type="text/plain" id="dsl">
 // OrganizationPage — C4 model as code (Structurizr DSL): the repository's systems and how they interact. Source of truth for docs/dashboards/index.html.
-// As-is at OrganizationPage feat/issue-13-project-api-docs-links 1815b69 (2026-12-20), the three Gradle modules at 0.1.0. Code is authoritative on any conflict.
+// As-is at OrganizationPage feat/issue-14-link-boards-from-footer a99b064 (2026-12-22), the three Gradle modules at 0.1.0. Code is authoritative on any conflict.
 // The parts tagged Planned are designed in docs/plans/12-untracked-yarn-lock/architecture.md and not built: they are drawn dashed. The containers' built pieces are the containers themselves.
 workspace "OrganizationPage" "The Spartan Laboratories website and the deployment system that puts it live." {
 
@@ -1163,11 +1164,11 @@ workspace "OrganizationPage" "The Spartan Laboratories website and the deploymen
     }
 
     views {
-        systemContext repo "Context" "OrganizationPage and who touches it, as built at feat/issue-13-project-api-docs-links 1815b69." {
+        systemContext repo "Context" "OrganizationPage and who touches it, as built at feat/issue-14-link-boards-from-footer a99b064." {
             include *
             autoLayout lr
         }
-        container repo "Containers" "The systems in the repository, as built at feat/issue-13-project-api-docs-links 1815b69." {
+        container repo "Containers" "The systems in the repository, as built at feat/issue-14-link-boards-from-footer a99b064." {
             include *
             autoLayout lr
         }
@@ -1175,7 +1176,7 @@ workspace "OrganizationPage" "The Spartan Laboratories website and the deploymen
             include *
             autoLayout lr
         }
-        dynamic repo "SitePush" "A push to main that changes the site, from build to production, as built at feat/issue-13-project-api-docs-links 1815b69." {
+        dynamic repo "SitePush" "A push to main that changes the site, from build to production, as built at feat/issue-14-link-boards-from-footer a99b064." {
             maintainer -> repo.deploy "push to main, outside docs/ or under docs/brand/ or docs/dokka/"
             repo.deploy -> repo.web "jsBrowserDistribution with the API reference, then the site artifact"
             repo.deploy -> spaceship "mark every page, then upload to the staging folder"
@@ -1229,7 +1230,7 @@ const REPO="https://github.com/"+REG.repo;
    and the title opens the board, written <a data-board="N">title</a> by hand, plain text while the issue has none. A lone #n opens
    the board when one exists and the GitHub issue otherwise: ilink(n), or <a data-issue="N">#N</a> by hand. linkIssues() resolves
    the hand-written ones at load. */
-const BOARDS={"7":"../plans/7-dokka-and-project-site/dashboard.html","8":"../plans/8-docs-only-deploy-skip/dashboard.html","9":"../plans/9-staging-target-check/dashboard.html","12":"../plans/12-untracked-yarn-lock/dashboard.html","13":"../plans/13-project-api-docs-links/dashboard.html"}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
+const BOARDS={"7":"../plans/7-dokka-and-project-site/dashboard.html","8":"../plans/8-docs-only-deploy-skip/dashboard.html","9":"../plans/9-staging-target-check/dashboard.html","12":"../plans/12-untracked-yarn-lock/dashboard.html","13":"../plans/13-project-api-docs-links/dashboard.html","14":"../plans/14-link-boards-from-footer/dashboard.html"}; // fill: issue number → its issue board relative to this board, on this one line, e.g. {"38":"../../plans/38-slug/dashboard.html"}
 /* the newest board of each issue on this machine (plan/RULES.md §1, "The newest board on this machine"): docs/plans/.live/boards.js, beside the
    live marker, which board.js --live writes in every checkout; opened from disk, an issue's link opens it (a run in flight in a worktree,
    a landed issue's live view copy) before BOARDS, the boards as committed; a published copy has no marker */
@@ -1475,7 +1476,7 @@ const MODEL = {
     notes:[{x:30,y:374,lines:["Each box is a system in its colour. Arrows point at what a system depends on, labelled with how."]}],
     nodes:[
       {id:"deployment",sys:"deployment",x:370,y:30,w:260,h:60,t:"deployment",s:"workflows, FTPS action, its tests",d:{role:"Three workflows and one composite action: CI on branches and pull requests, the site path through staging and approval to production, and the docs/ path straight to the documents folder. The test-only workflow-checks Gradle module, which ships nothing, runs deploy-spaceship.yml's staging marking step over a fixture of the site and its staging target check over pairs of folders, and asserts its push filter."}},
-      {id:"web",sys:"web",x:40,y:150,w:260,h:60,t:"web",s:"Compose HTML, Kotlin/JS · 0.1.0",d:{role:"The browser UI. Renders the copy compiled into its bundle straight away, then replaces it with the server's copy when /api/organization answers. Its production distribution also carries the logo and, at docs/api/, the API reference generated from all three modules."}},
+      {id:"web",sys:"web",x:40,y:150,w:260,h:60,t:"web",s:"Compose HTML, Kotlin/JS · 0.1.0",d:{role:"The browser UI. Renders the copy compiled into its bundle straight away, then replaces it with the server's copy when /api/organization answers. Every page's footer links the published boards, at https://spartanlaboratories.org/OrganizationPage/docs/, in a new tab. Its production distribution also carries the logo and, at docs/api/, the API reference generated from all three modules."}},
       {id:"server",sys:"server",x:700,y:150,w:260,h:60,t:"server",s:"Ktor on Netty, Kotlin/JVM · 0.1.0",d:{role:"The JSON API under /api and the compiled frontend from one jar, organization-page-server.jar, which also serves the API reference at /docs/api/ through the same static resources. The deploy workflows upload the web bundle only; the jar or the Dockerfile image needs a host that runs a JVM or containers."}},
       {id:"shared",sys:"shared",x:370,y:290,w:260,h:60,t:"shared",s:"Kotlin Multiplatform · 0.1.0",d:{role:"Data models, API routes, ApiJson and the site copy in OrganizationContent: the one place the backend and the frontend agree on."}}
     ],

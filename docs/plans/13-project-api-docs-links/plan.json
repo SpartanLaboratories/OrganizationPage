@@ -8,7 +8,7 @@
   "title": "Project api docs links",
   "issueTitle": "Link other projects' API documentation from the project cards",
   "function": "The site links to no project's API documentation but its own: the header's `API docs` link opens this repository's reference, the WebTools card links only to GitHub, and MyGameTools appears nowhere, the Spartan Gaming card linking only to its GitHub organization. This work gives a project an optional API documentation address, absent by default so the existing entries are unchanged, draws an `API docs` link on a project card that has one, sets the address for WebTools, and gives MyGameTools a route to its published reference, as a project card of its own or as a link on the Spartan Gaming card. It reaches the live site through staging, as every site change does.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-20T18:50:54Z",
   "parent": null,
   "fixOf": null,
@@ -18,7 +18,489 @@
     "sha": "53cb04302afb740fe7b1277b247c4ea1bef692b8",
     "date": "2026-12-13"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "ed1f7b610fe5f170b304c709e63ecce9b8fe3bc9",
+    "merge": "ed1f7b610fe5f170b304c709e63ecce9b8fe3bc9",
+    "pr": 69,
+    "date": "2026-12-20",
+    "at": "2026-12-20T20:35:10Z",
+    "footprint": {
+      "computed": {
+        "base": "50bdfb5",
+        "merge": "ed1f7b6",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 26,
+        "add": 13334,
+        "del": 269,
+        "byKind": {
+          "code": {
+            "files": 4,
+            "add": 48,
+            "del": 2
+          },
+          "tests": {
+            "files": 4,
+            "add": 99,
+            "del": 2
+          },
+          "build": {
+            "files": 1,
+            "add": 14,
+            "del": 0
+          },
+          "documents": {
+            "files": 4,
+            "add": 387,
+            "del": 0
+          },
+          "boards": {
+            "files": 13,
+            "add": 12786,
+            "del": 265
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 16,
+          "add": 13171,
+          "del": 265,
+          "kinds": {
+            "documents": 385,
+            "boards": 13051
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 12,
+              "add": 13057,
+              "del": 205,
+              "kinds": {
+                "documents": 385,
+                "boards": 12877
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/13-project-api-docs-links/",
+                  "files": 6,
+                  "add": 11317,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 385,
+                    "boards": 10932
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/plans/12-untracked-yarn-lock/",
+                  "files": 3,
+                  "add": 636,
+                  "del": 115,
+                  "kinds": {
+                    "boards": 751
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 4,
+              "add": 114,
+              "del": 60,
+              "kinds": {
+                "boards": 174
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "shared/",
+          "files": 6,
+          "add": 133,
+          "del": 1,
+          "kinds": {
+            "code": 33,
+            "tests": 87,
+            "build": 14
+          },
+          "system": "shared",
+          "children": [
+            {
+              "path": "shared/src/",
+              "files": 5,
+              "add": 119,
+              "del": 1,
+              "kinds": {
+                "code": 33,
+                "tests": 87
+              },
+              "system": "shared",
+              "children": [
+                {
+                  "path": "shared/src/commonTest/",
+                  "files": 3,
+                  "add": 86,
+                  "del": 1,
+                  "kinds": {
+                    "tests": 87
+                  },
+                  "system": "shared",
+                  "children": [
+                    {
+                      "path": "shared/src/commonTest/kotlin/",
+                      "files": 3,
+                      "add": 86,
+                      "del": 1,
+                      "kinds": {
+                        "tests": 87
+                      },
+                      "system": "shared"
+                    }
+                  ]
+                },
+                {
+                  "path": "shared/src/commonMain/",
+                  "files": 2,
+                  "add": 33,
+                  "del": 0,
+                  "kinds": {
+                    "code": 33
+                  },
+                  "system": "shared",
+                  "children": [
+                    {
+                      "path": "shared/src/commonMain/kotlin/",
+                      "files": 2,
+                      "add": 33,
+                      "del": 0,
+                      "kinds": {
+                        "code": 33
+                      },
+                      "system": "shared"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "web/",
+          "files": 2,
+          "add": 15,
+          "del": 2,
+          "kinds": {
+            "code": 17
+          },
+          "system": "web",
+          "children": [
+            {
+              "path": "web/src/",
+              "files": 2,
+              "add": 15,
+              "del": 2,
+              "kinds": {
+                "code": 17
+              },
+              "system": "web",
+              "children": [
+                {
+                  "path": "web/src/jsMain/",
+                  "files": 2,
+                  "add": 15,
+                  "del": 2,
+                  "kinds": {
+                    "code": 17
+                  },
+                  "system": "web",
+                  "children": [
+                    {
+                      "path": "web/src/jsMain/kotlin/",
+                      "files": 2,
+                      "add": 15,
+                      "del": 2,
+                      "kinds": {
+                        "code": 17
+                      },
+                      "system": "web"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "server/",
+          "files": 1,
+          "add": 13,
+          "del": 1,
+          "kinds": {
+            "tests": 14
+          },
+          "system": "server",
+          "children": [
+            {
+              "path": "server/src/",
+              "files": 1,
+              "add": 13,
+              "del": 1,
+              "kinds": {
+                "tests": 14
+              },
+              "system": "server",
+              "children": [
+                {
+                  "path": "server/src/test/",
+                  "files": 1,
+                  "add": 13,
+                  "del": 1,
+                  "kinds": {
+                    "tests": 14
+                  },
+                  "system": "server",
+                  "children": [
+                    {
+                      "path": "server/src/test/kotlin/",
+                      "files": 1,
+                      "add": 13,
+                      "del": 1,
+                      "kinds": {
+                        "tests": 14
+                      },
+                      "system": "server"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/13-project-api-docs-links/dashboard.html",
+          "add": 7403,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/13-project-api-docs-links/plan.js",
+          "add": 1766,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/13-project-api-docs-links/plan.json",
+          "add": 1763,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 368,
+          "del": 30,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 368,
+          "del": 30,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 368,
+          "del": 30,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/12-untracked-yarn-lock/dashboard.html",
+          "add": 226,
+          "del": 45,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/12-untracked-yarn-lock/plan.js",
+          "add": 205,
+          "del": 35,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/12-untracked-yarn-lock/plan.json",
+          "add": 205,
+          "del": 35,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/13-project-api-docs-links/plan.md",
+          "add": 216,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 98,
+          "del": 44,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/13-project-api-docs-links/final-implementation.md",
+          "add": 106,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/13-project-api-docs-links/consequences.md",
+          "add": 63,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "shared/src/commonTest/kotlin/com/spartanlaboratories/testing/component/shared/model/ProjectTest.kt",
+          "add": 45,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "shared"
+        },
+        {
+          "path": "shared/src/commonTest/kotlin/com/spartanlaboratories/testing/gating/shared/content/ProjectApiDocsTest.kt",
+          "add": 40,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": "shared"
+        },
+        {
+          "path": "shared/src/commonMain/kotlin/com/spartanlaboratories/shared/model/Organization.kt",
+          "add": 20,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "shared"
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 7,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "server/src/test/kotlin/com/spartanlaboratories/testing/integration/server/ApiReferenceServingTest.kt",
+          "add": 13,
+          "del": 1,
+          "bin": false,
+          "kind": "tests",
+          "system": "server"
+        },
+        {
+          "path": "shared/build.gradle.kts",
+          "add": 14,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "shared"
+        },
+        {
+          "path": "shared/src/commonMain/kotlin/com/spartanlaboratories/shared/content/OrganizationContent.kt",
+          "add": 13,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "shared"
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 5,
+          "del": 5,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "web/src/jsMain/kotlin/com/spartanlaboratories/web/components/Sections.kt",
+          "add": 8,
+          "del": 2,
+          "bin": false,
+          "kind": "code",
+          "system": "web"
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "web/src/jsMain/kotlin/com/spartanlaboratories/web/styles/AppStylesheet.kt",
+          "add": 7,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "web"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 2,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "shared/src/commonTest/kotlin/com/spartanlaboratories/shared/OrganizationContentTest.kt",
+          "add": 1,
+          "del": 1,
+          "bin": false,
+          "kind": "tests",
+          "system": "shared"
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "shared",
@@ -38,10 +520,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-20T19:39:41Z",
-    "updated": "2026-12-20T20:23:05Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-20T20:41:04Z",
+    "updated": "2026-12-20T20:41:04Z",
+    "detail": "Landed in PR #69.",
     "steps": [
       "sizing",
       "interview",
@@ -56,9 +538,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -175,9 +655,8 @@
     "remediation": null,
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-20T20:23:05Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-20T20:41:04Z"
     },
     "history": {
       "sizing": [
@@ -505,6 +984,129 @@
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-20T19:39:41Z",
+          "ended": "2026-12-20T20:25:02Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-20T20:23:05Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-20T19:39:41Z",
+                "finished": "2026-12-20T19:47:23Z",
+                "report": "The change is committed as 1815b69. The review of its documentation asks for five small wording changes, three of them to the description of a project's JSON form, and for none in the API reference's configuration."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-20T19:47:23Z",
+                "finished": "2026-12-20T19:56:42Z",
+                "report": "The inline documentation is settled after two reviews; the API reference is being generated to check that it has no warnings."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "started": "2026-12-20T19:56:42Z",
+                "finished": "2026-12-20T19:57:43Z",
+                "report": "The API reference of all three modules generates with no warnings; the plan documents are being brought in line with what was built."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-20T19:57:43Z",
+                "finished": "2026-12-20T20:12:02Z",
+                "report": "The as-built record and the consequences now match the build, with three deviations and two known gaps recorded; the CHANGELOG entry is being written."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-20T20:12:02Z",
+                "finished": "2026-12-20T20:14:11Z",
+                "report": "The CHANGELOG has the new links and the cards' link row under Unreleased, and the README needs no change; the state boards are being drawn."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-20T20:14:11Z",
+                "finished": "2026-12-20T20:19:58Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-20T20:19:58Z",
+                "finished": "2026-12-20T20:23:05Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-20T20:25:02Z",
+          "ended": "2026-12-20T20:25:42Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-20T20:25:02Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        },
+        {
+          "since": "2026-12-20T20:30:13Z",
+          "ended": "2026-12-20T20:38:00Z",
+          "endedBy": "landed",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-20T20:30:13Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-20T20:25:42Z",
+          "ended": "2026-12-20T20:30:13Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-20T20:25:42Z",
+            "note": "merging"
+          },
+          "detail": "Merge: merging it."
+        },
+        {
+          "since": "2026-12-20T20:38:00Z",
+          "ended": "2026-12-20T20:41:04Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-20T20:38:00Z"
+          },
+          "detail": "Landed in PR #69."
+        }
       ]
     },
     "next": null,
@@ -634,6 +1236,13 @@
       "date": "2026-12-20",
       "ref": "plan.md",
       "note": "plan.md and consequences.md; three stages, S1 to S3, the last a check"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-20",
+      "ref": "PR #69",
+      "note": "merged as ed1f7b6"
     }
   ],
   "trail": [
@@ -752,6 +1361,22 @@
       "date": "2026-12-20",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-20",
+      "column": "built",
+      "label": "Landed in PR #69, merge ed1f7b6",
+      "ref": "PR #69"
     }
   ],
   "rows": [
@@ -767,52 +1392,6 @@
         "evidence": [
           "`shared/src/commonMain/kotlin/com/spartanlaboratories/shared/model/Organization.kt:29-36` — `Project` holds `name`, `description`, `tags`, `url` and `status`, nothing more",
           "`shared/src/commonMain/kotlin/com/spartanlaboratories/shared/content/OrganizationContent.kt:54`, `:63` — each project's `url` is its GitHub repository"
-        ]
-      },
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "`Project` gained `apiDocsUrl`, null by default, directly after `url`, with the planned KDoc of its properties and its wire format.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
-              "hash": "eba645b9b84b"
-            }
-          },
-          {
-            "text": "A project with no address leaves the key out of its JSON; the existing entries set none and were left unchanged.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
-              "hash": "eba645b9b84b"
-            }
-          },
-          {
-            "text": "`ProjectTest`, a new component test, holds it in 3 tests: the key left out, a JSON without it read as no address, an address written and read back. The module's new `componentTest` task runs it alone.",
-            "state": "amended",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
-              "hash": "eba645b9b84b"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "`shared/build.gradle.kts` registers a `componentTest` task that runs the module's component tests, `ProjectTest`, alone on the JVM; `check` does not depend on it, as it already runs the same tests on the JVM and on Node.",
-            "why": "`ProjectTest` is the module's first class in a test set's package, and the other modules bind each set to a task of its own (Quality Review 1, a test finding).",
-            "when": "Correction · Quality Review 1",
-            "link": "final-implementation.md#deviations"
-          }
         ]
       },
       "verdict": {
@@ -901,7 +1480,53 @@
           "summary": "A list of links on the project, each with a label of its own.",
           "source": "plan.md §5"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "`Project` gained `apiDocsUrl`, null by default, directly after `url`, with the planned KDoc of its properties and its wire format.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
+              "hash": "eba645b9b84b"
+            }
+          },
+          {
+            "text": "A project with no address leaves the key out of its JSON; the existing entries set none and were left unchanged.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
+              "hash": "eba645b9b84b"
+            }
+          },
+          {
+            "text": "`ProjectTest`, a new component test, holds it in 3 tests: the key left out, a JSON without it read as no address, an address written and read back. The module's new `componentTest` task runs it alone.",
+            "state": "amended",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
+              "hash": "eba645b9b84b"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "`shared/build.gradle.kts` registers a `componentTest` task that runs the module's component tests, `ProjectTest`, alone on the JVM; `check` does not depend on it, as it already runs the same tests on the JVM and on Node.",
+            "why": "`ProjectTest` is the module's first class in a test set's package, and the other modules bind each set to a task of its own (Quality Review 1, a test finding).",
+            "when": "Correction · Quality Review 1",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
+      }
     },
     {
       "id": "project-card-api-link",
@@ -915,63 +1540,6 @@
         "evidence": [
           "`web/src/jsMain/kotlin/com/spartanlaboratories/web/components/Sections.kt:75-92` — `ProjectCard` draws one link, \"View project →\", from `project.url`",
           "`web/src/jsMain/kotlin/com/spartanlaboratories/web/components/Layout.kt:42` — the header's `API docs` link goes to `docs/api/`, this site's own reference"
-        ]
-      },
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "`ProjectCard` draws `API docs →` after `View project →` for a project with an address, through `ExternalLink`, which opens a new tab.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
-              "hash": "eba645b9b84b"
-            }
-          },
-          {
-            "text": "The card's links were put in one `cardLinks` row, a wrapping flex row with 8 px between lines and 20 px between links; a project with neither address draws no row.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
-              "hash": "eba645b9b84b"
-            }
-          },
-          {
-            "text": "The OrganizationPage entry was given no address, so its card draws `View project →` alone.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
-              "hash": "eba645b9b84b"
-            }
-          },
-          {
-            "text": "`ApiReferenceServingTest` gained `webBundleCarriesTheProjectCardsLinks`, which finds both `\"API docs →\"` and `\"View project →\"` in the served `/web.js`; the class KDoc names both texts.",
-            "state": "amended",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
-              "hash": "eba645b9b84b"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "The bundle test is named `webBundleCarriesTheProjectCardsLinks`, not `webBundleCarriesTheProjectCardsReferenceLink`, and also looks for `View project →`.",
-            "why": "The card draws the project link in a new way too, and no test held its text (Quality Review 1, a test finding).",
-            "when": "Correction · Quality Review 1",
-            "link": "final-implementation.md#deviations"
-          }
         ]
       },
       "verdict": {
@@ -1079,7 +1647,64 @@
           "summary": "The second link as one more item of the card's flex column, with no style added.",
           "source": "plan.md §2.1"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "`ProjectCard` draws `API docs →` after `View project →` for a project with an address, through `ExternalLink`, which opens a new tab.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
+              "hash": "eba645b9b84b"
+            }
+          },
+          {
+            "text": "The card's links were put in one `cardLinks` row, a wrapping flex row with 8 px between lines and 20 px between links; a project with neither address draws no row.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
+              "hash": "eba645b9b84b"
+            }
+          },
+          {
+            "text": "The OrganizationPage entry was given no address, so its card draws `View project →` alone.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
+              "hash": "eba645b9b84b"
+            }
+          },
+          {
+            "text": "`ApiReferenceServingTest` gained `webBundleCarriesTheProjectCardsLinks`, which finds both `\"API docs →\"` and `\"View project →\"` in the served `/web.js`; the class KDoc names both texts.",
+            "state": "amended",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
+              "hash": "eba645b9b84b"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "The bundle test is named `webBundleCarriesTheProjectCardsLinks`, not `webBundleCarriesTheProjectCardsReferenceLink`, and also looks for `View project →`.",
+            "why": "The card draws the project link in a new way too, and no test held its text (Quality Review 1, a test finding).",
+            "when": "Correction · Quality Review 1",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
+      }
     },
     {
       "id": "webtools-api-docs",
@@ -1092,33 +1717,6 @@
         "summary": "The WebTools card links only to GitHub. Its entry sets `url` to the WebTools repository and nothing else, though WebTools publishes its documentation at https://spartanlaboratories.github.io/WebTools/.",
         "evidence": [
           "`shared/src/commonMain/kotlin/com/spartanlaboratories/shared/content/OrganizationContent.kt:57-65` — the WebTools entry, its one address `$GITHUB_URL/WebTools`"
-        ]
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "The WebTools entry sets `apiDocsUrl` to https://spartanlaboratories.github.io/WebTools/api/.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
-              "hash": "eba645b9b84b"
-            }
-          },
-          {
-            "text": "Its description is unchanged.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
-              "hash": "eba645b9b84b"
-            }
-          }
         ]
       },
       "verdict": {
@@ -1186,7 +1784,34 @@
           "summary": "https://spartanlaboratories.github.io/WebTools/, the project site's landing page.",
           "source": "plan.md §5"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "The WebTools entry sets `apiDocsUrl` to https://spartanlaboratories.github.io/WebTools/api/.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
+              "hash": "eba645b9b84b"
+            }
+          },
+          {
+            "text": "Its description is unchanged.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
+              "hash": "eba645b9b84b"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "mygametools-route",
@@ -1201,44 +1826,6 @@
           "`shared/src/commonMain/kotlin/com/spartanlaboratories/shared/content/OrganizationContent.kt:48-66` — two projects, OrganizationPage and WebTools",
           "`shared/src/commonMain/kotlin/com/spartanlaboratories/shared/content/OrganizationContent.kt:67-74` — the Spartan Gaming entry, its one address the GitHub organization",
           "`web/src/jsMain/kotlin/com/spartanlaboratories/web/components/Sections.kt:94-107` — a subsidiary's card draws one link, \"Visit on GitHub →\""
-        ]
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "text": "MyGameTools is the third entry in `projects`, after WebTools.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
-              "hash": "eba645b9b84b"
-            }
-          },
-          {
-            "text": "Its card's addresses are its repository in the Spartan Gaming organization on GitHub and https://spartanlabsgaming.github.io/MyGameTools/api/.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
-              "hash": "eba645b9b84b"
-            }
-          },
-          {
-            "text": "The Spartan Gaming entry is unchanged.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
-              "hash": "eba645b9b84b"
-            }
-          }
         ]
       },
       "verdict": {
@@ -1316,7 +1903,45 @@
           "summary": "An `API docs` link on the Spartan Gaming card, the games organization's one entry on the site.",
           "source": "plan.md §5"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "MyGameTools is the third entry in `projects`, after WebTools.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
+              "hash": "eba645b9b84b"
+            }
+          },
+          {
+            "text": "Its card's addresses are its repository in the Spartan Gaming organization on GitHub and https://spartanlabsgaming.github.io/MyGameTools/api/.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
+              "hash": "eba645b9b84b"
+            }
+          },
+          {
+            "text": "The Spartan Gaming entry is unchanged.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
+              "hash": "eba645b9b84b"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "content-link-test",
@@ -1329,41 +1954,6 @@
         "summary": "The content test checks only the addresses the model has today. `allLinksAreHttps` reads each project's `url`, each subsidiary's and the contact links, so an address added to a project is checked by no test until the test reads it too.",
         "evidence": [
           "`shared/src/commonTest/kotlin/com/spartanlaboratories/shared/OrganizationContentTest.kt:35-41` — `allLinksAreHttps` lists the project, subsidiary and contact addresses by name"
-        ]
-      },
-      "asBuilt": {
-        "state": "amended",
-        "statements": [
-          {
-            "text": "`allLinksAreHttps` was extended to read each project's `apiDocsUrl` beside its `url`.",
-            "state": "as-planned",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
-              "hash": "eba645b9b84b"
-            }
-          },
-          {
-            "text": "`ProjectApiDocsTest`, a new gating test, holds the WebTools address, both MyGameTools addresses and none on OrganizationPage, in 3 tests. The module's new `gatingTest` task runs it alone.",
-            "state": "amended",
-            "ref": "final-implementation.md#what-was-built",
-            "excerpt": {
-              "ref": "final-implementation.md#what-was-built",
-              "heading": "What was built",
-              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
-              "hash": "eba645b9b84b"
-            }
-          }
-        ],
-        "changes": [
-          {
-            "what": "`shared/build.gradle.kts` registers a `gatingTest` task that runs the module's gating tests, `ProjectApiDocsTest`, alone on the JVM; `check` does not depend on it, as it already runs the same tests on the JVM and on Node.",
-            "why": "`ProjectApiDocsTest` is the module's first class in a test set's package, and the other modules bind each set to a task of its own (Quality Review 1, a test finding).",
-            "when": "Correction · Quality Review 1",
-            "link": "final-implementation.md#deviations"
-          }
         ]
       },
       "verdict": {
@@ -1441,7 +2031,42 @@
           "summary": "The new gating tests alone, holding the WebTools and MyGameTools addresses.",
           "source": "plan.md §6.6"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "statements": [
+          {
+            "text": "`allLinksAreHttps` was extended to read each project's `apiDocsUrl` beside its `url`.",
+            "state": "as-planned",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
+              "hash": "eba645b9b84b"
+            }
+          },
+          {
+            "text": "`ProjectApiDocsTest`, a new gating test, holds the WebTools address, both MyGameTools addresses and none on OrganizationPage, in 3 tests. The module's new `gatingTest` task runs it alone.",
+            "state": "amended",
+            "ref": "final-implementation.md#what-was-built",
+            "excerpt": {
+              "ref": "final-implementation.md#what-was-built",
+              "heading": "What was built",
+              "paragraph": "The model. `Project` has the optional `apiDocsUrl`, null by default, directly after `url`. The KDoc of `Project` documents each property; that the properties are read-only and an instance can be shared between threads while the list given as `tags` is not changed; and the JSON: a null property is left out and every other is written, `name` and `description` must be present when it is read, any other missing key takes the property's default, and an unknown key is ignored (deviation 3). · The copy. The WebTools entry carries the address of its API reference; its description is unchanged. …",
+              "hash": "eba645b9b84b"
+            }
+          }
+        ],
+        "changes": [
+          {
+            "what": "`shared/build.gradle.kts` registers a `gatingTest` task that runs the module's gating tests, `ProjectApiDocsTest`, alone on the JVM; `check` does not depend on it, as it already runs the same tests on the JVM and on Node.",
+            "why": "`ProjectApiDocsTest` is the module's first class in a test set's package, and the other modules bind each set to a task of its own (Quality Review 1, a test finding).",
+            "when": "Correction · Quality Review 1",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
+      }
     },
     {
       "id": "kotlinbottools-card",
@@ -1507,12 +2132,36 @@
         "link": "consequences.md#follow-ups"
       },
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "statements": [
+          {
+            "text": "No KotlinBottools card was added: `projects` holds OrganizationPage, WebTools and MyGameTools.",
+            "state": "as-planned",
+            "ref": "consequences.md#follow-ups",
+            "excerpt": {
+              "ref": "consequences.md#follow-ups",
+              "heading": "Follow-ups",
+              "paragraph": "Both stay open after the build.",
+              "hash": "46bd4fe31d06"
+            }
+          },
+          {
+            "text": "Its card stays a follow-up, due at the library's first release: one entry with its `apiDocsUrl` in `OrganizationContent.kt` and its address in `ProjectApiDocsTest`.",
+            "state": "as-planned",
+            "ref": "consequences.md#follow-ups",
+            "excerpt": {
+              "ref": "consequences.md#follow-ups",
+              "heading": "Follow-ups",
+              "paragraph": "Both stay open after the build.",
+              "hash": "46bd4fe31d06"
+            }
+          }
+        ]
       }
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "A site change with nothing published: a project can carry the address of its API reference, and the project cards link it as `API docs →`. WebTools gains the link and MyGameTools a card of its own; `/api/organization` includes the address where one is set, and older readers ignore it. The live site shows it at its next deployment, through staging.",
     "none": null,
     "release": {
@@ -1591,7 +2240,43 @@
     ],
     "conversion": [],
     "source": "consequences.md",
-    "link": "consequences.md#blast-radius"
+    "link": "consequences.md#blast-radius",
+    "dump": {
+      "computed": {
+        "base": "50bdfb5",
+        "merge": "ed1f7b6",
+        "from": "git"
+      },
+      "dumps": []
+    },
+    "changes": [
+      {
+        "what": "The integration test of the served bundle holds the text of both project-card links, `View project →` and `API docs →`, so renaming either means changing it.",
+        "why": "The card draws its project link in a new way too, and no test held its text (deviation 1).",
+        "when": "Correction · Quality Review 1",
+        "ref": "final-implementation.md#deviations",
+        "system": "web",
+        "source": "consequences.md",
+        "link": "consequences.md#blast-radius"
+      },
+      {
+        "what": "`shared` gained a Gradle task per test set, `gatingTest` and `componentTest`; `check` does not depend on them and still runs the same tests on the JVM and on Node.",
+        "why": "The module's first tests in the test sets' packages, which the other modules bind to a task each (deviation 2).",
+        "when": "Correction · Quality Review 1",
+        "ref": "final-implementation.md#deviations",
+        "system": "shared",
+        "source": "consequences.md",
+        "link": "consequences.md#blast-radius"
+      },
+      {
+        "what": "`Project`'s KDoc states more of its contract than planned: how its JSON is written and read, its read-only properties and its thread-safety; its line on `apiDocsUrl` ends \"or null when there is no address to link to\".",
+        "why": "`name` and `description` have no default, so JSON without them cannot be read, and the organization's documentation rules ask a KDoc to state the contract, thread-safety included (deviation 3).",
+        "when": "Document · Reconcile documentation",
+        "ref": "final-implementation.md#deviations",
+        "entry": "api.0",
+        "system": "shared"
+      }
+    ]
   },
   "tests": {
     "base": "50bdfb562f735fdb1bda1dbc153d1f79443d3bb1",
