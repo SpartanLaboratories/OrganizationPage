@@ -13,6 +13,7 @@ import org.jetbrains.compose.web.dom.Img
 import org.jetbrains.compose.web.dom.Nav
 import org.jetbrains.compose.web.dom.P
 import org.jetbrains.compose.web.dom.Section
+import org.jetbrains.compose.web.dom.Span
 import org.jetbrains.compose.web.dom.Text
 import kotlin.js.Date
 
@@ -73,11 +74,22 @@ fun ExternalLink(href: String, vararg classNames: String, content: @Composable (
     }) { content() }
 }
 
+// The full address, not a relative one: the documents are published once, outside the site, so the
+// same address serves production, staging and the site the Ktor server serves.
+private const val BOARDS_URL = "https://spartanlaboratories.org/OrganizationPage/docs/"
+
+/**
+ * The page footer: the copyright line for [name], then a `Boards` link to the published state and
+ * work boards, which opens in a new tab.
+ *
+ * @param name the organization's name, shown in the copyright line.
+ */
 @Composable
 fun SiteFooter(name: String) {
     Footer({ classes(AppStylesheet.footer) }) {
-        Div({ classes(AppStylesheet.container) }) {
-            Text("© ${Date().getFullYear()} $name. Built with Kotlin, Ktor and Compose HTML.")
+        Div({ classes(AppStylesheet.container, AppStylesheet.footerInner) }) {
+            Span { Text("© ${Date().getFullYear()} $name. Built with Kotlin, Ktor and Compose HTML.") }
+            ExternalLink(BOARDS_URL, AppStylesheet.footerLink) { Text("Boards") }
         }
     }
 }

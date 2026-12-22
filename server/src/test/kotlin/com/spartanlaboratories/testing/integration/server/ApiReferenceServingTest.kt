@@ -8,6 +8,7 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
 import io.ktor.server.testing.ApplicationTestBuilder
 import io.ktor.server.testing.testApplication
+import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -15,13 +16,32 @@ import kotlin.test.assertTrue
 /**
  * Integration: the web distribution packaged on the server's classpath carries the API reference
  * at /docs/api/ and the organization logo, and no longer carries the old favicon; the home page and
- * the bundle reference the logo and the reference link. The bundle also carries the text of
- * both links of the project cards, `View project →` and `API docs →`.
+ * the bundle reference the logo and the reference link. The bundle also carries the text of both
+ * links of the project cards, `View project →` and `API docs →`, and the footer's `Boards` link with
+ * the address that `.github/workflows/publish-docs.yml` publishes the documents to.
  */
 class ApiReferenceServingTest {
     private fun testApp(block: suspend ApplicationTestBuilder.() -> Unit) = testApplication {
         application { module() }
         block()
+    }
+
+    /**
+     * The address the documents are published to: the default of `DOCS_URL` in
+     * `.github/workflows/publish-docs.yml`, at which the publish confirms each upload. Gradle runs a
+     * module's tests from the module's folder, so the repository root is one level up.
+     *
+     * @return the address quoted after `||` on the one line of the workflow that sets `DOCS_URL:`.
+     * @throws java.io.FileNotFoundException when the workflow file is not there.
+     * @throws IllegalStateException when no line or more than one sets `DOCS_URL:`, or that line has no
+     *   quoted default.
+     */
+    private fun publishedDocumentsAddress(): String {
+        val lines = File("../.github/workflows/publish-docs.yml").readLines()
+            .filter { it.trimStart().startsWith("DOCS_URL:") }
+        val line = checkNotNull(lines.singleOrNull()) { "publish-docs.yml sets DOCS_URL ${lines.size} times." }
+        val quoted = Regex("""\|\| '([^']+)'""").find(line)
+        return checkNotNull(quoted) { "publish-docs.yml gives DOCS_URL no quoted default: $line" }.groupValues[1]
     }
 
     @Test
@@ -113,5 +133,27 @@ class ApiReferenceServingTest {
         // cannot satisfy the match. The quotes pin each match to a whole string literal.
         assertTrue(body.contains("\"View project →\""))
         assertTrue(body.contains("\"API docs →\""))
+    }
+
+    @Test
+    fun webBundleCarriesTheFooterBoardsLink() = testApp {
+        val response = client.get("/web.js")
+        assertEquals(HttpStatusCode.OK, response.status)
+        // The quotes pin the match to a whole string literal, so a longer string that merely contains the
+        // label cannot satisfy it.
+        assertTrue(response.bodyAsText().contains("\"Boards\""))
+    }
+
+    @Test
+    fun webBundleCarriesTheAddressTheDocumentsArePublishedTo() = testApp {
+        val response = client.get("/web.js")
+        assertEquals(HttpStatusCode.OK, response.status)
+        // The address is read from the documents publish rather than copied here, so a change to the footer
+        // link or to the publish alone fails this test. The quotes pin the match to a whole string literal.
+        val address = publishedDocumentsAddress()
+        assertTrue(
+            response.bodyAsText().contains("\"$address\""),
+            "web.js has no string literal \"$address\", the DOCS_URL default in publish-docs.yml.",
+        )
     }
 }

@@ -67,3 +67,12 @@ tasks.register<Test>("integrationTest") {
     classpath = sourceSets.test.get().runtimeClasspath
     filter { includeTestsMatching("com.spartanlaboratories.testing.integration.*") }
 }
+
+// ApiReferenceServingTest reads the documents' address from the documents publish workflow, so
+// that file is a test input: without this, Gradle would treat a changed workflow as up to date and
+// skip the tests.
+tasks.withType<Test>().configureEach {
+    inputs.file(rootDir.resolve(".github/workflows/publish-docs.yml"))
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+        .withPropertyName("docsPublishWorkflow")
+}
