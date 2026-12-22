@@ -613,7 +613,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-22T18:20:07Z",
+  "generated": "2026-12-22T19:06:31Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -3782,7 +3782,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-22T18:17:55Z",
+        "generated": "2026-12-22T18:44:45Z",
         "asOf": "2026-12-22"
       },
       "links": {
@@ -3867,11 +3867,18 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           "ref": "main"
         }
       },
-      "unlinked": [],
+      "unlinked": [
+        {
+          "issue": 67,
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/dashboard.html",
+          "branch": "docs/issue-4-core-foundation-plan",
+          "why": "on docs/issue-4-core-foundation-plan, not on GitHub yet"
+        }
+      ],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-22T18:17:55Z",
+        "generated": "2026-12-22T18:44:45Z",
         "asOf": "2026-12-22",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -3959,6 +3966,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "board": "docs/dashboards/ids-and-names/index.html"
           },
           {
+            "slug": "text-codecs",
+            "name": "Text parsing and codecs",
+            "slot": 10,
+            "top": "Text parsing and codecs",
+            "status": "planned",
+            "board": null
+          },
+          {
             "slug": "repository-swap",
             "name": "Repository swap",
             "slot": 0,
@@ -4024,7 +4039,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "key": "4",
             "issue": 4,
             "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
-            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html"
+            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html"
           },
           {
             "key": "other",
@@ -5472,14 +5487,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "hold": "blocks"
               }
             ],
-            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
             "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/",
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "3 of 9 units landed; #67 up next.",
+            "detail": "3 of 9 units landed; #67 in progress; #68 up next.",
             "since": "2026-12-07T00:33:53Z",
-            "updated": "2026-12-22T18:15:03Z",
+            "updated": "2026-12-22T18:41:21Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -5499,10 +5514,16 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               "left": 0,
               "planned": false,
               "done": false,
-              "current": [],
+              "current": [
+                {
+                  "issue": 67,
+                  "slug": "text-codecs",
+                  "step": "plan"
+                }
+              ],
               "next": {
-                "issue": 67,
-                "slug": "text-codecs",
+                "issue": 68,
+                "slug": "logging-events",
                 "blockedBy": []
               },
               "units": [
@@ -5528,7 +5549,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "n": 4,
                   "issue": 67,
                   "name": "Text codecs",
-                  "state": "todo"
+                  "state": "current"
                 },
                 {
                   "n": 5,
@@ -7155,7 +7176,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "hold": "enables"
               }
             ],
-            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/dashboard.html",
+            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/dashboard.html",
             "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/",
             "branch": null,
             "system": "ids-and-names",
@@ -7342,22 +7363,34 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "hold": "blocks"
               }
             ],
-            "board": null,
-            "folder": null,
+            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/dashboard.html",
+            "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/",
             "branch": null,
-            "system": "kotlinbottools",
-            "step": null,
-            "detail": "Filed as #67; its run has not started. It starts once #66 has landed.",
+            "system": "text-codecs",
+            "step": "plan",
+            "detail": "Sized; the plan starts.",
+            "since": "2026-12-22T18:41:21Z",
+            "updated": "2026-12-22T18:41:21Z",
             "qa": [],
-            "qaMax": null,
-            "status": "next",
+            "qaMax": 3,
+            "status": "planning",
+            "fixOf": null,
             "landed": null,
             "reconciliation": null,
-            "active": false,
-            "next": true,
-            "blockedBy": [],
-            "systemName": "KotlinBottools",
-            "run": null,
+            "active": true,
+            "systemName": "Text parsing and codecs",
+            "run": {
+              "visits": [],
+              "activeMs": null,
+              "untimed": 2,
+              "rows": 11,
+              "asBuilt": {
+                "pending": 11
+              },
+              "qa": [],
+              "sized": "2026-12-22T18:41:21Z",
+              "merged": null
+            },
             "group": "4",
             "order": 4
           },
@@ -7402,10 +7435,12 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "detail": "Filed as #68; its run has not started. It starts once #66 has landed.",
             "qa": [],
             "qaMax": null,
-            "status": "not-started",
+            "status": "next",
             "landed": null,
             "reconciliation": null,
             "active": false,
+            "next": true,
+            "blockedBy": [],
             "systemName": "KotlinBottools",
             "run": null,
             "group": "4",
@@ -10465,7 +10500,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "issue": 4,
             "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
             "state": "OPEN",
-            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
             "items": [
               {
                 "issue": 64,
@@ -12666,11 +12701,11 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "SpartanLabsBuildFramework",
       "url": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
       "defaultBranch": "main",
-      "head": "3571fa9982ef0487e03462c95b307f92a817abed",
+      "head": "aa4fb16d2b85e2536aa51ff72bb2a10949e93a42",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-22T18:07:49Z",
+        "generated": "2026-12-22T19:04:20Z",
         "asOf": "2026-12-22"
       },
       "links": {
@@ -12716,7 +12751,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         },
         "11": {
           "path": "docs/plans/1-jvm-build-framework/11-markers/dashboard.html",
-          "ref": "feat/issue-11-markers"
+          "ref": "main"
         },
         "40": {
           "path": "docs/plans/40-build-features-test-first-build-output/dashboard.html",
@@ -12731,7 +12766,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-22T18:07:49Z",
+        "generated": "2026-12-22T19:04:20Z",
         "asOf": "2026-12-22",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -12855,9 +12890,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "8 of 12 units landed; #11 in progress; #12 up next.",
+            "detail": "9 of 12 units landed; #12 up next.",
             "since": "2026-12-06T23:41:43Z",
-            "updated": "2026-12-21T17:24:44Z",
+            "updated": "2026-12-22T18:59:57Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -12865,25 +12900,19 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "landed": null,
             "reconciliation": {
               "state": "partial",
-              "landed": 8,
+              "landed": 9,
               "total": 12
             },
             "active": false,
             "chain": {
               "total": 12,
-              "landed": 8,
+              "landed": 9,
               "dropped": 0,
               "deferred": 0,
               "left": 0,
               "planned": false,
               "done": false,
-              "current": [
-                {
-                  "issue": 11,
-                  "slug": "markers",
-                  "step": "halted"
-                }
-              ],
+              "current": [],
               "next": {
                 "issue": 12,
                 "slug": "acceptance",
@@ -12942,7 +12971,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "n": 9,
                   "issue": 11,
                   "name": "The markers module",
-                  "state": "current"
+                  "state": "done"
                 },
                 {
                   "n": 10,
@@ -12985,7 +13014,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "issue": 11,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-22T18:58:44Z",
                 "hold": "enables"
               },
               {
@@ -13283,7 +13314,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "issue": 11,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-22T18:58:44Z",
                 "hold": "enables"
               },
               {
@@ -15683,7 +15716,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           {
             "issue": 11,
             "title": "The markers module",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-12-06",
             "parent": 1,
             "waitsOn": [
@@ -15708,17 +15742,17 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 14,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               }
             ],
             "board": "view/1-jvm-build-framework/11-markers/dashboard.html",
             "folder": "../1-jvm-build-framework/11-markers/",
-            "branch": "feat/issue-11-markers",
+            "branch": null,
             "system": "markers",
-            "step": "halted",
-            "detail": "Waiting on you: The landing waits on you: may the API docs check of pull request 50, which Maven Central refused with HTTP 429, be run again?",
-            "since": "2026-12-22T18:06:58Z",
-            "updated": "2026-12-22T18:06:58Z",
+            "step": "landed",
+            "detail": "Landed in PR #50.",
+            "since": "2026-12-22T19:04:16Z",
+            "updated": "2026-12-22T19:04:16Z",
             "qa": [
               {
                 "pass": 1,
@@ -15831,11 +15865,16 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               }
             ],
             "qaMax": 3,
-            "status": "halted",
+            "status": "landed",
             "fixOf": null,
-            "landed": null,
+            "landed": {
+              "pr": 50,
+              "merge": "aa4fb16d2b85e2536aa51ff72bb2a10949e93a42",
+              "version": null,
+              "date": "2026-12-22"
+            },
             "reconciliation": {
-              "state": "planned",
+              "state": "as-built",
               "landed": null,
               "total": null
             },
@@ -16018,19 +16057,36 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "step": "document",
                   "label": "Document",
                   "family": "landing",
-                  "shade": 50,
+                  "shade": 0,
                   "from": "2026-12-22T15:31:13Z",
                   "to": "2026-12-22T18:06:58Z",
                   "ms": 9345000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-22T18:55:31Z",
+                  "to": "2026-12-22T18:58:46Z",
+                  "ms": 195000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-22T18:58:46Z",
+                  "to": "2026-12-22T19:04:16Z",
+                  "ms": 330000
                 }
               ],
-              "activeMs": 45409000,
+              "activeMs": 45934000,
               "untimed": 2,
               "rows": 12,
               "asBuilt": {
                 "amended": 6,
-                "as-planned": 3,
-                "pending": 3
+                "as-planned": 6
               },
               "qa": [
                 {
@@ -16095,7 +16151,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 }
               ],
               "sized": "2026-12-21T17:24:44Z",
-              "merged": null
+              "merged": "2026-12-22T18:58:42Z"
             },
             "group": "1",
             "order": 9
@@ -16235,8 +16291,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "issue": 11,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-22T18:58:44Z",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -16722,7 +16780,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 11,
                 "title": "The markers module",
-                "state": "OPEN"
+                "state": "CLOSED",
+                "stateReason": "COMPLETED"
               },
               {
                 "issue": 12,
@@ -16795,13 +16854,6 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           {
             "issue": 33,
             "title": "The framework's own POMs state a git:// address that GitHub no longer serves",
-            "labels": [],
-            "created": "2026-12-14",
-            "system": "repository-build"
-          },
-          {
-            "issue": 32,
-            "title": "A test publication is signed with the machine's own signing key",
             "labels": [],
             "created": "2026-12-14",
             "system": "repository-build"
@@ -16910,7 +16962,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "700c2cc09870593ed85ca650ddf874abf302fe5f",
+      "head": "3596ad2c0a32519028bc4d14b4bdbee3e79598f9",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
@@ -18535,7 +18587,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-22T18:12:39Z",
+        "generated": "2026-12-22T19:00:59Z",
         "asOf": "2026-12-22"
       },
       "links": {
@@ -18564,7 +18616,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/.dashboards",
-        "generated": "2026-12-22T18:12:39Z",
+        "generated": "2026-12-22T19:00:59Z",
         "asOf": "2026-12-22",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -19315,9 +19367,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "branch": "feat/issue-6-js-elements",
             "system": "dashboards-js",
             "step": "document",
-            "detail": "Document: 2 of 6 stages done; Reconcile plan current.",
+            "detail": "Document: 4 of 6 stages done; State boards current.",
             "since": "2026-12-22T17:41:52Z",
-            "updated": "2026-12-22T18:12:21Z",
+            "updated": "2026-12-22T19:00:57Z",
             "qa": [
               {
                 "pass": 1,
