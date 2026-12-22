@@ -2,7 +2,7 @@
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-22T19:27:25Z",
+  "generated": "2026-12-22T22:13:48Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -3167,11 +3167,11 @@
       "name": "KotlinBottools",
       "url": "https://github.com/SpartanLaboratories/KotlinBottools",
       "defaultBranch": "main",
-      "head": "3a97b4a2a8de988f454c49c4bd7a98a143038309",
+      "head": "a782cccedd6f705478107669cdbcb36bf5babee9",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-22T19:21:06Z",
+        "generated": "2026-12-22T22:11:08Z",
         "asOf": "2026-12-22"
       },
       "links": {
@@ -3254,20 +3254,17 @@
         "66": {
           "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/66-ids-and-names/dashboard.html",
           "ref": "main"
+        },
+        "67": {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/dashboard.html",
+          "ref": "main"
         }
       },
-      "unlinked": [
-        {
-          "issue": 67,
-          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/dashboard.html",
-          "branch": "docs/issue-4-core-foundation-plan",
-          "why": "on docs/issue-4-core-foundation-plan, not on GitHub yet"
-        }
-      ],
+      "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-22T19:21:06Z",
+        "generated": "2026-12-22T22:11:08Z",
         "asOf": "2026-12-22",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -3359,8 +3356,8 @@
             "name": "Text parsing and codecs",
             "slot": 10,
             "top": "Text parsing and codecs",
-            "status": "planned",
-            "board": null
+            "status": "built",
+            "board": "docs/dashboards/text-codecs/index.html"
           },
           {
             "slug": "repository-swap",
@@ -3428,7 +3425,7 @@
             "key": "4",
             "issue": 4,
             "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
-            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html"
+            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html"
           },
           {
             "key": "other",
@@ -4876,14 +4873,14 @@
                 "hold": "blocks"
               }
             ],
-            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
             "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/",
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "3 of 9 units landed; #67 in progress; #68 up next.",
+            "detail": "4 of 9 units landed; #68 up next.",
             "since": "2026-12-07T00:33:53Z",
-            "updated": "2026-12-22T18:41:21Z",
+            "updated": "2026-12-22T22:11:03Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -4891,25 +4888,19 @@
             "landed": null,
             "reconciliation": {
               "state": "partial",
-              "landed": 3,
+              "landed": 4,
               "total": 9
             },
             "active": false,
             "chain": {
               "total": 9,
-              "landed": 3,
+              "landed": 4,
               "dropped": 0,
               "deferred": 0,
               "left": 0,
               "planned": false,
               "done": false,
-              "current": [
-                {
-                  "issue": 67,
-                  "slug": "text-codecs",
-                  "step": "plan"
-                }
-              ],
+              "current": [],
               "next": {
                 "issue": 68,
                 "slug": "logging-events",
@@ -4938,7 +4929,7 @@
                   "n": 4,
                   "issue": 67,
                   "name": "Text codecs",
-                  "state": "current"
+                  "state": "done"
                 },
                 {
                   "n": 5,
@@ -6561,7 +6552,9 @@
               },
               {
                 "issue": 67,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-22T22:07:42Z",
                 "hold": "enables"
               }
             ],
@@ -6727,7 +6720,8 @@
           {
             "issue": 67,
             "title": "Phase 2 · 4 — The text parsing vocabulary: TextParser, TextCodec and the supplied codecs",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-12-06",
             "parent": 4,
             "waitsOn": [
@@ -6744,29 +6738,91 @@
               {
                 "issue": 72,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               },
               {
                 "issue": 70,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               }
             ],
-            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/dashboard.html",
+            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/dashboard.html",
             "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/",
             "branch": null,
             "system": "text-codecs",
-            "step": "plan",
-            "detail": "The slice holds against the landed failure model and ids, and the factory names, the refusal of values a codec cannot hold, the list and text bounds and the display forms are settled.",
-            "since": "2026-12-22T19:16:44Z",
-            "updated": "2026-12-22T19:19:55Z",
-            "qa": [],
+            "step": "landed",
+            "detail": "Landed in PR #78.",
+            "since": "2026-12-22T22:11:03Z",
+            "updated": "2026-12-22T22:11:03Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-22",
+                "at": "2026-12-22T20:29:18Z",
+                "findings": {
+                  "test": 5,
+                  "code": 2
+                },
+                "severity": {
+                  "minor": 5,
+                  "other": 2
+                },
+                "route": "remediation",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/ca070e8d/tests/index.html",
+                "note": "The tests this review ran passed: 293 tests, none failed or skipped. Asked for: a parser sample in the documentation corrected, because it throws where the contract says a parser never does; one assertion on a JDA mention; and four gaps in the tests closed. The findings touch the parse-only interface, the id codecs, the list codec and the round-trip tests."
+              },
+              {
+                "pass": 2,
+                "verdict": "changes-requested",
+                "date": "2026-12-22",
+                "at": "2026-12-22T20:37:38Z",
+                "findings": {
+                  "test": 6,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 5,
+                  "other": 1
+                },
+                "route": "remediation",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/949b5d33/tests/index.html",
+                "note": "The tests this review ran passed: 295 tests, none failed or skipped, and no code defect was found. Asked for: six gaps in the tests closed. They are the gating set's refusals for the duration, enumeration and list codecs; a wire name function that throws; mentions with an empty body; a list and an enumeration checked across the module boundary; literal rows for the shared failure helpers; and the cost the list codec's documentation claims, for one huge item. The findings touch the scalar codecs, the id codecs, the list codec, the round-trip tests and the cross-module check."
+              },
+              {
+                "pass": 3,
+                "verdict": "approved",
+                "date": "2026-12-22",
+                "at": "2026-12-22T20:45:41Z",
+                "findings": {
+                  "test": 0,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 0
+                },
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/dda89436/tests/index.html"
+              }
+            ],
             "qaMax": 3,
-            "status": "planning",
+            "status": "landed",
             "fixOf": null,
-            "landed": null,
-            "reconciliation": null,
-            "active": true,
+            "landed": {
+              "pr": 78,
+              "merge": "a782cccedd6f705478107669cdbcb36bf5babee9",
+              "version": null,
+              "date": "2026-12-22"
+            },
+            "reconciliation": {
+              "state": "as-built",
+              "landed": null,
+              "total": null
+            },
+            "active": false,
             "systemName": "Text parsing and codecs",
             "run": {
               "visits": [
@@ -6778,17 +6834,148 @@
                   "from": "2026-12-22T18:41:21Z",
                   "to": "2026-12-22T19:08:56Z",
                   "ms": 1655000
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 2",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-22T19:16:44Z",
+                  "to": "2026-12-22T19:54:49Z",
+                  "ms": 2285000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-22T19:54:49Z",
+                  "to": "2026-12-22T19:55:46Z",
+                  "ms": 57000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-22T19:55:46Z",
+                  "to": "2026-12-22T20:22:28Z",
+                  "ms": 1602000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-22T20:22:28Z",
+                  "to": "2026-12-22T20:29:18Z",
+                  "ms": 410000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-22T20:29:18Z",
+                  "to": "2026-12-22T20:32:10Z",
+                  "ms": 172000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-22T20:32:10Z",
+                  "to": "2026-12-22T20:37:38Z",
+                  "ms": 328000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-22T20:37:38Z",
+                  "to": "2026-12-22T20:41:02Z",
+                  "ms": 204000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-22T20:41:02Z",
+                  "to": "2026-12-22T20:45:41Z",
+                  "ms": 279000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-22T20:45:41Z",
+                  "to": "2026-12-22T21:57:44Z",
+                  "ms": 4323000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-22T21:57:44Z",
+                  "to": "2026-12-22T21:58:16Z",
+                  "ms": 32000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-22T21:58:16Z",
+                  "to": "2026-12-22T22:07:41Z",
+                  "ms": 565000
                 }
               ],
-              "activeMs": 1655000,
+              "activeMs": 11912000,
               "untimed": 2,
               "rows": 11,
               "asBuilt": {
-                "pending": 11
+                "as-planned": 9,
+                "amended": 2
               },
-              "qa": [],
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-22T20:29:18Z",
+                  "findings": {
+                    "test": 5,
+                    "code": 2
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-22T20:37:38Z",
+                  "findings": {
+                    "test": 6,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 3,
+                  "verdict": "approved",
+                  "at": "2026-12-22T20:45:41Z",
+                  "findings": {
+                    "test": 0,
+                    "code": 0
+                  },
+                  "route": null
+                }
+              ],
               "sized": "2026-12-22T18:41:21Z",
-              "merged": null
+              "merged": "2026-12-22T22:07:41Z"
             },
             "group": "4",
             "order": 4
@@ -6913,8 +7100,10 @@
               },
               {
                 "issue": 67,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-22T22:07:42Z",
+                "build": "clear",
                 "locality": "local-repository"
               }
             ],
@@ -7005,8 +7194,10 @@
               },
               {
                 "issue": 67,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-22T22:07:42Z",
+                "build": "clear",
                 "locality": "local-repository"
               }
             ],
@@ -9899,7 +10090,7 @@
             "issue": 4,
             "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
             "state": "OPEN",
-            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
             "items": [
               {
                 "issue": 64,
@@ -9922,7 +10113,8 @@
               {
                 "issue": 67,
                 "title": "Phase 2 · 4 — The text parsing vocabulary: TextParser, TextCodec and the supplied codecs",
-                "state": "OPEN"
+                "state": "CLOSED",
+                "stateReason": "COMPLETED"
               },
               {
                 "issue": 68,
@@ -10010,32 +10202,42 @@
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-22T19:23:05Z",
+        "generated": "2026-12-22T19:48:34Z",
         "asOf": "2026-12-22"
       },
       "links": {},
-      "boards": {},
-      "unlinked": [
-        {
-          "issue": 3,
+      "boards": {
+        "3": {
           "path": "docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/dashboard.html",
-          "branch": "feature/3-g1-build-skeleton",
-          "why": "on feature/3-g1-build-skeleton, whose copy of the board is not on GitHub yet"
+          "ref": "feature/3-g1-build-skeleton"
         }
-      ],
+      },
+      "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanGraphics",
-        "generated": "2026-12-22T19:23:05Z",
+        "generated": "2026-12-22T19:48:34Z",
         "asOf": "2026-12-22",
-        "links": {},
+        "links": {
+          "repoBoard": "../../dashboards/index.html"
+        },
         "base": "../",
         "systems": [
           {
             "slug": "build-definition",
-            "name": "S1 Build definition",
+            "name": "build-definition",
             "slot": 1,
-            "top": "Build definition"
+            "top": "build-definition",
+            "status": "built",
+            "board": "docs/dashboards/build-definition/index.html"
+          },
+          {
+            "slug": "documentation-pipeline",
+            "name": "documentation-pipeline",
+            "slot": 4,
+            "top": "documentation-pipeline",
+            "status": "built",
+            "board": "docs/dashboards/documentation-pipeline/index.html"
           }
         ],
         "groups": [
@@ -10072,14 +10274,14 @@
                 "hold": "blocks"
               }
             ],
-            "board": "../1-phase-1-spartangraphics/3-g1-build-skeleton/dashboard.html",
+            "board": "view/1-phase-1-spartangraphics/3-g1-build-skeleton/dashboard.html",
             "folder": "../1-phase-1-spartangraphics/3-g1-build-skeleton/",
             "branch": "feature/3-g1-build-skeleton",
             "system": "build-definition",
-            "step": "document",
-            "detail": "Document: 5 of 7 stages done; State boards current.",
-            "since": "2026-12-22T16:56:58Z",
-            "updated": "2026-12-22T19:23:03Z",
+            "step": "merge",
+            "detail": "Merge: merging it.",
+            "since": "2026-12-22T19:48:27Z",
+            "updated": "2026-12-22T19:48:27Z",
             "qa": [
               {
                 "pass": 1,
@@ -10150,7 +10352,7 @@
               "total": null
             },
             "active": true,
-            "systemName": "S1 Build definition",
+            "systemName": "build-definition",
             "run": {
               "visits": [
                 {
@@ -10305,9 +10507,27 @@
                   "from": "2026-12-22T16:18:45Z",
                   "to": "2026-12-22T16:56:58Z",
                   "ms": 2293000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-22T16:56:58Z",
+                  "to": "2026-12-22T19:48:13Z",
+                  "ms": 10275000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-22T19:48:13Z",
+                  "to": "2026-12-22T19:48:27Z",
+                  "ms": 14000
                 }
               ],
-              "activeMs": 33276000,
+              "activeMs": 43565000,
               "untimed": 3,
               "rows": 7,
               "asBuilt": {
@@ -10416,7 +10636,7 @@
             "title": "Adopt the organization's Dokka and project site standard",
             "labels": [],
             "created": "2026-11-08",
-            "system": null
+            "system": "documentation-pipeline"
           }
         ]
       }
@@ -12100,11 +12320,11 @@
       "name": "SpartanLabsBuildFramework",
       "url": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
       "defaultBranch": "main",
-      "head": "aa4fb16d2b85e2536aa51ff72bb2a10949e93a42",
+      "head": "5d69a9e009aae901ecad72d5417110e67ae61609",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-22T19:27:16Z",
+        "generated": "2026-12-22T22:07:46Z",
         "asOf": "2026-12-22"
       },
       "links": {
@@ -12165,14 +12385,14 @@
         {
           "issue": 12,
           "path": "docs/plans/1-jvm-build-framework/12-acceptance-tests/dashboard.html",
-          "branch": "docs/issue-1-jvm-build-framework",
-          "why": "on docs/issue-1-jvm-build-framework, not on GitHub yet"
+          "branch": "feat/issue-12-acceptance-tests",
+          "why": "on feat/issue-12-acceptance-tests, not on GitHub yet"
         }
       ],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-22T19:27:16Z",
+        "generated": "2026-12-22T22:07:46Z",
         "asOf": "2026-12-22",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -12322,7 +12542,7 @@
                 {
                   "issue": 12,
                   "slug": "acceptance",
-                  "step": "interview"
+                  "step": "implementation"
                 }
               ],
               "next": {
@@ -15617,18 +15837,22 @@
             ],
             "board": "../1-jvm-build-framework/12-acceptance-tests/dashboard.html",
             "folder": "../1-jvm-build-framework/12-acceptance-tests/",
-            "branch": null,
+            "branch": "feat/issue-12-acceptance-tests",
             "system": "acceptance-tests",
-            "step": "interview",
-            "detail": "Every test case the earlier units' notes name for this work is built here.",
-            "since": "2026-12-22T19:25:00Z",
-            "updated": "2026-12-22T19:25:00Z",
+            "step": "implementation",
+            "detail": "The plan is revised to close the gap, then the build is finished.",
+            "since": "2026-12-22T22:09:00Z",
+            "updated": "2026-12-22T22:09:00Z",
             "qa": [],
             "qaMax": 3,
-            "status": "planning",
+            "status": "building",
             "fixOf": null,
             "landed": null,
-            "reconciliation": null,
+            "reconciliation": {
+              "state": "planned",
+              "landed": null,
+              "total": null
+            },
             "active": true,
             "systemName": "Acceptance tests",
             "run": {
@@ -15637,17 +15861,65 @@
                   "step": "interview",
                   "label": "Interview · visit 1",
                   "family": "planning",
-                  "shade": 100,
+                  "shade": 33,
                   "from": "2026-12-22T19:23:08Z",
                   "to": "2026-12-22T19:23:20Z",
                   "ms": 12000
+                },
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 2",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-22T19:25:00Z",
+                  "to": "2026-12-22T19:48:36Z",
+                  "ms": 1416000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 67,
+                  "from": "2026-12-22T19:48:36Z",
+                  "to": "2026-12-22T19:48:36Z",
+                  "ms": 0
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-22T19:48:36Z",
+                  "to": "2026-12-22T21:09:00Z",
+                  "ms": 4824000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-22T21:09:00Z",
+                  "to": "2026-12-22T21:09:30Z",
+                  "ms": 30000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation · visit 1",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-22T21:09:30Z",
+                  "to": "2026-12-22T22:07:06Z",
+                  "ms": 3456000
                 }
               ],
-              "activeMs": 12000,
+              "activeMs": 9738000,
               "untimed": 1,
-              "rows": 12,
+              "rows": 13,
               "asBuilt": {
-                "pending": 12
+                "amended": 3,
+                "as-planned": 7,
+                "partially-built": 1,
+                "pending": 2
               },
               "qa": [],
               "sized": "2026-12-22T19:23:08Z",
@@ -16402,7 +16674,7 @@
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "1c0573903ffb069a5a612eff038472d0dde54f5b",
+      "head": "25fde9459c6646ed3d64e696f66aefbf834ab89c",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
@@ -18027,7 +18299,7 @@
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-22T19:25:01Z",
+        "generated": "2026-12-22T20:12:47Z",
         "asOf": "2026-12-22"
       },
       "links": {
@@ -18056,7 +18328,7 @@
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/.dashboards",
-        "generated": "2026-12-22T19:25:01Z",
+        "generated": "2026-12-22T20:12:47Z",
         "asOf": "2026-12-22",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -18086,6 +18358,14 @@
             "top": "dashboards-js",
             "status": "built",
             "board": null
+          },
+          {
+            "slug": "dashboards-js-elements",
+            "name": "Elements",
+            "slot": 1,
+            "top": "dashboards-js",
+            "status": "built",
+            "board": "docs/dashboards/dashboards-js-elements/index.html"
           }
         ],
         "groups": [
@@ -19610,7 +19890,29 @@
             ]
           }
         ],
-        "unscheduled": []
+        "unscheduled": [
+          {
+            "issue": 42,
+            "title": "Validating deeply nested elements that share a key costs time and memory with the square of the depth",
+            "labels": [],
+            "created": "2026-12-22",
+            "system": "dashboards-js-elements"
+          },
+          {
+            "issue": 41,
+            "title": "The JavaScript validation reads inherited properties in its one-element rules",
+            "labels": [],
+            "created": "2026-12-22",
+            "system": "dashboards-js-elements"
+          },
+          {
+            "issue": 40,
+            "title": "An openFile path can name a Windows drive",
+            "labels": [],
+            "created": "2026-12-22",
+            "system": "contract"
+          }
+        ]
       }
     },
     {
