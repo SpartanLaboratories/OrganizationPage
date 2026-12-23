@@ -2,7 +2,7 @@
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-23T19:54:36Z",
+  "generated": "2026-12-23T21:43:49Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -3167,11 +3167,11 @@
       "name": "KotlinBottools",
       "url": "https://github.com/SpartanLaboratories/KotlinBottools",
       "defaultBranch": "main",
-      "head": "a782cccedd6f705478107669cdbcb36bf5babee9",
+      "head": "685a367e103163bb9b69908a9f488fcdf9249663",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-23T19:54:17Z",
+        "generated": "2026-12-23T21:42:11Z",
         "asOf": "2026-12-23"
       },
       "links": {
@@ -3258,20 +3258,17 @@
         "67": {
           "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/67-text-codecs/dashboard.html",
           "ref": "main"
+        },
+        "68": {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dashboard.html",
+          "ref": "main"
         }
       },
-      "unlinked": [
-        {
-          "issue": 68,
-          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dashboard.html",
-          "branch": "feat/issue-68-logging-events",
-          "why": "on feat/issue-68-logging-events, whose copy of the board is not on GitHub yet"
-        }
-      ],
+      "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-23T19:54:17Z",
+        "generated": "2026-12-23T21:42:11Z",
         "asOf": "2026-12-23",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -3371,8 +3368,8 @@
             "name": "Logging events",
             "slot": 12,
             "top": "Logging events",
-            "status": "planned",
-            "board": null
+            "status": "built",
+            "board": "docs/dashboards/logging-events/index.html"
           },
           {
             "slug": "repository-swap",
@@ -3440,7 +3437,7 @@
             "key": "4",
             "issue": 4,
             "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
-            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html"
+            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html"
           },
           {
             "key": "other",
@@ -4888,14 +4885,14 @@
                 "hold": "blocks"
               }
             ],
-            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
             "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/",
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "4 of 9 units landed; #68 in progress; #69 up next.",
+            "detail": "5 of 9 units landed; #69 up next.",
             "since": "2026-12-07T00:33:53Z",
-            "updated": "2026-12-23T13:10:14Z",
+            "updated": "2026-12-23T21:20:53Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -4903,26 +4900,19 @@
             "landed": null,
             "reconciliation": {
               "state": "partial",
-              "landed": 4,
+              "landed": 5,
               "total": 9
             },
             "active": false,
             "chain": {
               "total": 9,
-              "landed": 4,
+              "landed": 5,
               "dropped": 0,
               "deferred": 0,
               "left": 0,
               "planned": false,
               "done": false,
-              "current": [
-                {
-                  "issue": 68,
-                  "slug": "logging-events",
-                  "step": "remediation",
-                  "route": "on-the-spot"
-                }
-              ],
+              "current": [],
               "next": {
                 "issue": 69,
                 "slug": "storage-keyed-stores",
@@ -4957,7 +4947,7 @@
                   "n": 5,
                   "issue": 68,
                   "name": "Logging events",
-                  "state": "current"
+                  "state": "done"
                 },
                 {
                   "n": 6,
@@ -4999,8 +4989,10 @@
             "waitsOn": [
               {
                 "issue": 68,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-23T21:20:11Z",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -5051,9 +5043,6 @@
                 "issue": 4
               },
               {
-                "issue": 68
-              },
-              {
                 "issue": 70
               }
             ],
@@ -5071,8 +5060,10 @@
             "waitsOn": [
               {
                 "issue": 68,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-23T21:20:11Z",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -6569,7 +6560,9 @@
               },
               {
                 "issue": 68,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-23T21:20:11Z",
                 "hold": "enables"
               },
               {
@@ -7005,7 +6998,8 @@
           {
             "issue": 68,
             "title": "Phase 2 · 5 — Named logging events and their emitter",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-12-06",
             "parent": 4,
             "waitsOn": [
@@ -7022,27 +7016,27 @@
               {
                 "issue": 6,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               },
               {
                 "issue": 5,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               },
               {
                 "issue": 72,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               }
             ],
-            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dashboard.html",
+            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dashboard.html",
             "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/",
-            "branch": "feat/issue-68-logging-events",
+            "branch": null,
             "system": "logging-events",
-            "step": "remediation",
-            "detail": "Two gating cases are added; no production code changed. The bottools-core tests are now 311 and pass. One earlier run failed once in the case on a text of a million code points, with an InternalError thrown inside the JDK's string concatenation; it has not come back in 25 further runs of its class, and its cause is not known.",
-            "since": "2026-12-23T19:45:16Z",
-            "updated": "2026-12-23T19:53:45Z",
+            "step": "landed",
+            "detail": "Landed in PR #80.",
+            "since": "2026-12-23T21:42:06Z",
+            "updated": "2026-12-23T21:42:06Z",
             "qa": [
               {
                 "pass": 1,
@@ -7097,19 +7091,24 @@
                 "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dda89436/tests/index.html",
                 "note": "The code has no finding, and the three test gaps of Quality Review 2 are closed. All tests ran in this review and passed. One finding is left: the gating set reaches only part of the logging package, through the two cases of `EventLogGatingTest`, and the component set covers the rest. It touches the emitter, the typed fields and the catalogue.",
                 "route": "on-the-spot",
-                "inPlace": "fixing"
+                "inPlace": "fixed"
               }
             ],
             "qaMax": 3,
-            "status": "building",
+            "status": "landed",
             "fixOf": null,
-            "landed": null,
+            "landed": {
+              "pr": 80,
+              "merge": "685a367e103163bb9b69908a9f488fcdf9249663",
+              "version": null,
+              "date": "2026-12-23"
+            },
             "reconciliation": {
-              "state": "planned",
+              "state": "as-built",
               "landed": null,
               "total": null
             },
-            "active": true,
+            "active": false,
             "systemName": "Logging events",
             "run": {
               "visits": [
@@ -7220,14 +7219,58 @@
                   "from": "2026-12-23T18:48:54Z",
                   "to": "2026-12-23T18:55:41Z",
                   "ms": 407000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 3",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-23T19:45:16Z",
+                  "to": "2026-12-23T19:56:09Z",
+                  "ms": 653000
+                },
+                {
+                  "step": "document",
+                  "label": "Document · visit 1",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-23T19:56:09Z",
+                  "to": "2026-12-23T20:12:30Z",
+                  "ms": 981000
+                },
+                {
+                  "step": "document",
+                  "label": "Document · visit 2",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-23T20:27:12Z",
+                  "to": "2026-12-23T21:09:59Z",
+                  "ms": 2567000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-23T21:09:59Z",
+                  "to": "2026-12-23T21:10:43Z",
+                  "ms": 44000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-23T21:10:43Z",
+                  "to": "2026-12-23T21:20:10Z",
+                  "ms": 567000
                 }
               ],
-              "activeMs": 8976000,
+              "activeMs": 13788000,
               "untimed": 1,
               "rows": 12,
               "asBuilt": {
-                "as-planned": 10,
-                "pending": 2
+                "as-planned": 12
               },
               "qa": [
                 {
@@ -7262,7 +7305,7 @@
                 }
               ],
               "sized": "2026-12-23T13:10:14Z",
-              "merged": null
+              "merged": "2026-12-23T21:20:10Z"
             },
             "group": "4",
             "order": 5
@@ -7425,8 +7468,10 @@
             "waitsOn": [
               {
                 "issue": 68,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-23T21:20:11Z",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -10327,7 +10372,7 @@
             "issue": 4,
             "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
             "state": "OPEN",
-            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
             "items": [
               {
                 "issue": 64,
@@ -10356,7 +10401,8 @@
               {
                 "issue": 68,
                 "title": "Phase 2 · 5 — Named logging events and their emitter",
-                "state": "OPEN"
+                "state": "CLOSED",
+                "stateReason": "COMPLETED"
               },
               {
                 "issue": 69,
@@ -12624,11 +12670,11 @@
       "name": "SpartanLabsBuildFramework",
       "url": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
       "defaultBranch": "main",
-      "head": "9f108577f487159b7a8ff0530017f2c6815b8614",
+      "head": "c52685fd29fd5b9b512c3f2d9253ab9e242e9b18",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-23T19:52:10Z",
+        "generated": "2026-12-23T21:41:40Z",
         "asOf": "2026-12-23"
       },
       "links": {
@@ -12692,6 +12738,10 @@
           "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/dashboard.html",
           "ref": "main"
         },
+        "36": {
+          "path": "docs/plans/1-jvm-build-framework/3-repository-build/36-publication-auto-release/dashboard.html",
+          "ref": "main"
+        },
         "40": {
           "path": "docs/plans/40-build-features-test-first-build-output/dashboard.html",
           "ref": "main"
@@ -12705,7 +12755,7 @@
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-23T19:52:10Z",
+        "generated": "2026-12-23T21:41:40Z",
         "asOf": "2026-12-23",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -17115,7 +17165,7 @@
             "parent": null,
             "waitsOn": [],
             "blocks": [],
-            "board": "view/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/dashboard.html",
+            "board": "../1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/dashboard.html",
             "folder": "../1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/",
             "branch": null,
             "system": "jvm-library-plugin",
@@ -17247,6 +17297,146 @@
             },
             "group": "other",
             "order": 1
+          },
+          {
+            "issue": 36,
+            "title": "The framework's own publication can release on upload through a Gradle property",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
+            "created": "2026-12-15",
+            "parent": null,
+            "waitsOn": [],
+            "blocks": [],
+            "board": "view/1-jvm-build-framework/3-repository-build/36-publication-auto-release/dashboard.html",
+            "folder": "../1-jvm-build-framework/3-repository-build/36-publication-auto-release/",
+            "branch": null,
+            "system": "repository-build",
+            "step": "landed",
+            "detail": "Landed in PR #58.",
+            "since": "2026-12-23T21:41:36Z",
+            "updated": "2026-12-23T21:41:36Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "approved",
+                "date": "2026-12-23",
+                "at": "2026-12-23T20:44:01Z",
+                "findings": {
+                  "test": 0,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 0
+                }
+              }
+            ],
+            "qaMax": 3,
+            "status": "landed",
+            "fixOf": 3,
+            "landed": {
+              "pr": 58,
+              "merge": "c52685fd29fd5b9b512c3f2d9253ab9e242e9b18",
+              "version": null,
+              "date": "2026-12-23"
+            },
+            "reconciliation": {
+              "state": "as-built",
+              "landed": null,
+              "total": null
+            },
+            "active": false,
+            "systemName": "Repository build",
+            "run": {
+              "visits": [
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-23T20:29:49Z",
+                  "to": "2026-12-23T20:36:58Z",
+                  "ms": 429000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-23T20:36:58Z",
+                  "to": "2026-12-23T20:37:54Z",
+                  "ms": 56000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-23T20:37:54Z",
+                  "to": "2026-12-23T20:40:30Z",
+                  "ms": 156000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 50,
+                  "from": "2026-12-23T20:40:30Z",
+                  "to": "2026-12-23T20:44:01Z",
+                  "ms": 211000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-23T20:44:01Z",
+                  "to": "2026-12-23T21:20:13Z",
+                  "ms": 2172000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-23T21:20:13Z",
+                  "to": "2026-12-23T21:20:41Z",
+                  "ms": 28000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-23T21:20:41Z",
+                  "to": "2026-12-23T21:30:05Z",
+                  "ms": 564000
+                }
+              ],
+              "activeMs": 3616000,
+              "untimed": 1,
+              "rows": 5,
+              "asBuilt": {
+                "amended": 3,
+                "as-planned": 2
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "approved",
+                  "at": "2026-12-23T20:44:01Z",
+                  "findings": {
+                    "test": 0,
+                    "code": 0
+                  },
+                  "route": null
+                }
+              ],
+              "sized": "2026-12-23T20:29:49Z",
+              "merged": "2026-12-23T21:30:05Z"
+            },
+            "group": "other",
+            "order": 2
           },
           {
             "issue": 40,
@@ -17383,7 +17573,7 @@
               "merged": "2026-12-20T20:44:14Z"
             },
             "group": "other",
-            "order": 2
+            "order": 3
           },
           {
             "issue": 42,
@@ -17535,7 +17725,7 @@
               "merged": "2026-12-20T18:16:29Z"
             },
             "group": "other",
-            "order": 3
+            "order": 4
           }
         ],
         "roadmap": [
@@ -17621,6 +17811,20 @@
         ],
         "unscheduled": [
           {
+            "issue": 57,
+            "title": "The framework's own build does not refuse a release of one module beside an upload of another",
+            "labels": [],
+            "created": "2026-12-23",
+            "system": "repository-build"
+          },
+          {
+            "issue": 56,
+            "title": "The publication convention gives a Gradle plugin module without Kotlin a javadoc jar of a Dokka task it never registers",
+            "labels": [],
+            "created": "2026-12-23",
+            "system": "repository-build"
+          },
+          {
             "issue": 46,
             "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
             "labels": [],
@@ -17647,13 +17851,6 @@
             "labels": [],
             "created": "2026-12-15",
             "system": "jvm-library-plugin"
-          },
-          {
-            "issue": 36,
-            "title": "The framework's own publication can release on upload through a Gradle property",
-            "labels": [],
-            "created": "2026-12-15",
-            "system": "repository-build"
           },
           {
             "issue": 35,
@@ -17770,7 +17967,7 @@
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "82820c1453bf4a5ab94f333e8156aa647f7e4f09",
+      "head": "beeb8aa298b5333ae66ea177765f07882ed72f60",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
