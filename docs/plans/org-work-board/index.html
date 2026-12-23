@@ -613,7 +613,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-23T13:52:46Z",
+  "generated": "2026-12-23T15:58:08Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -13027,11 +13027,11 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "SpartanLabsBuildFramework",
       "url": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
       "defaultBranch": "main",
-      "head": "07b46808d2ce695a83cfb13ab1562cac5f0e38b8",
+      "head": "fe0c1e2985430c55d510eed66e459789cec75e05",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-23T13:42:57Z",
+        "generated": "2026-12-23T15:54:26Z",
         "asOf": "2026-12-23"
       },
       "links": {
@@ -13083,6 +13083,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           "path": "docs/plans/1-jvm-build-framework/12-acceptance-tests/dashboard.html",
           "ref": "main"
         },
+        "13": {
+          "path": "docs/plans/1-jvm-build-framework/13-project-site/dashboard.html",
+          "ref": "main"
+        },
         "40": {
           "path": "docs/plans/40-build-features-test-first-build-output/dashboard.html",
           "ref": "main"
@@ -13092,18 +13096,11 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           "ref": "main"
         }
       },
-      "unlinked": [
-        {
-          "issue": 13,
-          "path": "docs/plans/1-jvm-build-framework/13-project-site/dashboard.html",
-          "branch": "feat/issue-13-project-site",
-          "why": "on feat/issue-13-project-site, whose copy of the board is not on GitHub yet"
-        }
-      ],
+      "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-23T13:42:57Z",
+        "generated": "2026-12-23T15:54:26Z",
         "asOf": "2026-12-23",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -13195,8 +13192,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "name": "Project site",
             "slot": 11,
             "top": "Project site",
-            "status": "planned",
-            "board": null
+            "status": "built",
+            "board": "docs/dashboards/project-site/index.html"
           }
         ],
         "groups": [
@@ -13204,7 +13201,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "key": "1",
             "issue": 1,
             "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
-            "board": "../1-jvm-build-framework/dashboard.html"
+            "board": "view/1-jvm-build-framework/dashboard.html"
           },
           {
             "key": "other",
@@ -13222,14 +13219,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "parent": null,
             "waitsOn": [],
             "blocks": [],
-            "board": "../1-jvm-build-framework/dashboard.html",
+            "board": "view/1-jvm-build-framework/dashboard.html",
             "folder": "../1-jvm-build-framework/",
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "10 of 12 units landed; #13 complete, awaiting its landing; #14 up next.",
+            "detail": "11 of 12 units landed; #14 up next.",
             "since": "2026-12-06T23:41:43Z",
-            "updated": "2026-12-23T13:40:48Z",
+            "updated": "2026-12-23T15:48:03Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -13237,33 +13234,23 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "landed": null,
             "reconciliation": {
               "state": "partial",
-              "landed": 10,
+              "landed": 11,
               "total": 12
             },
             "active": false,
             "chain": {
               "total": 12,
-              "landed": 10,
+              "landed": 11,
               "dropped": 0,
               "deferred": 0,
               "left": 0,
               "planned": false,
               "done": false,
-              "current": [
-                {
-                  "issue": 13,
-                  "slug": "project-site",
-                  "step": "document"
-                }
-              ],
+              "current": [],
               "next": {
                 "issue": 14,
                 "slug": "first-release",
-                "blockedBy": [
-                  {
-                    "issue": 13
-                  }
-                ]
+                "blockedBy": []
               },
               "units": [
                 {
@@ -13330,7 +13317,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "n": 11,
                   "issue": 13,
                   "name": "The project site",
-                  "state": "current"
+                  "state": "done"
                 },
                 {
                   "n": 12,
@@ -14007,7 +13994,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "issue": 13,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-23T15:47:09Z",
                 "hold": "enables"
               }
             ],
@@ -14207,7 +14196,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "issue": 13,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-23T15:47:09Z",
                 "hold": "enables"
               },
               {
@@ -16818,7 +16809,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           {
             "issue": 13,
             "title": "The project site",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-12-06",
             "parent": 1,
             "waitsOn": [
@@ -16843,17 +16835,17 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 14,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               }
             ],
-            "board": "../1-jvm-build-framework/13-project-site/dashboard.html",
+            "board": "view/1-jvm-build-framework/13-project-site/dashboard.html",
             "folder": "../1-jvm-build-framework/13-project-site/",
-            "branch": "feat/issue-13-project-site",
+            "branch": null,
             "system": "project-site",
-            "step": "document",
-            "detail": "Document: 0 of 7 stages done; Documentation review current.",
-            "since": "2026-12-23T13:40:48Z",
-            "updated": "2026-12-23T13:42:37Z",
+            "step": "landed",
+            "detail": "Landed in PR #53.",
+            "since": "2026-12-23T15:54:20Z",
+            "updated": "2026-12-23T15:54:20Z",
             "qa": [
               {
                 "pass": 1,
@@ -16944,15 +16936,20 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               }
             ],
             "qaMax": 3,
-            "status": "complete",
+            "status": "landed",
             "fixOf": null,
-            "landed": null,
+            "landed": {
+              "pr": 53,
+              "merge": "fe0c1e2985430c55d510eed66e459789cec75e05",
+              "version": null,
+              "date": "2026-12-23"
+            },
             "reconciliation": {
-              "state": "partial",
+              "state": "as-built",
               "landed": null,
               "total": null
             },
-            "active": true,
+            "active": false,
             "systemName": "Project site",
             "run": {
               "visits": [
@@ -17099,15 +17096,41 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-23T13:37:49Z",
                   "to": "2026-12-23T13:40:48Z",
                   "ms": 179000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-23T13:40:48Z",
+                  "to": "2026-12-23T15:31:31Z",
+                  "ms": 6643000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-23T15:31:31Z",
+                  "to": "2026-12-23T15:32:11Z",
+                  "ms": 40000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-23T15:32:11Z",
+                  "to": "2026-12-23T15:47:08Z",
+                  "ms": 897000
                 }
               ],
-              "activeMs": 13841000,
+              "activeMs": 21421000,
               "untimed": 1,
               "rows": 6,
               "asBuilt": {
                 "amended": 4,
-                "as-planned": 1,
-                "pending": 1
+                "as-planned": 2
               },
               "qa": [
                 {
@@ -17163,7 +17186,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 }
               ],
               "sized": "2026-12-23T03:14:15Z",
-              "merged": null
+              "merged": "2026-12-23T15:47:08Z"
             },
             "group": "1",
             "order": 11
@@ -17177,8 +17200,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "waitsOn": [
               {
                 "issue": 13,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-23T15:47:09Z",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -17328,11 +17353,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "reconciliation": null,
             "active": false,
             "next": true,
-            "blockedBy": [
-              {
-                "issue": 13
-              }
-            ],
+            "blockedBy": [],
             "systemName": "Repository build",
             "run": null,
             "group": "1",
@@ -17633,7 +17654,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "issue": 1,
             "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
             "state": "OPEN",
-            "board": "../1-jvm-build-framework/dashboard.html",
+            "board": "view/1-jvm-build-framework/dashboard.html",
             "items": [
               {
                 "issue": 3,
@@ -17698,7 +17719,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 13,
                 "title": "The project site",
-                "state": "OPEN"
+                "state": "CLOSED",
+                "stateReason": "COMPLETED"
               },
               {
                 "issue": 14,
@@ -17873,7 +17895,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "ea5655833b69228557a848d320a419fe09bf4e23",
+      "head": "cffb78fa20d222fb4e1f92774d04918d7de0da7b",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
