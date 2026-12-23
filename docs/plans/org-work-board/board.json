@@ -2,7 +2,7 @@
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-22T22:13:48Z",
+  "generated": "2026-12-23T02:31:22Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -10198,26 +10198,29 @@
       "name": "SpartanGraphics",
       "url": "https://github.com/SpartanLaboratories/SpartanGraphics",
       "defaultBranch": "main",
-      "head": "d90f9e40ebd1fbe53074f11b686f31a2cbeafa7e",
+      "head": "15d77ee66e4487c54fd925a19132aad865ab1485",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-22T19:48:34Z",
-        "asOf": "2026-12-22"
+        "generated": "2026-12-23T02:28:56Z",
+        "asOf": "2026-12-23"
       },
-      "links": {},
+      "links": {
+        "workBoard": "docs/plans/index.html",
+        "repoBoard": "docs/dashboards/index.html"
+      },
       "boards": {
         "3": {
           "path": "docs/plans/1-phase-1-spartangraphics/3-g1-build-skeleton/dashboard.html",
-          "ref": "feature/3-g1-build-skeleton"
+          "ref": "main"
         }
       },
       "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanGraphics",
-        "generated": "2026-12-22T19:48:34Z",
-        "asOf": "2026-12-22",
+        "generated": "2026-12-23T02:28:56Z",
+        "asOf": "2026-12-23",
         "links": {
           "repoBoard": "../../dashboards/index.html"
         },
@@ -10252,7 +10255,8 @@
           {
             "issue": 3,
             "title": "G1: Build skeleton",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-10-20",
             "parent": 1,
             "waitsOn": [],
@@ -10261,17 +10265,17 @@
                 "issue": 34,
                 "repo": "SpartanLaboratories/.dashboards",
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               },
               {
                 "issue": 9,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               },
               {
                 "issue": 4,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               }
             ],
             "board": "view/1-phase-1-spartangraphics/3-g1-build-skeleton/dashboard.html",
@@ -10279,9 +10283,9 @@
             "branch": "feature/3-g1-build-skeleton",
             "system": "build-definition",
             "step": "merge",
-            "detail": "Merge: merging it.",
-            "since": "2026-12-22T19:48:27Z",
-            "updated": "2026-12-22T19:48:27Z",
+            "detail": "Landed in PR #14.",
+            "since": "2026-12-23T02:25:36Z",
+            "updated": "2026-12-23T02:25:36Z",
             "qa": [
               {
                 "pass": 1,
@@ -10347,7 +10351,7 @@
             "fixOf": null,
             "landed": null,
             "reconciliation": {
-              "state": "planned",
+              "state": "partial",
               "landed": null,
               "total": null
             },
@@ -10519,22 +10523,40 @@
                 },
                 {
                   "step": "landing",
-                  "label": "Landing",
+                  "label": "Landing · visit 1",
                   "family": "landing",
                   "shade": 50,
                   "from": "2026-12-22T19:48:13Z",
                   "to": "2026-12-22T19:48:27Z",
                   "ms": 14000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge · visit 1",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-22T19:48:27Z",
+                  "to": "2026-12-23T02:04:46Z",
+                  "ms": 22579000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing · visit 2",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-23T02:04:46Z",
+                  "to": "2026-12-23T02:25:36Z",
+                  "ms": 1250000
                 }
               ],
-              "activeMs": 43565000,
+              "activeMs": 67394000,
               "untimed": 3,
               "rows": 7,
               "asBuilt": {
                 "deviated": 1,
                 "amended": 3,
                 "as-planned": 2,
-                "pending": 1
+                "partially-built": 1
               },
               "qa": [
                 {
@@ -10572,7 +10594,7 @@
                 }
               ],
               "sized": null,
-              "merged": null
+              "merged": "2026-12-23T02:24:46Z"
             },
             "group": "1",
             "order": 1
@@ -10588,7 +10610,8 @@
               {
                 "issue": 3,
                 "title": "G1: Build skeleton",
-                "state": "OPEN"
+                "state": "CLOSED",
+                "stateReason": "COMPLETED"
               },
               {
                 "issue": 4,
@@ -12324,8 +12347,8 @@
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-22T22:07:46Z",
-        "asOf": "2026-12-22"
+        "generated": "2026-12-23T01:59:32Z",
+        "asOf": "2026-12-23"
       },
       "links": {
         "workBoard": "docs/plans/index.html",
@@ -12372,6 +12395,10 @@
           "path": "docs/plans/1-jvm-build-framework/11-markers/dashboard.html",
           "ref": "main"
         },
+        "12": {
+          "path": "docs/plans/1-jvm-build-framework/12-acceptance-tests/dashboard.html",
+          "ref": "feat/issue-12-acceptance-tests"
+        },
         "40": {
           "path": "docs/plans/40-build-features-test-first-build-output/dashboard.html",
           "ref": "main"
@@ -12381,19 +12408,12 @@
           "ref": "main"
         }
       },
-      "unlinked": [
-        {
-          "issue": 12,
-          "path": "docs/plans/1-jvm-build-framework/12-acceptance-tests/dashboard.html",
-          "branch": "feat/issue-12-acceptance-tests",
-          "why": "on feat/issue-12-acceptance-tests, not on GitHub yet"
-        }
-      ],
+      "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-22T22:07:46Z",
-        "asOf": "2026-12-22",
+        "generated": "2026-12-23T01:59:32Z",
+        "asOf": "2026-12-23",
         "links": {
           "repoBoard": "../../dashboards/index.html"
         },
@@ -12405,7 +12425,7 @@
             "slot": 1,
             "top": "Repository build",
             "status": "built",
-            "board": null
+            "board": "docs/dashboards/repository-build/index.html"
           },
           {
             "slug": "test-harness",
@@ -12413,7 +12433,7 @@
             "slot": 8,
             "top": "Test harness",
             "status": "built",
-            "board": null
+            "board": "docs/dashboards/test-harness/index.html"
           },
           {
             "slug": "continuous-integration",
@@ -12421,7 +12441,7 @@
             "slot": 10,
             "top": "Continuous integration",
             "status": "built",
-            "board": null
+            "board": "docs/dashboards/continuous-integration/index.html"
           },
           {
             "slug": "base-plugin",
@@ -12429,7 +12449,7 @@
             "slot": 3,
             "top": "Base plugin",
             "status": "built",
-            "board": null
+            "board": "docs/dashboards/base-plugin/index.html"
           },
           {
             "slug": "jvm-library-plugin",
@@ -12437,7 +12457,7 @@
             "slot": 4,
             "top": "JVM library plugin",
             "status": "built",
-            "board": null
+            "board": "docs/dashboards/jvm-library-plugin/index.html"
           },
           {
             "slug": "publishing-plugin",
@@ -12445,7 +12465,7 @@
             "slot": 5,
             "top": "Publishing plugin",
             "status": "built",
-            "board": null
+            "board": "docs/dashboards/publishing-plugin/index.html"
           },
           {
             "slug": "published-output-checks",
@@ -12453,7 +12473,7 @@
             "slot": 6,
             "top": "Published-output checks",
             "status": "built",
-            "board": null
+            "board": "docs/dashboards/published-output-checks/index.html"
           },
           {
             "slug": "version-catalog",
@@ -12461,7 +12481,7 @@
             "slot": 2,
             "top": "Version catalog",
             "status": "built",
-            "board": null
+            "board": "docs/dashboards/version-catalog/index.html"
           },
           {
             "slug": "markers",
@@ -12469,15 +12489,15 @@
             "slot": 7,
             "top": "Markers",
             "status": "built",
-            "board": null
+            "board": "docs/dashboards/markers/index.html"
           },
           {
             "slug": "acceptance-tests",
             "name": "Acceptance tests",
             "slot": 9,
             "top": "Acceptance tests",
-            "status": "planned",
-            "board": null
+            "status": "built",
+            "board": "docs/dashboards/acceptance-tests/index.html"
           },
           {
             "slug": "project-site",
@@ -12493,7 +12513,7 @@
             "key": "1",
             "issue": 1,
             "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
-            "board": "../1-jvm-build-framework/dashboard.html"
+            "board": "view/1-jvm-build-framework/dashboard.html"
           },
           {
             "key": "other",
@@ -12511,14 +12531,14 @@
             "parent": null,
             "waitsOn": [],
             "blocks": [],
-            "board": "../1-jvm-build-framework/dashboard.html",
+            "board": "view/1-jvm-build-framework/dashboard.html",
             "folder": "../1-jvm-build-framework/",
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "9 of 12 units landed; #12 in progress; #13 up next.",
+            "detail": "9 of 12 units landed; #12 complete, awaiting its landing; #13 up next.",
             "since": "2026-12-06T23:41:43Z",
-            "updated": "2026-12-22T19:23:08Z",
+            "updated": "2026-12-23T00:23:30Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -12542,7 +12562,7 @@
                 {
                   "issue": 12,
                   "slug": "acceptance",
-                  "step": "implementation"
+                  "step": "merge"
                 }
               ],
               "next": {
@@ -15835,21 +15855,69 @@
                 "hold": "blocks"
               }
             ],
-            "board": "../1-jvm-build-framework/12-acceptance-tests/dashboard.html",
+            "board": "view/1-jvm-build-framework/12-acceptance-tests/dashboard.html",
             "folder": "../1-jvm-build-framework/12-acceptance-tests/",
             "branch": "feat/issue-12-acceptance-tests",
             "system": "acceptance-tests",
-            "step": "implementation",
-            "detail": "The plan is revised to close the gap, then the build is finished.",
-            "since": "2026-12-22T22:09:00Z",
-            "updated": "2026-12-22T22:09:00Z",
-            "qa": [],
+            "step": "merge",
+            "detail": "Merge: merging it.",
+            "since": "2026-12-23T01:59:25Z",
+            "updated": "2026-12-23T01:59:25Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-22",
+                "at": "2026-12-22T22:43:30Z",
+                "findings": {
+                  "test": 12,
+                  "code": 2
+                },
+                "severity": {
+                  "minor": 4,
+                  "other": 10
+                },
+                "route": "remediation",
+                "note": "Changes requested: 14 findings, 12 on the tests and 2 on the code (4 minor, 10 other). They touch six Rows: the module `acceptance-tests`, the harness's readers and its settings parameter, a JVM library with both plugins, the catalog imported by its coordinates, a library of several modules and the framework's own published files. Every test the review ran passed in the end, 1110 of 1110 in 176 classes, before the Correction; three classes each failed once when a JVM crashed in the first run, and passed when run again."
+              },
+              {
+                "pass": 2,
+                "verdict": "changes-requested",
+                "date": "2026-12-22",
+                "at": "2026-12-22T23:22:40Z",
+                "findings": {
+                  "test": 0,
+                  "code": 4
+                },
+                "severity": {
+                  "minor": 1,
+                  "other": 3
+                },
+                "route": "remediation",
+                "note": "Changes requested: 4 findings, all on the code (1 minor, 3 other), and none on the tests. They touch three Rows: the module `acceptance-tests`, a JVM library with both plugins, and the harness's readers and its settings parameter. Every test the review ran passed, 1125 of 1125 in 176 classes, in one run."
+              },
+              {
+                "pass": 3,
+                "verdict": "approved",
+                "date": "2026-12-23",
+                "at": "2026-12-23T00:23:30Z",
+                "findings": {
+                  "test": 0,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 0
+                },
+                "note": "Approved with no findings. Every test the review ran passed, 1127 of 1127 in 176 classes, in one run."
+              }
+            ],
             "qaMax": 3,
-            "status": "building",
+            "status": "complete",
             "fixOf": null,
             "landed": null,
             "reconciliation": {
-              "state": "planned",
+              "state": "partial",
               "landed": null,
               "total": null
             },
@@ -15910,18 +15978,121 @@
                   "from": "2026-12-22T21:09:30Z",
                   "to": "2026-12-22T22:07:06Z",
                   "ms": 3456000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation · visit 2",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-22T22:09:00Z",
+                  "to": "2026-12-22T22:19:00Z",
+                  "ms": 600000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-22T22:19:00Z",
+                  "to": "2026-12-22T22:43:30Z",
+                  "ms": 1470000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-22T22:43:30Z",
+                  "to": "2026-12-22T22:57:46Z",
+                  "ms": 856000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-22T22:57:46Z",
+                  "to": "2026-12-22T23:22:40Z",
+                  "ms": 1494000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-22T23:22:40Z",
+                  "to": "2026-12-22T23:42:30Z",
+                  "ms": 1190000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-22T23:42:30Z",
+                  "to": "2026-12-23T00:23:30Z",
+                  "ms": 2460000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-23T00:23:30Z",
+                  "to": "2026-12-23T01:58:47Z",
+                  "ms": 5717000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-23T01:58:47Z",
+                  "to": "2026-12-23T01:59:25Z",
+                  "ms": 38000
                 }
               ],
-              "activeMs": 9738000,
+              "activeMs": 23563000,
               "untimed": 1,
               "rows": 13,
               "asBuilt": {
-                "amended": 3,
-                "as-planned": 7,
+                "amended": 6,
+                "as-planned": 4,
                 "partially-built": 1,
                 "pending": 2
               },
-              "qa": [],
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-22T22:43:30Z",
+                  "findings": {
+                    "test": 12,
+                    "code": 2
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-22T23:22:40Z",
+                  "findings": {
+                    "test": 0,
+                    "code": 4
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 3,
+                  "verdict": "approved",
+                  "at": "2026-12-23T00:23:30Z",
+                  "findings": {
+                    "test": 0,
+                    "code": 0
+                  },
+                  "route": null
+                }
+              ],
               "sized": "2026-12-22T19:23:08Z",
               "merged": null
             },
@@ -16435,7 +16606,7 @@
             "issue": 1,
             "title": "JVM build framework: convention plugins, version catalog and the organization's markers",
             "state": "OPEN",
-            "board": "../1-jvm-build-framework/dashboard.html",
+            "board": "view/1-jvm-build-framework/dashboard.html",
             "items": [
               {
                 "issue": 3,
@@ -16674,7 +16845,7 @@
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "25fde9459c6646ed3d64e696f66aefbf834ab89c",
+      "head": "a75ad0e2386a7a1d2c12a4bccb2def3cf80167aa",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
