@@ -2,7 +2,7 @@
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-23T21:43:49Z",
+  "generated": "2026-12-23T21:48:04Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -12674,7 +12674,7 @@
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-23T21:41:40Z",
+        "generated": "2026-12-23T21:46:48Z",
         "asOf": "2026-12-23"
       },
       "links": {
@@ -12751,11 +12751,18 @@
           "ref": "main"
         }
       },
-      "unlinked": [],
+      "unlinked": [
+        {
+          "issue": 14,
+          "path": "docs/plans/1-jvm-build-framework/14-first-release/dashboard.html",
+          "branch": "docs/issue-1-jvm-build-framework",
+          "why": "on docs/issue-1-jvm-build-framework, not on GitHub yet"
+        }
+      ],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-23T21:41:40Z",
+        "generated": "2026-12-23T21:46:48Z",
         "asOf": "2026-12-23",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -12879,9 +12886,9 @@
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "11 of 12 units landed; #14 up next.",
+            "detail": "11 of 12 units landed; #14 in progress.",
             "since": "2026-12-06T23:41:43Z",
-            "updated": "2026-12-23T15:48:03Z",
+            "updated": "2026-12-23T21:46:19Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -12901,12 +12908,14 @@
               "left": 0,
               "planned": false,
               "done": false,
-              "current": [],
-              "next": {
-                "issue": 14,
-                "slug": "first-release",
-                "blockedBy": []
-              },
+              "current": [
+                {
+                  "issue": 14,
+                  "slug": "first-release",
+                  "step": "plan"
+                }
+              ],
+              "next": null,
               "units": [
                 {
                   "n": 1,
@@ -12978,7 +12987,7 @@
                   "n": 12,
                   "issue": 14,
                   "name": "The first release",
-                  "state": "todo"
+                  "state": "current"
                 }
               ]
             },
@@ -16995,22 +17004,32 @@
                 "hold": "blocks"
               }
             ],
-            "board": null,
-            "folder": null,
+            "board": "../1-jvm-build-framework/14-first-release/dashboard.html",
+            "folder": "../1-jvm-build-framework/14-first-release/",
             "branch": null,
             "system": "repository-build",
-            "step": null,
-            "detail": "Filed as #14; its run has not started. It starts once #3, #4, #5, #6, #7, #8, #9, #10, #11, #12 and #13 have landed.",
+            "step": "plan",
+            "detail": "Sized; the plan starts.",
+            "since": "2026-12-23T21:46:19Z",
+            "updated": "2026-12-23T21:46:19Z",
             "qa": [],
-            "qaMax": null,
-            "status": "next",
+            "qaMax": 3,
+            "status": "planning",
+            "fixOf": null,
             "landed": null,
             "reconciliation": null,
-            "active": false,
-            "next": true,
-            "blockedBy": [],
+            "active": true,
             "systemName": "Repository build",
-            "run": null,
+            "run": {
+              "visits": [],
+              "activeMs": null,
+              "untimed": 1,
+              "rows": 0,
+              "asBuilt": {},
+              "qa": [],
+              "sized": "2026-12-23T21:46:19Z",
+              "merged": null
+            },
             "group": "1",
             "order": 12
           },
@@ -17307,7 +17326,7 @@
             "parent": null,
             "waitsOn": [],
             "blocks": [],
-            "board": "view/1-jvm-build-framework/3-repository-build/36-publication-auto-release/dashboard.html",
+            "board": "../1-jvm-build-framework/3-repository-build/36-publication-auto-release/dashboard.html",
             "folder": "../1-jvm-build-framework/3-repository-build/36-publication-auto-release/",
             "branch": null,
             "system": "repository-build",
@@ -17967,7 +17986,7 @@
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "beeb8aa298b5333ae66ea177765f07882ed72f60",
+      "head": "6516af40582fa2ec2b5f2c1e8cb9d997e620caa5",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
