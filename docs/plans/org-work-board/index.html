@@ -613,7 +613,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-23T18:12:00Z",
+  "generated": "2026-12-23T19:54:36Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -3782,7 +3782,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-23T18:11:46Z",
+        "generated": "2026-12-23T19:54:17Z",
         "asOf": "2026-12-23"
       },
       "links": {
@@ -3875,14 +3875,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         {
           "issue": 68,
           "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dashboard.html",
-          "branch": "docs/issue-4-core-foundation-plan",
-          "why": "on docs/issue-4-core-foundation-plan, not on GitHub yet"
+          "branch": "feat/issue-68-logging-events",
+          "why": "on feat/issue-68-logging-events, whose copy of the board is not on GitHub yet"
         }
       ],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-23T18:11:46Z",
+        "generated": "2026-12-23T19:54:17Z",
         "asOf": "2026-12-23",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -5530,7 +5530,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 {
                   "issue": 68,
                   "slug": "logging-events",
-                  "step": "plan"
+                  "step": "remediation",
+                  "route": "on-the-spot"
                 }
               ],
               "next": {
@@ -7647,18 +7648,78 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             ],
             "board": "../1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dashboard.html",
             "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/",
-            "branch": null,
+            "branch": "feat/issue-68-logging-events",
             "system": "logging-events",
-            "step": "plan",
-            "detail": "The consequences record an unchanged ABI dump, two new runtime dependencies of bottools-core, logback on every module's test compile classpath, twelve known gaps and six follow-ups, each follow-up with its owner.",
-            "since": "2026-12-23T17:29:33Z",
-            "updated": "2026-12-23T18:11:19Z",
-            "qa": [],
+            "step": "remediation",
+            "detail": "Two gating cases are added; no production code changed. The bottools-core tests are now 311 and pass. One earlier run failed once in the case on a text of a million code points, with an InternalError thrown inside the JDK's string concatenation; it has not come back in 25 further runs of its class, and its cause is not known.",
+            "since": "2026-12-23T19:45:16Z",
+            "updated": "2026-12-23T19:53:45Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-23",
+                "at": "2026-12-23T18:38:40Z",
+                "findings": {
+                  "test": 4,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 4
+                },
+                "route": "remediation",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/ca070e8d/tests/index.html",
+                "note": "The code matches the plan, with no finding. The test results this review read are those of the build's closing check, on the same sources, and none failed. Asked for: four gaps in the tests closed. `debug`, `info`, `warn` and `error` are not each tested with a message, a cause and a field; no test covers failures that come together in one event; some of the characters `logText` replaces are never given to it; and the gating set covers only the plain case. The findings touch the emitter and the typed fields."
+              },
+              {
+                "pass": 2,
+                "verdict": "changes-requested",
+                "date": "2026-12-23",
+                "at": "2026-12-23T18:47:29Z",
+                "findings": {
+                  "test": 3,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 1,
+                  "other": 2
+                },
+                "route": "remediation",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/949b5d33/tests/index.html",
+                "note": "The code has no finding, and the four test gaps of Quality Review 1 are closed. All tests ran in this review and passed. Asked for: three small gaps in the tests closed. No test shows that a message longer than a text field's limit is logged whole; none shows that a level check that fails is reported; and the two characters beside the surrogate range are never given to `logText`. The first two touch the emitter, the third the typed fields."
+              },
+              {
+                "pass": 3,
+                "verdict": "changes-requested",
+                "date": "2026-12-23",
+                "at": "2026-12-23T18:55:41Z",
+                "findings": {
+                  "test": 1,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 1
+                },
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dda89436/tests/index.html",
+                "note": "The code has no finding, and the three test gaps of Quality Review 2 are closed. All tests ran in this review and passed. One finding is left: the gating set reaches only part of the logging package, through the two cases of `EventLogGatingTest`, and the component set covers the rest. It touches the emitter, the typed fields and the catalogue.",
+                "route": "on-the-spot",
+                "inPlace": "fixing"
+              }
+            ],
             "qaMax": 3,
-            "status": "planning",
+            "status": "building",
             "fixOf": null,
             "landed": null,
-            "reconciliation": null,
+            "reconciliation": {
+              "state": "planned",
+              "landed": null,
+              "total": null
+            },
             "active": true,
             "systemName": "Logging events",
             "run": {
@@ -7698,15 +7759,119 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-23T17:28:27Z",
                   "to": "2026-12-23T17:29:33Z",
                   "ms": 66000
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 3",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-23T17:29:33Z",
+                  "to": "2026-12-23T18:12:34Z",
+                  "ms": 2581000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-23T18:12:34Z",
+                  "to": "2026-12-23T18:14:02Z",
+                  "ms": 88000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-23T18:14:02Z",
+                  "to": "2026-12-23T18:31:18Z",
+                  "ms": 1036000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-23T18:31:18Z",
+                  "to": "2026-12-23T18:38:40Z",
+                  "ms": 442000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-23T18:38:40Z",
+                  "to": "2026-12-23T18:40:34Z",
+                  "ms": 114000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-23T18:40:34Z",
+                  "to": "2026-12-23T18:47:29Z",
+                  "ms": 415000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-23T18:47:29Z",
+                  "to": "2026-12-23T18:48:54Z",
+                  "ms": 85000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-23T18:48:54Z",
+                  "to": "2026-12-23T18:55:41Z",
+                  "ms": 407000
                 }
               ],
-              "activeMs": 3808000,
+              "activeMs": 8976000,
               "untimed": 1,
               "rows": 12,
               "asBuilt": {
-                "pending": 12
+                "as-planned": 10,
+                "pending": 2
               },
-              "qa": [],
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-23T18:38:40Z",
+                  "findings": {
+                    "test": 4,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-23T18:47:29Z",
+                  "findings": {
+                    "test": 3,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 3,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-23T18:55:41Z",
+                  "findings": {
+                    "test": 1,
+                    "code": 0
+                  },
+                  "route": "on-the-spot"
+                }
+              ],
               "sized": "2026-12-23T13:10:14Z",
               "merged": null
             },
@@ -13070,11 +13235,11 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "SpartanLabsBuildFramework",
       "url": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
       "defaultBranch": "main",
-      "head": "f2e141085277e855d212492a627995d07359c678",
+      "head": "9f108577f487159b7a8ff0530017f2c6815b8614",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-23T18:09:25Z",
+        "generated": "2026-12-23T19:52:10Z",
         "asOf": "2026-12-23"
       },
       "links": {
@@ -13134,6 +13299,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           "path": "docs/plans/1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence/dashboard.html",
           "ref": "main"
         },
+        "34": {
+          "path": "docs/plans/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/dashboard.html",
+          "ref": "main"
+        },
         "40": {
           "path": "docs/plans/40-build-features-test-first-build-output/dashboard.html",
           "ref": "main"
@@ -13147,7 +13316,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-23T18:09:25Z",
+        "generated": "2026-12-23T19:52:10Z",
         "asOf": "2026-12-23",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -17415,7 +17584,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "parent": null,
             "waitsOn": [],
             "blocks": [],
-            "board": "view/1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence/dashboard.html",
+            "board": "../1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence/dashboard.html",
             "folder": "../1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence/",
             "branch": null,
             "system": "repository-build",
@@ -17547,6 +17716,148 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             },
             "group": "other",
             "order": 0
+          },
+          {
+            "issue": 34,
+            "title": "A library's own convention plugin cannot compile spartanBuild with the JVM library plugin alone",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
+            "created": "2026-12-14",
+            "parent": null,
+            "waitsOn": [],
+            "blocks": [],
+            "board": "view/1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/dashboard.html",
+            "folder": "../1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/",
+            "branch": null,
+            "system": "jvm-library-plugin",
+            "step": "landed",
+            "detail": "Landed in PR #55.",
+            "since": "2026-12-23T19:52:06Z",
+            "updated": "2026-12-23T19:52:06Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "approved",
+                "date": "2026-12-23",
+                "at": "2026-12-23T18:47:00Z",
+                "findings": {
+                  "test": 0,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 0
+                },
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-jvm-build-framework/7-jvm-library-plugin/34-build-base-compile-scope/ca070e8d/tests/index.html"
+              }
+            ],
+            "qaMax": 3,
+            "status": "landed",
+            "fixOf": 7,
+            "landed": {
+              "pr": 55,
+              "merge": "9f108577f487159b7a8ff0530017f2c6815b8614",
+              "version": null,
+              "date": "2026-12-23"
+            },
+            "reconciliation": {
+              "state": "as-built",
+              "landed": null,
+              "total": null
+            },
+            "active": false,
+            "systemName": "JVM library plugin",
+            "run": {
+              "visits": [
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-23T18:23:03Z",
+                  "to": "2026-12-23T18:36:25Z",
+                  "ms": 802000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-23T18:36:25Z",
+                  "to": "2026-12-23T18:36:25Z",
+                  "ms": 0
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-23T18:36:25Z",
+                  "to": "2026-12-23T18:44:30Z",
+                  "ms": 485000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 50,
+                  "from": "2026-12-23T18:44:30Z",
+                  "to": "2026-12-23T18:47:00Z",
+                  "ms": 150000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-23T18:47:00Z",
+                  "to": "2026-12-23T19:19:12Z",
+                  "ms": 1932000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-23T19:19:12Z",
+                  "to": "2026-12-23T19:19:51Z",
+                  "ms": 39000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-23T19:19:51Z",
+                  "to": "2026-12-23T19:51:22Z",
+                  "ms": 1891000
+                }
+              ],
+              "activeMs": 5299000,
+              "untimed": 1,
+              "rows": 7,
+              "asBuilt": {
+                "as-planned": 5,
+                "amended": 2
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "approved",
+                  "at": "2026-12-23T18:47:00Z",
+                  "findings": {
+                    "test": 0,
+                    "code": 0
+                  },
+                  "route": null
+                }
+              ],
+              "sized": "2026-12-23T18:23:03Z",
+              "merged": "2026-12-23T19:51:22Z"
+            },
+            "group": "other",
+            "order": 1
           },
           {
             "issue": 40,
@@ -17683,7 +17994,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               "merged": "2026-12-20T20:44:14Z"
             },
             "group": "other",
-            "order": 1
+            "order": 2
           },
           {
             "issue": 42,
@@ -17835,7 +18146,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               "merged": "2026-12-20T18:16:29Z"
             },
             "group": "other",
-            "order": 2
+            "order": 3
           }
         ],
         "roadmap": [
@@ -17963,13 +18274,6 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "system": "base-plugin"
           },
           {
-            "issue": 34,
-            "title": "A library's own convention plugin cannot compile spartanBuild with the JVM library plugin alone",
-            "labels": [],
-            "created": "2026-12-14",
-            "system": "jvm-library-plugin"
-          },
-          {
             "issue": 29,
             "title": "Record the system type and adoption state of each system",
             "labels": [],
@@ -18077,7 +18381,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "71e015a5963aecaea7f2f9a9477d5032f8a45e89",
+      "head": "82820c1453bf4a5ab94f333e8156aa647f7e4f09",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
