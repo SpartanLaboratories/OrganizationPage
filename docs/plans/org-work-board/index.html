@@ -613,7 +613,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-24T06:03:54Z",
+  "generated": "2026-12-24T14:48:54Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -3782,7 +3782,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T06:02:50Z",
+        "generated": "2026-12-24T14:47:34Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -3883,14 +3883,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         {
           "issue": 71,
           "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/dashboard.html",
-          "branch": "docs/issue-4-core-foundation-plan",
-          "why": "on docs/issue-4-core-foundation-plan, not on GitHub yet"
+          "branch": "feat/issue-71-subscriptions-and-erasure",
+          "why": "on feat/issue-71-subscriptions-and-erasure, whose copy of the board is not on GitHub yet"
         }
       ],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-24T06:02:50Z",
+        "generated": "2026-12-24T14:47:34Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -5538,7 +5538,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 {
                   "issue": 71,
                   "slug": "storage-subscriptions-and-erasure",
-                  "step": "plan"
+                  "step": "document"
                 }
               ],
               "next": {
@@ -8321,18 +8321,77 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             ],
             "board": "../1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/dashboard.html",
             "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/",
-            "branch": null,
+            "branch": "feat/issue-71-subscriptions-and-erasure",
             "system": "storage",
-            "step": "plan",
-            "detail": "The plan is drafted in seven stages: the values, the subscription store, the erasure with its report, the page helpers, the gate and smoke tests, the documents, and the proof.",
-            "since": "2026-12-24T05:07:00Z",
-            "updated": "2026-12-24T06:02:34Z",
-            "qa": [],
+            "step": "document",
+            "detail": "Document: 3 of 7 stages done; Reconcile plan current.",
+            "since": "2026-12-24T14:16:28Z",
+            "updated": "2026-12-24T14:46:45Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-24",
+                "at": "2026-12-24T06:53:40Z",
+                "findings": {
+                  "test": 4,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 4
+                },
+                "route": "remediation",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/ca070e8d/tests/index.html",
+                "note": "No fault in the code. Asked for: three more cases in the gating set, for the order of texts by their UTF-8 bytes, for a paused subscription that stays paused whatever is recorded for it, and for the cut of a stored time to its millisecond; and a load case that also times the pages read after a position, not only the first page of a scan."
+              },
+              {
+                "pass": 2,
+                "verdict": "changes-requested",
+                "date": "2026-12-24",
+                "at": "2026-12-24T07:01:19Z",
+                "findings": {
+                  "test": 2,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 2
+                },
+                "route": "remediation",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/949b5d33/tests/index.html",
+                "note": "No fault in the code. Asked for: the load case also times the pages read after a position that stands deep in the data, for the two subscription reads, due and by guild, and for the two entry scans, by plugin and by guild."
+              },
+              {
+                "pass": 3,
+                "verdict": "changes-requested",
+                "date": "2026-12-24",
+                "at": "2026-12-24T07:13:33Z",
+                "findings": {
+                  "test": 2,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 2
+                },
+                "route": "remediation",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/dda89436/tests/index.html",
+                "note": "No fault in the code. Asked for: cases for the page helpers, on a collection that throws and on one that is buffered; and a case on the cost of a due read behind paused rows."
+              }
+            ],
             "qaMax": 3,
-            "status": "planning",
+            "status": "building",
             "fixOf": null,
             "landed": null,
-            "reconciliation": null,
+            "reconciliation": {
+              "state": "partial",
+              "landed": null,
+              "total": null
+            },
             "active": true,
             "systemName": "Storage",
             "run": {
@@ -8372,15 +8431,128 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-24T05:07:00Z",
                   "to": "2026-12-24T05:07:00Z",
                   "ms": 0
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-24T05:07:00Z",
+                  "to": "2026-12-24T06:29:18Z",
+                  "ms": 4938000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-24T06:29:18Z",
+                  "to": "2026-12-24T06:30:37Z",
+                  "ms": 79000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-24T06:30:37Z",
+                  "to": "2026-12-24T06:47:09Z",
+                  "ms": 992000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T06:47:09Z",
+                  "to": "2026-12-24T06:53:40Z",
+                  "ms": 391000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-24T06:53:40Z",
+                  "to": "2026-12-24T06:54:42Z",
+                  "ms": 62000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T06:54:42Z",
+                  "to": "2026-12-24T07:01:19Z",
+                  "ms": 397000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-24T07:01:19Z",
+                  "to": "2026-12-24T07:05:57Z",
+                  "ms": 278000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T07:05:57Z",
+                  "to": "2026-12-24T07:13:33Z",
+                  "ms": 456000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 3",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-24T14:13:14Z",
+                  "to": "2026-12-24T14:16:28Z",
+                  "ms": 194000
                 }
               ],
-              "activeMs": 1507000,
+              "activeMs": 9294000,
               "untimed": 1,
               "rows": 13,
               "asBuilt": {
-                "pending": 13
+                "as-planned": 12,
+                "pending": 1
               },
-              "qa": [],
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T06:53:40Z",
+                  "findings": {
+                    "test": 4,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T07:01:19Z",
+                  "findings": {
+                    "test": 2,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 3,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T07:13:33Z",
+                  "findings": {
+                    "test": 2,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                }
+              ],
               "sized": "2026-12-24T04:24:45Z",
               "merged": null
             },
@@ -11362,7 +11534,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
             "labels": [],
             "created": "2026-12-24",
-            "system": null
+            "system": "build-and-ci-skeleton"
           },
           {
             "issue": 85,
@@ -11438,11 +11610,11 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "SpartanGraphics",
       "url": "https://github.com/SpartanLaboratories/SpartanGraphics",
       "defaultBranch": "main",
-      "head": "25732663d71a3aca903bbec0800e7a8702d0d04a",
+      "head": "54c1f627f9c7eb3c45f330145f63ed43daa189f1",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T05:09:13Z",
+        "generated": "2026-12-24T14:43:53Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -11456,14 +11628,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         },
         "12": {
           "path": "docs/plans/12-dokka-and-project-site/dashboard.html",
-          "ref": "feature/12-dokka-and-project-site"
+          "ref": "main"
         }
       },
       "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanGraphics",
-        "generated": "2026-12-24T05:09:13Z",
+        "generated": "2026-12-24T14:43:53Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -11882,19 +12054,20 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           {
             "issue": 12,
             "title": "Adopt the organization's Dokka and project site standard",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-11-08",
             "parent": null,
             "waitsOn": [],
             "blocks": [],
-            "board": "../12-dokka-and-project-site/dashboard.html",
+            "board": "view/12-dokka-and-project-site/dashboard.html",
             "folder": "../12-dokka-and-project-site/",
-            "branch": "feature/12-dokka-and-project-site",
+            "branch": null,
             "system": "documentation-pipeline",
-            "step": "document",
-            "detail": "Document: 7 of 7 stages done; every stage done.",
-            "since": "2026-12-24T03:37:02Z",
-            "updated": "2026-12-24T05:09:11Z",
+            "step": "landed",
+            "detail": "Landed in PR #17.",
+            "since": "2026-12-24T14:43:49Z",
+            "updated": "2026-12-24T14:43:49Z",
             "qa": [
               {
                 "pass": 1,
@@ -11953,15 +12126,20 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               }
             ],
             "qaMax": 3,
-            "status": "building",
+            "status": "landed",
             "fixOf": null,
-            "landed": null,
+            "landed": {
+              "pr": 17,
+              "merge": "54c1f627f9c7eb3c45f330145f63ed43daa189f1",
+              "version": null,
+              "date": "2026-12-24"
+            },
             "reconciliation": {
-              "state": "planned",
+              "state": "as-built",
               "landed": null,
               "total": null
             },
-            "active": true,
+            "active": false,
             "systemName": "documentation-pipeline",
             "run": {
               "visits": [
@@ -12072,15 +12250,41 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-24T03:35:54Z",
                   "to": "2026-12-24T03:37:02Z",
                   "ms": 68000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-24T03:37:02Z",
+                  "to": "2026-12-24T14:15:42Z",
+                  "ms": 38320000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-24T14:15:42Z",
+                  "to": "2026-12-24T14:16:50Z",
+                  "ms": 68000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-24T14:16:50Z",
+                  "to": "2026-12-24T14:35:25Z",
+                  "ms": 1115000
                 }
               ],
-              "activeMs": 10236000,
+              "activeMs": 49739000,
               "untimed": 1,
               "rows": 5,
               "asBuilt": {
                 "amended": 3,
-                "as-planned": 1,
-                "pending": 1
+                "as-planned": 2
               },
               "qa": [
                 {
@@ -12115,7 +12319,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 }
               ],
               "sized": "2026-12-24T00:24:00Z",
-              "merged": null
+              "merged": "2026-12-24T14:35:25Z"
             },
             "group": "other",
             "order": 0
@@ -12181,13 +12385,6 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "labels": [],
             "created": "2026-12-23",
             "system": "ci-workflow"
-          },
-          {
-            "issue": 12,
-            "title": "Adopt the organization's Dokka and project site standard",
-            "labels": [],
-            "created": "2026-11-08",
-            "system": "documentation-pipeline"
           }
         ]
       }
@@ -19320,7 +19517,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "4fbf248962838d7685a58a2e2bf0b6990bc03e57",
+      "head": "9508c154788bf953e93dad9794715740db280797",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
@@ -21162,7 +21359,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T06:00:22Z",
+        "generated": "2026-12-24T14:15:33Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -21198,7 +21395,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/.dashboards",
-        "generated": "2026-12-24T06:00:22Z",
+        "generated": "2026-12-24T14:15:33Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -21286,7 +21483,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 {
                   "issue": 7,
                   "slug": "js-preview",
-                  "step": "qa"
+                  "step": "remediation",
+                  "route": "remediation"
                 }
               ],
               "next": {
@@ -22259,10 +22457,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "folder": "../1-contract-and-dashboards-js/7-js-preview/",
             "branch": "feat/issue-7-js-preview",
             "system": "dashboards-js",
-            "step": "qa",
-            "detail": "Every arrow's ends are held to their boxes, the missing tests are added, and the check by hand has eight steps; all 470 tests and the type check pass.",
-            "since": "2026-12-24T05:59:53Z",
-            "updated": "2026-12-24T05:59:53Z",
+            "step": "remediation",
+            "detail": "Lines are to end on the drawn outline of an oval box and of a chevron step, and one more review follows. The plan is amended for it while the tests that do not depend on it are added.",
+            "since": "2026-12-24T14:15:00Z",
+            "updated": "2026-12-24T14:15:00Z",
             "qa": [
               {
                 "pass": 1,
@@ -22298,10 +22496,19 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "pass": 3,
-                "verdict": "running",
+                "verdict": "changes-requested",
                 "date": "2026-12-24",
-                "at": "2026-12-24T05:59:53Z",
-                "findings": {}
+                "at": "2026-12-24T06:15:07Z",
+                "findings": {
+                  "test": 6,
+                  "code": 3
+                },
+                "severity": {
+                  "minor": 8,
+                  "other": 1
+                },
+                "route": "remediation",
+                "note": "All 470 tests pass, and every finding of the first two reviews is fixed. Changes requested, with no defect in behaviour: six tests are worth adding, two texts need a correction, and an Arrow's end can stand up to 20 px off a wide oval box, which the plan does not say. That last one is either stated as a known limit or settled by lines that follow the outline."
               }
             ],
             "qaMax": 3,
@@ -22406,9 +22613,18 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-24T05:15:49Z",
                   "to": "2026-12-24T05:59:53Z",
                   "ms": 2644000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T05:59:53Z",
+                  "to": "2026-12-24T06:15:07Z",
+                  "ms": 914000
                 }
               ],
-              "activeMs": 18950000,
+              "activeMs": 19864000,
               "untimed": 1,
               "rows": 8,
               "asBuilt": {
@@ -22438,10 +22654,13 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 },
                 {
                   "pass": 3,
-                  "verdict": "running",
-                  "at": "2026-12-24T05:59:53Z",
-                  "findings": {},
-                  "route": null
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T06:15:07Z",
+                  "findings": {
+                    "test": 6,
+                    "code": 3
+                  },
+                  "route": "remediation"
                 }
               ],
               "sized": "2026-12-24T00:23:11Z",
