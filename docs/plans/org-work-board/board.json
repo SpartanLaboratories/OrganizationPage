@@ -2,7 +2,7 @@
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-24T14:48:54Z",
+  "generated": "2026-12-24T15:05:38Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -3171,7 +3171,7 @@
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T14:47:34Z",
+        "generated": "2026-12-24T15:04:25Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -3279,7 +3279,7 @@
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-24T14:47:34Z",
+        "generated": "2026-12-24T15:04:25Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -7713,9 +7713,9 @@
             "branch": "feat/issue-71-subscriptions-and-erasure",
             "system": "storage",
             "step": "document",
-            "detail": "Document: 3 of 7 stages done; Reconcile plan current.",
+            "detail": "Document: 5 of 7 stages done; State boards current.",
             "since": "2026-12-24T14:16:28Z",
-            "updated": "2026-12-24T14:46:45Z",
+            "updated": "2026-12-24T15:04:20Z",
             "qa": [
               {
                 "pass": 1,
@@ -10999,7 +10999,7 @@
       "name": "SpartanGraphics",
       "url": "https://github.com/SpartanLaboratories/SpartanGraphics",
       "defaultBranch": "main",
-      "head": "54c1f627f9c7eb3c45f330145f63ed43daa189f1",
+      "head": "209dc49920a5a882db759196a5d532f5b7ae4655",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
@@ -18906,7 +18906,7 @@
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "9508c154788bf953e93dad9794715740db280797",
+      "head": "5413818b9f84ddb4ecfb3b5a447b314b8a0fd51e",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
