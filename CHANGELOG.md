@@ -25,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Staging marking covers every page of the site, including the API reference, and fails if the artifact has no reference.
 - `./gradlew build`, `check` and `:web:jsBrowserDistribution` generate the API reference, so a Dokka warning, such as a broken KDoc link, fails them.
 - The links of every project card sit in a row of their own, so the clickable area of each is its text and no longer the card's whole width.
+- The Spartan Laboratories logo is the redrawn one, in the site header and favicon and in the API reference.
 
 ### Fixed
 
