@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Link boards from footer",
   "issueTitle": "Link the published boards from the site footer",
   "function": "The published boards, the organization work board, the repository work board and the state boards, are reached only by knowing their address, https://spartanlaboratories.org/OrganizationPage/docs/: no page of the site links to them. This work adds a `Boards` link to the site footer that opens the documents landing page, which already indexes all three, and keeps the link working on staging, under `/staging/`, as well as in production. It reaches the live site through staging, as every site change does.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-21T22:13:44Z",
   "parent": null,
   "fixOf": null,
@@ -20,7 +20,423 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "c4baa2e83422c5124998e01a0a60cc2ae457962f",
     "date": "2026-12-21"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "1954ec99e36e554cb3c3a0cc342bd8c830120e5d",
+    "merge": "1954ec99e36e554cb3c3a0cc342bd8c830120e5d",
+    "pr": 77,
+    "date": "2026-12-22",
+    "at": "2026-12-22T02:33:51Z",
+    "footprint": {
+      "computed": {
+        "base": "c4baa2e",
+        "merge": "1954ec9",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 25,
+        "add": 15363,
+        "del": 624,
+        "byKind": {
+          "code": {
+            "files": 2,
+            "add": 48,
+            "del": 3
+          },
+          "tests": {
+            "files": 1,
+            "add": 63,
+            "del": 2
+          },
+          "build": {
+            "files": 1,
+            "add": 9,
+            "del": 0
+          },
+          "documents": {
+            "files": 8,
+            "add": 1497,
+            "del": 0
+          },
+          "boards": {
+            "files": 13,
+            "add": 13746,
+            "del": 619
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 20,
+          "add": 15242,
+          "del": 619,
+          "kinds": {
+            "documents": 1496,
+            "boards": 14365
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 16,
+              "add": 15202,
+              "del": 580,
+              "kinds": {
+                "documents": 1496,
+                "boards": 14286
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/14-link-boards-from-footer/",
+                  "files": 10,
+                  "add": 11715,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 1496,
+                    "boards": 10219
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/14-link-boards-from-footer/superseded/",
+                      "files": 4,
+                      "add": 958,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 958
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "docs/plans/13-project-api-docs-links/",
+                  "files": 3,
+                  "add": 2560,
+                  "del": 505,
+                  "kinds": {
+                    "boards": 3065
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 4,
+              "add": 40,
+              "del": 39,
+              "kinds": {
+                "boards": 79
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "server/",
+          "files": 2,
+          "add": 72,
+          "del": 2,
+          "kinds": {
+            "tests": 65,
+            "build": 9
+          },
+          "system": "server",
+          "children": [
+            {
+              "path": "server/src/",
+              "files": 1,
+              "add": 63,
+              "del": 2,
+              "kinds": {
+                "tests": 65
+              },
+              "system": "server",
+              "children": [
+                {
+                  "path": "server/src/test/",
+                  "files": 1,
+                  "add": 63,
+                  "del": 2,
+                  "kinds": {
+                    "tests": 65
+                  },
+                  "system": "server",
+                  "children": [
+                    {
+                      "path": "server/src/test/kotlin/",
+                      "files": 1,
+                      "add": 63,
+                      "del": 2,
+                      "kinds": {
+                        "tests": 65
+                      },
+                      "system": "server"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "web/",
+          "files": 2,
+          "add": 48,
+          "del": 3,
+          "kinds": {
+            "code": 51
+          },
+          "system": "web",
+          "children": [
+            {
+              "path": "web/src/",
+              "files": 2,
+              "add": 48,
+              "del": 3,
+              "kinds": {
+                "code": 51
+              },
+              "system": "web",
+              "children": [
+                {
+                  "path": "web/src/jsMain/",
+                  "files": 2,
+                  "add": 48,
+                  "del": 3,
+                  "kinds": {
+                    "code": 51
+                  },
+                  "system": "web",
+                  "children": [
+                    {
+                      "path": "web/src/jsMain/kotlin/",
+                      "files": 2,
+                      "add": 48,
+                      "del": 3,
+                      "kinds": {
+                        "code": 51
+                      },
+                      "system": "web"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/14-link-boards-from-footer/dashboard.html",
+          "add": 7168,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/14-link-boards-from-footer/plan.js",
+          "add": 1527,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/14-link-boards-from-footer/plan.json",
+          "add": 1524,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/13-project-api-docs-links/dashboard.html",
+          "add": 854,
+          "del": 169,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/13-project-api-docs-links/plan.js",
+          "add": 853,
+          "del": 168,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/13-project-api-docs-links/plan.json",
+          "add": 853,
+          "del": 168,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 309,
+          "del": 25,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 309,
+          "del": 25,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 309,
+          "del": 25,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/14-link-boards-from-footer/plan.md",
+          "add": 313,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/14-link-boards-from-footer/superseded/plan-2026-12-21-3.md",
+          "add": 248,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/14-link-boards-from-footer/superseded/plan-2026-12-21-4.md",
+          "add": 248,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/14-link-boards-from-footer/superseded/plan-2026-12-21-2.md",
+          "add": 241,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/14-link-boards-from-footer/superseded/plan-2026-12-21.md",
+          "add": 221,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/14-link-boards-from-footer/final-implementation.md",
+          "add": 155,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/14-link-boards-from-footer/consequences.md",
+          "add": 70,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "server/src/test/kotlin/com/spartanlaboratories/testing/integration/server/ApiReferenceServingTest.kt",
+          "add": 63,
+          "del": 2,
+          "bin": false,
+          "kind": "tests",
+          "system": "server"
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 24,
+          "del": 23,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "web/src/jsMain/kotlin/com/spartanlaboratories/web/components/Layout.kt",
+          "add": 28,
+          "del": 3,
+          "bin": false,
+          "kind": "code",
+          "system": "web"
+        },
+        {
+          "path": "web/src/jsMain/kotlin/com/spartanlaboratories/web/styles/AppStylesheet.kt",
+          "add": 20,
+          "del": 0,
+          "bin": false,
+          "kind": "code",
+          "system": "web"
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 7,
+          "del": 7,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 5,
+          "del": 5,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "server/build.gradle.kts",
+          "add": 9,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": "server"
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 4,
+          "del": 4,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 1,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "web",
@@ -40,10 +456,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-22T00:44:20Z",
-    "updated": "2026-12-22T01:20:43Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-22T02:42:40Z",
+    "updated": "2026-12-22T02:42:40Z",
+    "detail": "Landed in PR #77.",
     "steps": [
       "sizing",
       "interview",
@@ -58,9 +474,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [],
@@ -173,9 +587,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-22T01:20:43Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-22T02:42:40Z"
     },
     "history": {
       "sizing": [
@@ -613,6 +1026,182 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-22T00:44:20Z",
+          "ended": "2026-12-22T01:21:57Z",
+          "endedBy": "halted",
+          "to": "document",
+          "event": {
+            "name": "document",
+            "at": "2026-12-22T01:20:43Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-22T00:44:20Z",
+                "finished": "2026-12-22T00:54:16Z",
+                "report": "The review found five gaps in the inline documentation and none in the API reference: two comments overstate what the address check covers, the constant's comment does not name the address's source, the pattern that reads the workflow has no comment or language hint, and one import is out of order."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-22T00:54:16Z",
+                "finished": "2026-12-22T01:02:44Z",
+                "report": "The comments now say the address check reads the documents publish's default address, the constant names where its address comes from, the pattern that reads the workflow is explained, and both files' imports are grouped; the server tests pass, 19 of 19, and the API reference builds with no warning."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-22T01:02:44Z",
+                "report": "The comments now say the address check reads the documents publish's default address, the constant names where its address comes from, the pattern that reads the workflow is explained, and both files' imports are grouped; the server tests pass, 19 of 19, and the API reference builds with no warning."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-22T01:02:44Z",
+                "finished": "2026-12-22T01:13:19Z",
+                "report": "The as-built record gives the footer as built, including the cards' link look, the address check in place of keeping the address in step by hand, and the label test, with the comment wording and the grouped imports as deviations; the known gaps and follow-ups are confirmed."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-22T01:13:19Z",
+                "finished": "2026-12-22T01:14:04Z",
+                "report": "The CHANGELOG gains the footer's Boards link under Unreleased, Added; the README describes nothing the change alters, so it stays as it is."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-22T01:14:56Z",
+                "finished": "2026-12-22T01:17:53Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document landing",
+                "state": "done",
+                "started": "2026-12-22T01:17:53Z",
+                "finished": "2026-12-22T01:20:43Z"
+              }
+            ]
+          },
+          "held": true,
+          "asked": [
+            {
+              "text": "Merging the branch into main starts the site's deploy to staging; go ahead with the merge now, or stage the branch by hand first?",
+              "answer": null,
+              "asked": "2026-12-22T01:21:57Z",
+              "answered": "2026-12-22T01:30:30Z"
+            }
+          ]
+        },
+        {
+          "since": "2026-12-22T01:30:30Z",
+          "ended": "2026-12-22T02:30:56Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "resumed",
+            "at": "2026-12-22T01:30:30Z"
+          },
+          "detail": "The owner chose to merge now: the merge starts the deploy to staging, where the owner checks the footer before approving production.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-22T00:44:20Z",
+                "finished": "2026-12-22T00:54:16Z",
+                "report": "The review found five gaps in the inline documentation and none in the API reference: two comments overstate what the address check covers, the constant's comment does not name the address's source, the pattern that reads the workflow has no comment or language hint, and one import is out of order."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-22T00:54:16Z",
+                "finished": "2026-12-22T01:02:44Z",
+                "report": "The comments now say the address check reads the documents publish's default address, the constant names where its address comes from, the pattern that reads the workflow is explained, and both files' imports are grouped; the server tests pass, 19 of 19, and the API reference builds with no warning."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "finished": "2026-12-22T01:02:44Z",
+                "report": "The comments now say the address check reads the documents publish's default address, the constant names where its address comes from, the pattern that reads the workflow is explained, and both files' imports are grouped; the server tests pass, 19 of 19, and the API reference builds with no warning."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-22T01:02:44Z",
+                "finished": "2026-12-22T01:13:19Z",
+                "report": "The as-built record gives the footer as built, including the cards' link look, the address check in place of keeping the address in step by hand, and the label test, with the comment wording and the grouped imports as deviations; the known gaps and follow-ups are confirmed."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-22T01:13:19Z",
+                "finished": "2026-12-22T01:14:04Z",
+                "report": "The CHANGELOG gains the footer's Boards link under Unreleased, Added; the README describes nothing the change alters, so it stays as it is."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-22T01:14:56Z",
+                "finished": "2026-12-22T01:17:53Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document landing",
+                "state": "done",
+                "started": "2026-12-22T01:17:53Z",
+                "finished": "2026-12-22T01:20:43Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-22T02:30:56Z",
+          "ended": "2026-12-22T02:31:26Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-22T02:30:56Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-22T02:31:26Z",
+          "ended": "2026-12-22T02:42:40Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-22T02:31:26Z",
+            "note": "merging"
+          },
+          "detail": "Merge: merging it."
+        }
       ]
     },
     "next": null,
@@ -690,6 +1279,13 @@ window.dashboardLive&&window.dashboardLive("plan",
         "answer": null,
         "asked": "2026-12-21T23:51:28Z",
         "answered": "2026-12-22T00:24:22Z"
+      },
+      {
+        "step": "document",
+        "text": "Merging the branch into main starts the site's deploy to staging; go ahead with the merge now, or stage the branch by hand first?",
+        "answer": null,
+        "asked": "2026-12-22T01:21:57Z",
+        "answered": "2026-12-22T01:30:30Z"
       }
     ],
     "waits": [
@@ -697,6 +1293,12 @@ window.dashboardLive&&window.dashboardLive("plan",
         "step": "remediation",
         "since": "2026-12-21T23:51:28Z",
         "ended": "2026-12-22T00:24:22Z",
+        "by": "halted"
+      },
+      {
+        "step": "document",
+        "since": "2026-12-22T01:21:57Z",
+        "ended": "2026-12-22T01:30:30Z",
         "by": "halted"
       }
     ],
@@ -779,6 +1381,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-21",
       "ref": "plan.md",
       "note": "plan.md and consequences.md; two stages, S1 and S2, the last a check"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-22",
+      "ref": "PR #77",
+      "note": "merged as 1954ec9"
     }
   ],
   "trail": [
@@ -952,6 +1561,32 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-22",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Halted at the Document step: waiting on you (the owner's go-ahead to merge, which starts the deploy to staging)"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Resumed at the Document step"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-22",
+      "column": "built",
+      "label": "Landed in PR #77, merge 1954ec9",
+      "ref": "PR #77"
     }
   ],
   "rows": [
@@ -968,70 +1603,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "`web/src/jsMain/kotlin/com/spartanlaboratories/web/components/Layout.kt:76-83` — `SiteFooter` draws the copyright line and no link",
           "`web/src/jsMain/kotlin/com/spartanlaboratories/web/components/Layout.kt:37-43` — the header's navigation: the section anchors and `API docs`",
           "`server/src/test/kotlin/com/spartanlaboratories/testing/integration/server/ApiReferenceServingTest.kt:98-105` — the bundle test holds the logo and the reference link, no footer link"
-        ]
-      },
-      "asBuilt": {
-        "state": "deviated",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`SiteFooter` draws the copyright line in a `Span`, then the `Boards` link, in one row that takes the new `footerInner`; at 1280 and 700 px the two share a line."
-          },
-          {
-            "state": "as-planned",
-            "text": "`footerInner` is a wrapping flex row with an 8 px by 20 px gap: at 390 and 320 px the link took a line of its own, with nothing running off the screen."
-          },
-          {
-            "state": "deviated",
-            "text": "The new `footerLink` style draws the link in the look of the cards' links: semibold, in the accent colour every anchor takes, with no underline at rest and an underline on hover, at the footer's 14 px; at 1280, 700, 390 and 320 px it reads as a link without being hovered, and keyboard focus draws the focus ring around it.",
-            "ref": "plan.md#52-the-link-and-the-footer-row",
-            "excerpt": {
-              "ref": "plan.md#52-the-link-and-the-footer-row",
-              "heading": "5.2 The link and the footer row",
-              "paragraph": "Placement. The link follows the copyright line in one row. It sits in the footer, not the header navigation: the header's links are the page's sections and its API reference, which are parts of the site, while the boards are the organization's working documents, a reference at the foot of the page like the copyright line. The header's navigation also runs short of room on a phone already (#68). · The new tab. The link is drawn with `ExternalLink`, so it opens in a new tab with `rel=\"noopener noreferrer\"` as every other link to a full address of the site does. A plain same-tab anchor would be …",
-              "hash": "7ec5b59759bb"
-            }
-          },
-          {
-            "state": "as-planned",
-            "text": "The link is drawn through `ExternalLink`: the built page carries a new-tab target with `noopener noreferrer`."
-          },
-          {
-            "state": "amended",
-            "text": "Two integration tests in `ApiReferenceServingTest` read the served `/web.js`: `webBundleCarriesTheFooterBoardsLink` finds `\"Boards\"` as a whole string literal, and `webBundleCarriesTheAddressTheDocumentsArePublishedTo` finds the address the documents publish uses, read from its workflow; the class KDoc names the footer link and that address, and the server's 19 tests pass."
-          },
-          {
-            "state": "as-planned",
-            "text": "The page the server serves was viewed at 1280, 700, 390 and 320 px, first in the muted look and again in the cards' link look; the test plan defers the footer's gating test and its automated nonfunctional test to #76, which gives `web` a test source set, keeps the integration tests as the guard until then, and checks the link's accessibility and new tab by hand. The view on staging comes with the site's next deployment.",
-            "ref": "plan.md#8-test-plan",
-            "excerpt": {
-              "ref": "plan.md#8-test-plan",
-              "heading": "8. Test plan",
-              "paragraph": "Each set of the organization's testing page, and what it holds for this change:",
-              "hash": "5c7c3b418606"
-            }
-          }
-        ],
-        "files": [
-          "web/src/jsMain/kotlin/com/spartanlaboratories/web/components/Layout.kt",
-          "web/src/jsMain/kotlin/com/spartanlaboratories/web/styles/AppStylesheet.kt",
-          "server/src/test/kotlin/com/spartanlaboratories/testing/integration/server/ApiReferenceServingTest.kt"
-        ],
-        "verified": "The builds pass and the server's tests pass, 19 of 19; the footer viewed on the page the server serves at four widths in the cards' link look, with the underline on hover and the focus ring on keyboard focus.",
-        "changes": [
-          {
-            "what": "The link takes the look of the cards' links, semibold in the accent colour with an underline on hover only, in place of the footer's muted look with the text colour on hover.",
-            "why": "Checked by eye, the muted link did not read as a link: in the copyright line's colour and with no underline it read as that line's last word, and a phone has no hover. The revised plan gives it the look of the page's other text links (§5.2).",
-            "when": "Quality Review 1 · Resolution",
-            "link": "plan.md#52-the-link-and-the-footer-row"
-          },
-          {
-            "what": "The footer's gating test and its automated nonfunctional test are deferred to #76, which gives `web` a test source set, in place of a test plan that recorded the gating set as not applicable and the nonfunctional checks as by hand alone.",
-            "why": "Quality Review 2 kept both test findings of the first: no fast gating check pins the link's label and address, and no automated check covers its new tab, weight, focus and contrast. Neither can be written without a test source set for `web`, which this change does not add, so the revised plan defers both to #76 and keeps the integration test and the checks by hand until then (§8); the code needs no change.",
-            "when": "Quality Review 2 · Resolution",
-            "link": "plan.md#8-test-plan"
-          }
         ]
       },
       "verdict": {
@@ -1064,7 +1635,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#52-the-link-and-the-footer-row",
               "heading": "5.2 The link and the footer row",
               "paragraph": "Placement. The link follows the copyright line in one row. It sits in the footer, not the header navigation: the header's links are the page's sections and its API reference, which are parts of the site, while the boards are the organization's working documents, a reference at the foot of the page like the copyright line. The header's navigation also runs short of room on a phone already (#68). · The new tab. The link is drawn with `ExternalLink`, so it opens in a new tab with `rel=\"noopener noreferrer\"` as every other link to a full address of the site does. A plain same-tab anchor would be …",
-              "hash": "042c4fd84ec9"
+              "hash": "7ec5b59759bb"
             }
           },
           {
@@ -1169,7 +1740,71 @@ window.dashboardLive&&window.dashboardLive("plan",
           "summary": "A `Boards` entry beside the section anchors and `API docs` in the header's navigation.",
           "source": "plan.md §5.2"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "deviated",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`SiteFooter` draws the copyright line in a `Span`, then the `Boards` link, in one row that takes the new `footerInner`; at 1280 and 700 px the two share a line."
+          },
+          {
+            "state": "as-planned",
+            "text": "`footerInner` is a wrapping flex row with an 8 px by 20 px gap: at 390 and 320 px the link took a line of its own, with nothing running off the screen."
+          },
+          {
+            "state": "deviated",
+            "text": "The new `footerLink` style draws the link in the look of the cards' links: semibold, in the accent colour every anchor takes, with no underline at rest and an underline on hover, at the footer's 14 px; at 1280, 700, 390 and 320 px it reads as a link without being hovered, and keyboard focus draws the focus ring around it.",
+            "ref": "plan.md#52-the-link-and-the-footer-row",
+            "excerpt": {
+              "ref": "plan.md#52-the-link-and-the-footer-row",
+              "heading": "5.2 The link and the footer row",
+              "paragraph": "Placement. The link follows the copyright line in one row. It sits in the footer, not the header navigation: the header's links are the page's sections and its API reference, which are parts of the site, while the boards are the organization's working documents, a reference at the foot of the page like the copyright line. The header's navigation also runs short of room on a phone already (#68). · The new tab. The link is drawn with `ExternalLink`, so it opens in a new tab with `rel=\"noopener noreferrer\"` as every other link to a full address of the site does. A plain same-tab anchor would be …",
+              "hash": "7ec5b59759bb"
+            }
+          },
+          {
+            "state": "as-planned",
+            "text": "The link is drawn through `ExternalLink`: the built page carries a new-tab target with `noopener noreferrer`."
+          },
+          {
+            "state": "amended",
+            "text": "Two integration tests in `ApiReferenceServingTest` read the served `/web.js`: `webBundleCarriesTheFooterBoardsLink` finds `\"Boards\"` as a whole string literal, and `webBundleCarriesTheAddressTheDocumentsArePublishedTo` finds the address the documents publish uses, read from its workflow; the class KDoc names the footer link and that address, and the server's 19 tests pass."
+          },
+          {
+            "state": "as-planned",
+            "text": "The page the server serves was viewed at 1280, 700, 390 and 320 px, first in the muted look and again in the cards' link look; the test plan defers the footer's gating test and its automated nonfunctional test to #76, which gives `web` a test source set, keeps the integration tests as the guard until then, and checks the link's accessibility and new tab by hand. The view on staging comes with the site's next deployment.",
+            "ref": "plan.md#8-test-plan",
+            "excerpt": {
+              "ref": "plan.md#8-test-plan",
+              "heading": "8. Test plan",
+              "paragraph": "Each set of the organization's testing page, and what it holds for this change:",
+              "hash": "5c7c3b418606"
+            }
+          }
+        ],
+        "files": [
+          "web/src/jsMain/kotlin/com/spartanlaboratories/web/components/Layout.kt",
+          "web/src/jsMain/kotlin/com/spartanlaboratories/web/styles/AppStylesheet.kt",
+          "server/src/test/kotlin/com/spartanlaboratories/testing/integration/server/ApiReferenceServingTest.kt"
+        ],
+        "verified": "The builds pass and the server's tests pass, 19 of 19; the footer viewed on the page the server serves at four widths in the cards' link look, with the underline on hover and the focus ring on keyboard focus.",
+        "changes": [
+          {
+            "what": "The link takes the look of the cards' links, semibold in the accent colour with an underline on hover only, in place of the footer's muted look with the text colour on hover.",
+            "why": "Checked by eye, the muted link did not read as a link: in the copyright line's colour and with no underline it read as that line's last word, and a phone has no hover. The revised plan gives it the look of the page's other text links (§5.2).",
+            "when": "Quality Review 1 · Resolution",
+            "link": "plan.md#52-the-link-and-the-footer-row"
+          },
+          {
+            "what": "The footer's gating test and its automated nonfunctional test are deferred to #76, which gives `web` a test source set, in place of a test plan that recorded the gating set as not applicable and the nonfunctional checks as by hand alone.",
+            "why": "Quality Review 2 kept both test findings of the first: no fast gating check pins the link's label and address, and no automated check covers its new tab, weight, focus and contrast. Neither can be written without a test source set for `web`, which this change does not add, so the revised plan defers both to #76 and keeps the integration test and the checks by hand until then (§8); the code needs no change.",
+            "when": "Quality Review 2 · Resolution",
+            "link": "plan.md#8-test-plan"
+          }
+        ]
+      }
     },
     {
       "id": "boards-address",
@@ -1185,46 +1820,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "`web/build.gradle.kts:55-65` — the distribution carries the reference under `docs/api` and no other part of `docs/`",
           "`.github/workflows/publish-docs.yml:24-25` — `docs/` is published to `/OrganizationPage/docs/`, at https://spartanlaboratories.org/OrganizationPage/docs/",
           "`docs/index.html:16-20` — the landing page indexes the organization work board, the repository work board and the state boards"
-        ]
-      },
-      "asBuilt": {
-        "state": "deviated",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The link carries `https://spartanlaboratories.org/OrganizationPage/docs/`, and that address answers with the documents landing page."
-          },
-          {
-            "state": "as-planned",
-            "text": "The address is the private constant `BOARDS_URL`, directly above `SiteFooter` in `Layout.kt`, with a line comment saying why it is a full address."
-          },
-          {
-            "state": "as-planned",
-            "text": "The bundle holds the one full address, so production, staging, the server-served site and the dev server all draw the same link to the one published copy."
-          },
-          {
-            "state": "amended",
-            "text": "The constant is still written by hand, and a test now holds it to the documents publish: the address is written in two places only, `BOARDS_URL` and the default of `DOCS_URL` in `.github/workflows/publish-docs.yml`, which the workflow file keeps unchanged."
-          },
-          {
-            "state": "deviated",
-            "text": "`webBundleCarriesTheAddressTheDocumentsArePublishedTo` reads the default of `DOCS_URL` from the publish workflow and checks that the served `/web.js` carries it as a string literal, holding no copy of the address of its own, and the server's test tasks take that workflow file as an input; changed alone in the working tree, either the constant or the workflow's default failed it, and with both as they are it passes. The label test, `webBundleCarriesTheFooterBoardsLink`, holds the label alone."
-          }
-        ],
-        "files": [
-          "web/src/jsMain/kotlin/com/spartanlaboratories/web/components/Layout.kt",
-          "server/src/test/kotlin/com/spartanlaboratories/testing/integration/server/ApiReferenceServingTest.kt",
-          "server/build.gradle.kts"
-        ],
-        "verified": "The address check failed with the constant changed alone and with the workflow's default changed alone, and passes with both as they are; the server's tests pass, 19 of 19; the address answers with the documents landing page.",
-        "changes": [
-          {
-            "what": "A test of its own keeps the address in step with the documents publish: it reads the default of `DOCS_URL` from the publish workflow and checks that the served bundle carries it, and the server's test tasks take that workflow file as an input, in place of a copy of the address held in the label test.",
-            "why": "Quality Review 3 found that no test keeps the link's address in step with the documents publish's default address, which the constant repeats by hand. The revised plan adds the address check, so a change to the constant or to the publish's default alone fails the build, and the label test keeps the label alone (§5.1, §6.4).",
-            "when": "Quality Review 3 · Resolution",
-            "link": "plan.md#64-the-address-check-apireferenceservingtestkt-and-serverbuildgradlekts"
-          }
         ]
       },
       "verdict": {
@@ -1267,7 +1862,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#51-the-address",
               "heading": "5.1 The address",
               "paragraph": "The link carries the full address `https://spartanlaboratories.org/OrganizationPage/docs/`, held in a private constant `BOARDS_URL` in `Layout.kt`. The documents are published once, outside the site, and the same copy is wanted from every place the site runs. Each shorter form is ruled out by what it does somewhere:",
-              "hash": "fb1169cb9c52"
+              "hash": "b3ae1e701482"
             }
           },
           {
@@ -1277,7 +1872,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#51-the-address",
               "heading": "5.1 The address",
               "paragraph": "The link carries the full address `https://spartanlaboratories.org/OrganizationPage/docs/`, held in a private constant `BOARDS_URL` in `Layout.kt`. The documents are published once, outside the site, and the same copy is wanted from every place the site runs. Each shorter form is ruled out by what it does somewhere:",
-              "hash": "fb1169cb9c52"
+              "hash": "b3ae1e701482"
             }
           }
         ],
@@ -1352,12 +1947,52 @@ window.dashboardLive&&window.dashboardLive("plan",
           "summary": "An address chosen by where the bundle is deployed, `/` or `/staging/`.",
           "source": "plan.md §5.1"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "deviated",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The link carries `https://spartanlaboratories.org/OrganizationPage/docs/`, and that address answers with the documents landing page."
+          },
+          {
+            "state": "as-planned",
+            "text": "The address is the private constant `BOARDS_URL`, directly above `SiteFooter` in `Layout.kt`, with a line comment saying why it is a full address."
+          },
+          {
+            "state": "as-planned",
+            "text": "The bundle holds the one full address, so production, staging, the server-served site and the dev server all draw the same link to the one published copy."
+          },
+          {
+            "state": "amended",
+            "text": "The constant is still written by hand, and a test now holds it to the documents publish: the address is written in two places only, `BOARDS_URL` and the default of `DOCS_URL` in `.github/workflows/publish-docs.yml`, which the workflow file keeps unchanged."
+          },
+          {
+            "state": "deviated",
+            "text": "`webBundleCarriesTheAddressTheDocumentsArePublishedTo` reads the default of `DOCS_URL` from the publish workflow and checks that the served `/web.js` carries it as a string literal, holding no copy of the address of its own, and the server's test tasks take that workflow file as an input; changed alone in the working tree, either the constant or the workflow's default failed it, and with both as they are it passes. The label test, `webBundleCarriesTheFooterBoardsLink`, holds the label alone."
+          }
+        ],
+        "files": [
+          "web/src/jsMain/kotlin/com/spartanlaboratories/web/components/Layout.kt",
+          "server/src/test/kotlin/com/spartanlaboratories/testing/integration/server/ApiReferenceServingTest.kt",
+          "server/build.gradle.kts"
+        ],
+        "verified": "The address check failed with the constant changed alone and with the workflow's default changed alone, and passes with both as they are; the server's tests pass, 19 of 19; the address answers with the documents landing page.",
+        "changes": [
+          {
+            "what": "A test of its own keeps the address in step with the documents publish: it reads the default of `DOCS_URL` from the publish workflow and checks that the served bundle carries it, and the server's test tasks take that workflow file as an input, in place of a copy of the address held in the label test.",
+            "why": "Quality Review 3 found that no test keeps the link's address in step with the documents publish's default address, which the constant repeats by hand. The revised plan adds the address check, so a change to the constant or to the publish's default alone fails the build, and the label test keeps the label alone (§5.1, §6.4).",
+            "when": "Quality Review 3 · Resolution",
+            "link": "plan.md#64-the-address-check-apireferenceservingtestkt-and-serverbuildgradlekts"
+          }
+        ]
+      }
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "A site change with nothing published: the footer gains a `Boards` link to the published boards' landing page, which opens in a new tab and leads to the same address from production, staging and the site the server serves. The site comes to name the documents publish's address, so moving the documents means changing the constant and the test by hand. The live site shows it at its next deployment, through staging.",
+    "basis": "as-built",
+    "summary": "A site change with nothing published: the footer gains a `Boards` link, in the look of the cards' links, to the published boards' landing page; it opens in a new tab and leads to the same address from production, staging and the site the server serves. The site comes to name the documents publish's address, and a server test holds the two together: changing the publish workflow's default address fails the server's tests until the constant follows, while setting the publish's address variables goes unchecked. The live site shows it at its next deployment, through staging.",
     "none": null,
     "release": {
       "bump": "none",
@@ -1370,7 +2005,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "consumer",
         "effect": "additive",
         "system": "web",
-        "summary": "The footer shows a `Boards` link after the copyright line, opening the landing page in a new tab; on a narrow screen it takes a line of its own and the footer grows by one line.",
+        "summary": "The footer shows a `Boards` link after the copyright line, semibold in the accent colour like the cards' links, opening the landing page in a new tab; on a narrow screen it takes a line of its own and the footer grows by one line.",
         "link": "consequences.md#blast-radius"
       },
       {
@@ -1386,7 +2021,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "system",
         "effect": "none",
         "system": null,
-        "summary": "Nothing in it changes, but the site now names the address it publishes to: moving the documents, or setting its address variables, means changing the constant and the test with it.",
+        "summary": "Nothing in it changes, but the site now names the address it publishes to: the constant in `Layout.kt` repeats the default of `DOCS_URL` in the publish workflow, and a change to that default fails the server's tests until the constant follows it. Setting `SPACESHIP_DOCS_URL` or `SPACESHIP_DOCS_REMOTE_DIR` moves the documents away from the link with no check noticing.",
         "link": "consequences.md#blast-radius"
       },
       {
@@ -1395,6 +2030,14 @@ window.dashboardLive&&window.dashboardLive("plan",
         "effect": "additive",
         "system": "web",
         "summary": "Production's home page now links to the documents, so a crawler can reach the boards from the site; staged pages carry `noindex, nofollow`.",
+        "link": "consequences.md#blast-radius"
+      },
+      {
+        "who": "The server's tests",
+        "kind": "system",
+        "effect": "additive",
+        "system": "server",
+        "summary": "The integration tests gain two, one for the label and one for the address in the served bundle; every test task of the server takes the publish workflow as an input, so they run again when it changes, and renaming the link's text means changing the label test too.",
         "link": "consequences.md#blast-radius"
       }
     ],
@@ -1413,13 +2056,55 @@ window.dashboardLive&&window.dashboardLive("plan",
         "change": "added",
         "tier": null,
         "system": "web",
-        "summary": "Two public styles of the stylesheet, public like its others; `web` is an application module that publishes no library API.",
+        "summary": "Two public styles of the stylesheet, public like its others; `footerLink` repeats the rules of `cardLink`, the cards' links' style, so a new look for the page's text links is set in both. `web` is an application module that publishes no library API.",
         "link": "plan.md#62-the-footer-styles-appstylesheetkt"
       }
     ],
     "conversion": [],
     "source": "consequences.md",
-    "link": "consequences.md#blast-radius"
+    "link": "consequences.md#blast-radius",
+    "changes": [
+      {
+        "what": "The `Boards` link has the look of the cards' links, semibold in the accent colour with an underline on hover, not the footer's muted look.",
+        "why": "In the muted look the label reads as the last word of the copyright line until it is hovered, and a phone has no hover.",
+        "when": "Resolution of Quality Review 1",
+        "ref": "final-implementation.md#changes-from-the-plans-first-version",
+        "entry": "downstream.0",
+        "system": "web"
+      },
+      {
+        "what": "`footerLink` repeats the rules of `cardLink`, so a new look for the page's text links is set in both.",
+        "why": "The footer's link takes the cards' links' look.",
+        "when": "Resolution of Quality Review 1",
+        "ref": "final-implementation.md#changes-from-the-plans-first-version",
+        "entry": "api.0",
+        "system": "web"
+      },
+      {
+        "what": "The address is no longer kept in step by hand: a server test reads the default of `DOCS_URL` from the publish workflow and fails when the constant or that default changes alone; the publish's address variables stay unchecked.",
+        "why": "A copy of the address in the test would let a change to the workflow's default alone pass.",
+        "when": "Resolution of Quality Review 3",
+        "ref": "final-implementation.md#changes-from-the-plans-first-version",
+        "entry": "downstream.2",
+        "system": null
+      },
+      {
+        "what": "The server's tests are now named among those the change reaches: its integration tests gain two, and every test task of the server takes the publish workflow as an input.",
+        "why": "The planned impact named no effect on the server; the address check reads the workflow file, so a change to it alone has to run the tests again.",
+        "when": "Resolution of Quality Review 3",
+        "ref": "final-implementation.md#what-was-built",
+        "entry": "downstream.4",
+        "system": "server"
+      }
+    ],
+    "dump": {
+      "computed": {
+        "base": "c4baa2e",
+        "merge": "1954ec9",
+        "from": "git"
+      },
+      "dumps": []
+    }
   },
   "tests": {
     "base": "c4baa2e83422c5124998e01a0a60cc2ae457962f",

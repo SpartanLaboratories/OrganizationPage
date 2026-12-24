@@ -34,6 +34,7 @@ dependencies {
     implementation(libs.ktor.server.status.pages)
     implementation(libs.ktor.server.cors)
     implementation(libs.logback.classic)
+    implementation(libs.kotlin.logging)
 
     testImplementation(kotlin("test"))
     testImplementation(libs.ktor.server.test.host)
@@ -59,14 +60,17 @@ tasks.processResources {
     }
 }
 
-// The integration tests (the testing.integration package) on their own; `test` runs every test.
-tasks.register<Test>("integrationTest") {
-    description = "Runs the integration tests."
+// One task per test set, by package; `test` runs every test.
+fun registerLevelTest(name: String, level: String) = tasks.register<Test>(name) {
+    description = "Runs the $level tests of the server."
     group = "verification"
     testClassesDirs = sourceSets.test.get().output.classesDirs
     classpath = sourceSets.test.get().runtimeClasspath
-    filter { includeTestsMatching("com.spartanlaboratories.testing.integration.*") }
+    filter { includeTestsMatching("com.spartanlaboratories.testing.$level.*") }
 }
+
+registerLevelTest("gatingTest", "gating")
+registerLevelTest("integrationTest", "integration")
 
 // ApiReferenceServingTest reads the documents' address from the documents publish workflow, so
 // that file is a test input: without this, Gradle would treat a changed workflow as up to date and

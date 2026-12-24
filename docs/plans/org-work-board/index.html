@@ -613,7 +613,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-24T02:06:05Z",
+  "generated": "2026-12-24T03:16:27Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -3782,7 +3782,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T02:02:59Z",
+        "generated": "2026-12-24T03:12:09Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -3879,14 +3879,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         {
           "issue": 69,
           "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/dashboard.html",
-          "branch": "docs/issue-4-core-foundation-plan",
-          "why": "on docs/issue-4-core-foundation-plan, not on GitHub yet"
+          "branch": "feat/issue-69-keyed-stores",
+          "why": "on feat/issue-69-keyed-stores, whose copy of the board is not on GitHub yet"
         }
       ],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-24T02:02:59Z",
+        "generated": "2026-12-24T03:12:09Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -5534,7 +5534,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 {
                   "issue": 69,
                   "slug": "storage-keyed-stores",
-                  "step": "plan"
+                  "step": "document"
                 }
               ],
               "next": {
@@ -7976,18 +7976,71 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             ],
             "board": "../1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/dashboard.html",
             "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/",
-            "branch": null,
+            "branch": "feat/issue-69-keyed-stores",
             "system": "storage",
-            "step": "plan",
-            "detail": "The plan holds: its listed code passes 146 new tests stage by stage, the contract suite now also suits a store that changes threads, and cancelled reads, entries written during a scan and out-of-range times each have a test.",
-            "since": "2026-12-24T01:02:50Z",
-            "updated": "2026-12-24T02:02:37Z",
-            "qa": [],
+            "step": "document",
+            "detail": "The documentation check found seven items, each a comment, an import or a layout point.",
+            "since": "2026-12-24T02:58:55Z",
+            "updated": "2026-12-24T03:11:52Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-24",
+                "at": "2026-12-24T02:37:58Z",
+                "findings": {
+                  "test": 4,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 4
+                },
+                "route": "remediation",
+                "note": "The code has no finding. All 457 tests of `bottools-core` ran in this review and passed. Asked for: four places where the tests are thin made stronger. The findings touch the contract suite, the in-memory store, the paging contract and the names of datasets."
+              },
+              {
+                "pass": 2,
+                "verdict": "changes-requested",
+                "date": "2026-12-24",
+                "at": "2026-12-24T02:46:11Z",
+                "findings": {
+                  "test": 1,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 1
+                },
+                "route": "remediation",
+                "note": "The code has no finding. The six test classes this review reports ran and passed, 46 cases. Asked for: the gating set made to cover more. Of the six kinds of `StorageException` it builds only `NotFound` and `Busy`, and it checks none of three refusals: a `Conflict` with a blank reason, a `Corrupt` with a blank detail and a `JobState` with a negative count of failures. The finding touches the storage failures and the job state store."
+              },
+              {
+                "pass": 3,
+                "verdict": "changes-requested",
+                "date": "2026-12-24",
+                "at": "2026-12-24T02:53:07Z",
+                "findings": {
+                  "test": 4,
+                  "code": 1
+                },
+                "severity": {
+                  "minor": 1,
+                  "other": 4
+                },
+                "note": "No defect was found in the code. All 480 tests of `bottools-core` ran in this review and passed. Asked for: four gaps in the tests closed, chiefly in the gating set, and one sentence of the as-built record, which claims too much, narrowed. Gaps in the tests of paging, of a job's times and of the scan of a guild's entries are among them. The findings touch the storage failures, the contract suite, the paging contract and the job state store.",
+                "route": "remediation"
+              }
+            ],
             "qaMax": 3,
-            "status": "planning",
+            "status": "building",
             "fixOf": null,
             "landed": null,
-            "reconciliation": null,
+            "reconciliation": {
+              "state": "planned",
+              "landed": null,
+              "total": null
+            },
             "active": true,
             "systemName": "Storage",
             "run": {
@@ -8018,15 +8071,129 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-24T01:02:50Z",
                   "to": "2026-12-24T01:02:50Z",
                   "ms": 0
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-24T01:02:50Z",
+                  "to": "2026-12-24T02:11:56Z",
+                  "ms": 4146000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-24T02:11:56Z",
+                  "to": "2026-12-24T02:13:11Z",
+                  "ms": 75000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-24T02:13:11Z",
+                  "to": "2026-12-24T02:29:34Z",
+                  "ms": 983000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T02:29:34Z",
+                  "to": "2026-12-24T02:37:58Z",
+                  "ms": 504000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-24T02:37:58Z",
+                  "to": "2026-12-24T02:40:58Z",
+                  "ms": 180000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T02:40:58Z",
+                  "to": "2026-12-24T02:46:11Z",
+                  "ms": 313000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-24T02:46:11Z",
+                  "to": "2026-12-24T02:47:27Z",
+                  "ms": 76000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T02:47:27Z",
+                  "to": "2026-12-24T02:53:07Z",
+                  "ms": 340000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 3",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-24T02:56:21Z",
+                  "to": "2026-12-24T02:58:55Z",
+                  "ms": 154000
                 }
               ],
-              "activeMs": 1427000,
+              "activeMs": 8198000,
               "untimed": 1,
               "rows": 13,
               "asBuilt": {
-                "pending": 13
+                "as-planned": 11,
+                "amended": 1,
+                "pending": 1
               },
-              "qa": [],
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T02:37:58Z",
+                  "findings": {
+                    "test": 4,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T02:46:11Z",
+                  "findings": {
+                    "test": 1,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 3,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T02:53:07Z",
+                  "findings": {
+                    "test": 4,
+                    "code": 1
+                  },
+                  "route": "remediation"
+                }
+              ],
               "sized": "2026-12-24T00:15:57Z",
               "merged": null
             },
@@ -11103,6 +11270,13 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         ],
         "unscheduled": [
           {
+            "issue": 83,
+            "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
+            "labels": [],
+            "created": "2026-12-24",
+            "system": "build-and-ci-skeleton"
+          },
+          {
             "issue": 79,
             "title": "The published POM's SCM connection uses git://, which GitHub no longer serves",
             "labels": [],
@@ -11166,7 +11340,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T02:06:11Z",
+        "generated": "2026-12-24T03:15:18Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -11190,7 +11364,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanGraphics",
-        "generated": "2026-12-24T02:06:11Z",
+        "generated": "2026-12-24T03:15:18Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -11618,11 +11792,47 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "folder": "../12-dokka-and-project-site/",
             "branch": "feature/12-dokka-and-project-site",
             "system": "documentation-pipeline",
-            "step": "implementation",
-            "detail": "The assembly script builds the site from a render, and its api/ folder equals that render. ci.yml runs the script in the Windows build job and counts the logo and the stylesheet as relevant to the build. pages.yml renders, assembles and deploys on each push to main; it has not run yet, since it starts with the first merge.",
-            "since": "2026-12-24T01:58:27Z",
-            "updated": "2026-12-24T02:05:16Z",
-            "qa": [],
+            "step": "remediation",
+            "detail": "The six earlier findings are closed, and no defect was found in the site, the script, the workflows or the theme. Four things are left, the two code findings being the same as two of the test findings. More than minor: the workflow test has no negative control for where the deploy job ends. Minor: a second comment in ci.yml still calls its run the only writer of the Gradle cache, a comment in pages.yml says the site is assembled on every pull request, which leaves out that a documentation-only one skips it, and the as-built record says that every rule but one has a control.",
+            "since": "2026-12-24T03:14:40Z",
+            "updated": "2026-12-24T03:14:40Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-24",
+                "at": "2026-12-24T02:38:59Z",
+                "findings": {
+                  "test": 5,
+                  "code": 1
+                },
+                "severity": {
+                  "minor": 4,
+                  "other": 2
+                },
+                "route": "remediation",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "12-dokka-and-project-site/ca070e8d/tests/index.html",
+                "note": "33 of 33 tests pass in the four classes that exercise the change, and no defect was found in the site, the assembly script, the workflows or the theme. The 5 test findings are about what the new tests would miss: `PagesWorkflowTest` does not see a deploy permission written in quotes (`pages: \"write\"`), it accepts the deploy job's condition at any depth of the job, a step's included, and several of the link and page rules have no negative control. The 1 code finding: a comment in `ci.yml` calls its runs on `main` the only place the Gradle cache is written, which `pages.yml` now does too."
+              },
+              {
+                "pass": 2,
+                "verdict": "changes-requested",
+                "date": "2026-12-24",
+                "at": "2026-12-24T03:14:40Z",
+                "findings": {
+                  "test": 4,
+                  "code": 2
+                },
+                "severity": {
+                  "minor": 5,
+                  "other": 1
+                },
+                "route": "remediation",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "12-dokka-and-project-site/949b5d33/tests/index.html"
+              }
+            ],
             "qaMax": 3,
             "status": "building",
             "fixOf": null,
@@ -11680,16 +11890,75 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-24T01:57:07Z",
                   "to": "2026-12-24T01:58:27Z",
                   "ms": 80000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-24T01:58:27Z",
+                  "to": "2026-12-24T02:17:19Z",
+                  "ms": 1132000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T02:17:19Z",
+                  "to": "2026-12-24T02:38:59Z",
+                  "ms": 1300000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-24T02:38:59Z",
+                  "to": "2026-12-24T02:52:06Z",
+                  "ms": 787000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T02:52:06Z",
+                  "to": "2026-12-24T03:14:40Z",
+                  "ms": 1354000
                 }
               ],
-              "activeMs": 4321000,
+              "activeMs": 8894000,
               "untimed": 1,
               "rows": 5,
               "asBuilt": {
-                "in-progress": 3,
-                "pending": 2
+                "amended": 2,
+                "as-planned": 1,
+                "pending": 1,
+                "partially-built": 1
               },
-              "qa": [],
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T02:38:59Z",
+                  "findings": {
+                    "test": 5,
+                    "code": 1
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T03:14:40Z",
+                  "findings": {
+                    "test": 4,
+                    "code": 2
+                  },
+                  "route": "remediation"
+                }
+              ],
               "sized": "2026-12-24T00:24:00Z",
               "merged": null
             },
@@ -13451,7 +13720,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T01:52:11Z",
+        "generated": "2026-12-24T02:59:45Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -13539,7 +13808,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-24T01:52:11Z",
+        "generated": "2026-12-24T02:59:45Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -13689,7 +13958,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 {
                   "issue": 14,
                   "slug": "first-release",
-                  "step": "qa"
+                  "step": "document"
                 }
               ],
               "next": null,
@@ -17794,10 +18063,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "folder": "../1-jvm-build-framework/14-first-release/",
             "branch": "feat/issue-14-first-release",
             "system": "repository-build",
-            "step": "qa",
-            "detail": "Quality Review 2 running.",
-            "since": "2026-12-24T01:51:27Z",
-            "updated": "2026-12-24T01:51:27Z",
+            "step": "document",
+            "detail": "Document: 0 of 7 stages done; Documentation review current.",
+            "since": "2026-12-24T02:59:19Z",
+            "updated": "2026-12-24T02:59:19Z",
             "qa": [
               {
                 "pass": 1,
@@ -17819,10 +18088,22 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "pass": 2,
-                "verdict": "running",
+                "verdict": "changes-requested",
                 "date": "2026-12-24",
-                "at": "2026-12-24T01:51:27Z",
-                "findings": {}
+                "at": "2026-12-24T02:11:20Z",
+                "findings": {
+                  "test": 4,
+                  "code": 3
+                },
+                "severity": {
+                  "minor": 7,
+                  "other": 0
+                },
+                "route": "on-the-spot",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-jvm-build-framework/14-first-release/949b5d33/tests/index.html",
+                "note": "Changes requested on 7 findings, all minor, 4 on the tests and 3 on the texts, and none in a published file. The README's snippet for a module with the Kotlin plugin alone needs its precondition stated, `CONTRIBUTING.md` lacks one exception, `consequences.md` is behind the build, and four tests can be tighter. They touch four Rows: how a library applies the framework, the test of the README's snippets, the site's pre-release status, and the settings surface. The test check ran the five test classes the fixes for Quality Review 1 added or changed, and all 57 tests passed (21 gating, 15 deterministic, 13 end-to-end, 8 non-functional). The findings are fixed in place, with no further review.",
+                "inPlace": "fixed"
               }
             ],
             "qaMax": 3,
@@ -17830,7 +18111,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "fixOf": null,
             "landed": null,
             "reconciliation": {
-              "state": "planned",
+              "state": "partial",
               "landed": null,
               "total": null
             },
@@ -17909,13 +18190,32 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-24T01:07:04Z",
                   "to": "2026-12-24T01:51:27Z",
                   "ms": 2663000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T01:51:27Z",
+                  "to": "2026-12-24T02:11:20Z",
+                  "ms": 1193000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-24T02:11:20Z",
+                  "to": "2026-12-24T02:59:19Z",
+                  "ms": 2879000
                 }
               ],
-              "activeMs": 14486000,
+              "activeMs": 18558000,
               "untimed": 1,
               "rows": 8,
               "asBuilt": {
-                "as-planned": 5,
+                "as-planned": 1,
+                "amended": 4,
                 "partially-built": 2,
                 "pending": 1
               },
@@ -17932,10 +18232,13 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 },
                 {
                   "pass": 2,
-                  "verdict": "running",
-                  "at": "2026-12-24T01:51:27Z",
-                  "findings": {},
-                  "route": null
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T02:11:20Z",
+                  "findings": {
+                    "test": 4,
+                    "code": 3
+                  },
+                  "route": "on-the-spot"
                 }
               ],
               "sized": "2026-12-23T21:46:19Z",
@@ -18741,6 +19044,20 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         ],
         "unscheduled": [
           {
+            "issue": 61,
+            "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
+            "labels": [],
+            "created": "2026-12-24",
+            "system": "repository-build"
+          },
+          {
+            "issue": 60,
+            "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
+            "labels": [],
+            "created": "2026-12-24",
+            "system": "project-site"
+          },
+          {
             "issue": 57,
             "title": "The framework's own build does not refuse a release of one module beside an upload of another",
             "labels": [],
@@ -18897,11 +19214,11 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "357b12a39f3f2bc94ad80f8eb53b1290bd89f029",
+      "head": "62297892bf65754db3e7b617ed2395f044b86cda",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T01:59:29Z",
+        "generated": "2026-12-24T03:14:51Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -18932,20 +19249,17 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         "14": {
           "path": "docs/plans/14-link-boards-from-footer/dashboard.html",
           "ref": "main"
+        },
+        "32": {
+          "path": "docs/plans/32-log-unhandled-errors/dashboard.html",
+          "ref": "fix/issue-32-log-errors-with-kotlin-logging"
         }
       },
-      "unlinked": [
-        {
-          "issue": 32,
-          "path": "docs/plans/32-log-unhandled-errors/dashboard.html",
-          "branch": "fix/issue-32-log-errors-with-kotlin-logging",
-          "why": "on fix/issue-32-log-errors-with-kotlin-logging, whose copy of the board is not on GitHub yet"
-        }
-      ],
+      "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/OrganizationPage",
-        "generated": "2026-12-24T01:59:29Z",
+        "generated": "2026-12-24T03:14:51Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -20370,14 +20684,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "parent": null,
             "waitsOn": [],
             "blocks": [],
-            "board": "../32-log-unhandled-errors/dashboard.html",
+            "board": "view/32-log-unhandled-errors/dashboard.html",
             "folder": "../32-log-unhandled-errors/",
             "branch": "fix/issue-32-log-errors-with-kotlin-logging",
             "system": "server",
-            "step": "document",
-            "detail": "The change is committed at 7f6bb1f, in step with main, and all 21 of the server's tests pass there.",
-            "since": "2026-12-24T01:44:07Z",
-            "updated": "2026-12-24T01:59:11Z",
+            "step": "landing",
+            "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards.",
+            "since": "2026-12-24T03:14:49Z",
+            "updated": "2026-12-24T03:14:49Z",
             "qa": [
               {
                 "pass": 1,
@@ -20480,15 +20794,32 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-24T01:37:26Z",
                   "to": "2026-12-24T01:44:07Z",
                   "ms": 401000
+                },
+                {
+                  "step": "document",
+                  "label": "Document · visit 1",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-24T01:44:07Z",
+                  "to": "2026-12-24T02:33:05Z",
+                  "ms": 2938000
+                },
+                {
+                  "step": "document",
+                  "label": "Document · visit 2",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-24T03:14:11Z",
+                  "to": "2026-12-24T03:14:49Z",
+                  "ms": 38000
                 }
               ],
-              "activeMs": 2497000,
+              "activeMs": 5473000,
               "untimed": 1,
               "rows": 4,
               "asBuilt": {
-                "partially-built": 1,
-                "as-planned": 2,
-                "amended": 1
+                "amended": 2,
+                "as-planned": 2
               },
               "qa": [
                 {
@@ -20708,7 +21039,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T01:55:23Z",
+        "generated": "2026-12-24T03:15:22Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -20744,7 +21075,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/.dashboards",
-        "generated": "2026-12-24T01:55:23Z",
+        "generated": "2026-12-24T03:15:22Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -21806,9 +22137,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "branch": null,
             "system": "dashboards-js",
             "step": "plan",
-            "detail": "All 58 claims the design rests on hold at their sources; one overlay measured in the browser draws the connectors, the page nests 64 levels and marks what it cannot show, and its script is one function tested in Node. A trial page ran in Edge and Chrome.",
+            "detail": "The check found the plan whole against the design, the contract and the elements as built; it was corrected in place (on paper the light theme's colours, what is no plain file refused before a byte is written, a dated note for the design) and accepted.",
             "since": "2026-12-24T01:53:19Z",
-            "updated": "2026-12-24T01:53:19Z",
+            "updated": "2026-12-24T03:14:57Z",
             "qa": [],
             "qaMax": 3,
             "status": "planning",

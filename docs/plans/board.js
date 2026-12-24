@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/OrganizationPage",
-  "generated": "2026-12-22T01:17:42Z",
-  "asOf": "2026-12-22",
+  "generated": "2026-12-24T02:26:30Z",
+  "asOf": "2026-12-24",
   "tree": {
-    "ref": "feat/issue-14-link-boards-from-footer",
-    "sha": "a99b064"
+    "ref": "fix/issue-32-log-errors-with-kotlin-logging",
+    "sha": "7f6bb1f"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -1157,19 +1157,20 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 14,
       "title": "Link the published boards from the site footer",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-11-09",
       "parent": null,
       "waitsOn": [],
       "blocks": [],
       "board": "14-link-boards-from-footer/dashboard.html",
       "folder": "14-link-boards-from-footer/",
-      "branch": "feat/issue-14-link-boards-from-footer",
+      "branch": null,
       "system": "web",
-      "step": "document",
-      "detail": "Document: 5 of 7 stages done; State boards current.",
-      "since": "2026-12-22T00:44:20Z",
-      "updated": "2026-12-22T01:14:56Z",
+      "step": "landed",
+      "detail": "Landed in PR #77.",
+      "since": "2026-12-22T02:42:40Z",
+      "updated": "2026-12-22T02:42:40Z",
       "qa": [
         {
           "pass": 1,
@@ -1225,15 +1226,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 77,
+        "merge": "1954ec99e36e554cb3c3a0cc342bd8c830120e5d",
+        "version": null,
+        "date": "2026-12-22"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "web",
       "run": {
         "visits": [
@@ -1335,9 +1341,45 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-22T00:24:22Z",
             "to": "2026-12-22T00:44:20Z",
             "ms": 1198000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-22T00:44:20Z",
+            "to": "2026-12-22T01:21:57Z",
+            "ms": 2257000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-22T01:30:30Z",
+            "to": "2026-12-22T02:30:56Z",
+            "ms": 3626000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-22T02:30:56Z",
+            "to": "2026-12-22T02:31:26Z",
+            "ms": 30000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-22T02:31:26Z",
+            "to": "2026-12-22T02:33:51Z",
+            "ms": 145000
           }
         ],
-        "activeMs": 7062000,
+        "activeMs": 13120000,
         "untimed": 1,
         "rows": 2,
         "asBuilt": {
@@ -1376,10 +1418,165 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-21T22:13:44Z",
-        "merged": null
+        "merged": "2026-12-22T02:33:51Z"
       },
       "group": "other",
       "order": 4
+    },
+    {
+      "issue": 32,
+      "title": "Log the server's unhandled errors through kotlin-logging",
+      "state": "OPEN",
+      "created": "2026-11-21",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": "32-log-unhandled-errors/dashboard.html",
+      "folder": "32-log-unhandled-errors/",
+      "branch": "fix/issue-32-log-errors-with-kotlin-logging",
+      "system": "server",
+      "step": "document",
+      "detail": "Document: 5 of 7 stages done; State boards current.",
+      "since": "2026-12-24T01:44:07Z",
+      "updated": "2026-12-24T02:21:42Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-24",
+          "at": "2026-12-24T01:25:49Z",
+          "findings": {
+            "test": 1,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 1
+          },
+          "route": "re-plan-then-remediation",
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "32-log-unhandled-errors/ca070e8d/tests/index.html",
+          "note": "The code check found nothing. The test check has one finding: the change edits `configureHttp`, and no gating test covers it; only the integration test `UnhandledErrorLoggingTest` holds the new log call, and the plan does not say why that is enough. All 20 of the server's tests pass: 16 integration tests, and the 4 of `ApplicationTest`, which is in no test set. The plan is revised first, then the Correction, then the next Quality Review."
+        },
+        {
+          "pass": 2,
+          "verdict": "approved",
+          "date": "2026-12-24",
+          "at": "2026-12-24T01:44:07Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          },
+          "report": "build/reports/tests/index.html",
+          "reportCopy": "32-log-unhandled-errors/949b5d33/tests/index.html"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "planned",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "server",
+      "run": {
+        "visits": [
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-24T01:02:30Z",
+            "to": "2026-12-24T01:16:04Z",
+            "ms": 814000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-24T01:16:04Z",
+            "to": "2026-12-24T01:17:35Z",
+            "ms": 91000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-24T01:17:35Z",
+            "to": "2026-12-24T01:20:38Z",
+            "ms": 183000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T01:20:38Z",
+            "to": "2026-12-24T01:25:49Z",
+            "ms": 311000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-24T01:25:49Z",
+            "to": "2026-12-24T01:37:26Z",
+            "ms": 697000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-24T01:37:26Z",
+            "to": "2026-12-24T01:44:07Z",
+            "ms": 401000
+          }
+        ],
+        "activeMs": 2497000,
+        "untimed": 1,
+        "rows": 4,
+        "asBuilt": {
+          "amended": 2,
+          "as-planned": 2
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-24T01:25:49Z",
+            "findings": {
+              "test": 1,
+              "code": 0
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "approved",
+            "at": "2026-12-24T01:44:07Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-24T01:02:30Z",
+        "merged": null
+      },
+      "group": "other",
+      "order": 5
     }
   ],
   "roadmap": [
@@ -1408,6 +1605,29 @@ window.dashboardLive&&window.dashboardLive("board",
     }
   ],
   "unscheduled": [
+    {
+      "issue": 95,
+      "title": "No test covers the server's CORS origins, default headers or compression",
+      "labels": [],
+      "created": "2026-12-24",
+      "system": "server"
+    },
+    {
+      "issue": 94,
+      "title": "The server answers Ktor's client errors with 500 and logs them as unhandled",
+      "labels": [
+        "type: bug"
+      ],
+      "created": "2026-12-24",
+      "system": "server"
+    },
+    {
+      "issue": 93,
+      "title": "A deploy left waiting for production approval blocks the approval of every later deploy",
+      "labels": [],
+      "created": "2026-12-24",
+      "system": "deployment"
+    },
     {
       "issue": 76,
       "title": "The web module has no test source set",
@@ -1535,13 +1755,6 @@ window.dashboardLive&&window.dashboardLive("board",
       "labels": [],
       "created": "2026-11-21",
       "system": "server"
-    },
-    {
-      "issue": 14,
-      "title": "Link the published boards from the site footer",
-      "labels": [],
-      "created": "2026-11-09",
-      "system": "web"
     }
   ]
 }
