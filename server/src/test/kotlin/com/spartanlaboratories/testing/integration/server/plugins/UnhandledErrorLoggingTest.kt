@@ -52,12 +52,14 @@ class UnhandledErrorLoggingTest {
             root.detachAppender(appender)
         }
 
+        // The root logger receives other records too, so this one is picked by its message.
         val event = appender.list.single { it.formattedMessage == "Unhandled error" }
         assertEquals(Level.ERROR, event.level)
         // The handler receives a copy of the thrown exception under the test JVM, so the cause is compared by
         // class and message, not identity.
         assertEquals(IllegalStateException::class.java.name, event.throwableProxy.className)
         assertEquals("thrown by the test route", event.throwableProxy.message)
+        // The name kotlin-logging gives the file-level logger of Http.kt.
         assertEquals("com.spartanlaboratories.server.plugins.Http", event.loggerName)
     }
 }

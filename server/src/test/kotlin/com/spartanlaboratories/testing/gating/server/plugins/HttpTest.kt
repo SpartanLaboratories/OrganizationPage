@@ -35,6 +35,7 @@ import kotlin.test.assertEquals
 class HttpTest {
     @Test
     fun configureHttpAnswers500AndLogsTheException() {
+        // The name kotlin-logging gives the file-level logger of Http.kt.
         val logger = LoggerFactory.getLogger("com.spartanlaboratories.server.plugins.Http") as Logger
         val appender = ListAppender<ILoggingEvent>().apply { start() }
         logger.addAppender(appender)
