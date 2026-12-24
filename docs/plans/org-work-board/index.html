@@ -613,7 +613,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-24T03:16:27Z",
+  "generated": "2026-12-24T03:41:18Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -3782,7 +3782,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T03:12:09Z",
+        "generated": "2026-12-24T03:27:32Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -3886,7 +3886,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-24T03:12:09Z",
+        "generated": "2026-12-24T03:27:32Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -7979,9 +7979,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "branch": "feat/issue-69-keyed-stores",
             "system": "storage",
             "step": "document",
-            "detail": "The documentation check found seven items, each a comment, an import or a layout point.",
+            "detail": "The documentation findings are applied; the module check passes with 492 tests and the Dokka build has no warnings.",
             "since": "2026-12-24T02:58:55Z",
-            "updated": "2026-12-24T03:11:52Z",
+            "updated": "2026-12-24T03:27:16Z",
             "qa": [
               {
                 "pass": 1,
@@ -11340,7 +11340,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T03:15:18Z",
+        "generated": "2026-12-24T03:40:32Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -11358,13 +11358,13 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           "issue": 12,
           "path": "docs/plans/12-dokka-and-project-site/dashboard.html",
           "branch": "feature/12-dokka-and-project-site",
-          "why": "on feature/12-dokka-and-project-site, not on GitHub yet"
+          "why": "on feature/12-dokka-and-project-site, whose copy of the board is not on GitHub yet"
         }
       ],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanGraphics",
-        "generated": "2026-12-24T03:15:18Z",
+        "generated": "2026-12-24T03:40:32Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -11792,10 +11792,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "folder": "../12-dokka-and-project-site/",
             "branch": "feature/12-dokka-and-project-site",
             "system": "documentation-pipeline",
-            "step": "remediation",
-            "detail": "The six earlier findings are closed, and no defect was found in the site, the script, the workflows or the theme. Four things are left, the two code findings being the same as two of the test findings. More than minor: the workflow test has no negative control for where the deploy job ends. Minor: a second comment in ci.yml still calls its run the only writer of the Gradle cache, a comment in pages.yml says the site is assembled on every pull request, which leaves out that a documentation-only one skips it, and the as-built record says that every rule but one has a control.",
-            "since": "2026-12-24T03:14:40Z",
-            "updated": "2026-12-24T03:14:40Z",
+            "step": "document",
+            "detail": "The change is committed on its branch at 85c8440, with no version change. The review of its inline documentation and its API reference is running.",
+            "since": "2026-12-24T03:37:02Z",
+            "updated": "2026-12-24T03:39:35Z",
             "qa": [
               {
                 "pass": 1,
@@ -11830,7 +11830,27 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 },
                 "route": "remediation",
                 "report": "build/reports/tests/index.html",
-                "reportCopy": "12-dokka-and-project-site/949b5d33/tests/index.html"
+                "reportCopy": "12-dokka-and-project-site/949b5d33/tests/index.html",
+                "note": "The six findings of the first review are closed: 36 of 36 tests pass in the four classes that exercise the change, and no defect was found in the site, the assembly script, the workflows or the theme. The 6 findings come to four things, as the 2 code findings are also among the 4 test findings. More than minor: `PagesWorkflowTest` has no negative control for where the deploy job ends. Minor: a second comment in `ci.yml` still calls its run the only writer of the Gradle cache; a comment in `pages.yml` says the site is assembled on every pull request, though one that changes only documentation skips it; and the as-built record says that every rule but one has a control."
+              },
+              {
+                "pass": 3,
+                "verdict": "changes-requested",
+                "date": "2026-12-24",
+                "at": "2026-12-24T03:35:54Z",
+                "findings": {
+                  "test": 2,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 2,
+                  "other": 0
+                },
+                "route": "on-the-spot",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "12-dokka-and-project-site/dda89436/tests/index.html",
+                "note": "The four points of the second review are closed: 36 of 36 tests pass in the four classes that exercise the change, the code has no findings, and no defect was found in behaviour. The 2 test findings are wording, both minor. In `ProjectSitePagesTest`, a test name and its KDoc promise a name for every image, where the rule rightly asks for an `alt` attribute, which may be empty. In `PagesWorkflowTest`, the KDoc says that no YAML parser is on the test classpath, where Gradle's own API jar holds an internal one.",
+                "inPlace": "fixed"
               }
             ],
             "qaMax": 3,
@@ -11926,9 +11946,36 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-24T02:52:06Z",
                   "to": "2026-12-24T03:14:40Z",
                   "ms": 1354000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-24T03:14:40Z",
+                  "to": "2026-12-24T03:17:42Z",
+                  "ms": 182000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T03:17:42Z",
+                  "to": "2026-12-24T03:35:54Z",
+                  "ms": 1092000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 3",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-24T03:35:54Z",
+                  "to": "2026-12-24T03:37:02Z",
+                  "ms": 68000
                 }
               ],
-              "activeMs": 8894000,
+              "activeMs": 10236000,
               "untimed": 1,
               "rows": 5,
               "asBuilt": {
@@ -11957,6 +12004,16 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                     "code": 2
                   },
                   "route": "remediation"
+                },
+                {
+                  "pass": 3,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T03:35:54Z",
+                  "findings": {
+                    "test": 2,
+                    "code": 0
+                  },
+                  "route": "on-the-spot"
                 }
               ],
               "sized": "2026-12-24T00:24:00Z",
@@ -13720,7 +13777,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T02:59:45Z",
+        "generated": "2026-12-24T03:17:28Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -13808,7 +13865,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-24T02:59:45Z",
+        "generated": "2026-12-24T03:17:28Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -18064,9 +18121,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "branch": "feat/issue-14-first-release",
             "system": "repository-build",
             "step": "document",
-            "detail": "Document: 0 of 7 stages done; Documentation review current.",
+            "detail": "Document: 1 of 7 stages done; Reconcile documentation current.",
             "since": "2026-12-24T02:59:19Z",
-            "updated": "2026-12-24T02:59:19Z",
+            "updated": "2026-12-24T03:17:13Z",
             "qa": [
               {
                 "pass": 1,
@@ -19214,11 +19271,11 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "62297892bf65754db3e7b617ed2395f044b86cda",
+      "head": "992b3a6eb2756a1df914b6b0da3dfee1b931095b",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T03:14:51Z",
+        "generated": "2026-12-24T03:24:34Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -19252,14 +19309,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         },
         "32": {
           "path": "docs/plans/32-log-unhandled-errors/dashboard.html",
-          "ref": "fix/issue-32-log-errors-with-kotlin-logging"
+          "ref": "main"
         }
       },
       "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/OrganizationPage",
-        "generated": "2026-12-24T03:14:51Z",
+        "generated": "2026-12-24T03:24:34Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -20679,19 +20736,20 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           {
             "issue": 32,
             "title": "Log the server's unhandled errors through kotlin-logging",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-11-21",
             "parent": null,
             "waitsOn": [],
             "blocks": [],
             "board": "view/32-log-unhandled-errors/dashboard.html",
             "folder": "../32-log-unhandled-errors/",
-            "branch": "fix/issue-32-log-errors-with-kotlin-logging",
+            "branch": null,
             "system": "server",
-            "step": "landing",
-            "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards.",
-            "since": "2026-12-24T03:14:49Z",
-            "updated": "2026-12-24T03:14:49Z",
+            "step": "landed",
+            "detail": "Landed in PR #101.",
+            "since": "2026-12-24T03:24:04Z",
+            "updated": "2026-12-24T03:24:04Z",
             "qa": [
               {
                 "pass": 1,
@@ -20729,15 +20787,20 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               }
             ],
             "qaMax": 3,
-            "status": "building",
+            "status": "landed",
             "fixOf": null,
-            "landed": null,
+            "landed": {
+              "pr": 101,
+              "merge": "992b3a6eb2756a1df914b6b0da3dfee1b931095b",
+              "version": null,
+              "date": "2026-12-24"
+            },
             "reconciliation": {
-              "state": "planned",
+              "state": "as-built",
               "landed": null,
               "total": null
             },
-            "active": true,
+            "active": false,
             "systemName": "server",
             "run": {
               "visits": [
@@ -20812,9 +20875,27 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-24T03:14:11Z",
                   "to": "2026-12-24T03:14:49Z",
                   "ms": 38000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-24T03:14:49Z",
+                  "to": "2026-12-24T03:17:56Z",
+                  "ms": 187000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-24T03:17:56Z",
+                  "to": "2026-12-24T03:20:37Z",
+                  "ms": 161000
                 }
               ],
-              "activeMs": 5473000,
+              "activeMs": 5821000,
               "untimed": 1,
               "rows": 4,
               "asBuilt": {
@@ -20844,7 +20925,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 }
               ],
               "sized": "2026-12-24T01:02:30Z",
-              "merged": null
+              "merged": "2026-12-24T03:20:37Z"
             },
             "group": "other",
             "order": 5
@@ -21019,13 +21100,6 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "created": "2026-11-21",
             "system": null,
             "unassigned": true
-          },
-          {
-            "issue": 32,
-            "title": "Log the server's unhandled errors through kotlin-logging",
-            "labels": [],
-            "created": "2026-11-21",
-            "system": "server"
           }
         ]
       }
@@ -21035,11 +21109,11 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": ".dashboards",
       "url": "https://github.com/SpartanLaboratories/.dashboards",
       "defaultBranch": "main",
-      "head": "58e74a68e06e345a8272b4b0446dcf01cae05737",
+      "head": "c0064bc4df288728be1c1d716bf1b2b3791bdc49",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T03:15:22Z",
+        "generated": "2026-12-24T03:41:29Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -21068,14 +21142,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         {
           "issue": 7,
           "path": "docs/plans/1-contract-and-dashboards-js/7-js-preview/dashboard.html",
-          "branch": null,
-          "why": "not on main, and on no branch recorded for it"
+          "branch": "feat/issue-7-js-preview",
+          "why": "on feat/issue-7-js-preview, whose copy of the board is not on GitHub yet"
         }
       ],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/.dashboards",
-        "generated": "2026-12-24T03:15:22Z",
+        "generated": "2026-12-24T03:41:29Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -21163,7 +21237,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 {
                   "issue": 7,
                   "slug": "js-preview",
-                  "step": "plan"
+                  "step": "implementation"
                 }
               ],
               "next": {
@@ -22134,18 +22208,22 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             ],
             "board": "../1-contract-and-dashboards-js/7-js-preview/dashboard.html",
             "folder": "../1-contract-and-dashboards-js/7-js-preview/",
-            "branch": null,
+            "branch": "feat/issue-7-js-preview",
             "system": "dashboards-js",
-            "step": "plan",
-            "detail": "The check found the plan whole against the design, the contract and the elements as built; it was corrected in place (on paper the light theme's colours, what is no plain file refused before a byte is written, a dated note for the design) and accepted.",
-            "since": "2026-12-24T01:53:19Z",
-            "updated": "2026-12-24T03:14:57Z",
+            "step": "implementation",
+            "detail": "The README says how to look at a document, the CHANGELOG lists the preview, CONTRIBUTING gives the rules for the page's script and the seven steps of the check in a browser, and the design and the two earlier records carry their dated notes.",
+            "since": "2026-12-24T03:20:45Z",
+            "updated": "2026-12-24T03:40:10Z",
             "qa": [],
             "qaMax": 3,
-            "status": "planning",
+            "status": "building",
             "fixOf": null,
             "landed": null,
-            "reconciliation": null,
+            "reconciliation": {
+              "state": "planned",
+              "landed": null,
+              "total": null
+            },
             "active": true,
             "systemName": "dashboards-js",
             "run": {
@@ -22176,13 +22254,34 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-24T01:06:51Z",
                   "to": "2026-12-24T01:53:19Z",
                   "ms": 2788000
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-24T01:53:19Z",
+                  "to": "2026-12-24T03:19:26Z",
+                  "ms": 5167000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-24T03:19:26Z",
+                  "to": "2026-12-24T03:20:45Z",
+                  "ms": 79000
                 }
               ],
-              "activeMs": 4156000,
+              "activeMs": 9402000,
               "untimed": 1,
               "rows": 8,
               "asBuilt": {
-                "pending": 8
+                "as-planned": 3,
+                "amended": 2,
+                "partially-built": 1,
+                "pending": 2
               },
               "qa": [],
               "sized": "2026-12-24T00:23:11Z",
