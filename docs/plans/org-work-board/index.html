@@ -613,14 +613,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-24T03:41:18Z",
+  "generated": "2026-12-24T04:02:09Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
       "name": "WebTools",
       "url": "https://github.com/SpartanLaboratories/WebTools",
       "defaultBranch": "master",
-      "head": "7760d4e2073eab24f67bab76167fccf832b12803",
+      "head": "7a580e47d1b2657e8846b30b87c335a3958e48ba",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
@@ -3782,7 +3782,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T03:27:32Z",
+        "generated": "2026-12-24T04:02:04Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -3873,20 +3873,17 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         "68": {
           "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/68-logging-events/dashboard.html",
           "ref": "main"
+        },
+        "69": {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/dashboard.html",
+          "ref": "feat/issue-69-keyed-stores"
         }
       },
-      "unlinked": [
-        {
-          "issue": 69,
-          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/dashboard.html",
-          "branch": "feat/issue-69-keyed-stores",
-          "why": "on feat/issue-69-keyed-stores, whose copy of the board is not on GitHub yet"
-        }
-      ],
+      "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-24T03:27:32Z",
+        "generated": "2026-12-24T04:02:04Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -3914,8 +3911,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "name": "Storage",
             "slot": 3,
             "top": "Storage",
-            "status": "planned",
-            "board": null
+            "status": "built",
+            "board": "docs/dashboards/storage/index.html"
           },
           {
             "slug": "bot-runtime",
@@ -4055,7 +4052,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "key": "4",
             "issue": 4,
             "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
-            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html"
+            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html"
           },
           {
             "key": "other",
@@ -5503,7 +5500,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "hold": "blocks"
               }
             ],
-            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
             "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/",
             "branch": null,
             "system": null,
@@ -5534,7 +5531,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 {
                   "issue": 69,
                   "slug": "storage-keyed-stores",
-                  "step": "document"
+                  "step": "landing"
                 }
               ],
               "next": {
@@ -7974,14 +7971,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "hold": "blocks"
               }
             ],
-            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/dashboard.html",
+            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/dashboard.html",
             "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/",
             "branch": "feat/issue-69-keyed-stores",
             "system": "storage",
-            "step": "document",
-            "detail": "The documentation findings are applied; the module check passes with 492 tests and the Dokka build has no warnings.",
-            "since": "2026-12-24T02:58:55Z",
-            "updated": "2026-12-24T03:27:16Z",
+            "step": "landing",
+            "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards.",
+            "since": "2026-12-24T04:01:59Z",
+            "updated": "2026-12-24T04:01:59Z",
             "qa": [
               {
                 "pass": 1,
@@ -8152,9 +8149,18 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-24T02:56:21Z",
                   "to": "2026-12-24T02:58:55Z",
                   "ms": 154000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-24T02:58:55Z",
+                  "to": "2026-12-24T04:01:59Z",
+                  "ms": 3784000
                 }
               ],
-              "activeMs": 8198000,
+              "activeMs": 11982000,
               "untimed": 1,
               "rows": 13,
               "asBuilt": {
@@ -11213,7 +11219,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "issue": 4,
             "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
             "state": "OPEN",
-            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
             "items": [
               {
                 "issue": 64,
@@ -11340,7 +11346,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T03:40:32Z",
+        "generated": "2026-12-24T03:59:00Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -11364,7 +11370,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanGraphics",
-        "generated": "2026-12-24T03:40:32Z",
+        "generated": "2026-12-24T03:59:00Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -11793,9 +11799,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "branch": "feature/12-dokka-and-project-site",
             "system": "documentation-pipeline",
             "step": "document",
-            "detail": "The change is committed on its branch at 85c8440, with no version change. The review of its inline documentation and its API reference is running.",
+            "detail": "The review found small points in comments, KDoc and the website folder's README, among them three statements that are not quite true: what the assembly script leaves behind when it fails, how many things are added to the published files, and a Linux job said to host tests that do not exist yet. They are being corrected. The Dokka configuration needs no change.",
             "since": "2026-12-24T03:37:02Z",
-            "updated": "2026-12-24T03:39:35Z",
+            "updated": "2026-12-24T03:57:40Z",
             "qa": [
               {
                 "pass": 1,
@@ -19271,7 +19277,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "992b3a6eb2756a1df914b6b0da3dfee1b931095b",
+      "head": "412c53fbbcccc54851c7508e1ca419ab6cc5f41c",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
@@ -21113,7 +21119,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T03:41:29Z",
+        "generated": "2026-12-24T03:58:53Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -21149,7 +21155,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/.dashboards",
-        "generated": "2026-12-24T03:41:29Z",
+        "generated": "2026-12-24T03:58:53Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -21237,7 +21243,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 {
                   "issue": 7,
                   "slug": "js-preview",
-                  "step": "implementation"
+                  "step": "remediation",
+                  "route": "re-plan-then-remediation"
                 }
               ],
               "next": {
@@ -22210,11 +22217,28 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "folder": "../1-contract-and-dashboards-js/7-js-preview/",
             "branch": "feat/issue-7-js-preview",
             "system": "dashboards-js",
-            "step": "implementation",
-            "detail": "The README says how to look at a document, the CHANGELOG lists the preview, CONTRIBUTING gives the rules for the page's script and the seven steps of the check in a browser, and the design and the two earlier records carry their dated notes.",
-            "since": "2026-12-24T03:20:45Z",
-            "updated": "2026-12-24T03:40:10Z",
-            "qa": [],
+            "step": "remediation",
+            "detail": "The plan is amended for lines that leave the sheet, small sizes, crowded ends and named streams, while the tests that do not depend on it are added.",
+            "since": "2026-12-24T03:56:38Z",
+            "updated": "2026-12-24T03:56:38Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-24",
+                "at": "2026-12-24T03:56:38Z",
+                "findings": {
+                  "test": 10,
+                  "code": 4
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 14
+                },
+                "route": "re-plan-then-remediation",
+                "note": "All 425 tests pass. Changes requested, with four findings in the code and ten in the tests: a line to an element outside a canvas is cut off at the sheet's edge, three smaller edge cases need a fix or a stated limit, and ten tests are missing or weak. The plan is amended before the fixes that rest on it, for lines that leave the sheet, small sizes, crowded ends and named streams."
+              }
+            ],
             "qaMax": 3,
             "status": "building",
             "fixOf": null,
@@ -22272,18 +22296,45 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-24T03:19:26Z",
                   "to": "2026-12-24T03:20:45Z",
                   "ms": 79000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-24T03:20:45Z",
+                  "to": "2026-12-24T03:46:03Z",
+                  "ms": 1518000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T03:46:03Z",
+                  "to": "2026-12-24T03:56:38Z",
+                  "ms": 635000
                 }
               ],
-              "activeMs": 9402000,
+              "activeMs": 11555000,
               "untimed": 1,
               "rows": 8,
               "asBuilt": {
-                "as-planned": 3,
-                "amended": 2,
-                "partially-built": 1,
-                "pending": 2
+                "as-planned": 6,
+                "amended": 2
               },
-              "qa": [],
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T03:56:38Z",
+                  "findings": {
+                    "test": 10,
+                    "code": 4
+                  },
+                  "route": "re-plan-then-remediation"
+                }
+              ],
               "sized": "2026-12-24T00:23:11Z",
               "merged": null
             },
