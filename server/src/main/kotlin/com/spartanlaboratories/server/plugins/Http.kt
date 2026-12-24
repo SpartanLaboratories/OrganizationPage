@@ -1,11 +1,11 @@
 package com.spartanlaboratories.server.plugins
 
+//region 2. Intended Function
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.application.Application
 import io.ktor.server.application.install
-import io.ktor.server.application.log
 import io.ktor.server.plugins.compression.Compression
 import io.ktor.server.plugins.compression.deflate
 import io.ktor.server.plugins.compression.gzip
@@ -13,11 +13,30 @@ import io.ktor.server.plugins.cors.routing.CORS
 import io.ktor.server.plugins.defaultheaders.DefaultHeaders
 import io.ktor.server.plugins.statuspages.StatusPages
 import io.ktor.server.response.respond
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.2 Kotlin
+// 3.2.2 Kotlinx extensions
 import kotlinx.serialization.Serializable
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.1 Logging
+import io.github.oshai.kotlinlogging.KotlinLogging
+//endregion
+
+private val logger = KotlinLogging.logger {}
 
 @Serializable
 data class ApiError(val message: String)
 
+/**
+ * Installs the server's HTTP behaviour on the application: the `X-Content-Type-Options` and `Referrer-Policy`
+ * response headers, gzip and deflate compression, CORS for the origins that `site.corsOrigins` lists (no CORS
+ * when it lists none), and the handling of exceptions. A request that ends in one is answered 500 with
+ * `{"message":"Internal server error"}`, and the exception is logged at ERROR with the message `Unhandled error`.
+ */
 fun Application.configureHttp() {
     install(DefaultHeaders) {
         header("X-Content-Type-Options", "nosniff")
@@ -49,7 +68,7 @@ fun Application.configureHttp() {
 
     install(StatusPages) {
         exception<Throwable> { call, cause ->
-            call.application.log.error("Unhandled error", cause)
+            logger.error(cause) { "Unhandled error" }
             call.respond(HttpStatusCode.InternalServerError, ApiError("Internal server error"))
         }
     }
