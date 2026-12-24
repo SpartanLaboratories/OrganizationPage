@@ -613,7 +613,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-24T04:02:09Z",
+  "generated": "2026-12-24T04:14:35Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -3778,11 +3778,11 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "KotlinBottools",
       "url": "https://github.com/SpartanLaboratories/KotlinBottools",
       "defaultBranch": "main",
-      "head": "8aa0568991b2f32cc16e794e0636fe5e3db9312b",
+      "head": "beedfda1add0302d131269eed6a24b318e115ba7",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T04:02:04Z",
+        "generated": "2026-12-24T04:14:14Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -3876,14 +3876,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         },
         "69": {
           "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/dashboard.html",
-          "ref": "feat/issue-69-keyed-stores"
+          "ref": "main"
         }
       },
       "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-24T04:02:04Z",
+        "generated": "2026-12-24T04:14:14Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -5505,9 +5505,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "5 of 9 units landed; #69 in progress; #70 up next.",
+            "detail": "6 of 9 units landed; #70 up next.",
             "since": "2026-12-07T00:33:53Z",
-            "updated": "2026-12-24T00:15:57Z",
+            "updated": "2026-12-24T04:14:06Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -5515,33 +5515,23 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "landed": null,
             "reconciliation": {
               "state": "partial",
-              "landed": 5,
+              "landed": 6,
               "total": 9
             },
             "active": false,
             "chain": {
               "total": 9,
-              "landed": 5,
+              "landed": 6,
               "dropped": 0,
               "deferred": 0,
               "left": 0,
               "planned": false,
               "done": false,
-              "current": [
-                {
-                  "issue": 69,
-                  "slug": "storage-keyed-stores",
-                  "step": "landing"
-                }
-              ],
+              "current": [],
               "next": {
                 "issue": 70,
                 "slug": "typed-settings",
-                "blockedBy": [
-                  {
-                    "issue": 69
-                  }
-                ]
+                "blockedBy": []
               },
               "units": [
                 {
@@ -5578,7 +5568,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "n": 6,
                   "issue": 69,
                   "name": "Keyed stores",
-                  "state": "current"
+                  "state": "done"
                 },
                 {
                   "n": 7,
@@ -6891,7 +6881,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "issue": 69,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-24T04:13:21Z",
                 "hold": "enables"
               }
             ],
@@ -7180,7 +7172,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "blocks": [
               {
                 "issue": 69,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-24T04:13:21Z",
                 "hold": "enables"
               },
               {
@@ -7938,7 +7932,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           {
             "issue": 69,
             "title": "Phase 2 · 6 — Storage failure kinds, the keyed stores, InMemoryStorage and the contract suite",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-12-06",
             "parent": 4,
             "waitsOn": [
@@ -7963,22 +7958,22 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 71,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               },
               {
                 "issue": 70,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               }
             ],
             "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/dashboard.html",
             "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/",
             "branch": "feat/issue-69-keyed-stores",
             "system": "storage",
-            "step": "landing",
-            "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards.",
-            "since": "2026-12-24T04:01:59Z",
-            "updated": "2026-12-24T04:01:59Z",
+            "step": "merge",
+            "detail": "Landed in PR #84.",
+            "since": "2026-12-24T04:02:39Z",
+            "updated": "2026-12-24T04:14:06Z",
             "qa": [
               {
                 "pass": 1,
@@ -8030,7 +8025,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               }
             ],
             "qaMax": 3,
-            "status": "building",
+            "status": "landed",
             "fixOf": null,
             "landed": null,
             "reconciliation": {
@@ -8158,9 +8153,18 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-24T02:58:55Z",
                   "to": "2026-12-24T04:01:59Z",
                   "ms": 3784000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-24T04:01:59Z",
+                  "to": "2026-12-24T04:02:39Z",
+                  "ms": 40000
                 }
               ],
-              "activeMs": 11982000,
+              "activeMs": 12022000,
               "untimed": 1,
               "rows": 13,
               "asBuilt": {
@@ -8201,7 +8205,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 }
               ],
               "sized": "2026-12-24T00:15:57Z",
-              "merged": null
+              "merged": "2026-12-24T04:13:20Z"
             },
             "group": "4",
             "order": 6
@@ -8215,8 +8219,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "waitsOn": [
               {
                 "issue": 69,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-24T04:13:21Z",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -8253,11 +8259,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "reconciliation": null,
             "active": false,
             "next": true,
-            "blockedBy": [
-              {
-                "issue": 69
-              }
-            ],
+            "blockedBy": [],
             "systemName": "KotlinBottools",
             "run": null,
             "group": "4",
@@ -8272,8 +8274,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "waitsOn": [
               {
                 "issue": 69,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-24T04:13:21Z",
+                "build": "clear",
                 "locality": "local-repository"
               }
             ],
@@ -11254,7 +11258,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 69,
                 "title": "Phase 2 · 6 — Storage failure kinds, the keyed stores, InMemoryStorage and the contract suite",
-                "state": "OPEN"
+                "state": "CLOSED",
+                "stateReason": "COMPLETED"
               },
               {
                 "issue": 70,
@@ -19277,7 +19282,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "412c53fbbcccc54851c7508e1ca419ab6cc5f41c",
+      "head": "1d8fad3872ef9ce1933dda9bd6b60e9c822057b3",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
@@ -22891,7 +22896,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           "name": "MyGameTools",
           "url": "https://github.com/SpartanLabsGaming/MyGameTools",
           "defaultBranch": "master",
-          "head": "15b85c3fbe841d8d1940698d2998618ab271763c",
+          "head": "2c3a7186974c183c10cb2c00230181fa9d6e6fe1",
           "source": {
             "file": "docs/plans/.live/board.json",
             "view": "live",
