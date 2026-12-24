@@ -2,7 +2,7 @@
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-24T05:30:04Z",
+  "generated": "2026-12-24T05:34:43Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -18702,7 +18702,7 @@
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "2ee0d26ecceab2ae12d3d5b5ed048b518f26514f",
+      "head": "e28df0006c977155be926b1890daa5ff06a8cf7e",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
@@ -20540,7 +20540,7 @@
       "name": ".dashboards",
       "url": "https://github.com/SpartanLaboratories/.dashboards",
       "defaultBranch": "main",
-      "head": "c0064bc4df288728be1c1d716bf1b2b3791bdc49",
+      "head": "d0a3bd7acbcb3e3fac2f75c664008a8597288aa6",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
@@ -22360,7 +22360,7 @@
           "name": "MyGameTools",
           "url": "https://github.com/SpartanLabsGaming/MyGameTools",
           "defaultBranch": "master",
-          "head": "2c3a7186974c183c10cb2c00230181fa9d6e6fe1",
+          "head": "30e31091773c464c339bc0c314aef0707a9f2fed",
           "source": {
             "file": "docs/plans/.live/board.json",
             "view": "live",
