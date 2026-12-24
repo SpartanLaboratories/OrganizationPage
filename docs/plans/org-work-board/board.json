@@ -2,7 +2,7 @@
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-24T05:45:43Z",
+  "generated": "2026-12-24T06:03:54Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -3171,7 +3171,7 @@
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T05:08:11Z",
+        "generated": "2026-12-24T06:02:50Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -3279,7 +3279,7 @@
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-24T05:08:11Z",
+        "generated": "2026-12-24T06:02:50Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -7713,9 +7713,9 @@
             "branch": null,
             "system": "storage",
             "step": "plan",
-            "detail": "Nothing left to settle needs evidence from outside the project: the phase design, the four stores that have landed and the four answers fix the shapes, and the page helpers stay out of the API dump.",
+            "detail": "The plan is drafted in seven stages: the values, the subscription store, the erasure with its report, the page helpers, the gate and smoke tests, the documents, and the proof.",
             "since": "2026-12-24T05:07:00Z",
-            "updated": "2026-12-24T05:07:00Z",
+            "updated": "2026-12-24T06:02:34Z",
             "qa": [],
             "qaMax": 3,
             "status": "planning",
@@ -10747,6 +10747,13 @@
         ],
         "unscheduled": [
           {
+            "issue": 89,
+            "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
+            "labels": [],
+            "created": "2026-12-24",
+            "system": null
+          },
+          {
             "issue": 85,
             "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
             "labels": [],
@@ -13253,7 +13260,7 @@
       "name": "SpartanLabsBuildFramework",
       "url": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
       "defaultBranch": "main",
-      "head": "5fc744224ed08e6628a91b07e572bf2cb39b1ee8",
+      "head": "4236194957039ba01d4329171595b383961d79f0",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
@@ -18702,7 +18709,7 @@
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "208a1f228e2d02f8e86d2f5e88f1cfadeb74daf2",
+      "head": "4fbf248962838d7685a58a2e2bf0b6990bc03e57",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
@@ -20544,7 +20551,7 @@
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T05:19:12Z",
+        "generated": "2026-12-24T06:00:22Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -20580,7 +20587,7 @@
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/.dashboards",
-        "generated": "2026-12-24T05:19:12Z",
+        "generated": "2026-12-24T06:00:22Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -20668,8 +20675,7 @@
                 {
                   "issue": 7,
                   "slug": "js-preview",
-                  "step": "remediation",
-                  "route": "re-plan-then-remediation"
+                  "step": "qa"
                 }
               ],
               "next": {
@@ -21642,10 +21648,10 @@
             "folder": "../1-contract-and-dashboards-js/7-js-preview/",
             "branch": "feat/issue-7-js-preview",
             "system": "dashboards-js",
-            "step": "remediation",
-            "detail": "The four earlier fixes hold and all 452 tests pass. An arrow between two low boxes very close together on a canvas can end just off its box, and eight tests are missing or weak.",
-            "since": "2026-12-24T05:15:49Z",
-            "updated": "2026-12-24T05:15:49Z",
+            "step": "qa",
+            "detail": "Every arrow's ends are held to their boxes, the missing tests are added, and the check by hand has eight steps; all 470 tests and the type check pass.",
+            "since": "2026-12-24T05:59:53Z",
+            "updated": "2026-12-24T05:59:53Z",
             "qa": [
               {
                 "pass": 1,
@@ -21678,6 +21684,13 @@
                 },
                 "route": "re-plan-then-remediation",
                 "note": "All 452 tests pass, and the four fixes of the first review hold. Changes requested, with one finding in the code and eight in the tests: an Arrow between two low boxes very close together on a canvas can end just off its box, and eight tests are missing or weak. The plan is gone over again for them while the fixes are made."
+              },
+              {
+                "pass": 3,
+                "verdict": "running",
+                "date": "2026-12-24",
+                "at": "2026-12-24T05:59:53Z",
+                "findings": {}
               }
             ],
             "qaMax": 3,
@@ -21773,9 +21786,18 @@
                   "from": "2026-12-24T05:01:58Z",
                   "to": "2026-12-24T05:15:49Z",
                   "ms": 831000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Resolution of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-24T05:15:49Z",
+                  "to": "2026-12-24T05:59:53Z",
+                  "ms": 2644000
                 }
               ],
-              "activeMs": 16306000,
+              "activeMs": 18950000,
               "untimed": 1,
               "rows": 8,
               "asBuilt": {
@@ -21802,6 +21824,13 @@
                     "code": 1
                   },
                   "route": "re-plan-then-remediation"
+                },
+                {
+                  "pass": 3,
+                  "verdict": "running",
+                  "at": "2026-12-24T05:59:53Z",
+                  "findings": {},
+                  "route": null
                 }
               ],
               "sized": "2026-12-24T00:23:11Z",
