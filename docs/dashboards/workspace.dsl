@@ -1,5 +1,5 @@
 // OrganizationPage — C4 model as code (Structurizr DSL): the repository's systems and how they interact. Source of truth for docs/dashboards/index.html.
-// As-is at OrganizationPage feat/issue-14-link-boards-from-footer a99b064 (2026-12-22), the three Gradle modules at 0.1.0. Code is authoritative on any conflict.
+// As-is at OrganizationPage fix/issue-32-log-errors-with-kotlin-logging 7f6bb1f (2026-12-24), the three Gradle modules at 0.1.0. Code is authoritative on any conflict.
 // The parts tagged Planned are designed in docs/plans/12-untracked-yarn-lock/architecture.md and not built: they are drawn dashed. The containers' built pieces are the containers themselves.
 workspace "OrganizationPage" "The Spartan Laboratories website and the deployment system that puts it live." {
 
@@ -49,11 +49,11 @@ workspace "OrganizationPage" "The Spartan Laboratories website and the deploymen
     }
 
     views {
-        systemContext repo "Context" "OrganizationPage and who touches it, as built at feat/issue-14-link-boards-from-footer a99b064." {
+        systemContext repo "Context" "OrganizationPage and who touches it, as built at fix/issue-32-log-errors-with-kotlin-logging 7f6bb1f." {
             include *
             autoLayout lr
         }
-        container repo "Containers" "The systems in the repository, as built at feat/issue-14-link-boards-from-footer a99b064." {
+        container repo "Containers" "The systems in the repository, as built at fix/issue-32-log-errors-with-kotlin-logging 7f6bb1f." {
             include *
             autoLayout lr
         }
@@ -61,7 +61,7 @@ workspace "OrganizationPage" "The Spartan Laboratories website and the deploymen
             include *
             autoLayout lr
         }
-        dynamic repo "SitePush" "A push to main that changes the site, from build to production, as built at feat/issue-14-link-boards-from-footer a99b064." {
+        dynamic repo "SitePush" "A push to main that changes the site, from build to production, as built at fix/issue-32-log-errors-with-kotlin-logging 7f6bb1f." {
             maintainer -> repo.deploy "push to main, outside docs/ or under docs/brand/ or docs/dokka/"
             repo.deploy -> repo.web "jsBrowserDistribution with the API reference, then the site artifact"
             repo.deploy -> spaceship "mark every page, then upload to the staging folder"

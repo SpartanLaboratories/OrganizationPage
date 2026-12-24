@@ -1,9 +1,9 @@
 {
   "slug": "organizationpage",
   "version": null,
-  "asIs": {"ref": "feat/issue-14-link-boards-from-footer", "sha": "a99b064", "date": "2026-12-22T00:46:02Z"},
-  "lastAmended": {"issue": 14, "title": "Link the published boards from the site footer", "sha": "a99b064"},
-  "written": {"sha": "a99b064"},
-  "consumers": {"computed": {"sha": "a99b064", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-22T01:15:31Z", "scanned": {"read": 8, "noCheckout": 5, "noCheckoutPublic": ["MagicBot", ".dashboards", ".scripts", "MyGameClient", "RivenFell"]}, "systems": []},
-  "figures": {"computed": {"sha": "a99b064", "from": "git"}, "systems": [{"slug": "shared", "source": {"files": 5, "lines": 220}, "types": {"public": 11, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 3, "tests": 10}}, {"slug": "server", "source": {"files": 5, "lines": 138}, "types": {"public": 1, "internal": 1}, "seams": 0, "dump": null, "tests": {"classes": 2, "tests": 19}}, {"slug": "web", "source": {"files": 6, "lines": 627}, "types": {"public": 3, "internal": 1}, "seams": 0, "dump": null, "tests": null}, {"slug": "deployment", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 4, "tests": 21}}]}
+  "asIs": {"ref": "fix/issue-32-log-errors-with-kotlin-logging", "sha": "7f6bb1f", "date": "2026-12-24T01:58:20Z"},
+  "lastAmended": {"issue": 32, "title": "Log the server's unhandled errors through kotlin-logging", "sha": "7f6bb1f"},
+  "written": {"sha": "7f6bb1f"},
+  "consumers": {"computed": {"sha": "7f6bb1f", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-24T02:25:02Z", "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}, "systems": []},
+  "figures": {"computed": {"sha": "7f6bb1f", "from": "git"}, "systems": [{"slug": "shared", "source": {"files": 5, "lines": 220}, "types": {"public": 11, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 3, "tests": 10}}, {"slug": "server", "source": {"files": 5, "lines": 157}, "types": {"public": 1, "internal": 1}, "seams": 0, "dump": null, "tests": {"classes": 4, "tests": 21}}, {"slug": "web", "source": {"files": 6, "lines": 640}, "types": {"public": 3, "internal": 1}, "seams": 0, "dump": null, "tests": null}, {"slug": "deployment", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 4, "tests": 21}}]}
 }
