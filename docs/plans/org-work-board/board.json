@@ -2,7 +2,7 @@
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-24T01:59:45Z",
+  "generated": "2026-12-24T02:06:05Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -3167,11 +3167,11 @@
       "name": "KotlinBottools",
       "url": "https://github.com/SpartanLaboratories/KotlinBottools",
       "defaultBranch": "main",
-      "head": "55020365bdad2e8a5e9ea4c438e9bd0a17ab7f98",
+      "head": "8aa0568991b2f32cc16e794e0636fe5e3db9312b",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T01:51:03Z",
+        "generated": "2026-12-24T02:02:59Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -3275,7 +3275,7 @@
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-24T01:51:03Z",
+        "generated": "2026-12-24T02:02:59Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -7368,9 +7368,9 @@
             "branch": null,
             "system": "storage",
             "step": "plan",
-            "detail": "The draft holds the whole unit: sixteen source files, a contract suite of 59 cases, six stages and the wording of every document the change touches.",
+            "detail": "The plan holds: its listed code passes 146 new tests stage by stage, the contract suite now also suits a store that changes threads, and cancelled reads, entries written during a scan and out-of-range times each have a test.",
             "since": "2026-12-24T01:02:50Z",
-            "updated": "2026-12-24T01:50:51Z",
+            "updated": "2026-12-24T02:02:37Z",
             "qa": [],
             "qaMax": 3,
             "status": "planning",
@@ -10555,7 +10555,7 @@
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T01:59:01Z",
+        "generated": "2026-12-24T02:06:11Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -10579,7 +10579,7 @@
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanGraphics",
-        "generated": "2026-12-24T01:59:01Z",
+        "generated": "2026-12-24T02:06:11Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -11008,15 +11008,19 @@
             "branch": "feature/12-dokka-and-project-site",
             "system": "documentation-pipeline",
             "step": "implementation",
-            "detail": "The branch is confirmed on main at 2573266, and the build starts with the theme.",
+            "detail": "The assembly script builds the site from a render, and its api/ folder equals that render. ci.yml runs the script in the Windows build job and counts the logo and the stylesheet as relevant to the build. pages.yml renders, assembles and deploys on each push to main; it has not run yet, since it starts with the first merge.",
             "since": "2026-12-24T01:58:27Z",
-            "updated": "2026-12-24T01:58:27Z",
+            "updated": "2026-12-24T02:05:16Z",
             "qa": [],
             "qaMax": 3,
-            "status": "planning",
+            "status": "building",
             "fixOf": null,
             "landed": null,
-            "reconciliation": null,
+            "reconciliation": {
+              "state": "planned",
+              "landed": null,
+              "total": null
+            },
             "active": true,
             "systemName": "documentation-pipeline",
             "run": {
@@ -11071,7 +11075,8 @@
               "untimed": 1,
               "rows": 5,
               "asBuilt": {
-                "pending": 5
+                "in-progress": 3,
+                "pending": 2
               },
               "qa": [],
               "sized": "2026-12-24T00:24:00Z",
@@ -18281,7 +18286,7 @@
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "f1296792cd8487efbf0feb48da1a414ac08734f9",
+      "head": "357b12a39f3f2bc94ad80f8eb53b1290bd89f029",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
