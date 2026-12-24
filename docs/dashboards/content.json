@@ -1,0 +1,1302 @@
+{
+  "schema": "state-board/1",
+  "kind": "repository",
+  "key": "organizationpage",
+  "header": {
+    "trail": "OrganizationPage",
+    "name": "OrganizationPage",
+    "function": "The Spartan Laboratories website: a Kotlin multi-module build whose `shared` models and copy feed a Compose HTML frontend and a Ktor server, and the deployment system that moves the site through staging and approval to the live host and publishes `docs/` straight to it. The site carries the modules' generated API reference at `docs/api/`.",
+    "chips": [{"from": "systems"}, {"from": "asis"}, {"from": "written"}, {"from": "model"}]
+  },
+  "sides": {"consumer": "the maintainer", "external": "outside the repository"},
+  "tabs": [
+    {
+      "key": "systems",
+      "label": "Systems",
+      "title": "Systems",
+      "lede": "Each system keeps its colour on every tab of this board; a built card opens the system's own board."
+    },
+    {
+      "key": "structure",
+      "label": "Structure",
+      "title": "How the systems compose and depend on each other",
+      "lede": "Click a system for its role, its dependencies both ways and its place in the C4 model.",
+      "alt": "How the systems compose and depend on each other",
+      "map": {
+        "height": 390,
+        "lanes": [],
+        "notes": [
+          {
+            "key": "each-box-is-system-in",
+            "at": {"x": 30, "y": 374},
+            "lines": ["Each box is a system in its colour. Arrows point at what a system depends on, labelled with how."]
+          }
+        ],
+        "nodes": [
+          {
+            "id": "deployment",
+            "sys": "deployment",
+            "x": 370,
+            "y": 30,
+            "w": 260,
+            "h": 60,
+            "t": "deployment",
+            "s": "workflows, FTPS action, its tests",
+            "d": {
+              "role": "Three workflows and one composite action: CI on branches and pull requests, the site path through staging and approval to production, and the docs/ path straight to the documents folder. The test-only workflow-checks Gradle module, which ships nothing, runs deploy-spaceship.yml's staging marking step over a fixture of the site and its staging target check over pairs of folders, and asserts its push filter."
+            }
+          },
+          {
+            "id": "web",
+            "sys": "web",
+            "x": 40,
+            "y": 150,
+            "w": 260,
+            "h": 60,
+            "t": "web",
+            "s": "Compose HTML, Kotlin/JS · 0.1.0",
+            "d": {
+              "role": "The browser UI. Renders the copy compiled into its bundle straight away, then replaces it with the server's copy when /api/organization answers. Every page's footer links the published boards, at https://spartanlaboratories.org/OrganizationPage/docs/, in a new tab. Its production distribution also carries the logo and, at docs/api/, the API reference generated from all three modules."
+            }
+          },
+          {
+            "id": "server",
+            "sys": "server",
+            "x": 700,
+            "y": 150,
+            "w": 260,
+            "h": 60,
+            "t": "server",
+            "s": "Ktor on Netty, Kotlin/JVM · 0.1.0",
+            "d": {
+              "role": "The JSON API under /api and the compiled frontend from one jar, organization-page-server.jar, which also serves the API reference at /docs/api/ through the same static resources. The deploy workflows upload the web bundle only; the jar or the Dockerfile image needs a host that runs a JVM or containers."
+            }
+          },
+          {
+            "id": "shared",
+            "sys": "shared",
+            "x": 370,
+            "y": 290,
+            "w": 260,
+            "h": 60,
+            "t": "shared",
+            "s": "Kotlin Multiplatform · 0.1.0",
+            "d": {"role": "Data models, API routes, ApiJson and the site copy in OrganizationContent: the one place the backend and the frontend agree on."}
+          }
+        ],
+        "deps": [
+          ["server", "shared", "implementation"],
+          ["web", "shared", "implementation"],
+          ["server", "web", "embeds its bundle · web fetches /api"],
+          ["deployment", "web", "builds, uploads its bundle"],
+          ["deployment", "server", "runs its tests, builds its jar"],
+          ["deployment", "shared", "runs its tests"]
+        ]
+      }
+    },
+    {
+      "key": "c4",
+      "label": "C4 model",
+      "lede": "The context the repository sits in, the systems as containers, and any flow that crosses them.",
+      "elements": {"shared": "repo.shared", "server": "repo.server", "web": "repo.web", "deployment": "repo.deploy"}
+    },
+    {
+      "key": "threads",
+      "label": "Threads",
+      "title": "Threads and processes across systems",
+      "lede": "One column per system that starts a thread or a process; shared starts none. Click one for details.",
+      "groups": [
+        {"key": "server", "title": "server", "system": "server", "threads": ["server JVM", "Netty engine threads"]},
+        {"key": "web", "title": "web", "system": "web", "threads": ["browser main thread", "refresh coroutine"]},
+        {
+          "key": "deployment",
+          "title": "deployment",
+          "system": "deployment",
+          "threads": ["CI build", "CI API docs", "Deploy build", "Deploy staging", "Deploy production", "Docs publish", "Deploy front job", "Dependencies fill"]
+        }
+      ],
+      "threads": [
+        {
+          "name": "server JVM",
+          "sys": "server",
+          "kind": "process",
+          "created": "when java -jar, ./gradlew :server:run or the Dockerfile image starts it",
+          "runs": "EngineMain reads application.yaml and starts Netty on PORT (default 8080) and HOST (default 0.0.0.0).",
+          "note": "Runs until the JVM stops; the repository holds no shutdown hook of its own.",
+          "start": {"kind": "eager", "word": "eager"},
+          "short": "EngineMain starts Netty from application.yaml",
+          "shown": "server JVM {kind|process}"
+        },
+        {
+          "name": "Netty engine threads",
+          "sys": "server",
+          "kind": "thread",
+          "created": "by Ktor's Netty engine when the process starts",
+          "runs": "The call pipeline: the modules' plugins and the routes in Routing.kt.",
+          "note": "application.yaml sets no worker or pool size, so the engine's defaults apply.",
+          "start": {"kind": "eager", "word": "eager"},
+          "short": "the call pipeline, at the engine's default sizes"
+        },
+        {
+          "name": "browser main thread",
+          "sys": "web",
+          "kind": "thread",
+          "created": "by the browser when the page loads",
+          "runs": "renderComposable on the root element, and the Compose tree in App.kt.",
+          "note": "web.js starts no worker of its own.",
+          "start": {"kind": "eager", "word": "eager"},
+          "short": "the Compose tree; no worker of its own"
+        },
+        {
+          "name": "refresh coroutine",
+          "sys": "web",
+          "kind": "thread",
+          "created": "by LaunchedEffect(Unit), once, on the first composition",
+          "runs": "One fetch of /api/organization through OrganizationRepository.refresh(), on the browser's thread.",
+          "note": "A coroutine, not a thread: it runs once per page load and never retries.",
+          "start": {"kind": "eager", "word": "eager"},
+          "short": "one fetch of the live copy per page load"
+        },
+        {
+          "name": "CI build",
+          "sys": "deployment",
+          "kind": "process",
+          "created": "on a pull request or a push to any branch but main, on ubuntu-24.04",
+          "runs": "./gradlew build :server:buildFatJar, and uploads the server jar as a 7-day artifact.",
+          "note": "Concurrency group ci-<ref>: a newer run cancels the one in progress. It never deploys.",
+          "start": {"kind": "cond", "word": "if pull request or branch"},
+          "short": "build, tests and the server jar",
+          "shown": "CI build {kind|process}"
+        },
+        {
+          "name": "CI API docs",
+          "sys": "deployment",
+          "kind": "process",
+          "created": "on a pull request or a push to any branch but main, on ubuntu-24.04, in the same CI run as the build",
+          "runs": "./gradlew dokkaGeneratePublicationHtml, the job named API docs (Dokka).",
+          "note": "Every Dokka publication sets failOnWarning, so a broken KDoc link fails it.",
+          "start": {"kind": "cond", "word": "if pull request or branch"},
+          "short": "generates the API reference; a warning fails it",
+          "shown": "CI API docs {kind|process}"
+        },
+        {
+          "name": "Deploy build",
+          "sys": "deployment",
+          "kind": "process",
+          "created": "on a push to main that changes a file outside docs/, or under docs/brand/ or docs/dokka/, or Run workflow, on ubuntu-24.04",
+          "runs": "./gradlew check :web:jsBrowserDistribution, which generates the API reference into the site, writes build-info.json and stores the site artifact for 90 days.",
+          "note": "Of docs/, only docs/brand/ and docs/dokka/ feed this build, so a push that changes only other files under docs/ does not start it. A documentation warning fails the build.",
+          "start": {"kind": "cond", "word": "if it touches the site"},
+          "short": "tests, the API reference and the site artifact",
+          "shown": "Deploy build {kind|process}"
+        },
+        {
+          "name": "Deploy staging",
+          "sys": "deployment",
+          "kind": "process",
+          "created": "after Deploy build, automatically",
+          "runs": "Checks the staging target, fails if the artifact has no API reference, marks every page of the upload [Staging] with noindex, and uploads through spaceship-deploy.",
+          "note": "Concurrency group deploy-staging, not cancelled in progress.",
+          "start": {"kind": "cond", "word": "after build"},
+          "short": "marks every page and uploads the staging copy",
+          "shown": "Deploy staging {kind|process}"
+        },
+        {
+          "name": "Deploy production",
+          "sys": "deployment",
+          "kind": "process",
+          "created": "after Deploy staging, on main only, once a person approves the production environment",
+          "runs": "Checks the target, requires the environment's required reviewers, then uploads the same artifact.",
+          "note": "Concurrency group deploy-production, not cancelled in progress. It never cleans the remote folder.",
+          "start": {"kind": "cond", "word": "if main, approved"},
+          "short": "uploads the same artifact",
+          "shown": "Deploy production {kind|process}"
+        },
+        {
+          "name": "Docs publish",
+          "sys": "deployment",
+          "kind": "process",
+          "created": "on a push to main that changes a file under docs/, or Run workflow on main, on ubuntu-24.04",
+          "runs": "Checks the target, refuses executable names and symbolic links, uploads docs/ and confirms the live site serves this run's publish-info.json.",
+          "note": "Concurrency group publish-docs, not cancelled in progress. No GitHub environment: the production reviewer does not apply.",
+          "start": {"kind": "cond", "word": "if under docs/"},
+          "short": "guards, uploads and confirms docs/",
+          "shown": "Docs publish {kind|process}"
+        },
+        {
+          "name": "Deploy front job",
+          "sys": "deployment",
+          "kind": "process",
+          "part": "repo.deploy.frontJob",
+          "created": "in every OrganizationPage Deploy run, in front of Deploy build",
+          "runs": "Calls OrganizationPage Dependencies, the file of the same commit, which looks up both parts for the ref and fills, checks and saves what is absent.",
+          "note": "Deploy build needs it: when it fails, is cancelled or reaches its time limit, build, staging and production are skipped and production keeps the last approved site. It has no environment and names no secret.",
+          "start": {"kind": "cond", "word": "before Deploy build"},
+          "short": "calls the dependencies workflow",
+          "shown": "Deploy front job {kind|process}"
+        },
+        {
+          "name": "Dependencies fill",
+          "sys": "deployment",
+          "kind": "process",
+          "part": "repo.deploy.dependenciesWorkflow",
+          "created": "on a push to any branch but main, on a pull request, once a day on main, by hand, and when the Deploy front job calls it",
+          "runs": "The one job of OrganizationPage Dependencies: looks up both parts, fills or carries over what is absent, checks the three Gradle commands with every download host cut off, then saves; the daily run on main also restores and checks the stored entries, so they do not expire.",
+          "note": "Runs for one ref wait for one another and none is cancelled. Its token only reads; it has no environment, no secret and no deploy action, and it alone saves to the dependency store.",
+          "start": {"kind": "cond", "word": "if a part is absent"},
+          "short": "fills, checks with every host cut off, saves",
+          "shown": "Dependencies fill {kind|process}"
+        }
+      ]
+    },
+    {
+      "key": "datagrams",
+      "label": "Decision paths",
+      "title": "What a change starts, and what a page shows",
+      "lede": "Pick the variant and its inputs; the path lights up.",
+      "alt": "Cross-system decision path",
+      "flows": [
+        {
+          "key": "push",
+          "label": "a push",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "on push: deploy-spaceship.yml skips docs/ except docs/brand/ and docs/dokka/, publish-docs.yml watches docs/**, ci.yml ignores main",
+          "controls": [
+            {"key": "ref", "label": "Branch", "def": "main", "options": [["main", "main"], ["other", "another branch"]]},
+            {
+              "key": "what",
+              "label": "Changes",
+              "def": "site",
+              "options": [
+                ["docs", "only other files under docs/"],
+                ["brand", "only docs/brand/ or docs/dokka/"],
+                ["site", "only outside docs/"],
+                ["both", "outside docs/ and under it"]
+              ]
+            }
+          ],
+          "names": {"main": "push to main", "other": "push to another branch"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["a push"]},
+            "BR": {"c": 1, "r": 0, "k": "d", "t": ["to main?"]},
+            "WHAT": {"c": 2, "r": 0, "k": "d", "t": ["what does", "it change?"]},
+            "DOCS": {"c": 3, "r": 0, "k": "t", "sys": "deployment", "t": ["docs/ published", "at once"]},
+            "SITE": {"c": 3, "r": 1, "k": "t", "sys": "web", "t": ["site: staging,", "then approval"]},
+            "BRAND": {"c": 3, "r": 2, "k": "t", "sys": "deployment", "t": ["docs/ published,", "site staged too"]},
+            "BOTH": {"c": 3, "r": 3, "k": "t", "sys": "deployment", "t": ["both run,", "independently"]},
+            "CI": {"c": 1, "r": 1, "k": "t", "sys": "deployment", "t": ["CI: build", "and test"]}
+          },
+          "edges": [
+            ["IN", "BR"],
+            ["BR", "WHAT", "yes"],
+            ["BR", "CI", "no"],
+            ["WHAT", "DOCS", "other docs/"],
+            ["WHAT", "SITE", "outside"],
+            ["WHAT", "BRAND", "brand, dokka"],
+            ["WHAT", "BOTH", "both"]
+          ],
+          "paths": [
+            {
+              "key": "main-docs",
+              "when": {"ref": "main", "what": "docs"},
+              "path": ["IN", "BR", "WHAT", "DOCS"],
+              "outcome": "OrganizationPage Docs Publish uploads docs/ to the documents folder with no staging and no approval; OrganizationPage Deploy does not start.",
+              "irrelevant": []
+            },
+            {
+              "key": "main-brand",
+              "when": {"ref": "main", "what": "brand"},
+              "path": ["IN", "BR", "WHAT", "BRAND"],
+              "outcome": "Both workflows run: the documents publish puts docs/ live at once, and OrganizationPage Deploy builds the site with the changed logo or stylesheet, then waits for staging and a person's approval.",
+              "irrelevant": []
+            },
+            {
+              "key": "main-site",
+              "when": {"ref": "main", "what": "site"},
+              "path": ["IN", "BR", "WHAT", "SITE"],
+              "outcome": "OrganizationPage Deploy builds, deploys to staging automatically and waits for a person to approve production; OrganizationPage Docs Publish does not start.",
+              "irrelevant": []
+            },
+            {
+              "key": "main-both",
+              "when": {"ref": "main", "what": "both"},
+              "path": ["IN", "BR", "WHAT", "BOTH"],
+              "outcome": "Both workflows run: docs/ goes live at once, and the rest waits for staging and a person's approval.",
+              "irrelevant": []
+            },
+            {
+              "key": "other",
+              "when": {"ref": "other"},
+              "path": ["IN", "BR", "CI"],
+              "outcome": "OrganizationPage CI runs ./gradlew build and :server:buildFatJar; nothing deploys. A pull request runs it too.",
+              "irrelevant": ["what"]
+            }
+          ]
+        },
+        {
+          "key": "manual",
+          "label": "Run workflow",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "workflow_dispatch: only main can reach production or publish docs/",
+          "controls": [
+            {"key": "wf", "label": "Workflow", "def": "deploy", "options": [["deploy", "OrganizationPage Deploy"], ["docs", "OrganizationPage Docs Publish"]]},
+            {"key": "ref", "label": "Branch", "def": "main", "options": [["main", "main"], ["other", "another branch"]]}
+          ],
+          "names": {"deploy": "OrganizationPage Deploy", "docs": "OrganizationPage Docs Publish"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["Run workflow"]},
+            "WF": {"c": 1, "r": 0, "k": "d", "t": ["which", "workflow?"]},
+            "R1": {"c": 2, "r": 0, "k": "d", "t": ["on main?"]},
+            "PROD": {"c": 3, "r": 0, "k": "t", "sys": "web", "t": ["staging, then", "production waits"]},
+            "STG": {"c": 3, "r": 1, "k": "t", "sys": "web", "t": ["staging only"]},
+            "R2": {"c": 2, "r": 2, "k": "d", "t": ["on main?"]},
+            "PUB": {"c": 3, "r": 2, "k": "t", "sys": "deployment", "t": ["docs/ published"]},
+            "SKIP": {"c": 3, "r": 3, "k": "t", "lvl": "NONE", "t": ["nothing:", "job skipped"]}
+          },
+          "edges": [
+            ["IN", "WF"],
+            ["WF", "R1", "Deploy"],
+            ["R1", "PROD", "yes"],
+            ["R1", "STG", "no"],
+            ["WF", "R2", "Docs Publish"],
+            ["R2", "PUB", "yes"],
+            ["R2", "SKIP", "no"]
+          ],
+          "paths": [
+            {
+              "key": "deploy-main",
+              "when": {"wf": "deploy", "ref": "main"},
+              "path": ["IN", "WF", "R1", "PROD"],
+              "outcome": "Staging deploys, then the production job waits for a person's approval there.",
+              "irrelevant": []
+            },
+            {
+              "key": "deploy-other",
+              "when": {"wf": "deploy", "ref": "other"},
+              "path": ["IN", "WF", "R1", "STG"],
+              "outcome": "Staging only: the production job runs only for main. Any branch can be staged this way.",
+              "irrelevant": []
+            },
+            {
+              "key": "docs-main",
+              "when": {"wf": "docs", "ref": "main"},
+              "path": ["IN", "WF", "R2", "PUB"],
+              "outcome": "Publishes docs/ again, with the same target and refusal checks as a push.",
+              "irrelevant": []
+            },
+            {
+              "key": "docs-other",
+              "when": {"wf": "docs", "ref": "other"},
+              "path": ["IN", "WF", "R2", "SKIP"],
+              "outcome": "The publish job's condition is main only, so a run on any other branch does nothing.",
+              "irrelevant": []
+            }
+          ]
+        },
+        {
+          "key": "content",
+          "label": "page content",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "OrganizationRepository.refresh() in the web module, on every page load",
+          "controls": [{"key": "host", "label": "Served by", "def": "ktor", "options": [["ktor", "the Ktor server"], ["static", "static files"]]}],
+          "names": {"ktor": "served by the Ktor server", "static": "served as static files"},
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "t": ["page loads"]},
+            "BUN": {"c": 1, "r": 0, "k": "p", "t": ["bundled copy", "renders first"]},
+            "FT": {"c": 2, "r": 0, "k": "d", "t": ["/api/organization", "answers?"]},
+            "LIVE": {"c": 3, "r": 0, "k": "t", "sys": "server", "t": ["live copy from", "the server"]},
+            "STAY": {"c": 3, "r": 1, "k": "t", "sys": "web", "t": ["bundled copy", "stays"]}
+          },
+          "edges": [["IN", "BUN"], ["BUN", "FT"], ["FT", "LIVE", "yes"], ["FT", "STAY", "no"]],
+          "paths": [
+            {
+              "key": "ktor",
+              "when": {"host": "ktor"},
+              "path": ["IN", "BUN", "FT", "LIVE"],
+              "outcome": "The server's OrganizationContent, decoded from JSON through the shared ApiJson, replaces the bundled copy.",
+              "irrelevant": []
+            },
+            {
+              "key": "static",
+              "when": {"host": "static"},
+              "path": ["IN", "BUN", "FT", "STAY"],
+              "outcome": "Static hosting has no API: a non-OK answer, a failed fetch or an undecodable body all return null, and the copy compiled into the bundle stays.",
+              "irrelevant": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "reliable",
+      "label": "Sequence",
+      "title": "A push to main, from build to production",
+      "lede": "Step through it, or click any message.",
+      "alt": "Cross-system sequence diagram",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"key": "maintainer", "n": "maintainer", "side": "consumer"},
+          {"key": "deployment", "n": "deployment", "sys": "deployment"},
+          {"key": "web", "n": "web", "sys": "web"},
+          {"key": "server", "n": "server", "sys": "server"},
+          {"key": "github", "n": "GitHub", "side": "external"},
+          {"key": "spaceship", "n": "Spaceship", "side": "external"}
+        ],
+        "steps": [
+          {
+            "key": "push-to-main",
+            "from": "maintainer",
+            "to": "deployment",
+            "label": "push to main",
+            "n": "A push to main that changes a file outside docs/, or under docs/brand/ or docs/dokka/, starts OrganizationPage Deploy."
+          },
+          {
+            "key": "front-job-fill-check",
+            "from": "deployment",
+            "to": "github",
+            "label": "front job: fill and check",
+            "part": "repo.deploy.frontJob",
+            "n": "Planned: the front job calls OrganizationPage Dependencies, which looks up both parts in GitHub's cache and fills, checks and saves what is absent; the build job starts only once it has passed, and builds offline on the checked set."
+          },
+          {
+            "key": "gradlew-check",
+            "from": "deployment",
+            "to": "server",
+            "label": "./gradlew check",
+            "n": "The build job runs every module's tests: shared's, server's and the deploy workflow's own in workflow-checks. web has none."
+          },
+          {
+            "key": "jsbrowserdistribution",
+            "from": "deployment",
+            "to": "web",
+            "label": "jsBrowserDistribution",
+            "n": "The production static site with the generated API reference at docs/api/, built once."
+          },
+          {
+            "key": "site-artifact",
+            "from": "web",
+            "to": "deployment",
+            "label": "site artifact",
+            "ret": true,
+            "n": "The site with build-info.json naming the commit and run, kept for 90 days."
+          },
+          {
+            "key": "check-staging-target",
+            "from": "deployment",
+            "to": "deployment",
+            "label": "check staging target",
+            "self": true,
+            "n": "Resolves both folders' . and .. segments from their text, refuses a staging folder that resolves to the FTP root or to the production folder, however either is written, and hands on the resolved staging folder."
+          },
+          {
+            "key": "upload-to-staging",
+            "from": "deployment",
+            "to": "spaceship",
+            "label": "upload to staging",
+            "n": "The artifact must hold the API reference. The staging copy alone gets a [Staging] title prefix and a noindex tag on every page, then spaceship-deploy uploads it over FTPS."
+          },
+          {
+            "key": "waits-for-approval",
+            "from": "deployment",
+            "to": "maintainer",
+            "label": "waits for approval",
+            "n": "The production job does not start until a required reviewer approves the production environment."
+          },
+          {
+            "key": "approve",
+            "from": "maintainer",
+            "to": "deployment",
+            "label": "approve",
+            "n": "Approved under Review deployments after checking staging; rejecting leaves production untouched."
+          },
+          {
+            "key": "read-protection-rules",
+            "from": "deployment",
+            "to": "github",
+            "label": "read protection rules",
+            "n": "The production job asks the API for the environment's protection rules."
+          },
+          {
+            "key": "required-reviewers",
+            "from": "github",
+            "to": "deployment",
+            "label": "required reviewers",
+            "ret": true,
+            "n": "With none, or when the rules cannot be read, the job fails and production is not touched."
+          },
+          {
+            "key": "upload-same-artifact",
+            "from": "deployment",
+            "to": "spaceship",
+            "label": "upload the same artifact",
+            "n": "The artifact staging received, downloaded rather than rebuilt and without the staging markers; the remote folder is never cleaned."
+          }
+        ],
+        "phases": [
+          {"key": "build", "label": "BUILD", "from": "push-to-main", "to": "site-artifact"},
+          {"key": "staging", "label": "STAGING", "from": "check-staging-target", "to": "upload-to-staging"},
+          {"key": "approval", "label": "APPROVAL", "from": "waits-for-approval", "to": "required-reviewers"},
+          {"key": "production", "label": "PRODUCTION", "from": "upload-same-artifact", "to": "upload-same-artifact"}
+        ]
+      }
+    },
+    {
+      "key": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles across systems",
+      "lede": "The two paths to the live host, the server process, and each system's version line.",
+      "cards": [
+        {
+          "key": "site-source-to-production",
+          "title": "The site, source to production",
+          "sub": "deploy-spaceship.yml",
+          "body": [
+            {
+              "key": "steps",
+              "kind": "steps",
+              "items": [
+                {"key": "source", "text": "source", "phase": "start"},
+                {"key": "front-job-fill-check", "text": "front job: fill and check", "part": "repo.deploy.frontJob", "phase": "start"},
+                {"key": "gradlew-check", "text": "./gradlew check", "phase": "start"},
+                {"key": "jsbrowserdistribution", "text": "jsBrowserDistribution", "phase": "start"},
+                {"key": "staging", "text": "staging", "phase": "run"},
+                {"key": "browser-check", "text": "browser check", "phase": "run"},
+                {"key": "approval", "text": "approval", "phase": "run"},
+                {"key": "production", "text": "production", "phase": "stop"}
+              ]
+            },
+            {
+              "key": "production-receives-artifact-staging-received",
+              "kind": "note",
+              "text": "**Production receives the artifact staging received**: nothing is rebuilt, and only `main` reaches it. The API reference is generated into that artifact, under `docs/api/`.",
+              "phase": "stop"
+            }
+          ]
+        },
+        {
+          "key": "documents-push-to-live",
+          "title": "The documents, push to live",
+          "sub": "publish-docs.yml",
+          "body": [
+            {
+              "key": "steps",
+              "kind": "steps",
+              "items": [
+                {"key": "push-under-docs", "text": "push under docs/", "phase": "start"},
+                {"key": "target-check", "text": "target check", "phase": "run"},
+                {"key": "refusal-check", "text": "refusal check", "phase": "run"},
+                {"key": "publish-info-json", "text": "publish-info.json", "phase": "run"},
+                {"key": "upload", "text": "upload", "phase": "stop"},
+                {"key": "confirm-served", "text": "confirm served", "phase": "stop"}
+              ]
+            },
+            {
+              "key": "one-path-with-no-staging",
+              "kind": "note",
+              "text": "**The one path with no staging and no approval**, for `docs/` only. A refused name stops the whole publish; the check after the upload only reports.",
+              "phase": "stop"
+            }
+          ]
+        },
+        {
+          "key": "server-process",
+          "title": "The server process",
+          "sub": "Application.kt",
+          "body": [
+            {
+              "key": "steps",
+              "kind": "steps",
+              "items": [
+                {"key": "enginemain", "text": "EngineMain", "phase": "start"},
+                {"key": "application-yaml", "text": "application.yaml", "phase": "start"},
+                {"key": "monitoring", "text": "monitoring", "phase": "run"},
+                {"key": "serialization", "text": "serialization", "phase": "run"},
+                {"key": "http", "text": "HTTP", "phase": "run"},
+                {"key": "routing", "text": "routing", "phase": "run"},
+                {"key": "serve-api", "text": "serve /api and /", "phase": "stop"}
+              ]
+            },
+            {
+              "key": "ftps-workflows-do-not-deploy",
+              "kind": "note",
+              "text": "**The FTPS workflows do not deploy it**: the jar or the Dockerfile image needs a host that runs a JVM or containers.",
+              "phase": "stop"
+            }
+          ]
+        },
+        {
+          "key": "version-lines",
+          "title": "Version lines",
+          "sub": "one per system",
+          "phase": "stop",
+          "body": [
+            {
+              "key": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"key": "system", "text": "System"}, {"key": "version", "text": "Version"}, {"key": "moves-by", "text": "Moves by"}],
+              "rows": [
+                {
+                  "key": "shared",
+                  "cells": ["{swatch system=shared|}shared", "`0.1.0`", {"text": "the root build's `allprojects` value; {gap|no versioning rule stated}", "rows": 3}]
+                },
+                {"key": "server", "cells": ["{swatch system=server|}server", "`0.1.0`"]},
+                {"key": "web", "cells": ["{swatch system=web|}web", "`0.1.0`"]},
+                {"key": "deployment", "cells": ["{swatch system=deployment|}deployment", "none", "has no version of its own"]}
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"key": "build-or-start", "mark": {"phase": "start"}, "text": "build or start"},
+        {"key": "verify-or-configure", "mark": {"phase": "run"}, "text": "verify or configure"},
+        {"key": "release-or-serve", "mark": {"phase": "stop"}, "text": "release or serve"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "key": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "key": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "key": "shared",
+              "system": "shared",
+              "cells": [
+                {"text": "shared", "head": true},
+                "no failure channel of its own; a decoding error from `ApiJson` reaches the caller; unknown keys are ignored, a null property is left out of the JSON and a missing key takes its default, so a payload without `Project.apiDocsUrl` still decodes"
+              ]
+            },
+            {
+              "key": "server",
+              "system": "server",
+              "cells": [
+                {"text": "server", "head": true},
+                "any uncaught `Throwable` is logged at `ERROR` with its cause, through kotlin-logging and logback, on the logger `com.spartanlaboratories.server.plugins.Http`, and answered 500 with `ApiError`; an unknown `/api` path is a 404; no retries"
+              ]
+            },
+            {
+              "key": "web",
+              "system": "web",
+              "cells": [{"text": "web", "head": true}, "`refresh()` catches every failure and returns `null`, so the bundled copy stays; no retries"]
+            },
+            {
+              "key": "deployment",
+              "system": "deployment",
+              "cells": [
+                {"text": "deployment", "head": true},
+                "fails closed: a bad target (a staging folder that resolves to production or to the FTP root, however written, among them), a missing approval gate, a refused file name or a site artifact without its API reference stops the job; a documentation warning fails the build that makes the site; the live-site check retries its request 3 times"
+              ]
+            },
+            {
+              "key": "web-2",
+              "system": "web",
+              "part": "repo.web.lockRule",
+              "cells": [
+                {"text": "web", "head": true},
+                "a missing `kotlin-js-store/yarn.lock`, or one that no longer matches, fails the build and names `kotlinUpgradeYarnLock`; nothing rewrites the file by itself"
+              ]
+            },
+            {
+              "key": "deployment-2",
+              "system": "deployment",
+              "part": "repo.deploy.gradleJob",
+              "cells": [
+                {"text": "deployment", "head": true},
+                "a failed download is tried again up to four times, with pauses of 30, 60 and 90 seconds, and the compile and the tests run once; with the hosts out of reach a job builds offline on what is stored"
+              ]
+            },
+            {
+              "key": "deployment-3",
+              "system": "deployment",
+              "part": "repo.deploy.dependenciesWorkflow",
+              "cells": [
+                {"text": "deployment", "head": true},
+                "a fill or a check that fails saves nothing, and the run is red; only an entry that passed the three Gradle commands with every host cut off is saved"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "key": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "key": "shared",
+              "system": "shared",
+              "cells": [{"text": "shared", "head": true}, "`Organization`, `ApiRoutes`, `ApiJson` are public; {gap|no stability tier or opt-in marker declared}"]
+            },
+            {
+              "key": "server",
+              "system": "server",
+              "cells": [{"text": "server", "head": true}, "`PORT`, `HOST`, `CORS_ORIGINS` environment variables; {gap|no tier declared}"]
+            },
+            {"key": "web", "system": "web", "cells": [{"text": "web", "head": true}, "the site's text, through `OrganizationContent` in shared"]},
+            {
+              "key": "deployment",
+              "system": "deployment",
+              "cells": [{"text": "deployment", "head": true}, "the `SPACESHIP_*` repository variables and secrets; the `spaceship-deploy` action's inputs"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "test-sets",
+      "title": "Test sets",
+      "sub": "11 classes",
+      "body": [
+        {
+          "key": "table",
+          "kind": "table",
+          "use": "systems",
+          "wide": true,
+          "columns": [
+            {"key": "system", "text": "System"},
+            {"key": "gating", "text": "gating", "number": true},
+            {"key": "component", "text": "component", "number": true},
+            {"key": "integration", "text": "integration", "number": true},
+            {"key": "deterministic", "text": "deterministic", "number": true},
+            {"key": "e2e", "text": "e2e", "number": true},
+            {"key": "nonfunctional", "text": "nonfunctional", "number": true},
+            {"key": "uat", "text": "uat", "number": true},
+            {"key": "no-set-package", "text": "no set package", "number": true}
+          ],
+          "rows": [
+            {
+              "key": "shared",
+              "system": "shared",
+              "cells": [
+                {"text": "shared", "head": true},
+                {"text": "1", "number": true},
+                {"text": "1", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "1", "number": true}
+              ]
+            },
+            {
+              "key": "server",
+              "system": "server",
+              "cells": [
+                {"text": "server", "head": true},
+                {"text": "1", "number": true},
+                {"text": "0", "number": true},
+                {"text": "2", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "1", "number": true}
+              ]
+            },
+            {
+              "key": "web",
+              "system": "web",
+              "cells": [
+                {"text": "web", "head": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true}
+              ]
+            },
+            {
+              "key": "deployment",
+              "system": "deployment",
+              "cells": [
+                {"text": "deployment", "head": true},
+                {"text": "2", "number": true},
+                {"text": "0", "number": true},
+                {"text": "2", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true}
+              ]
+            }
+          ]
+        },
+        {
+          "key": "deployment-s-four-classes-are",
+          "kind": "text",
+          "text": "deployment's four classes are the test-only `workflow-checks` module's, which ships nothing: the push filter and the staging target check in gating, the staging marking step and the staging target check in integration. shared's `gatingTest` and `componentTest` tasks run its two sets on the JVM; `check` runs every test on the JVM and on Node. server's `gatingTest` and `integrationTest` tasks run its two sets, and `test` runs every test. Its gating test and one integration test check the 500 answer to an uncaught exception and the record it leaves in the log; the other integration test checks the API reference and that the served `web.js` carries the footer's boards address, the default `publish-docs.yml` gives `DOCS_URL`, and that workflow is an input of server's test tasks. The test report is `build/reports/tests/index.html`, a build output."
+        },
+        {
+          "key": "applicationtest-organizationcontenttest-still-sit-in",
+          "kind": "text",
+          "text": "{gap|`ApplicationTest` and `OrganizationContentTest` still sit in their module's own package, outside the `testing.<set>` packages.}"
+        }
+      ]
+    },
+    {
+      "key": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "key": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "key": "shared",
+              "system": "shared",
+              "cells": [{"text": "shared", "head": true}, "`0.1.0` · no published artifact · {gap|no ABI check or deprecation policy}"]
+            },
+            {
+              "key": "server",
+              "system": "server",
+              "cells": [{"text": "server", "head": true}, "`0.1.0` · no published artifact; `organization-page-server.jar` is a run target"]
+            },
+            {"key": "web", "system": "web", "cells": [{"text": "web", "head": true}, "`0.1.0` · no published artifact; the site is its output"]},
+            {
+              "key": "deployment",
+              "system": "deployment",
+              "cells": [{"text": "deployment", "head": true}, "no version · the `deploy-spaceship.yml` file name is kept so GitHub's Run workflow button stays"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "key": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "key": "shared",
+              "system": "shared",
+              "cells": [{"text": "shared", "head": true}, "models are data classes of `val`s; {gap|no thread contract in the KDoc}"]
+            },
+            {
+              "key": "server",
+              "system": "server",
+              "cells": [{"text": "server", "head": true}, "the route handlers hold no mutable state of the repository's own"]
+            },
+            {"key": "web", "system": "web", "cells": [{"text": "web", "head": true}, "confined to the browser's one thread"]},
+            {
+              "key": "deployment",
+              "system": "deployment",
+              "cells": [
+                {"text": "deployment", "head": true},
+                "one run at a time per target: `deploy-staging`, `deploy-production`, `publish-docs`, none cancelled in progress"
+              ]
+            },
+            {
+              "key": "deployment-2",
+              "system": "deployment",
+              "part": "repo.deploy.dependenciesWorkflow",
+              "cells": [
+                {"text": "deployment", "head": true},
+                "runs of the dependencies workflow for one ref wait for one another, none cancelled; it alone saves, and a stored entry is never changed: a newer one is read in its place"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "key": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {"key": "shared", "system": "shared", "cells": [{"text": "shared", "head": true}, "nothing to close"]},
+            {
+              "key": "server",
+              "system": "server",
+              "cells": [{"text": "server", "head": true}, "the JVM process itself; no `close` or shutdown hook in the repository's code"]
+            },
+            {"key": "web", "system": "web", "cells": [{"text": "web", "head": true}, "nothing to close: one fetch per page load"]},
+            {
+              "key": "deployment",
+              "system": "deployment",
+              "cells": [
+                {"text": "deployment", "head": true},
+                "none open; kept: the `site` artifact 90 days, the CI jar 7 days, a `.ftp-deploy-sync-state.json` in each remote folder"
+              ]
+            },
+            {
+              "key": "deployment-2",
+              "system": "deployment",
+              "part": "repo.deploy.storeDefinition",
+              "cells": [
+                {"text": "deployment", "head": true},
+                "kept: the dependency store's entries in GitHub's cache, each gone 7 days after its last read; `main`'s read once a day"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "key": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {
+              "key": "shared",
+              "system": "shared",
+              "cells": [{"text": "shared", "head": true}, "`api` `org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0`"]
+            },
+            {"key": "server", "system": "server", "cells": [{"text": "server", "head": true}, "nothing exposed: every dependency is `implementation`"]},
+            {"key": "web", "system": "web", "cells": [{"text": "web", "head": true}, "nothing exposed: it builds to `index.html` and `web.js`"]},
+            {
+              "key": "deployment",
+              "system": "deployment",
+              "cells": [{"text": "deployment", "head": true}, "not a classpath: its workflows run `SamKirkland/FTP-Deploy-Action@v4.4.0` and GitHub's own actions"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "reaching-live-host",
+      "title": "Reaching the live host",
+      "body": [
+        {
+          "key": "table",
+          "kind": "table",
+          "use": "systems",
+          "rows": [
+            {"key": "shared", "system": "shared", "cells": [{"text": "shared", "head": true}, "compiled into server and web; not deployed on its own"]},
+            {"key": "server", "system": "server", "cells": [{"text": "server", "head": true}, "built by CI and the `Dockerfile`; no workflow here deploys it"]},
+            {
+              "key": "web",
+              "system": "web",
+              "cells": [
+                {"text": "web", "head": true},
+                "staged first; production only after a person approves, and only from `main`; the API reference ships inside the same artifact, at `docs/api/`; {gap|production holds the build of 2026-11-22: no later build has reached it as of 2026-12-23}"
+              ]
+            },
+            {
+              "key": "deployment",
+              "system": "deployment",
+              "cells": [
+                {"text": "deployment", "head": true},
+                "`docs/` alone goes straight live; symbolic links and names the server would execute are refused, and nothing is published then"
+              ]
+            },
+            {
+              "key": "deployment-2",
+              "system": "deployment",
+              "part": "repo.deploy.frontJob",
+              "cells": [
+                {"text": "deployment", "head": true},
+                "a deployment's build waits for the front job's fill; when the fill fails, nothing is staged and production keeps the last approved site"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "key": "roadmap",
+      "title": "Roadmap",
+      "sub": "1 item · 2026-12-23",
+      "body": [
+        {
+          "key": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "key": "organizationpage-12",
+              "issue": 12,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "[Local JS builds leave an untracked kotlin-js-store/yarn.lock](board:12) {small|tracking issue · its units in landing order, filed as sub-issues #58, #59 and #60}",
+              "chain": {
+                "landed": 0,
+                "total": 3,
+                "units": [
+                  {"name": "Commit the yarn lock file and fail the build when it is missing or stale", "state": "todo"},
+                  {"name": "Run the three Gradle jobs through one definition that fetches first and tries a failed download again", "state": "todo"},
+                  {"name": "Store what the Gradle jobs download, and check that they build with every host out of reach", "state": "todo"}
+                ]
+              },
+              "badges": [
+                {"key": "web", "text": "web", "system": "web"},
+                {"key": "deployment", "text": "deployment", "system": "deployment"},
+                {"key": "open", "text": "open"}
+              ],
+              "holds": [
+                {
+                  "key": "issues",
+                  "kind": "issues",
+                  "rows": [
+                    {
+                      "key": "organizationpage-58",
+                      "issue": 58,
+                      "repo": "SpartanLaboratories/OrganizationPage",
+                      "title": "Commit the yarn lock file and fail the build when it is missing or stale",
+                      "board": true,
+                      "badges": [{"key": "web", "text": "web", "system": "web"}]
+                    },
+                    {
+                      "key": "organizationpage-59",
+                      "issue": 59,
+                      "repo": "SpartanLaboratories/OrganizationPage",
+                      "title": "Run the three Gradle jobs through one definition that fetches first and tries a failed download again",
+                      "board": true,
+                      "badges": [{"key": "deployment", "text": "deployment", "system": "deployment"}]
+                    },
+                    {
+                      "key": "organizationpage-60",
+                      "issue": 60,
+                      "repo": "SpartanLaboratories/OrganizationPage",
+                      "title": "Store what the Gradle jobs download, and check that they build with every host out of reach",
+                      "board": true,
+                      "badges": [{"key": "deployment", "text": "deployment", "system": "deployment"}]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "19 open besides [#32](issue:32) · 2026-12-23",
+      "body": [
+        {
+          "key": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "key": "organizationpage-95",
+              "issue": 95,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "No test covers the server's CORS origins, default headers or compression",
+              "board": true,
+              "badges": [{"key": "server", "text": "server", "system": "server"}]
+            },
+            {
+              "key": "organizationpage-94",
+              "issue": 94,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "The server answers Ktor's client errors with 500 and logs them as unhandled",
+              "board": true,
+              "badges": [{"key": "server", "text": "server", "system": "server"}, {"key": "bug", "text": "bug", "kind": "bug"}]
+            },
+            {
+              "key": "organizationpage-93",
+              "issue": 93,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "A deploy left waiting for production approval blocks the approval of every later deploy",
+              "board": true,
+              "badges": [{"key": "deployment", "text": "deployment", "system": "deployment"}]
+            },
+            {
+              "key": "organizationpage-76",
+              "issue": 76,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "The web module has no test source set",
+              "board": true,
+              "badges": [{"key": "web", "text": "web", "system": "web"}]
+            },
+            {
+              "key": "organizationpage-75",
+              "issue": 75,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "staging.spartanlaboratories.org does not lead to the staging site",
+              "board": true,
+              "badges": [{"key": "deployment", "text": "deployment", "system": "deployment"}]
+            },
+            {
+              "key": "organizationpage-68",
+              "issue": 68,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "The header nav shrinks to a narrow strip on a phone",
+              "board": true,
+              "badges": [{"key": "web", "text": "web", "system": "web"}]
+            },
+            {
+              "key": "organizationpage-67",
+              "issue": 67,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "The contact card's email address runs off a narrow screen at larger text sizes",
+              "board": true,
+              "badges": [{"key": "web", "text": "web", "system": "web"}]
+            },
+            {
+              "key": "organizationpage-66",
+              "issue": 66,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "Two test classes sit outside the packages of the test sets",
+              "board": true,
+              "badges": [{"key": "shared", "text": "shared", "system": "shared"}, {"key": "server", "text": "server", "system": "server"}]
+            },
+            {
+              "key": "organizationpage-65",
+              "issue": 65,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "The WebTools card describes three artifacts, but WebTools publishes five",
+              "board": true,
+              "badges": [{"key": "shared", "text": "shared", "system": "shared"}]
+            },
+            {
+              "key": "organizationpage-56",
+              "issue": 56,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "The documents give 90 days for a site rollback, but GitHub allows a re-run for 30",
+              "board": true,
+              "badges": [{"key": "deployment", "text": "deployment", "system": "deployment"}]
+            },
+            {
+              "key": "organizationpage-55",
+              "issue": 55,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "The staging, production and documents publish jobs have no time limit",
+              "board": true,
+              "badges": [{"key": "deployment", "text": "deployment", "system": "deployment"}]
+            },
+            {
+              "key": "organizationpage-54",
+              "issue": 54,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "Record the system type and adoption state of each system",
+              "board": true
+            },
+            {
+              "key": "organizationpage-40",
+              "issue": 40,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "Workflow step tests each carry their own copy of the step runner",
+              "board": true,
+              "badges": [{"key": "deployment", "text": "deployment", "system": "deployment"}]
+            },
+            {
+              "key": "organizationpage-38",
+              "issue": 38,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "Documents publish resolves folders with realpath, unlike the deploy workflow's checks",
+              "board": true,
+              "badges": [{"key": "deployment", "text": "deployment", "system": "deployment"}, {"key": "bug", "text": "bug", "kind": "bug"}]
+            },
+            {
+              "key": "organizationpage-37",
+              "issue": 37,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "JVM tests run on JUnit 4, not JUnit 5",
+              "board": true,
+              "badges": [{"key": "server", "text": "server", "system": "server"}, {"key": "deployment", "text": "deployment", "system": "deployment"}]
+            },
+            {
+              "key": "organizationpage-36",
+              "issue": 36,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "Staging target check accepts a staging folder that contains production or the documents folder",
+              "board": true,
+              "badges": [{"key": "deployment", "text": "deployment", "system": "deployment"}, {"key": "bug", "text": "bug", "kind": "bug"}]
+            },
+            {
+              "key": "organizationpage-35",
+              "issue": 35,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "Production target check compares folder strings, not resolved paths",
+              "board": true,
+              "badges": [{"key": "deployment", "text": "deployment", "system": "deployment"}, {"key": "bug", "text": "bug", "kind": "bug"}]
+            },
+            {
+              "key": "organizationpage-34",
+              "issue": 34,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "Group imports as the Commenting page sets out",
+              "board": true
+            },
+            {
+              "key": "organizationpage-33",
+              "issue": 33,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "Set a Java floor apart from the toolchain",
+              "board": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "key": "documents",
+          "kind": "documents",
+          "items": [
+            {"key": "readme", "text": "[README](https://github.com/SpartanLaboratories/OrganizationPage/blob/main/README.md)"},
+            {
+              "key": "deployment-reference-policy-how-workflows",
+              "text": "[Deployment reference](file:docs/DEPLOYMENT.md): the policy and how the workflows implement it"
+            },
+            {"key": "systems-json-registry-this-board", "text": "`systems.json`: the registry this board is built from"},
+            {
+              "key": "systems-design-locked-npm-packages",
+              "text": "[Systems design](file:docs/plans/12-untracked-yarn-lock/architecture.md) of the locked npm packages and the Gradle jobs that outlast a download outage: the parts drawn dashed"
+            },
+            {
+              "key": "issue-boards-7-8-9",
+              "text": "Issue boards: [#7](issue:7), [#8](issue:8), [#9](issue:9), [#12](issue:12), [#13](issue:13), [#14](issue:14), [#32](issue:32)"
+            },
+            {
+              "key": "repository-work-board-every-planning",
+              "text": "[Repository work board](work-board:): every planning and development run in the repository"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `docs/dashboards/systems.json` and `workspace.dsl`. Code is authoritative on any conflict.",
+  "links": {
+    "workBoard": "at:docs/plans",
+    "boards": {
+      "7": "at:docs/plans/7-dokka-and-project-site",
+      "8": "at:docs/plans/8-docs-only-deploy-skip",
+      "9": "at:docs/plans/9-staging-target-check",
+      "12": "at:docs/plans/12-untracked-yarn-lock",
+      "13": "at:docs/plans/13-project-api-docs-links",
+      "14": "at:docs/plans/14-link-boards-from-footer",
+      "32": "at:docs/plans/32-log-unhandled-errors"
+    }
+  }
+}
