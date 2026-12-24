@@ -613,7 +613,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-24T04:14:35Z",
+  "generated": "2026-12-24T04:22:59Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -3782,7 +3782,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T04:14:14Z",
+        "generated": "2026-12-24T04:18:40Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -3883,7 +3883,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-24T04:14:14Z",
+        "generated": "2026-12-24T04:18:40Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -7968,12 +7968,12 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             ],
             "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/dashboard.html",
             "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/69-storage-keyed-stores/",
-            "branch": "feat/issue-69-keyed-stores",
+            "branch": null,
             "system": "storage",
-            "step": "merge",
+            "step": "landed",
             "detail": "Landed in PR #84.",
-            "since": "2026-12-24T04:02:39Z",
-            "updated": "2026-12-24T04:14:06Z",
+            "since": "2026-12-24T04:18:35Z",
+            "updated": "2026-12-24T04:18:35Z",
             "qa": [
               {
                 "pass": 1,
@@ -8027,13 +8027,18 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "qaMax": 3,
             "status": "landed",
             "fixOf": null,
-            "landed": null,
+            "landed": {
+              "pr": 84,
+              "merge": "beedfda1add0302d131269eed6a24b318e115ba7",
+              "version": null,
+              "date": "2026-12-24"
+            },
             "reconciliation": {
-              "state": "planned",
+              "state": "as-built",
               "landed": null,
               "total": null
             },
-            "active": true,
+            "active": false,
             "systemName": "Storage",
             "run": {
               "visits": [
@@ -8162,15 +8167,23 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-24T04:01:59Z",
                   "to": "2026-12-24T04:02:39Z",
                   "ms": 40000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-24T04:02:39Z",
+                  "to": "2026-12-24T04:13:20Z",
+                  "ms": 641000
                 }
               ],
-              "activeMs": 12022000,
+              "activeMs": 12663000,
               "untimed": 1,
               "rows": 13,
               "asBuilt": {
-                "as-planned": 11,
-                "amended": 1,
-                "pending": 1
+                "as-planned": 12,
+                "amended": 1
               },
               "qa": [
                 {
@@ -11351,7 +11364,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T03:59:00Z",
+        "generated": "2026-12-24T04:22:34Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -11375,7 +11388,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanGraphics",
-        "generated": "2026-12-24T03:59:00Z",
+        "generated": "2026-12-24T04:22:34Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -11804,9 +11817,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "branch": "feature/12-dokka-and-project-site",
             "system": "documentation-pipeline",
             "step": "document",
-            "detail": "The review found small points in comments, KDoc and the website folder's README, among them three statements that are not quite true: what the assembly script leaves behind when it fails, how many things are added to the published files, and a Linux job said to host tests that do not exist yet. They are being corrected. The Dokka configuration needs no change.",
+            "detail": "The comments, the KDoc and the website folder's README are corrected, with no change in behaviour, and the tests that exercise the change pass. The API reference renders for the root and both modules without a warning. The plan and its follow-ups are being brought in line with the build.",
             "since": "2026-12-24T03:37:02Z",
-            "updated": "2026-12-24T03:57:40Z",
+            "updated": "2026-12-24T04:22:03Z",
             "qa": [
               {
                 "pass": 1,
@@ -19282,7 +19295,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "1d8fad3872ef9ce1933dda9bd6b60e9c822057b3",
+      "head": "bc83f21f80cc7dec564103c9d8d786d1cec68d09",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
