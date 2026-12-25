@@ -27,6 +27,5 @@ fun registerSetTest(name: String, set: String) = tasks.register<Test>(name) {
 }
 
 registerSetTest("gatingTest", "gating")
-registerSetTest("componentTest", "component")
 registerSetTest("integrationTest", "integration")
 registerSetTest("deterministicTest", "deterministic")

@@ -52,6 +52,9 @@ internal object JavaFloorScan {
     /** A class file's major version is the Java release it was compiled for plus this. */
     private const val MAJOR_OFFSET = 44
 
+    /** The path of a class a multi-release jar keeps for one Java release and later ones; the group is that release. */
+    private val VERSIONED = Regex("""META-INF/versions/(\d+)/.*""")
+
     /**
      * The class-file major version of a Java release.
      *
@@ -62,7 +65,8 @@ internal object JavaFloorScan {
 
     /**
      * Checks the class-file version of every class of a jar or a folder, from the first eight bytes of each. A class
-     * under `META-INF/versions/` is left out: only a runtime of that release or a newer one loads it.
+     * under `META-INF/versions/N/` is left out when N is above [javaFloor], because a runtime of the floor's release
+     * never loads it.
      *
      * @param root a jar, or a folder of class files.
      * @param javaFloor the Java release no class may be above.
@@ -71,8 +75,8 @@ internal object JavaFloorScan {
      */
     fun classFiles(root: File, javaFloor: Int): Result<FloorScan> = runCatching {
         val headers = when {
-            root.isDirectory -> folderHeaders(root)
-            root.isFile -> jarHeaders(root)
+            root.isDirectory -> folderHeaders(root, javaFloor)
+            root.isFile -> jarHeaders(root, javaFloor)
             else -> throw FileNotFoundException("$root does not exist")
         }
         FloorScan(
@@ -96,19 +100,21 @@ internal object JavaFloorScan {
     )
 
     //region reading class files
-    private fun isCheckedClass(path: String): Boolean =
-        path.endsWith(".class") && !path.startsWith("META-INF/versions/")
+    private fun isCheckedClass(path: String, javaFloor: Int): Boolean {
+        val release = VERSIONED.matchEntire(path)?.groupValues?.get(1)?.toIntOrNull()
+        return path.endsWith(".class") && (release == null || release <= javaFloor)
+    }
 
-    private fun folderHeaders(folder: File): List<Pair<String, ByteArray>> = folder.walkTopDown()
+    private fun folderHeaders(folder: File, javaFloor: Int): List<Pair<String, ByteArray>> = folder.walkTopDown()
         .filter { it.isFile }
         .map { it.relativeTo(folder).invariantSeparatorsPath to it }
-        .filter { (path, _) -> isCheckedClass(path) }
+        .filter { (path, _) -> isCheckedClass(path, javaFloor) }
         .map { (path, file) -> path to file.inputStream().use(::header) }
         .toList()
 
-    private fun jarHeaders(jar: File): List<Pair<String, ByteArray>> = ZipFile(jar).use { zip ->
+    private fun jarHeaders(jar: File, javaFloor: Int): List<Pair<String, ByteArray>> = ZipFile(jar).use { zip ->
         zip.entries().asSequence()
-            .filter { isCheckedClass(it.name) }
+            .filter { isCheckedClass(it.name, javaFloor) }
             .map { entry -> entry.name to zip.getInputStream(entry).use(::header) }
             .toList()
     }

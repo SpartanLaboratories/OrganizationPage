@@ -12,10 +12,11 @@ import java.util.zip.ZipOutputStream
  * The eight-byte header of a class file, which is all of it the Java-floor check reads.
  *
  * @param major the class-file major version, such as 65 for Java 21.
- * @return the magic number, minor version 0 and [major], big-endian.
+ * @param minor the minor version, such as 65535 for a class that uses preview features.
+ * @return the magic number, [minor] and [major], big-endian.
  */
-internal fun classHeader(major: Int): ByteArray =
-    ByteBuffer.allocate(8).putInt(0xCAFEBABE.toInt()).putInt(major).array()
+internal fun classHeader(major: Int, minor: Int = 0): ByteArray =
+    ByteBuffer.allocate(8).putInt(0xCAFEBABE.toInt()).putShort(minor.toShort()).putShort(major.toShort()).array()
 
 /**
  * Writes files into this folder, creating it and the folders of each path.

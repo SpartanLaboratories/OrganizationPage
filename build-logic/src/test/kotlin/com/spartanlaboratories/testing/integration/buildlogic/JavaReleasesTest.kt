@@ -70,24 +70,26 @@ class JavaReleasesTest {
         assertEquals(21, toolchain.languageVersion.get().asInt())
     }
 
+    // classFolders: each folder the guard reads and the task that fills it, which has to run first.
     private fun assertGuards(
         project: Project,
         runtimeClasspath: String,
-        classFolders: Set<String>,
+        classFolders: Map<String, String>,
         variants: Set<String>,
     ) {
         val guard = project.guard()
+        fun inProject(file: File): String = file.relativeTo(project.projectDir).invariantSeparatorsPath
         assertEquals(17, guard.javaFloor.get())
-        assertEquals(
-            classFolders,
-            guard.classes.files.map { it.relativeTo(project.projectDir).invariantSeparatorsPath }.toSet(),
-        )
+        assertEquals(classFolders.keys, guard.classes.files.map(::inProject).toSet())
+        val runFirst = guard.taskDependencies.getDependencies(guard).map { it.name }
+        assertTrue(runFirst.containsAll(classFolders.values), "$runFirst")
         // The configuration itself, not its files: resolving it would need a repository.
         assertEquals(
             listOf<Any?>(project.configurations.getByName(runtimeClasspath)),
             guard.runtimeClasspath.from.map { (it as Provider<*>).get() },
         )
         assertEquals(variants.map { LibraryVariant(it, 17) }.toSet(), guard.variants.get().toSet())
+        assertEquals("build/reports/java-floor/verifyJavaFloor.txt", inProject(guard.report.get().asFile))
         val check = project.tasks.getByName("check")
         assertContains(check.taskDependencies.getDependencies(check), guard)
     }
@@ -102,11 +104,11 @@ class JavaReleasesTest {
         assertGuards(
             kotlinJvm(),
             runtimeClasspath = "runtimeClasspath",
-            classFolders = setOf(
-                "build/classes/kotlin/main",
-                "build/classes/java/main",
-                "build/classes/kotlin/test",
-                "build/classes/java/test",
+            classFolders = mapOf(
+                "build/classes/kotlin/main" to "compileKotlin",
+                "build/classes/java/main" to "compileJava",
+                "build/classes/kotlin/test" to "compileTestKotlin",
+                "build/classes/java/test" to "compileTestJava",
             ),
             variants = setOf("apiElements", "runtimeElements"),
         )
@@ -124,11 +126,11 @@ class JavaReleasesTest {
         assertGuards(
             project,
             runtimeClasspath = "jvmRuntimeClasspath",
-            classFolders = setOf(
-                "build/classes/kotlin/jvm/main",
-                "build/classes/java/jvmMain",
-                "build/classes/kotlin/jvm/test",
-                "build/classes/java/jvmTest",
+            classFolders = mapOf(
+                "build/classes/kotlin/jvm/main" to "compileKotlinJvm",
+                "build/classes/java/jvmMain" to "compileJvmMainJava",
+                "build/classes/kotlin/jvm/test" to "compileTestKotlinJvm",
+                "build/classes/java/jvmTest" to "compileJvmTestJava",
             ),
             variants = setOf("jvmApiElements", "jvmRuntimeElements"),
         )
@@ -137,17 +139,21 @@ class JavaReleasesTest {
     }
 
     @Test
-    fun theConventionPluginGuardsAModuleWhicheverPluginComesFirst() {
-        listOf(
-            listOf("organizationpage.java-floor", "org.jetbrains.kotlin.jvm"),
-            listOf("org.jetbrains.kotlin.jvm", "organizationpage.java-floor"),
-        ).forEachIndexed { index, plugins ->
-            val project = inMemoryProject(directory.resolve("$index"), *plugins.toTypedArray())
-            val guard = project.guard()
+    fun theConventionPluginSetsUpAModuleWhicheverPluginComesFirst() {
+        val floor = "organizationpage.java-floor"
+        listOf("org.jetbrains.kotlin.jvm", "org.jetbrains.kotlin.multiplatform")
+            .flatMap { kotlin -> listOf(listOf(floor, kotlin), listOf(kotlin, floor)) }
+            .forEachIndexed { index, plugins ->
+                val project = inMemoryProject(directory.resolve("$index"), *plugins.toTypedArray())
+                project.extensions.findByType(KotlinMultiplatformExtension::class.java)?.jvm()
+                val guard = project.guard()
 
-            assertEquals(4, guard.classes.files.size, plugins.first())
-            val java = project.tasks.withType(JavaCompile::class.java).first()
-            assertEquals(guard.javaFloor.get(), java.options.release.get(), plugins.first())
-        }
+                assertEquals(4, guard.classes.files.size, "$plugins")
+                assertEquals(List(2) { guard.javaFloor.get() }, guard.variants.get().map { it.javaRelease }, "$plugins")
+                val java = project.tasks.withType(JavaCompile::class.java).first()
+                assertEquals(guard.javaFloor.get(), java.options.release.get(), "$plugins")
+                val toolchain = project.extensions.getByType(JavaPluginExtension::class.java).toolchain
+                assertTrue(toolchain.languageVersion.get().asInt() >= guard.javaFloor.get(), "$plugins")
+            }
     }
 }

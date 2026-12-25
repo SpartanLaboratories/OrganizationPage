@@ -1,4 +1,4 @@
-package com.spartanlaboratories.testing.component.buildlogic
+package com.spartanlaboratories.testing.integration.buildlogic
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories
@@ -30,11 +30,18 @@ import kotlin.test.assertFalse
 import org.junit.jupiter.api.io.TempDir
 //endregion
 
-/** The guard task on its own, over class files of a header alone: what it passes, what it fails and what it says. */
+/**
+ * The guard task on its own, over class files of a header alone: what it passes, what it fails, what it says and what
+ * makes Gradle run it again.
+ */
 class VerifyJavaFloorTest {
     @TempDir lateinit var directory: File
 
     private val own by lazy { directory.resolve("classes").withFiles("a/Own.class" to classHeader(65)) }
+    private val dependency by lazy {
+        directory.resolve("libs/old.jar").asJar("b/Old.class" to classHeader(52), "b/Older.class" to classHeader(50))
+    }
+    private val declared = listOf("apiElements", "runtimeElements", "mainSourceElements").map { LibraryVariant(it, 21) }
     private val report get() = directory.resolve("report.txt")
 
     // A module that holds to a Java 21 floor, before the test changes it.
@@ -42,8 +49,8 @@ class VerifyJavaFloorTest {
         inMemoryProject(directory).tasks.register("verifyJavaFloor", VerifyJavaFloor::class.java).get().apply {
             javaFloor.set(21)
             classes.from(own)
-            runtimeClasspath.from(directory.resolve("libs/old.jar").asJar("b/Old.class" to classHeader(52)))
-            variants.set(listOf(LibraryVariant("apiElements", 21)))
+            runtimeClasspath.from(dependency)
+            variants.set(declared)
             report.set(this@VerifyJavaFloorTest.report)
             change()
         }
@@ -58,7 +65,32 @@ class VerifyJavaFloorTest {
     fun aModuleAtItsFloorPassesAndIsReported() {
         guard { classes.from(directory.resolve("no-java-source")) }.verify()
 
-        assertEquals("$HELD: 1 classes, 1 runtime dependency classes, 1 variants\n", report.readText())
+        assertEquals("$HELD: 1 classes, 2 runtime dependency classes, 3 variants\n", report.readText())
+    }
+
+    @Test
+    fun theOrganizationsLowestFloorIsAccepted() {
+        guard {
+            javaFloor.set(11)
+            classes.setFrom(directory.resolve("java-11").withFiles("a/Own.class" to classHeader(55)))
+            variants.set(listOf(LibraryVariant("apiElements", 11)))
+        }.verify()
+
+        assertEquals(
+            "Java 11 floor (class-file major 55, org.gradle.jvm.version 11): " +
+                "1 classes, 2 runtime dependency classes, 1 variants\n",
+            report.readText(),
+        )
+    }
+
+    @Test
+    fun aFloorBelowTheOrganizationsIsRefused() {
+        val failure = assertFailsWith<InvalidUserDataException> { guard { javaFloor.set(10) }.verify() }
+
+        assertEquals(
+            ":verifyJavaFloor: the Java floor is 10, and the organization allows none below 11",
+            failure.message,
+        )
     }
 
     @Test
@@ -86,10 +118,10 @@ class VerifyJavaFloorTest {
         assertEquals(
             listOf(
                 "  - variant 'jvmApiElements' declares org.gradle.jvm.version nothing, not 21",
-                "  - variant 'runtimeElements' declares org.gradle.jvm.version 23, not 21",
+                "  - variant 'jvmRuntimeElements' declares org.gradle.jvm.version 23, not 21",
             ),
             findingsOf {
-                variants.addAll(LibraryVariant("jvmApiElements", null), LibraryVariant("runtimeElements", 23))
+                variants.addAll(LibraryVariant("jvmApiElements", null), LibraryVariant("jvmRuntimeElements", 23))
             },
         )
     }
@@ -103,6 +135,15 @@ class VerifyJavaFloorTest {
                 variants.empty()
             },
         )
+    }
+
+    @Test
+    fun aDependencyThatCannotBeReadFails() {
+        val broken = directory.withFiles("libs/broken.jar" to ByteArray(4)).resolve("libs/broken.jar")
+
+        val failure = assertFailsWith<GradleException> { guard { runtimeClasspath.from(broken) }.verify() }
+
+        assertEquals(":verifyJavaFloor: cannot read $broken", failure.message)
     }
 
     @Test
@@ -123,22 +164,12 @@ class VerifyJavaFloorTest {
     }
 
     @Test
-    fun aFloorBelowTheOrganizationsIsRefused() {
-        val failure = assertFailsWith<InvalidUserDataException> { guard { javaFloor.set(10) }.verify() }
+    fun gradleTracksAllItReadsAndWrites() {
+        val guard = guard()
 
-        assertEquals(
-            ":verifyJavaFloor: the Java floor is 10, and the organization allows none below 11",
-            failure.message,
-        )
-    }
-
-    @Test
-    fun aDependencyThatCannotBeReadFails() {
-        val broken = directory.withFiles("libs/broken.jar" to ByteArray(4)).resolve("libs/broken.jar")
-
-        val failure = assertFailsWith<GradleException> { guard { runtimeClasspath.from(broken) }.verify() }
-
-        assertEquals(":verifyJavaFloor: cannot read $broken", failure.message)
+        assertEquals(setOf(own, dependency), guard.inputs.files.files)
+        assertEquals(mapOf("javaFloor" to 21, "variants" to declared), guard.inputs.properties)
+        assertEquals(setOf(report), guard.outputs.files.files)
     }
 
     private companion object {

@@ -52,5 +52,9 @@ configurations.consumable("apiReferenceElements") {
 }
 
 // `check` does not reach an included build by itself: this runs build-logic's tests with every other test, in
-// `./gradlew build` and `./gradlew check` alike.
-tasks.check { dependsOn(gradle.includedBuild("build-logic").task(":check")) }
+// `./gradlew build` and `./gradlew check` alike. It names the guard of each JVM module as well, so a module that has
+// lost its Java floor fails the build.
+tasks.check {
+    dependsOn(gradle.includedBuild("build-logic").task(":check"))
+    dependsOn(":shared:verifyJavaFloor", ":server:verifyJavaFloor", ":workflow-checks:verifyJavaFloor")
+}

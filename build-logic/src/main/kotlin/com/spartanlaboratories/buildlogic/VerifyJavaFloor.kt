@@ -25,9 +25,9 @@ import java.io.File
  * The task `verifyJavaFloor`: fails when the module is not at its Java floor.
  *
  * It reads what the build produced, not the compiler settings that should have produced it. It fails when a class of
- * [classes] or of [runtimeClasspath] is above the floor's class-file major version, `META-INF/versions/` left out;
- * when a variant of [variants] declares an `org.gradle.jvm.version` other than the floor, or none; and when there is
- * no class in [classes] or no variant to check.
+ * [classes] or of [runtimeClasspath] is above the floor's class-file major version, save one under
+ * `META-INF/versions/N/` with N above the floor; when a variant of [variants] declares an `org.gradle.jvm.version`
+ * other than the floor, or none; and when there is no class in [classes] or no variant to check.
  *
  * It deletes [report] at the start of each run, so a failing run leaves none, and writes one line to it when it passes.
  */
