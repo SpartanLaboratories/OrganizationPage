@@ -49,9 +49,9 @@ window.dashboardLive&&window.dashboardLive("plan",
   ],
   "wip": {
     "step": "qa",
-    "since": "2026-12-25T18:02:40Z",
-    "updated": "2026-12-25T18:02:40Z",
-    "detail": "The corrected guard and its tests are under review.",
+    "since": "2026-12-25T18:30:18Z",
+    "updated": "2026-12-25T18:30:18Z",
+    "detail": "The guard with its completed tests is under review.",
     "steps": [
       "sizing",
       "interview",
@@ -268,38 +268,30 @@ window.dashboardLive&&window.dashboardLive("plan",
       }
     ],
     "remediation": {
-      "pass": 1,
-      "route": "re-plan-then-remediation",
+      "pass": 2,
+      "route": "remediation",
       "steps": [
         {
-          "id": "re-pass",
-          "name": "Plan re-pass for Quality Review 1's findings",
-          "state": "done",
-          "started": "2026-12-25T17:28:34Z",
-          "finished": "2026-12-25T17:55:55Z",
-          "report": "The plan is corrected. The guard leaves out a class under META-INF/versions/N/ only when N is above the floor, the root's check names the three modules' guards so a module that loses its floor fails the build, and the tests that read files move to the integration tests."
-        },
-        {
           "id": "fixes",
-          "name": "Fixes for Quality Review 1's findings",
+          "name": "Fixes for Quality Review 2's findings",
           "state": "done",
-          "started": "2026-12-25T17:55:55Z",
-          "finished": "2026-12-25T18:02:40Z",
-          "report": "The build is at the corrected plan. All 26 tests pass, the guard holds in the three modules, and each fault put in on purpose is caught."
+          "started": "2026-12-25T18:25:22Z",
+          "finished": "2026-12-25T18:30:18Z",
+          "report": "The five missing cases are tested, one by a new test and the others by widening tests there were. All 27 tests pass, and the guard itself did not change."
         },
         {
           "id": "review",
-          "name": "Quality Review 2",
+          "name": "Quality Review 3",
           "state": "current",
-          "started": "2026-12-25T18:02:40Z"
+          "started": "2026-12-25T18:30:18Z"
         }
       ]
     },
     "open": [],
     "event": {
       "name": "qa-pass",
-      "at": "2026-12-25T18:02:40Z",
-      "note": "Quality Review 2: running"
+      "at": "2026-12-25T18:30:18Z",
+      "note": "Quality Review 3: running"
     },
     "history": {
       "sizing": [
@@ -664,6 +656,36 @@ window.dashboardLive&&window.dashboardLive("plan",
               "note": "All 24 tests of the included build pass, and `verifyJavaFloor` passes in the three modules. Changes requested, with eight findings. The one in the code: the guard skips every class under `META-INF/versions/`, though Java 21 loads the ones there for release 21 and below, so a class above the floor among them goes unseen. The seven in the tests: several ways the guard's wiring could break have no test. The plan is corrected first, because it leaves those classes out too, and the code follows it. The findings touch the guard and the included build that sets it up."
             }
           ]
+        },
+        {
+          "since": "2026-12-25T18:02:40Z",
+          "ended": "2026-12-25T18:25:15Z",
+          "endedBy": "qa-pass",
+          "to": "remediation",
+          "event": {
+            "name": "qa-pass",
+            "at": "2026-12-25T18:02:40Z",
+            "note": "Quality Review 2: running"
+          },
+          "detail": "The corrected guard and its tests are under review.",
+          "qa": [
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "date": "2026-12-25",
+              "at": "2026-12-25T18:25:15Z",
+              "findings": {
+                "test": 5,
+                "code": 0
+              },
+              "severity": {
+                "minor": 4,
+                "other": 1
+              },
+              "route": "remediation",
+              "note": "The code is right: all 26 tests of the included build pass, and `verifyJavaFloor` passes in the three modules. Changes requested for five cases that no test covers: that Gradle runs the guard's check at all, a versioned class in a folder or in a package, a missing runtime dependency, the cause the guard gives when it cannot read a file, and the guard still running when it has no class to read. The correction adds the missing cases to the tests and leaves the guard as it is."
+            }
+          ]
         }
       ],
       "remediation": [
@@ -724,6 +746,56 @@ window.dashboardLive&&window.dashboardLive("plan",
               "note": "All 24 tests of the included build pass, and `verifyJavaFloor` passes in the three modules. Changes requested, with eight findings. The one in the code: the guard skips every class under `META-INF/versions/`, though Java 21 loads the ones there for release 21 and below, so a class above the floor among them goes unseen. The seven in the tests: several ways the guard's wiring could break have no test. The plan is corrected first, because it leaves those classes out too, and the code follows it. The findings touch the guard and the included build that sets it up."
             }
           ]
+        },
+        {
+          "since": "2026-12-25T18:25:15Z",
+          "ended": "2026-12-25T18:30:18Z",
+          "endedBy": "qa-pass",
+          "to": "qa",
+          "event": {
+            "name": "implementation-stage",
+            "at": "2026-12-25T18:30:18Z",
+            "note": "1 of 2 stages done; the next current"
+          },
+          "detail": "The five missing cases are tested, one by a new test and the others by widening tests there were. All 27 tests pass, and the guard itself did not change.",
+          "remediation": {
+            "pass": 2,
+            "route": "remediation",
+            "steps": [
+              {
+                "id": "fixes",
+                "name": "Fixes for Quality Review 2's findings",
+                "state": "done",
+                "started": "2026-12-25T18:25:22Z",
+                "finished": "2026-12-25T18:30:18Z",
+                "report": "The five missing cases are tested, one by a new test and the others by widening tests there were. All 27 tests pass, and the guard itself did not change."
+              },
+              {
+                "id": "review",
+                "name": "Quality Review 3",
+                "state": "current",
+                "started": "2026-12-25T18:30:18Z"
+              }
+            ]
+          },
+          "qa": [
+            {
+              "pass": 2,
+              "verdict": "changes-requested",
+              "date": "2026-12-25",
+              "at": "2026-12-25T18:25:15Z",
+              "findings": {
+                "test": 5,
+                "code": 0
+              },
+              "severity": {
+                "minor": 4,
+                "other": 1
+              },
+              "route": "remediation",
+              "note": "The code is right: all 26 tests of the included build pass, and `verifyJavaFloor` passes in the three modules. Changes requested for five cases that no test covers: that Gradle runs the guard's check at all, a versioned class in a folder or in a package, a missing runtime dependency, the cause the guard gives when it cannot read a file, and the guard still running when it has no class to read. The correction adds the missing cases to the tests and leaves the guard as it is."
+            }
+          ]
         }
       ]
     },
@@ -747,9 +819,25 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       {
         "pass": 2,
+        "verdict": "changes-requested",
+        "date": "2026-12-25",
+        "at": "2026-12-25T18:25:15Z",
+        "findings": {
+          "test": 5,
+          "code": 0
+        },
+        "severity": {
+          "minor": 4,
+          "other": 1
+        },
+        "route": "remediation",
+        "note": "The code is right: all 26 tests of the included build pass, and `verifyJavaFloor` passes in the three modules. Changes requested for five cases that no test covers: that Gradle runs the guard's check at all, a versioned class in a folder or in a package, a missing runtime dependency, the cause the guard gives when it cannot read a file, and the guard still running when it has no class to read. The correction adds the missing cases to the tests and leaves the guard as it is."
+      },
+      {
+        "pass": 3,
         "verdict": "running",
         "date": "2026-12-25",
-        "at": "2026-12-25T18:02:40Z",
+        "at": "2026-12-25T18:30:18Z",
         "findings": {}
       }
     ],
@@ -884,6 +972,26 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-25",
       "column": "built",
       "label": "Quality Review 2: running"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Quality Review 2: changes requested, 5 findings (4 minor, 1 other; 5 test)"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Correction of Quality Review 2: Fixes for Quality Review 2's findings current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Correction of Quality Review 2: 1 stage done; Quality Review 3 current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Quality Review 3: running"
     }
   ],
   "rows": [
@@ -1504,7 +1612,7 @@ window.dashboardLive&&window.dashboardLive("plan",
           },
           {
             "state": "amended",
-            "text": "The root's `check` depends on the included build's, so CI's build command runs its tests with the guards. After Quality Review 1 there are 26 tests, all passing, and the root's `check` also names the guards of the three modules, so a module that loses the plugin's line fails the build. A repeated run of the guard was up to date and reused the configuration cache."
+            "text": "The root's `check` depends on the included build's, so CI's build command runs its tests with the guards. There are 27 tests after Quality Review 2, all passing. Since Quality Review 1 the root's `check` also names the guards of the three modules, so a module that loses the plugin's line fails the build. A repeated run of the guard was up to date and reused the configuration cache."
           }
         ],
         "changes": [
@@ -1525,6 +1633,18 @@ window.dashboardLive&&window.dashboardLive("plan",
             "why": "Quality Review 1 found several ways the guard's wiring could break with no test. The integration set holds the tests that read files.",
             "when": "Quality Review 1 · Resolution",
             "link": "plan.md#8-test-plan"
+          },
+          {
+            "what": "The included build has 27 tests, in place of 26: the added one, `aDependencyThatIsMissingFails`, holds that a missing entry of the runtime class path stops the guard with `cannot read` and its path.",
+            "why": "Quality Review 2 found no test for it. A folder of the module's own classes may be missing, a dependency may not.",
+            "when": "Quality Review 2 · Correction",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "Five of the planned tests hold more than the plan says: that Gradle runs the guard's check at all, that a versioned class is treated alike in a folder and in a jar, in a package and outside one, that a file that cannot be read is named with its cause, and that the guard also runs in a module with no class to read.",
+            "why": "Each of these could have broken with every test passing. The guard itself did not change.",
+            "when": "Quality Review 2 · Correction",
+            "link": "final-implementation.md#deviations"
           }
         ]
       },
@@ -1828,7 +1948,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "system",
         "effect": "behaviour",
         "system": "deployment",
-        "summary": "Their commands stay and run more: the included build's 26 tests and the three guards. The deploy build therefore also stops, before staging, when one of these fails. No workflow file changes, and staging and approval are as they were.",
+        "summary": "Their commands stay and run more: the included build's 27 tests and the three guards. The deploy build therefore also stops, before staging, when one of these fails. No workflow file changes, and staging and approval are as they were.",
         "link": "consequences.md#blast-radius"
       },
       {
@@ -1931,11 +2051,19 @@ window.dashboardLive&&window.dashboardLive("plan",
         "ref": "consequences.md#known-gaps",
         "entry": "adaptation.0",
         "system": "shared"
+      },
+      {
+        "what": "CI and the deploy build run 27 tests of the included build, in place of 26.",
+        "why": "Quality Review 2 asked for a test of a missing runtime dependency.",
+        "when": "Quality Review 2 · Correction",
+        "ref": "final-implementation.md#deviations",
+        "entry": "downstream.1",
+        "system": "deployment"
       }
     ]
   },
   "tests": {
-    "updated": "2026-12-25T18:02:40Z",
+    "updated": "2026-12-25T18:30:18Z",
     "added": [
       {
         "class": "JavaFloorGuardTest",
@@ -1952,7 +2080,7 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 3,
           "failed": 0,
           "skipped": 0,
-          "at": "2026-12-25T18:02:40Z"
+          "at": "2026-12-25T18:30:18Z"
         }
       },
       {
@@ -1960,17 +2088,17 @@ window.dashboardLive&&window.dashboardLive("plan",
         "module": "build-logic",
         "testSet": "integration",
         "path": "build-logic/src/test/kotlin/com/spartanlaboratories/testing/integration/buildlogic/VerifyJavaFloorTest.kt",
-        "tests": 11,
+        "tests": 12,
         "rows": [
           "floor-check"
         ],
         "stage": "S1",
         "result": {
           "state": "passed",
-          "passed": 11,
+          "passed": 12,
           "failed": 0,
           "skipped": 0,
-          "at": "2026-12-25T18:02:40Z"
+          "at": "2026-12-25T18:30:18Z"
         }
       },
       {
@@ -1991,7 +2119,7 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 5,
           "failed": 0,
           "skipped": 0,
-          "at": "2026-12-25T18:02:40Z"
+          "at": "2026-12-25T18:30:18Z"
         }
       },
       {
@@ -2009,7 +2137,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "at": "2026-12-25T18:02:40Z"
+          "at": "2026-12-25T18:30:18Z",
+          "pass": null
         }
       },
       {
@@ -2027,7 +2156,8 @@ window.dashboardLive&&window.dashboardLive("plan",
           "passed": 3,
           "failed": 0,
           "skipped": 0,
-          "at": "2026-12-25T18:02:40Z"
+          "at": "2026-12-25T18:30:18Z",
+          "pass": null
         }
       }
     ],
