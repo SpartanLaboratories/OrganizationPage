@@ -48,10 +48,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "halted",
-    "since": "2026-12-25T03:08:23Z",
-    "updated": "2026-12-25T03:08:23Z",
-    "detail": "Waiting on you: the answers to three questions about the design",
+    "step": "branch",
+    "since": "2026-12-25T16:51:20Z",
+    "updated": "2026-12-25T16:51:20Z",
+    "detail": "The plan stands as written, with no open question: one included build holds the Java floor and the toolchain's release, both 21, and guards the floor.",
     "steps": [
       "sizing",
       "interview",
@@ -77,8 +77,9 @@ window.dashboardLive&&window.dashboardLive("plan",
           "17",
           "21"
         ],
-        "answer": null,
-        "asked": "2026-12-25T03:08:23Z"
+        "answer": "The third option: 21. The compiled output still needs Java 21, now by decision, and a later toolchain raise no longer raises it.",
+        "asked": "2026-12-25T03:08:23Z",
+        "answered": "2026-12-25T08:17:13Z"
       },
       {
         "text": "Where should the one place the three modules share live?",
@@ -86,8 +87,9 @@ window.dashboardLive&&window.dashboardLive("plan",
           "An included build, build-logic/, with one convention plugin the three modules apply",
           "The root build.gradle.kts, as a second hook beside Dokka's"
         ],
-        "answer": null,
-        "asked": "2026-12-25T03:08:23Z"
+        "answer": "The first option: an included build, `build-logic/`, whose one convention plugin the three modules apply.",
+        "asked": "2026-12-25T03:08:23Z",
+        "answered": "2026-12-25T08:17:13Z"
       },
       {
         "text": "Should the toolchain's release, 21, move into that same place?",
@@ -95,8 +97,9 @@ window.dashboardLive&&window.dashboardLive("plan",
           "Yes: the toolchain and the floor sit side by side as two separate values",
           "No: the three module lines stay, and only the floor is shared"
         ],
-        "answer": null,
-        "asked": "2026-12-25T03:08:23Z"
+        "answer": "The first option: yes. The toolchain's 21 moves there beside the floor, as a separate value.",
+        "asked": "2026-12-25T03:08:23Z",
+        "answered": "2026-12-25T08:17:13Z"
       }
     ],
     "plan": null,
@@ -104,8 +107,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     "remediation": null,
     "open": [],
     "event": {
-      "name": "halted",
-      "at": "2026-12-25T03:08:23Z"
+      "name": "plan-accepted",
+      "at": "2026-12-25T16:51:20Z"
     },
     "history": {
       "sizing": [
@@ -135,8 +138,9 @@ window.dashboardLive&&window.dashboardLive("plan",
                 "17",
                 "21"
               ],
-              "answer": null,
-              "asked": "2026-12-25T03:08:23Z"
+              "answer": "The third option: 21. The compiled output still needs Java 21, now by decision, and a later toolchain raise no longer raises it.",
+              "asked": "2026-12-25T03:08:23Z",
+              "answered": "2026-12-25T08:17:13Z"
             },
             {
               "text": "Where should the one place the three modules share live?",
@@ -144,8 +148,9 @@ window.dashboardLive&&window.dashboardLive("plan",
                 "An included build, build-logic/, with one convention plugin the three modules apply",
                 "The root build.gradle.kts, as a second hook beside Dokka's"
               ],
-              "answer": null,
-              "asked": "2026-12-25T03:08:23Z"
+              "answer": "The first option: an included build, `build-logic/`, whose one convention plugin the three modules apply.",
+              "asked": "2026-12-25T03:08:23Z",
+              "answered": "2026-12-25T08:17:13Z"
             },
             {
               "text": "Should the toolchain's release, 21, move into that same place?",
@@ -153,19 +158,112 @@ window.dashboardLive&&window.dashboardLive("plan",
                 "Yes: the toolchain and the floor sit side by side as two separate values",
                 "No: the three module lines stay, and only the floor is shared"
               ],
-              "answer": null,
-              "asked": "2026-12-25T03:08:23Z"
+              "answer": "The first option: yes. The toolchain's 21 moves there beside the floor, as a separate value.",
+              "asked": "2026-12-25T03:08:23Z",
+              "answered": "2026-12-25T08:17:13Z"
             }
           ],
           "held": true
+        },
+        {
+          "since": "2026-12-25T08:17:13Z",
+          "ended": "2026-12-25T08:20:22Z",
+          "endedBy": "researched",
+          "to": "plan",
+          "event": {
+            "name": "resumed",
+            "at": "2026-12-25T08:17:13Z"
+          },
+          "detail": "The floor is Java 21. It lives in an included build, build-logic/, whose one convention plugin the three modules apply, and the toolchain's release moves there beside it as a separate value.",
+          "interview": [
+            {
+              "text": "Which Java release should be the floor?",
+              "options": [
+                "11, the organization's minimum",
+                "17",
+                "21"
+              ],
+              "answer": "The third option: 21. The compiled output still needs Java 21, now by decision, and a later toolchain raise no longer raises it.",
+              "asked": "2026-12-25T03:08:23Z",
+              "answered": "2026-12-25T08:17:13Z"
+            },
+            {
+              "text": "Where should the one place the three modules share live?",
+              "options": [
+                "An included build, build-logic/, with one convention plugin the three modules apply",
+                "The root build.gradle.kts, as a second hook beside Dokka's"
+              ],
+              "answer": "The first option: an included build, `build-logic/`, whose one convention plugin the three modules apply.",
+              "asked": "2026-12-25T03:08:23Z",
+              "answered": "2026-12-25T08:17:13Z"
+            },
+            {
+              "text": "Should the toolchain's release, 21, move into that same place?",
+              "options": [
+                "Yes: the toolchain and the floor sit side by side as two separate values",
+                "No: the three module lines stay, and only the floor is shared"
+              ],
+              "answer": "The first option: yes. The toolchain's 21 moves there beside the floor, as a separate value.",
+              "asked": "2026-12-25T03:08:23Z",
+              "answered": "2026-12-25T08:17:13Z"
+            }
+          ]
+        }
+      ],
+      "plan": [
+        {
+          "since": "2026-12-25T08:20:22Z",
+          "ended": "2026-12-25T16:51:20Z",
+          "endedBy": "plan-accepted",
+          "to": "branch",
+          "event": {
+            "name": "plan-stage",
+            "at": "2026-12-25T16:48:29Z"
+          },
+          "detail": "The consequences are written: nothing published changes, check refuses more than before, six neighbouring issues are touched, the move onto the build framework is the one follow-up, and four known gaps stay.",
+          "plan": {
+            "state": "writing",
+            "since": "2026-12-25T08:20:22Z",
+            "stages": [
+              {
+                "id": "write",
+                "state": "done",
+                "started": "2026-12-25T08:20:22Z",
+                "finished": "2026-12-25T09:17:17Z",
+                "report": "The plan is drafted: one included build holds the Java floor, the toolchain's release and the guard, and each JVM module takes them with one line."
+              },
+              {
+                "id": "check",
+                "state": "done",
+                "started": "2026-12-25T09:17:17Z",
+                "finished": "2026-12-25T09:26:18Z",
+                "report": "The plan's code and diffs match the files that were tried in a copy of the repository; the check added a gating test of the one line a module takes, corrected three sentences and left nothing open.",
+                "result": "accepted"
+              },
+              {
+                "id": "consequences",
+                "state": "done",
+                "started": "2026-12-25T09:26:18Z",
+                "finished": "2026-12-25T16:48:29Z",
+                "report": "The consequences are written: nothing published changes, check refuses more than before, six neighbouring issues are touched, the move onto the build framework is the one follow-up, and four known gaps stay."
+              },
+              {
+                "id": "report",
+                "state": "done",
+                "started": "2026-12-25T16:48:29Z",
+                "finished": "2026-12-25T16:51:20Z",
+                "report": "The plan stands as written, with no open question: one included build holds the Java floor and the toolchain's release, both 21, and guards the floor."
+              }
+            ]
+          }
         }
       ]
     },
     "next": null,
     "qa": [],
     "qaMax": 3,
-    "waitingOn": "the answers to three questions about the design",
-    "resume": "interview",
+    "waitingOn": null,
+    "resume": null,
     "blockers": {
       "waitsOn": [],
       "blocks": []
@@ -175,12 +273,34 @@ window.dashboardLive&&window.dashboardLive("plan",
       {
         "step": "interview",
         "since": "2026-12-25T03:08:23Z",
-        "ended": null,
+        "ended": "2026-12-25T08:17:13Z",
         "by": "halted"
       }
     ]
   },
-  "milestones": [],
+  "milestones": [
+    {
+      "column": "gap",
+      "label": "Gaps written",
+      "date": "2026-12-25",
+      "ref": "#33",
+      "note": "nothing to research: the gaps from the issue and the code at the baseline"
+    },
+    {
+      "column": "considered",
+      "label": "Options weighed",
+      "date": "2026-12-25",
+      "ref": "plan.md",
+      "note": "where the two releases live, which release is the floor, how it is declared and what guards it, weighed in plan.md §5"
+    },
+    {
+      "column": "verdict",
+      "label": "Plan accepted",
+      "date": "2026-12-25",
+      "ref": "plan.md",
+      "note": "plan.md and consequences.md; three stages, S1 to S3, the last a check"
+    }
+  ],
   "trail": [
     {
       "date": "2026-12-25",
@@ -191,6 +311,37 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-25",
       "column": "gap",
       "label": "Halted at the interview: waiting on you (the answers to three questions about the design)"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "gap",
+      "label": "Resumed at the interview"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "gap",
+      "label": "Nothing to research; the plan next"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "verdict",
+      "label": "Plan stage: check/accept · write: done — The plan is drafted: one included build holds the Java floor, the toolchain's release and the guard, and each JVM module takes them with one line."
+    },
+    {
+      "date": "2026-12-25",
+      "column": "verdict",
+      "label": "Plan stage: write consequences · check/accept: accepted — The plan's code and diffs match the files that were tried in a copy of the repository; the check added a gating test of the one line a module takes, corrected three sentences and left nothing open."
+    },
+    {
+      "date": "2026-12-25",
+      "column": "verdict",
+      "label": "Plan stage: report · write consequences: done — The consequences are written: nothing published changes, check refuses more than before, six neighbouring issues are touched, the move onto the build framework is the one follow-up, and four known gaps stay."
+    },
+    {
+      "date": "2026-12-25",
+      "column": "verdict",
+      "label": "Plan accepted",
+      "ref": "plan.md"
     }
   ],
   "rows": [
@@ -211,7 +362,152 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending"
-      }
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "An included build, `build-logic/`, holds the Java releases of the three modules that build for the JVM.",
+            "ref": "plan.md#51-two-values-in-one-place",
+            "excerpt": {
+              "ref": "plan.md#51-two-values-in-one-place",
+              "heading": "5.1 Two values in one place",
+              "paragraph": "The convention plugin `organizationpage.java-floor` holds `javaFloor = 21` and `javaToolchain = 21` and passes them to one function, `configureJavaReleases`.",
+              "hash": "04ab06ff2ff3"
+            }
+          },
+          {
+            "text": "The Java floor and the toolchain's release are two separate values, each 21 today.",
+            "ref": "plan.md#51-two-values-in-one-place",
+            "excerpt": {
+              "ref": "plan.md#51-two-values-in-one-place",
+              "heading": "5.1 Two values in one place",
+              "paragraph": "The convention plugin `organizationpage.java-floor` holds `javaFloor = 21` and `javaToolchain = 21` and passes them to one function, `configureJavaReleases`.",
+              "hash": "04ab06ff2ff3"
+            }
+          },
+          {
+            "text": "Each of the three modules takes both with one line in its `plugins` block.",
+            "ref": "plan.md#52-what-a-module-takes",
+            "excerpt": {
+              "ref": "plan.md#52-what-a-module-takes",
+              "heading": "5.2 What a module takes",
+              "paragraph": "One line in its `plugins` block:",
+              "hash": "dd45ada5652a"
+            }
+          }
+        ],
+        "defense": "One file comes to hold both Java releases, so moving either starts in one place and neither drags the other along. An included build is where the organization's policy has a multiplatform library keep its shared build configuration, and it can test the guard. It uses the build framework's own names, so the later move onto the framework is a swap.",
+        "steps": [
+          {
+            "id": "6.1",
+            "what": "Add the Kotlin Gradle plugin and JUnit 5.14.5 to the version catalog, for the included build alone.",
+            "files": [
+              "gradle/libs.versions.toml"
+            ],
+            "check": "`./gradlew -p build-logic check`",
+            "link": "plan.md#61-gradlelibsversionstoml"
+          },
+          {
+            "id": "6.3",
+            "what": "Create the included build: it reads the root's catalog, compiles against the Kotlin plugin without carrying a copy of it, and has one task per test set.",
+            "files": [
+              "build-logic/settings.gradle.kts",
+              "build-logic/build.gradle.kts"
+            ],
+            "check": "`./gradlew -p build-logic check`",
+            "link": "plan.md#63-build-logicsettingsgradlekts-and-build-logicbuildgradlekts"
+          },
+          {
+            "id": "6.4",
+            "what": "Add the convention plugin `organizationpage.java-floor` with its two values, `javaFloor` and `javaToolchain`, passed to one function.",
+            "files": [
+              "build-logic/src/main/kotlin/organizationpage.java-floor.gradle.kts"
+            ],
+            "check": "`JavaFloorGuardTest` applies the plugin by its id",
+            "link": "plan.md#64-the-convention-plugin"
+          },
+          {
+            "id": "6.5",
+            "what": "Add `configureJavaReleases`, which sets the toolchain, the compilations' release, the declared release and the guard on a module.",
+            "files": [
+              "build-logic/src/main/kotlin/com/spartanlaboratories/buildlogic/JavaReleases.kt"
+            ],
+            "check": "`JavaReleasesTest`, with a floor of 17 under a toolchain of 21",
+            "link": "plan.md#65-javareleaseskt"
+          },
+          {
+            "id": "6.2",
+            "what": "Include the shared build from the root's settings.",
+            "files": [
+              "settings.gradle.kts"
+            ],
+            "check": "`./gradlew build` (stage S3)",
+            "link": "plan.md#62-settingsgradlekts"
+          },
+          {
+            "id": "6.10",
+            "what": "Leave `.gradle` and `.kotlin` folders at any depth out of what the image build copies.",
+            "files": [
+              ".dockerignore"
+            ],
+            "check": "none: no CI job builds the image",
+            "link": "plan.md#610-dockerignore"
+          }
+        ],
+        "tests": [
+          "gating — `JavaFloorGuardTest`, new: the plugin's one line puts a module at its floor and under the guard",
+          "integration — `JavaReleasesTest`, new: with a floor of 17 under a toolchain of 21, each value goes where it belongs, whichever plugin comes first"
+        ],
+        "risks": [
+          "A build with nothing stored downloads 45 files more, 104.5 MB, from the two hosts it already uses; failed downloads are the most common cause of failed runs (#59)",
+          "Raising the toolchain needs that JDK wherever the build runs: CI, the deploy build and the image's build stage install 21 alone",
+          "The image build is not tried: no CI job builds it"
+        ],
+        "source": "plan.md §5.1, §5.2, §6.1–6.5, §6.10, §9",
+        "link": "plan.md#51-two-values-in-one-place"
+      },
+      "options": [
+        {
+          "id": "included-build",
+          "name": "A convention plugin in an included build",
+          "summary": "`build-logic/` holds one convention plugin with the two values and the guard, and nothing else.",
+          "why": "The guard can have tests of its own there, and the build at 21 over 21 never shows it failing.",
+          "verdict": "accepted",
+          "signature": "id(\"organizationpage.java-floor\")",
+          "link": "plan.md#51-two-values-in-one-place",
+          "source": "plan.md §5.1"
+        },
+        {
+          "id": "root-build-hook",
+          "name": "A hook in the root build file, as Dokka's settings have",
+          "why": "Code in a build script can have no tests, and with floor and toolchain equal the build itself never shows the guard failing.",
+          "wins": "If the floor needed no guard, or a guard that could go without tests.",
+          "verdict": "declined",
+          "link": "plan.md#51-two-values-in-one-place",
+          "summary": "A second hook in the root `build.gradle.kts` sets the releases on every module, with no line in each.",
+          "source": "plan.md §5.1"
+        },
+        {
+          "id": "build-src",
+          "name": "`buildSrc`",
+          "why": "With the Kotlin plugin on its class path the root's versioned plugin requests fail, and without it `buildSrc` cannot set the compiler options.",
+          "verdict": "declined",
+          "link": "plan.md#51-two-values-in-one-place",
+          "summary": "The plugin lives in Gradle's `buildSrc` folder, whose class path reaches every build script.",
+          "source": "plan.md §5.1"
+        },
+        {
+          "id": "build-framework",
+          "name": "SpartanLabsBuildFramework now",
+          "why": "It has no plugin yet for any of the three modules: SpartanLabsBuildFramework#15 and SpartanLabsBuildFramework#67 are open, and nothing covers a module that holds only tests.",
+          "wins": "Once its plugins cover the three modules and check the floor of a module that is not published. The names here are its own already, so the move is a swap.",
+          "verdict": "deferred",
+          "link": "consequences.md#follow-ups",
+          "summary": "The three modules take their Java releases and the guard from the organization's build framework, with nothing of this repository's own.",
+          "source": "plan.md §2, §4; consequences.md, Follow-ups"
+        }
+      ]
     },
     {
       "id": "shared-jvm-target",
@@ -229,7 +525,93 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending"
-      }
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The JVM side of `shared` compiles to the Java floor, 21, and no longer to whatever the toolchain is.",
+            "ref": "plan.md#52-what-a-module-takes",
+            "excerpt": {
+              "ref": "plan.md#52-what-a-module-takes",
+              "heading": "5.2 What a module takes",
+              "paragraph": "One line in its `plugins` block:",
+              "hash": "dd45ada5652a"
+            }
+          },
+          {
+            "text": "The JavaScript side of `shared` takes no floor.",
+            "ref": "plan.md#4-non-goals",
+            "excerpt": {
+              "ref": "plan.md#4-non-goals",
+              "heading": "4. Non-goals",
+              "paragraph": "Moving the modules onto SpartanLabsBuildFramework. This repository will move onto it once its plugins cover these modules (SpartanLaboratories/SpartanLabsBuildFramework#15 and SpartanLaboratories/SpartanLabsBuildFramework#67); until then `build-logic/` holds the floor. The move is a follow-up. · Any other convention in `build-logic/`: the Dokka hook stays in the root build file (the root applies Dokka itself), and the modules keep their own functions for the tasks of single test sets. · `web` and the JavaScript side of `shared`: no JVM output, no floor. · Publishing: nothing is published, and …",
+              "hash": "741c1b64ab01"
+            }
+          }
+        ],
+        "defense": "The class files come out as they are today; what changes is that 21 is chosen. The compilations also see Java 21's API alone, so a later toolchain cannot let a newer call in unnoticed. The JavaScript side has no JVM output, so a floor would mean nothing there.",
+        "steps": [
+          {
+            "id": "6.5",
+            "what": "Set `jvmTarget`, `-Xjdk-release` and the Java compiler's `--release` to the floor on every JVM compilation, the tests' included, and leave a multiplatform module's other targets alone.",
+            "files": [
+              "build-logic/src/main/kotlin/com/spartanlaboratories/buildlogic/JavaReleases.kt"
+            ],
+            "check": "`JavaReleasesTest`",
+            "link": "plan.md#65-javareleaseskt"
+          },
+          {
+            "id": "6.8",
+            "what": "Give the module the plugin's line and drop `jvmToolchain(21)`.",
+            "files": [
+              "shared/build.gradle.kts"
+            ],
+            "check": "stage S3 compares every class file with the baseline's, byte for byte",
+            "link": "plan.md#68-the-three-modules"
+          }
+        ],
+        "tests": [
+          "integration — `JavaReleasesTest`, new: a multiplatform module's JVM side compiles to the floor on the toolchain, and its JavaScript side declares no Java release",
+          "The module's own tests are not run for this change: its 32 class files are compared with the baseline's instead"
+        ],
+        "risks": [
+          "A build script of the module could still override `jvmTarget`; Kotlin's own check that its Java and Kotlin targets agree, or the guard, fails the build then"
+        ],
+        "source": "plan.md §4, §5.2, §6.5, §6.8, §9",
+        "link": "plan.md#52-what-a-module-takes"
+      },
+      "options": [
+        {
+          "id": "java-21",
+          "name": "A floor of 21",
+          "why": "Everything here builds and runs on Java 21, and nothing takes the output on an older one.",
+          "verdict": "accepted",
+          "link": "plan.md#51-two-values-in-one-place",
+          "summary": "Compile the JVM side for Java 21, as the toolchain happens to do today.",
+          "source": "plan.md §5.1"
+        },
+        {
+          "id": "java-17",
+          "name": "A floor of 17",
+          "why": "It would promise a Java that nothing here runs on.",
+          "wins": "If something took the modules' output on Java 17.",
+          "verdict": "declined",
+          "link": "plan.md#51-two-values-in-one-place",
+          "summary": "Compile for Java 17 on the Java 21 toolchain.",
+          "source": "plan.md §5.1"
+        },
+        {
+          "id": "java-11",
+          "name": "A floor of 11, the organization's lowest",
+          "why": "It would promise a Java that nothing here runs on, and the modules share one floor, which below 17 needs an exception in the guard for one file of kotlin-logging.",
+          "wins": "If something took the modules' output on Java 11.",
+          "verdict": "declined",
+          "link": "plan.md#51-two-values-in-one-place",
+          "summary": "Compile for Java 11, the lowest the policy allows, on the Java 21 toolchain.",
+          "source": "plan.md §5.1"
+        }
+      ]
     },
     {
       "id": "server-jvm-target",
@@ -248,7 +630,84 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending"
-      }
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "`server` compiles to the Java floor, 21, whichever JDK builds it.",
+            "ref": "plan.md#52-what-a-module-takes",
+            "excerpt": {
+              "ref": "plan.md#52-what-a-module-takes",
+              "heading": "5.2 What a module takes",
+              "paragraph": "One line in its `plugins` block:",
+              "hash": "dd45ada5652a"
+            }
+          },
+          {
+            "text": "Raising the toolchain no longer raises the Java release the server jar needs.",
+            "ref": "plan.md#51-two-values-in-one-place",
+            "excerpt": {
+              "ref": "plan.md#51-two-values-in-one-place",
+              "heading": "5.1 Two values in one place",
+              "paragraph": "The convention plugin `organizationpage.java-floor` holds `javaFloor = 21` and `javaToolchain = 21` and passes them to one function, `configureJavaReleases`.",
+              "hash": "04ab06ff2ff3"
+            }
+          }
+        ],
+        "defense": "The jar needs Java 21 today and goes on needing it, now because the repository says so. The image already runs it on Java 21, so no host has to change, and a newer JDK can build the project later without asking anything of whoever hosts the jar.",
+        "steps": [
+          {
+            "id": "6.8",
+            "what": "Give the module the plugin's line and drop its `kotlin { }` block, which held `jvmToolchain(21)` alone.",
+            "files": [
+              "server/build.gradle.kts"
+            ],
+            "check": "stage S3 compares the class files with the baseline's and starts the jar on Java 21 and 23, and on 17, where it must refuse to start",
+            "link": "plan.md#68-the-three-modules"
+          }
+        ],
+        "tests": [
+          "integration — `JavaReleasesTest`, new: a Kotlin/JVM module compiles to the floor on the toolchain",
+          "The module's own tests are not run for this change: its 46 class files are compared with the baseline's instead"
+        ],
+        "risks": [
+          "Raising the floor later needs the image's runtime and every host of the jar to follow, and no check says so when they do not"
+        ],
+        "source": "plan.md §2, §5.1, §6.8, §9, §12",
+        "link": "plan.md#52-what-a-module-takes"
+      },
+      "options": [
+        {
+          "id": "java-21",
+          "name": "A floor of 21",
+          "why": "The image already runs the server on Java 21, and every dependency holds to it as it is.",
+          "verdict": "accepted",
+          "link": "plan.md#51-two-values-in-one-place",
+          "summary": "Compile the server for Java 21, the release its image runs.",
+          "source": "plan.md §2, §5.1"
+        },
+        {
+          "id": "java-17",
+          "name": "A floor of 17",
+          "why": "No host runs the server on Java 17, so the floor would promise a Java no one uses.",
+          "wins": "If a host of the server jar had only Java 17.",
+          "verdict": "declined",
+          "link": "plan.md#51-two-values-in-one-place",
+          "summary": "Compile the server for Java 17 on the Java 21 toolchain.",
+          "source": "plan.md §2, §5.1"
+        },
+        {
+          "id": "java-11",
+          "name": "A floor of 11, the organization's lowest",
+          "why": "No host runs the server on Java 11, and the guard would need an exception for the `module-info.class` of `kotlin-logging-jvm`, which is Java 17's.",
+          "wins": "If a host of the server jar had only Java 11.",
+          "verdict": "declined",
+          "link": "plan.md#51-two-values-in-one-place",
+          "summary": "Compile the server for Java 11, the lowest the policy allows.",
+          "source": "plan.md §2, §5.1"
+        }
+      ]
     },
     {
       "id": "workflow-checks-jvm-target",
@@ -267,7 +726,63 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending"
-      }
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "`workflow-checks` takes the same floor, 21, for its compiled tests.",
+            "ref": "plan.md#52-what-a-module-takes",
+            "excerpt": {
+              "ref": "plan.md#52-what-a-module-takes",
+              "heading": "5.2 What a module takes",
+              "paragraph": "One line in its `plugins` block:",
+              "hash": "dd45ada5652a"
+            }
+          }
+        ],
+        "defense": "The module ships nothing, but it builds for the JVM, and leaving it out would take more than putting it in. The guard reads compiled test classes for this reason, so a module that holds only tests is held to the same rule as the others.",
+        "steps": [
+          {
+            "id": "6.8",
+            "what": "Give the module the plugin's line and drop its `kotlin { }` block, which held `jvmToolchain(21)` alone.",
+            "files": [
+              "workflow-checks/build.gradle.kts"
+            ],
+            "check": "stage S3 compares every class file with the baseline's, byte for byte",
+            "link": "plan.md#68-the-three-modules"
+          }
+        ],
+        "tests": [
+          "integration — `JavaReleasesTest`, new: the test compilations take the floor and their class folders are under the guard",
+          "The module's own tests are not run for this change: its 9 class files are compared with the baseline's instead"
+        ],
+        "risks": [
+          "The guard reads the runtime class path, so the libraries only this module's tests use are outside it; with floor and toolchain both at 21 a test that loads a class above the floor fails by itself"
+        ],
+        "source": "plan.md §5.2, §5.4, §6.8, §9",
+        "link": "plan.md#52-what-a-module-takes"
+      },
+      "options": [
+        {
+          "id": "same-floor",
+          "name": "The floor of the other two modules",
+          "why": "It builds for the JVM, so one rule covers it as it covers the others.",
+          "verdict": "accepted",
+          "link": "plan.md#54-the-guard",
+          "summary": "The module takes the plugin's line as `shared` and `server` do.",
+          "source": "plan.md §5.2, §5.4"
+        },
+        {
+          "id": "no-floor",
+          "name": "No floor, because it ships nothing",
+          "why": "The repository's floor covers what it builds for the JVM, and an exception would take more than the one line the plugin needs.",
+          "verdict": "declined",
+          "link": "plan.md#52-what-a-module-takes",
+          "summary": "The module stays outside the plugin, on the toolchain's release.",
+          "source": "plan.md §5.2"
+        }
+      ]
     },
     {
       "id": "published-floor",
@@ -277,7 +792,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "where": "the `TargetJvmVersion` attribute of the modules' JVM variants",
       "gap": {
         "kind": "missing",
-        "summary": "No module declares the Java release its output needs. Gradle matches a JVM consumer to a library by the `TargetJvmVersion` attribute, and no build file sets it. The one such match inside the repository is `server` taking `shared`.",
+        "summary": "`shared` does not declare the Java release its output needs. Gradle matches a JVM consumer to a library by the `TargetJvmVersion` attribute. It derives the attribute for `server` and `workflow-checks` from the toolchain and writes none on the JVM variants of `shared`, so the one such match inside the repository, `server` taking `shared`, says nothing about Java.",
         "evidence": [
           "no Gradle file in the repository names `TargetJvmVersion`",
           "`server/build.gradle.kts:24` — `implementation(projects.shared)`, the dependency the attribute is matched on",
@@ -286,7 +801,74 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending"
-      }
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The JVM variants of `shared` declare the floor as `org.gradle.jvm.version`, set on its JVM target.",
+            "ref": "plan.md#53-the-declared-release",
+            "excerpt": {
+              "ref": "plan.md#53-the-declared-release",
+              "heading": "5.3 The declared release",
+              "paragraph": "On a Kotlin/JVM module, Gradle writes the floor on the variants from the Java compile task's `--release`. On a multiplatform module, the function sets the attribute on the JVM target. The effect: Gradle now matches `server`'s request against `shared`'s declaration.",
+              "hash": "06fd91e483fe"
+            }
+          },
+          {
+            "text": "The variants of `server` and `workflow-checks` declare the floor too, which Gradle reads from their Java compile task.",
+            "ref": "plan.md#53-the-declared-release",
+            "excerpt": {
+              "ref": "plan.md#53-the-declared-release",
+              "heading": "5.3 The declared release",
+              "paragraph": "On a Kotlin/JVM module, Gradle writes the floor on the variants from the Java compile task's `--release`. On a multiplatform module, the function sets the attribute on the JVM target. The effect: Gradle now matches `server`'s request against `shared`'s declaration.",
+              "hash": "06fd91e483fe"
+            }
+          }
+        ],
+        "defense": "Only `shared` needs the attribute set by hand, because the multiplatform plugin leaves it out; on the other two modules it follows from the compile task's release, now the floor. With both sides declared, Gradle itself refuses `shared` for `server` if `shared` ever needs a newer Java.",
+        "steps": [
+          {
+            "id": "6.5",
+            "what": "Set `org.gradle.jvm.version` to the floor on the JVM target of a multiplatform module; a Kotlin/JVM module takes it from its Java compile task.",
+            "files": [
+              "build-logic/src/main/kotlin/com/spartanlaboratories/buildlogic/JavaReleases.kt"
+            ],
+            "check": "`JavaReleasesTest` reads the variants of both kinds of module",
+            "link": "plan.md#65-javareleaseskt"
+          }
+        ],
+        "tests": [
+          "integration — `JavaReleasesTest`, new: the library variants of both kinds of module declare the floor, and the JavaScript variant declares no Java release",
+          "component — `VerifyJavaFloorTest`, new: a variant of another release, or of none, fails the guard"
+        ],
+        "risks": [
+          "Gradle now refuses `shared` for `server` if `shared` declares a newer release than `server` asks for; both come from one value, so only an override in a module could cause it"
+        ],
+        "source": "plan.md §2, §5.3, §6.5, §9",
+        "link": "plan.md#53-the-declared-release"
+      },
+      "options": [
+        {
+          "id": "set-on-target",
+          "name": "Set the attribute on the JVM target",
+          "why": "Gradle then matches what `server` asks for against what `shared` declares.",
+          "verdict": "accepted",
+          "signature": "attributes.attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, javaFloor)",
+          "link": "plan.md#53-the-declared-release",
+          "summary": "The shared function writes the floor on the JVM target of `shared`, and its variants carry it.",
+          "source": "plan.md §5.3"
+        },
+        {
+          "id": "leave-to-gradle",
+          "name": "Leave it to Gradle",
+          "why": "The multiplatform plugin writes no release on its JVM variants, so `shared` would go on declaring none.",
+          "verdict": "declined",
+          "link": "plan.md#2-current-state",
+          "summary": "Set nothing and rely on what Gradle derives for each module.",
+          "source": "plan.md §2, §5.3"
+        }
+      ]
     },
     {
       "id": "floor-check",
@@ -305,7 +887,129 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending"
-      }
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "In each of the three modules `verifyJavaFloor` fails `check` when a compiled class or a runtime dependency is above the floor, or a JVM variant does not declare it.",
+            "ref": "plan.md#54-the-guard",
+            "excerpt": {
+              "ref": "plan.md#54-the-guard",
+              "heading": "5.4 The guard",
+              "paragraph": "`verifyJavaFloor` reads what the build produced, not the settings that should have produced it, because the compiler settings say nothing about a dependency or a variant. It reads:",
+              "hash": "1f0a42089cf4"
+            }
+          },
+          {
+            "text": "It reads what the build produced, not the compiler settings.",
+            "ref": "plan.md#54-the-guard",
+            "excerpt": {
+              "ref": "plan.md#54-the-guard",
+              "heading": "5.4 The guard",
+              "paragraph": "`verifyJavaFloor` reads what the build produced, not the settings that should have produced it, because the compiler settings say nothing about a dependency or a variant. It reads:",
+              "hash": "1f0a42089cf4"
+            }
+          },
+          {
+            "text": "The guard's own tests run with `./gradlew check` and `./gradlew build`, so CI and the deploy build run them.",
+            "ref": "plan.md#55-how-the-build-reaches-the-shared-build",
+            "excerpt": {
+              "ref": "plan.md#55-how-the-build-reaches-the-shared-build",
+              "heading": "5.5 How the build reaches the shared build",
+              "paragraph": "The root's `check` depends on `:build-logic:check`.",
+              "hash": "b08c2ecc05c7"
+            }
+          }
+        ],
+        "defense": "The guard reads what the build made, so it also catches a library compiled for a newer Java and a release that was never declared. At 21 over 21 the build cannot show it failing, so tests of its own break the floor in each way. It uses the name and the report path of the build framework's guard.",
+        "steps": [
+          {
+            "id": "6.6",
+            "what": "Add `JavaFloorScan`, which reads the first eight bytes of every class in a folder or a jar and the release each variant declares.",
+            "files": [
+              "build-logic/src/main/kotlin/com/spartanlaboratories/buildlogic/JavaFloorScan.kt"
+            ],
+            "check": "`JavaFloorScanTest`",
+            "link": "plan.md#66-javafloorscankt"
+          },
+          {
+            "id": "6.7",
+            "what": "Add the task `VerifyJavaFloor`: it fails on any finding, on nothing to check and on a floor below 11, and writes one line to its report when it passes.",
+            "files": [
+              "build-logic/src/main/kotlin/com/spartanlaboratories/buildlogic/VerifyJavaFloor.kt"
+            ],
+            "check": "`VerifyJavaFloorTest`",
+            "link": "plan.md#67-verifyjavafloorkt"
+          },
+          {
+            "id": "6.5",
+            "what": "Register `verifyJavaFloor` in each module, over its class folders, its runtime class path and its library variants, and put it in `check`.",
+            "files": [
+              "build-logic/src/main/kotlin/com/spartanlaboratories/buildlogic/JavaReleases.kt"
+            ],
+            "check": "`JavaReleasesTest` and `JavaFloorGuardTest`",
+            "link": "plan.md#65-javareleaseskt"
+          },
+          {
+            "id": "6.11",
+            "what": "Write the four test classes and their shared helpers.",
+            "files": [
+              "build-logic/src/test/kotlin/com/spartanlaboratories/testing/gating/buildlogic/JavaFloorGuardTest.kt",
+              "build-logic/src/test/kotlin/com/spartanlaboratories/testing/component/buildlogic/VerifyJavaFloorTest.kt",
+              "build-logic/src/test/kotlin/com/spartanlaboratories/testing/integration/buildlogic/JavaReleasesTest.kt",
+              "build-logic/src/test/kotlin/com/spartanlaboratories/testing/deterministic/buildlogic/JavaFloorScanTest.kt",
+              "build-logic/src/test/kotlin/com/spartanlaboratories/testing/support/buildlogic/ClassFiles.kt",
+              "build-logic/src/test/kotlin/com/spartanlaboratories/testing/support/buildlogic/InMemoryProject.kt"
+            ],
+            "check": "`./gradlew -p build-logic check`",
+            "link": "plan.md#611-the-tests"
+          },
+          {
+            "id": "6.9",
+            "what": "Have the root's `check` depend on the included build's, which it does not reach by itself.",
+            "files": [
+              "build.gradle.kts"
+            ],
+            "check": "stage S3 runs CI's build command, then breaks the floor in a copy: exactly two guards must fail",
+            "link": "plan.md#69-buildgradlekts"
+          }
+        ],
+        "tests": [
+          "gating — `JavaFloorGuardTest`, new, 3 tests: the guard passes a module at its floor and fails one above it",
+          "component — `VerifyJavaFloorTest`, new, 9 tests: each way the guard fails, what it says, and its report",
+          "integration — `JavaReleasesTest`, new, 5 tests: what the guard is given on the real Kotlin plugins",
+          "deterministic — `JavaFloorScanTest`, new, 7 tests: the scans of jars, folders and variants, and what cannot be read"
+        ],
+        "risks": [
+          "A library compiled for a Java above 21 fails the build of the pull request that brings it, even when no test loads it",
+          "The guard reads class-file versions: a library compiled for Java 21 that calls a newer Java API passes it",
+          "The included build's tests add about 20 seconds to a clean `check`"
+        ],
+        "source": "plan.md §5.4–5.6, §6.5–6.7, §6.9, §6.11, §8, §9",
+        "link": "plan.md#54-the-guard"
+      },
+      "options": [
+        {
+          "id": "read-the-output",
+          "name": "A task that reads the build's output",
+          "why": "It sees a dependency and a declared release as well as the modules' own classes.",
+          "verdict": "accepted",
+          "signature": "internal abstract class VerifyJavaFloor : DefaultTask()",
+          "link": "plan.md#54-the-guard",
+          "summary": "`verifyJavaFloor` reads the compiled classes, the runtime class path and the declared variants of each module.",
+          "source": "plan.md §5.4"
+        },
+        {
+          "id": "trust-the-settings",
+          "name": "Trust the compiler settings",
+          "why": "They say nothing about a dependency or a declared release.",
+          "verdict": "declined",
+          "link": "plan.md#54-the-guard",
+          "summary": "No task of its own: `jvmTarget` and `--release` are taken to have done their work.",
+          "source": "plan.md §5.4"
+        }
+      ]
     },
     {
       "id": "stated-java-release",
@@ -323,15 +1027,288 @@ window.dashboardLive&&window.dashboardLive("plan",
       },
       "asBuilt": {
         "state": "pending"
+      },
+      "verdict": {
+        "kind": "build",
+        "statements": [
+          {
+            "text": "The README names Java 21 or later as what runs the server jar.",
+            "ref": "plan.md#7-documentation-impact",
+            "excerpt": {
+              "ref": "plan.md#7-documentation-impact",
+              "heading": "7. Documentation impact",
+              "paragraph": "Level 1, inline: KDoc on `build-logic`'s `internal` declarations, the shared test helpers among them, and comments on the plugin's two values and in the build files, as 6.3 to 6.7 and 6.11 give them; the root build file's comment on the Dokka hook (6.9). · Level 2, the API reference: none. `build-logic` is not part of the Dokka aggregate, and no documented declaration of `shared`, `server` or `web` changes. · Level 3, `README.md`: · *Modules*, a new paragraph after the diagram's block: \"`build-logic/` is not a module: it is an included build with one convention plugin, …",
+              "hash": "979671df100e"
+            }
+          },
+          {
+            "text": "The README names JDK 21, apart from that, as what builds the project.",
+            "ref": "plan.md#7-documentation-impact",
+            "excerpt": {
+              "ref": "plan.md#7-documentation-impact",
+              "heading": "7. Documentation impact",
+              "paragraph": "Level 1, inline: KDoc on `build-logic`'s `internal` declarations, the shared test helpers among them, and comments on the plugin's two values and in the build files, as 6.3 to 6.7 and 6.11 give them; the root build file's comment on the Dokka hook (6.9). · Level 2, the API reference: none. `build-logic` is not part of the Dokka aggregate, and no documented declaration of `shared`, `server` or `web` changes. · Level 3, `README.md`: · *Modules*, a new paragraph after the diagram's block: \"`build-logic/` is not a module: it is an included build with one convention plugin, …",
+              "hash": "979671df100e"
+            }
+          }
+        ],
+        "defense": "Two readers need two answers: whoever builds the project needs a JDK 21, and whoever hosts the jar needs Java 21 or later. The two happen to be equal today and may part, so the README states them apart and names the file that sets both.",
+        "steps": [
+          {
+            "id": "7a",
+            "what": "State the two releases in the README's Requirements and Hosting on Spaceship; say in Modules, Common tasks and Continuous integration what `build-logic/` is and what `check` now runs.",
+            "files": [
+              "README.md"
+            ],
+            "check": "read against the build once stage S3 has passed",
+            "link": "plan.md#7-documentation-impact"
+          },
+          {
+            "id": "7b",
+            "what": "Add the Java floor to the changelog's unreleased entries.",
+            "files": [
+              "CHANGELOG.md"
+            ],
+            "check": "read against the build once stage S3 has passed",
+            "link": "plan.md#7-documentation-impact"
+          }
+        ],
+        "tests": [
+          "None: documentation only"
+        ],
+        "risks": [
+          "No check holds the README's releases to the two values, so raising either means changing the README by hand"
+        ],
+        "source": "plan.md §7, §12",
+        "link": "plan.md#7-documentation-impact"
+      },
+      "options": [
+        {
+          "id": "state-both",
+          "name": "State both releases",
+          "why": "Whoever hosts the jar and whoever builds the project need different ones.",
+          "verdict": "accepted",
+          "link": "plan.md#7-documentation-impact",
+          "summary": "The Requirements name JDK 21 to build and Java 21 or later to run the server jar, and the hosting section repeats the second.",
+          "source": "plan.md §7"
+        },
+        {
+          "id": "jdk-alone",
+          "name": "Leave the JDK line alone",
+          "why": "The host of the server jar would still not learn which Java it needs.",
+          "verdict": "declined",
+          "link": "plan.md#7-documentation-impact",
+          "summary": "The README goes on naming JDK 21 as the one Java release.",
+          "source": "plan.md §7"
+        }
+      ]
+    },
+    {
+      "id": "java-in-image-and-workflows",
+      "group": "Left for later",
+      "system": "deployment",
+      "name": "The Java release the image and the workflows name",
+      "where": "`Dockerfile`, `.github/workflows/ci.yml`, `.github/workflows/deploy-spaceship.yml`",
+      "gap": {
+        "kind": "debt",
+        "summary": "Java 21 is also written in the `Dockerfile` and in two workflows. Each of these five places names the release on its own, and nothing ties them to what the Gradle build uses.",
+        "evidence": [
+          "`Dockerfile:3` and `Dockerfile:8` — the image builds on `eclipse-temurin:21-jdk` and runs on `eclipse-temurin:21-jre`",
+          "`.github/workflows/ci.yml:28` and `.github/workflows/ci.yml:56` — `java-version: 21` in both jobs",
+          "`.github/workflows/deploy-spaceship.yml:68` — `java-version: 21` in the deploy build"
+        ]
+      },
+      "options": [
+        {
+          "id": "leave-written-there",
+          "name": "Leave the 21 written where it is",
+          "verdict": "accepted",
+          "summary": "The `Dockerfile` and the workflows stay unedited, and whoever moves either release changes them by hand.",
+          "source": "plan.md §4",
+          "link": "plan.md#4-non-goals"
+        }
+      ],
+      "verdict": {
+        "kind": "leave",
+        "statements": [
+          {
+            "text": "The `Dockerfile` and the workflows go on naming Java 21 themselves.",
+            "ref": "plan.md#4-non-goals",
+            "excerpt": {
+              "ref": "plan.md#4-non-goals",
+              "heading": "4. Non-goals",
+              "paragraph": "Moving the modules onto SpartanLabsBuildFramework. This repository will move onto it once its plugins cover these modules (SpartanLaboratories/SpartanLabsBuildFramework#15 and SpartanLaboratories/SpartanLabsBuildFramework#67); until then `build-logic/` holds the floor. The move is a follow-up. · Any other convention in `build-logic/`: the Dokka hook stays in the root build file (the root applies Dokka itself), and the modules keep their own functions for the tasks of single test sets. · `web` and the JavaScript side of `shared`: no JVM output, no floor. · Publishing: nothing is published, and …",
+              "hash": "741c1b64ab01"
+            }
+          },
+          {
+            "text": "CI gains no test run on another Java release.",
+            "ref": "plan.md#4-non-goals",
+            "excerpt": {
+              "ref": "plan.md#4-non-goals",
+              "heading": "4. Non-goals",
+              "paragraph": "Moving the modules onto SpartanLabsBuildFramework. This repository will move onto it once its plugins cover these modules (SpartanLaboratories/SpartanLabsBuildFramework#15 and SpartanLaboratories/SpartanLabsBuildFramework#67); until then `build-logic/` holds the floor. The move is a follow-up. · Any other convention in `build-logic/`: the Dokka hook stays in the root build file (the root applies Dokka itself), and the modules keep their own functions for the tasks of single test sets. · `web` and the JavaScript side of `shared`: no JVM output, no floor. · Publishing: nothing is published, and …",
+              "hash": "741c1b64ab01"
+            }
+          }
+        ],
+        "defense": "This work changes nothing under `.github/` and leaves the image on the release it has. The two failures differ: a toolchain raised alone shows at once, because the build fails wherever that JDK is missing, while a floor raised above the image's Java leaves the server unable to start there, and no check says so. The second is recorded as a known gap.",
+        "tests": [],
+        "risks": [
+          "A floor raised above the image's Java goes unnoticed until the image is started"
+        ],
+        "source": "plan.md §4, §9; consequences.md, Known gaps",
+        "link": "plan.md#4-non-goals"
+      },
+      "asBuilt": {
+        "state": "pending"
       }
     }
   ],
-  "impact": null,
+  "impact": {
+    "basis": "plan",
+    "summary": "Nothing published changes and no version moves: the modules compile to the same class files, and the site and the server jar carry what they carried before. What is new is what the build says and refuses: `shared` declares Java 21 as the release it runs on, and `./gradlew check` fails on a class, a runtime dependency or a JVM variant that breaks the floor. CI and the deploy build run that check with their commands unchanged.",
+    "none": null,
+    "release": {
+      "bump": "none",
+      "nothingPublished": true,
+      "note": "nothing is published from this repository; the build's version, 0.1.0, does not move"
+    },
+    "downstream": [
+      {
+        "who": "Whoever updates a dependency",
+        "kind": "operator",
+        "effect": "behaviour",
+        "system": "server",
+        "summary": "A library compiled for a Java above 21 fails the build of its pull request, even when its metadata names no Java release and no test loads it. Before, nothing noticed.",
+        "link": "consequences.md#blast-radius"
+      },
+      {
+        "who": "CI and the deploy build",
+        "kind": "system",
+        "effect": "behaviour",
+        "system": "deployment",
+        "summary": "Their commands stay and run more: the included build's 24 tests and the three guards. The deploy build therefore also stops, before staging, when one of these fails. No workflow file changes, and staging and approval are as they were.",
+        "link": "consequences.md#blast-radius"
+      },
+      {
+        "who": "`server`, which takes `shared`",
+        "kind": "system",
+        "effect": "additive",
+        "system": "shared",
+        "summary": "The JVM variants of `shared` name Java 21 as the release they run on, so Gradle now matches what `server` asks for against what `shared` declares.",
+        "link": "consequences.md#published-artifacts"
+      },
+      {
+        "who": "The server jar and the site",
+        "kind": "artifact",
+        "effect": "none",
+        "system": "server",
+        "summary": "They carry what they carried before: the class files are the same, and the jar needs Java 21 as it does today, now by decision.",
+        "link": "consequences.md#published-artifacts"
+      },
+      {
+        "who": "Every Gradle command",
+        "kind": "system",
+        "effect": "additive",
+        "system": "shared",
+        "summary": "It compiles `build-logic` first, a dry run included, and finds it up to date after that. A machine or a job with nothing stored downloads 45 files more, 104.5 MB.",
+        "link": "consequences.md#blast-radius"
+      },
+      {
+        "who": "The image build",
+        "kind": "system",
+        "effect": "additive",
+        "system": "deployment",
+        "summary": "It compiles `build-logic` too, without running its tests, and copies no `.gradle` or `.kotlin` folder at any depth. It has not been tried: no CI job builds the image, and the deployment does not use it.",
+        "link": "consequences.md#known-gaps"
+      },
+      {
+        "who": "The work planned on the Gradle jobs, #59 and #60",
+        "kind": "system",
+        "effect": "additive",
+        "system": "deployment",
+        "summary": "The dry run #59 fetches with now compiles `build-logic` as well, and an error in its sources costs every attempt. The set #60 stores grows by the 104.5 MB, and the included build's files join those that decide it.",
+        "link": "consequences.md#neighbouring-issues"
+      },
+      {
+        "who": "Other open issues here, #37, #54 and #58",
+        "kind": "system",
+        "effect": "additive",
+        "system": null,
+        "summary": "The catalog gains JUnit 5.14.5, which the modules' tests can take when #37 moves them. #54, if it records the build as well, has to say how the build framework stands here. #58 changes four of the same files, so the second of the two to land merges them.",
+        "link": "consequences.md#neighbouring-issues"
+      },
+      {
+        "who": "Other repositories",
+        "kind": "repository",
+        "effect": "none",
+        "system": null,
+        "summary": "None uses this one's modules.",
+        "link": "consequences.md#blast-radius"
+      }
+    ],
+    "adaptation": [
+      {
+        "who": "Whoever adds a module that builds for the JVM",
+        "need": "required",
+        "system": "shared",
+        "summary": "Give it the plugin's line, `id(\"organizationpage.java-floor\")`. Without it the module has no floor, and no check notices; the README says to add it.",
+        "link": "consequences.md#known-gaps"
+      },
+      {
+        "who": "Whoever raises the toolchain",
+        "need": "required",
+        "system": "deployment",
+        "summary": "Change `javaToolchain` in the plugin and the JDK in the workflows and the image's build stage; the build fails wherever that JDK is missing.",
+        "link": "consequences.md#known-gaps"
+      },
+      {
+        "who": "Whoever raises the floor",
+        "need": "required",
+        "system": "deployment",
+        "summary": "Change `javaFloor` in the plugin, then the image's runtime and every host of the server jar. The image is not checked: the server would no longer start in it.",
+        "link": "consequences.md#known-gaps"
+      }
+    ],
+    "api": [],
+    "conversion": [],
+    "source": "consequences.md",
+    "link": "consequences.md#blast-radius"
+  },
   "tests": null,
   "roadmap": null,
-  "followUps": [],
-  "documents": [],
-  "notes": {},
+  "followUps": [
+    {
+      "name": "Move the three modules onto SpartanLabsBuildFramework",
+      "note": "Once the framework covers them: `shared` waits for SpartanLaboratories/SpartanLabsBuildFramework#15, `server` for SpartanLaboratories/SpartanLabsBuildFramework#67, and no issue covers a module that holds only tests, such as `workflow-checks`. The move has to keep the floor at 21, where the framework's default is 11, and a guard for modules that are not published, which the framework does not have; it also updates Kotlin. No issue here tracks it yet."
+    }
+  ],
+  "documents": [
+    {
+      "label": "Issue #33",
+      "path": "https://github.com/SpartanLaboratories/OrganizationPage/issues/33",
+      "note": "the missing floor and the policy that asks for one"
+    },
+    {
+      "label": "plan.md",
+      "path": "plan.md",
+      "note": "the requirements, the design of the shared build and its guard, the file-by-file changes, the tests, the risks and the stages"
+    },
+    {
+      "label": "Consequences",
+      "path": "consequences.md",
+      "note": "what check refuses, the blast radius, adoption, the neighbouring issues, one follow-up and four known gaps"
+    }
+  ],
+  "notes": {
+    "corrections": [
+      {
+        "what": "The Gap of \"The floor a consumer reads\" said that no module declares the Java release its output needs. Gradle derives the attribute for `server` and `workflow-checks` from the toolchain, so their variants already declare 21; only the JVM variants of `shared` declare none. The summary now says so. Established from plan.md §2, the current state at the baseline.",
+        "when": "2026-12-25T16:55:03Z"
+      }
+    ]
+  },
   "links": {
     "workBoard": "../index.html",
     "repoBoard": "../../dashboards/index.html"
