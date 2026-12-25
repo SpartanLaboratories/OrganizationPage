@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/OrganizationPage",
-  "generated": "2026-12-24T02:26:30Z",
-  "asOf": "2026-12-24",
+  "generated": "2026-12-25T02:52:26Z",
+  "asOf": "2026-12-25",
   "tree": {
-    "ref": "fix/issue-32-log-errors-with-kotlin-logging",
-    "sha": "7f6bb1f"
+    "ref": "feat/issue-33-java-floor",
+    "sha": "bbdd5d5"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -2054,19 +2054,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     {
       "issue": 32,
       "title": "Log the server's unhandled errors through kotlin-logging",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-11-21",
       "parent": null,
       "waitsOn": [],
       "blocks": [],
       "board": "32-log-unhandled-errors/dashboard.html",
       "folder": "32-log-unhandled-errors/",
-      "branch": "fix/issue-32-log-errors-with-kotlin-logging",
+      "branch": null,
       "system": "server",
-      "step": "document",
-      "detail": "Document: 5 of 7 stages done; State boards current.",
-      "since": "2026-12-24T01:44:07Z",
-      "updated": "2026-12-24T02:21:42Z",
+      "step": "landed",
+      "detail": "Landed in PR #101.",
+      "since": "2026-12-24T03:24:04Z",
+      "updated": "2026-12-24T03:24:04Z",
       "qa": [
         {
           "pass": 1,
@@ -2104,15 +2105,20 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 101,
+        "merge": "992b3a6eb2756a1df914b6b0da3dfee1b931095b",
+        "version": null,
+        "date": "2026-12-24"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "server",
       "run": {
         "visits": [
@@ -2169,9 +2175,45 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
             "from": "2026-12-24T01:37:26Z",
             "to": "2026-12-24T01:44:07Z",
             "ms": 401000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-24T01:44:07Z",
+            "to": "2026-12-24T02:33:05Z",
+            "ms": 2938000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-24T03:14:11Z",
+            "to": "2026-12-24T03:14:49Z",
+            "ms": 38000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-24T03:14:49Z",
+            "to": "2026-12-24T03:17:56Z",
+            "ms": 187000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-24T03:17:56Z",
+            "to": "2026-12-24T03:20:37Z",
+            "ms": 161000
           }
         ],
-        "activeMs": 2497000,
+        "activeMs": 5821000,
         "untimed": 1,
         "rows": 4,
         "asBuilt": {
@@ -2201,10 +2243,47 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           }
         ],
         "sized": "2026-12-24T01:02:30Z",
-        "merged": null
+        "merged": "2026-12-24T03:20:37Z"
       },
       "group": "other",
       "order": 5
+    },
+    {
+      "issue": 33,
+      "title": "Set a Java floor apart from the toolchain",
+      "state": "OPEN",
+      "created": "2026-11-21",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": "33-java-floor/dashboard.html",
+      "folder": "33-java-floor/",
+      "branch": null,
+      "system": "shared",
+      "step": "interview",
+      "detail": "Sized; the interview starts.",
+      "since": "2026-12-25T02:51:48Z",
+      "updated": "2026-12-25T02:51:48Z",
+      "qa": [],
+      "qaMax": 3,
+      "status": "planning",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": null,
+      "active": true,
+      "systemName": "shared",
+      "run": {
+        "visits": [],
+        "activeMs": null,
+        "untimed": 1,
+        "rows": 0,
+        "asBuilt": {},
+        "qa": [],
+        "sized": "2026-12-25T02:51:48Z",
+        "merged": null
+      },
+      "group": "other",
+      "order": 6
     }
   ],
   "roadmap": [
@@ -2233,6 +2312,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "unscheduled": [
+    {
+      "issue": 118,
+      "title": "The build framework's card on the organization's page",
+      "labels": [],
+      "created": "2026-12-25",
+      "system": null
+    },
     {
       "issue": 95,
       "title": "No test covers the server's CORS origins, default headers or compression",
@@ -2374,15 +2460,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "title": "Set a Java floor apart from the toolchain",
       "labels": [],
       "created": "2026-11-21",
-      "system": null,
-      "unassigned": true
-    },
-    {
-      "issue": 32,
-      "title": "Log the server's unhandled errors through kotlin-logging",
-      "labels": [],
-      "created": "2026-11-21",
-      "system": "server"
+      "system": "shared"
     }
   ]
 }
