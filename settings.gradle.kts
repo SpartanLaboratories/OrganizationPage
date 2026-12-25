@@ -1,6 +1,8 @@
 rootProject.name = "OrganizationPage"
 
 pluginManagement {
+    // build-logic: the build's own convention plugin and its tests; an included build, not a module
+    includeBuild("build-logic")
     repositories {
         gradlePluginPortal()
         mavenCentral()

@@ -1,13 +1,10 @@
 plugins {
+    id("organizationpage.java-floor")
     alias(libs.plugins.dokka)
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ktor)
     application
-}
-
-kotlin {
-    jvmToolchain(21)
 }
 
 application {

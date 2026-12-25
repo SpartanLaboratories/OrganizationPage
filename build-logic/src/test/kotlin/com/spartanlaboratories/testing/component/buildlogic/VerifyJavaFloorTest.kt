@@ -1,0 +1,147 @@
+package com.spartanlaboratories.testing.component.buildlogic
+
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
+import com.spartanlaboratories.buildlogic.LibraryVariant
+import com.spartanlaboratories.buildlogic.VerifyJavaFloor
+import com.spartanlaboratories.testing.support.buildlogic.asJar
+import com.spartanlaboratories.testing.support.buildlogic.classHeader
+import com.spartanlaboratories.testing.support.buildlogic.inMemoryProject
+import com.spartanlaboratories.testing.support.buildlogic.withFiles
+//endregion
+
+//region 2. Intended Function
+import org.gradle.api.GradleException
+import org.gradle.api.InvalidUserDataException
+import org.gradle.api.tasks.VerificationException
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.File
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
+import org.junit.jupiter.api.io.TempDir
+//endregion
+
+/** The guard task on its own, over class files of a header alone: what it passes, what it fails and what it says. */
+class VerifyJavaFloorTest {
+    @TempDir lateinit var directory: File
+
+    private val own by lazy { directory.resolve("classes").withFiles("a/Own.class" to classHeader(65)) }
+    private val report get() = directory.resolve("report.txt")
+
+    // A module that holds to a Java 21 floor, before the test changes it.
+    private fun guard(change: VerifyJavaFloor.() -> Unit = {}): VerifyJavaFloor =
+        inMemoryProject(directory).tasks.register("verifyJavaFloor", VerifyJavaFloor::class.java).get().apply {
+            javaFloor.set(21)
+            classes.from(own)
+            runtimeClasspath.from(directory.resolve("libs/old.jar").asJar("b/Old.class" to classHeader(52)))
+            variants.set(listOf(LibraryVariant("apiElements", 21)))
+            report.set(this@VerifyJavaFloorTest.report)
+            change()
+        }
+
+    private fun findingsOf(change: VerifyJavaFloor.() -> Unit): List<String> {
+        val lines = assertFailsWith<VerificationException> { guard(change).verify() }.message.orEmpty().lines()
+        assertEquals(":verifyJavaFloor: the module breaks its $HELD:", lines.first())
+        return lines.drop(1)
+    }
+
+    @Test
+    fun aModuleAtItsFloorPassesAndIsReported() {
+        guard { classes.from(directory.resolve("no-java-source")) }.verify()
+
+        assertEquals("$HELD: 1 classes, 1 runtime dependency classes, 1 variants\n", report.readText())
+    }
+
+    @Test
+    fun aClassAboveTheFloorFails() {
+        own.withFiles("a/New.class" to classHeader(66))
+
+        assertEquals(
+            listOf("  - classes!a/New.class: class-file major 66 (Java 22), above 65 (Java 21)"),
+            findingsOf {},
+        )
+    }
+
+    @Test
+    fun aDependencyAboveTheFloorFails() {
+        val tooNew = directory.resolve("libs/too-new.jar").asJar("c/New.class" to classHeader(69))
+
+        assertEquals(
+            listOf("  - too-new.jar!c/New.class: class-file major 69 (Java 25), above 65 (Java 21)"),
+            findingsOf { runtimeClasspath.from(tooNew) },
+        )
+    }
+
+    @Test
+    fun aVariantOfAnotherReleaseOrOfNoneFails() {
+        assertEquals(
+            listOf(
+                "  - variant 'jvmApiElements' declares org.gradle.jvm.version nothing, not 21",
+                "  - variant 'runtimeElements' declares org.gradle.jvm.version 23, not 21",
+            ),
+            findingsOf {
+                variants.addAll(LibraryVariant("jvmApiElements", null), LibraryVariant("runtimeElements", 23))
+            },
+        )
+    }
+
+    @Test
+    fun aModuleWithNothingToCheckFails() {
+        assertEquals(
+            listOf("  - no class to check", "  - no variant to check"),
+            findingsOf {
+                classes.setFrom()
+                variants.empty()
+            },
+        )
+    }
+
+    @Test
+    fun theListOfFindingsStopsAtTwenty() {
+        val findings = findingsOf { variants.addAll((1..25).map { LibraryVariant("v$it", null) }) }
+
+        assertEquals(21, findings.size)
+        assertEquals("  - and 5 more", findings.last())
+    }
+
+    @Test
+    fun aFailureLeavesNoReportOfAnEarlierPass() {
+        guard().verify()
+        own.withFiles("a/New.class" to classHeader(66))
+
+        findingsOf {}
+        assertFalse(report.exists())
+    }
+
+    @Test
+    fun aFloorBelowTheOrganizationsIsRefused() {
+        val failure = assertFailsWith<InvalidUserDataException> { guard { javaFloor.set(10) }.verify() }
+
+        assertEquals(
+            ":verifyJavaFloor: the Java floor is 10, and the organization allows none below 11",
+            failure.message,
+        )
+    }
+
+    @Test
+    fun aDependencyThatCannotBeReadFails() {
+        val broken = directory.withFiles("libs/broken.jar" to ByteArray(4)).resolve("libs/broken.jar")
+
+        val failure = assertFailsWith<GradleException> { guard { runtimeClasspath.from(broken) }.verify() }
+
+        assertEquals(":verifyJavaFloor: cannot read $broken", failure.message)
+    }
+
+    private companion object {
+        const val HELD = "Java 21 floor (class-file major 65, org.gradle.jvm.version 21)"
+    }
+}

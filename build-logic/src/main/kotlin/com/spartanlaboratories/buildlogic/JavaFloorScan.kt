@@ -1,0 +1,128 @@
+package com.spartanlaboratories.buildlogic
+
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
+import java.io.File
+import java.io.FileNotFoundException
+import java.io.InputStream
+import java.io.Serializable
+import java.nio.ByteBuffer
+import java.util.zip.ZipFile
+//endregion
+
+/**
+ * A variant of a module that another project compiles against or runs with, as the Java-floor check reads it.
+ * Immutable. Serializable, because Gradle stores the inputs of a task between builds.
+ *
+ * @property name the variant's name, such as `apiElements`.
+ * @property javaRelease the Java release it declares as `org.gradle.jvm.version`, or `null` when it declares none.
+ */
+internal data class LibraryVariant(val name: String, val javaRelease: Int?) : Serializable
+
+/**
+ * What a scan looked at and what it found. Immutable: [plus] returns a new scan.
+ *
+ * @property checked how many classes or variants the scan examined.
+ * @property violations one line for each that breaks the floor; empty when everything holds to it.
+ */
+internal data class FloorScan(val checked: Int, val violations: List<String>) {
+    /**
+     * This scan and another together.
+     *
+     * @param other the other scan.
+     * @return a new scan with both counts added, and this scan's violations followed by [other]'s.
+     */
+    operator fun plus(other: FloorScan): FloorScan = FloorScan(checked + other.checked, violations + other.violations)
+
+    companion object {
+        /** A scan that examined nothing and found nothing. */
+        val EMPTY: FloorScan = FloorScan(0, emptyList())
+    }
+}
+
+/**
+ * The scans of the Java-floor check. They touch no Gradle type, run on the caller's thread and keep no state between
+ * calls.
+ */
+internal object JavaFloorScan {
+    /** The four bytes every class file starts with. */
+    private const val CLASS_MAGIC = 0xCAFEBABE.toInt()
+    private const val HEADER_BYTES = 8
+
+    /** A class file's major version is the Java release it was compiled for plus this. */
+    private const val MAJOR_OFFSET = 44
+
+    /**
+     * The class-file major version of a Java release.
+     *
+     * @param javaRelease the Java release, such as 21.
+     * @return its class-file major version, such as 65.
+     */
+    fun classFileMajor(javaRelease: Int): Int = javaRelease + MAJOR_OFFSET
+
+    /**
+     * Checks the class-file version of every class of a jar or a folder, from the first eight bytes of each. A class
+     * under `META-INF/versions/` is left out: only a runtime of that release or a newer one loads it.
+     *
+     * @param root a jar, or a folder of class files.
+     * @param javaFloor the Java release no class may be above.
+     * @return the scan, with a violation for each class above [javaFloor] or without a class file's header; or a
+     *   failure when [root] does not exist or cannot be read.
+     */
+    fun classFiles(root: File, javaFloor: Int): Result<FloorScan> = runCatching {
+        val headers = when {
+            root.isDirectory -> folderHeaders(root)
+            root.isFile -> jarHeaders(root)
+            else -> throw FileNotFoundException("$root does not exist")
+        }
+        FloorScan(
+            checked = headers.size,
+            violations = headers.mapNotNull { (path, header) -> violation("${root.name}!$path", header, javaFloor) },
+        )
+    }
+
+    /**
+     * Checks the Java release each variant declares.
+     *
+     * @param variants the module's JVM library variants.
+     * @param javaFloor the Java release each variant must declare.
+     * @return the scan, with a violation for each variant that declares another release or none.
+     */
+    fun variants(variants: List<LibraryVariant>, javaFloor: Int): FloorScan = FloorScan(
+        checked = variants.size,
+        violations = variants.filter { it.javaRelease != javaFloor }.map {
+            "variant '${it.name}' declares org.gradle.jvm.version ${it.javaRelease ?: "nothing"}, not $javaFloor"
+        },
+    )
+
+    //region reading class files
+    private fun isCheckedClass(path: String): Boolean =
+        path.endsWith(".class") && !path.startsWith("META-INF/versions/")
+
+    private fun folderHeaders(folder: File): List<Pair<String, ByteArray>> = folder.walkTopDown()
+        .filter { it.isFile }
+        .map { it.relativeTo(folder).invariantSeparatorsPath to it }
+        .filter { (path, _) -> isCheckedClass(path) }
+        .map { (path, file) -> path to file.inputStream().use(::header) }
+        .toList()
+
+    private fun jarHeaders(jar: File): List<Pair<String, ByteArray>> = ZipFile(jar).use { zip ->
+        zip.entries().asSequence()
+            .filter { isCheckedClass(it.name) }
+            .map { entry -> entry.name to zip.getInputStream(entry).use(::header) }
+            .toList()
+    }
+
+    private fun header(classFile: InputStream): ByteArray = classFile.readNBytes(HEADER_BYTES)
+
+    private fun violation(location: String, header: ByteArray, javaFloor: Int): String? {
+        // Big-endian: the magic number in four bytes, then the minor and the major version in two bytes each.
+        val fields = ByteBuffer.wrap(header)
+        if (header.size < HEADER_BYTES || fields.getInt() != CLASS_MAGIC) return "$location: not a class file"
+        val major = fields.getInt() and 0xFFFF
+        val highest = classFileMajor(javaFloor)
+        return if (major <= highest) null
+        else "$location: class-file major $major (Java ${major - MAJOR_OFFSET}), above $highest (Java $javaFloor)"
+    }
+    //endregion
+}
