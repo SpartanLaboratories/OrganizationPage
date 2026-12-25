@@ -613,7 +613,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-25T17:48:55Z",
+  "generated": "2026-12-25T18:50:16Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -624,7 +624,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-25T17:41:01Z",
+        "generated": "2026-12-25T18:35:01Z",
         "asOf": "2026-12-25"
       },
       "links": {
@@ -698,7 +698,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/WebTools",
-        "generated": "2026-12-25T17:41:01Z",
+        "generated": "2026-12-25T18:35:01Z",
         "asOf": "2026-12-25",
         "links": {
           "repoBoard": "../../dashboards/index.html",
@@ -1061,17 +1061,65 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "folder": "../41-rate-bound-drop-warnings/",
             "branch": "feat/issue-41-rate-bound-drop-warnings",
             "system": "webtools-udp",
-            "step": "qa",
-            "detail": "Quality Review 1 running.",
-            "since": "2026-12-25T17:39:32Z",
-            "updated": "2026-12-25T17:39:32Z",
+            "step": "document",
+            "detail": "Document: 0 of 7 stages done; Documentation review current.",
+            "since": "2026-12-25T18:33:22Z",
+            "updated": "2026-12-25T18:33:22Z",
             "qa": [
               {
                 "pass": 1,
-                "verdict": "running",
+                "verdict": "changes-requested",
                 "date": "2026-12-25",
-                "at": "2026-12-25T17:39:32Z",
-                "findings": {}
+                "at": "2026-12-25T17:51:59Z",
+                "findings": {
+                  "test": 13,
+                  "code": 3
+                },
+                "severity": {
+                  "minor": 4,
+                  "other": 12
+                },
+                "route": "remediation",
+                "note": "All 684 automated tests of the module passed. Two faults in rare conditions: the timer's thread is released before its count is written, so a blocked log target gathers one waiting thread per window; and a log target that throws while the limit closes loses the remaining counts. The other findings are missing or timing-dependent tests around late timers, closing during warnings and the shared limit.",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "41-rate-bound-drop-warnings/ca070e8d/tests/index.html"
+              },
+              {
+                "pass": 2,
+                "verdict": "changes-requested",
+                "date": "2026-12-25",
+                "at": "2026-12-25T18:15:33Z",
+                "findings": {
+                  "test": 2,
+                  "code": 2
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 4
+                },
+                "route": "remediation",
+                "note": "All 697 automated tests passed, and five repeats of the timing and contention classes were clean. Both earlier faults are fixed. Left: the test of the timer's one thread seldom catches the old order; no test covers a timer task that throws; the timer's shutdown comment says a due task is dropped, though it still runs; and the return comment of stopListening promises that the open count was written, which it no longer reports.",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "41-rate-bound-drop-warnings/949b5d33/tests/index.html"
+              },
+              {
+                "pass": 3,
+                "verdict": "changes-requested",
+                "date": "2026-12-25",
+                "at": "2026-12-25T18:32:49Z",
+                "findings": {
+                  "test": 0,
+                  "code": 1
+                },
+                "severity": {
+                  "minor": 1,
+                  "other": 0
+                },
+                "route": "on-the-spot",
+                "note": "All 698 automated tests passed and no fault was found in the code or the tests. The one finding: the as-built record did not list five reworded comments in the server's source.",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "41-rate-bound-drop-warnings/dda89436/tests/index.html",
+                "inPlace": "fixed"
               }
             ],
             "qaMax": 3,
@@ -1149,22 +1197,99 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-25T17:21:45Z",
                   "to": "2026-12-25T17:39:32Z",
                   "ms": 1067000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-25T17:39:32Z",
+                  "to": "2026-12-25T17:51:59Z",
+                  "ms": 747000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-25T17:51:59Z",
+                  "to": "2026-12-25T18:02:00Z",
+                  "ms": 601000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-25T18:02:00Z",
+                  "to": "2026-12-25T18:15:33Z",
+                  "ms": 813000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-25T18:15:33Z",
+                  "to": "2026-12-25T18:21:34Z",
+                  "ms": 361000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-25T18:21:34Z",
+                  "to": "2026-12-25T18:32:49Z",
+                  "ms": 675000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 3",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-25T18:32:49Z",
+                  "to": "2026-12-25T18:33:22Z",
+                  "ms": 33000
                 }
               ],
-              "activeMs": 34935000,
+              "activeMs": 38165000,
               "untimed": 1,
               "rows": 7,
               "asBuilt": {
-                "amended": 1,
-                "as-planned": 6
+                "amended": 2,
+                "as-planned": 5
               },
               "qa": [
                 {
                   "pass": 1,
-                  "verdict": "running",
-                  "at": "2026-12-25T17:39:32Z",
-                  "findings": {},
-                  "route": null
+                  "verdict": "changes-requested",
+                  "at": "2026-12-25T17:51:59Z",
+                  "findings": {
+                    "test": 13,
+                    "code": 3
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-25T18:15:33Z",
+                  "findings": {
+                    "test": 2,
+                    "code": 2
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 3,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-25T18:32:49Z",
+                  "findings": {
+                    "test": 0,
+                    "code": 1
+                  },
+                  "route": "on-the-spot"
                 }
               ],
               "sized": "2026-12-25T02:14:13Z",
@@ -3674,6 +3799,13 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         "roadmap": [],
         "unscheduled": [
           {
+            "issue": 131,
+            "title": "verifyJavaFloor skips versioned classes that Java 11 loads",
+            "labels": [],
+            "created": "2026-12-25",
+            "system": null
+          },
+          {
             "issue": 130,
             "title": "webtools-udp: bound the per-handshake INFO logs on the server",
             "labels": [],
@@ -3945,7 +4077,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-25T17:12:19Z",
+        "generated": "2026-12-25T18:47:57Z",
         "asOf": "2026-12-25"
       },
       "links": {
@@ -4048,20 +4180,17 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         "71": {
           "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/dashboard.html",
           "ref": "main"
+        },
+        "72": {
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/dashboard.html",
+          "ref": "feat/issue-72-configuration"
         }
       },
-      "unlinked": [
-        {
-          "issue": 72,
-          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/dashboard.html",
-          "branch": "docs/issue-4-core-foundation-plan",
-          "why": "on docs/issue-4-core-foundation-plan, not on GitHub yet"
-        }
-      ],
+      "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-25T17:12:19Z",
+        "generated": "2026-12-25T18:47:57Z",
         "asOf": "2026-12-25",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -5717,7 +5846,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 {
                   "issue": 72,
                   "slug": "configuration",
-                  "step": "plan"
+                  "step": "qa"
                 }
               ],
               "next": null,
@@ -8991,18 +9120,30 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             ],
             "board": "../1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/dashboard.html",
             "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/",
-            "branch": null,
+            "branch": "feat/issue-72-configuration",
             "system": "bot-runtime",
-            "step": "plan",
-            "detail": "No open decision needs evidence from outside the code: the phase's research on the configuration reader is verified and current, and everything else was read in the landed code.",
-            "since": "2026-12-25T17:11:34Z",
-            "updated": "2026-12-25T17:11:34Z",
-            "qa": [],
+            "step": "qa",
+            "detail": "Quality Review 1 running.",
+            "since": "2026-12-25T18:46:15Z",
+            "updated": "2026-12-25T18:46:15Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "running",
+                "date": "2026-12-25",
+                "at": "2026-12-25T18:46:15Z",
+                "findings": {}
+              }
+            ],
             "qaMax": 3,
-            "status": "planning",
+            "status": "building",
             "fixOf": null,
             "landed": null,
-            "reconciliation": null,
+            "reconciliation": {
+              "state": "planned",
+              "landed": null,
+              "total": null
+            },
             "active": true,
             "systemName": "Bot runtime",
             "run": {
@@ -9033,15 +9174,51 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-25T17:11:34Z",
                   "to": "2026-12-25T17:11:34Z",
                   "ms": 0
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-25T17:11:34Z",
+                  "to": "2026-12-25T18:24:08Z",
+                  "ms": 4354000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-25T18:24:08Z",
+                  "to": "2026-12-25T18:29:50Z",
+                  "ms": 342000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-25T18:29:50Z",
+                  "to": "2026-12-25T18:46:15Z",
+                  "ms": 985000
                 }
               ],
-              "activeMs": 1662000,
+              "activeMs": 7343000,
               "untimed": 1,
               "rows": 13,
               "asBuilt": {
-                "pending": 13
+                "as-planned": 12,
+                "pending": 1
               },
-              "qa": [],
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "running",
+                  "at": "2026-12-25T18:46:15Z",
+                  "findings": {},
+                  "route": null
+                }
+              ],
               "sized": "2026-12-25T16:39:04Z",
               "merged": null
             },
@@ -12064,7 +12241,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-25T17:30:30Z",
+        "generated": "2026-12-25T18:46:35Z",
         "asOf": "2026-12-25"
       },
       "links": {
@@ -12092,7 +12269,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanGraphics",
-        "generated": "2026-12-25T17:30:30Z",
+        "generated": "2026-12-25T18:46:35Z",
         "asOf": "2026-12-25",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -12527,10 +12704,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "folder": "../22-split-game-client/",
             "branch": null,
             "system": null,
-            "step": "interview",
-            "detail": "One roadmap for the whole split of the game client, across the repositories it touches: which open issues it takes in, what is still to be filed, and what waits for what.",
-            "since": "2026-12-25T17:28:03Z",
-            "updated": "2026-12-25T17:28:03Z",
+            "step": "research",
+            "detail": "Research: 0 of 4 questions returned; open: `building-against-unreleased-libraries`, `generaltools-build-move`, `gametools-releases`, `stage-needs`.",
+            "since": "2026-12-25T18:40:51Z",
+            "updated": "2026-12-25T18:46:16Z",
             "qa": [],
             "qaMax": 3,
             "status": "planning",
@@ -14605,7 +14782,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-25T17:48:38Z",
+        "generated": "2026-12-25T18:50:06Z",
         "asOf": "2026-12-25"
       },
       "links": {
@@ -14698,7 +14875,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-25T17:48:38Z",
+        "generated": "2026-12-25T18:50:06Z",
         "asOf": "2026-12-25",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -20914,10 +21091,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "folder": "../1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/",
             "branch": "fix/issue-46-testkit-maven-central-429",
             "system": "continuous-integration",
-            "step": "remediation",
-            "detail": "Resolution: 2 stages current in parallel: Settle how the sample build that names Maven Central asks the mirror | Fixes for Quality Review 1's findings.",
-            "since": "2026-12-25T17:40:55Z",
-            "updated": "2026-12-25T17:40:55Z",
+            "step": "document",
+            "detail": "Document: 0 of 7 stages done; Documentation review current.",
+            "since": "2026-12-25T18:44:33Z",
+            "updated": "2026-12-25T18:44:33Z",
             "qa": [
               {
                 "pass": 1,
@@ -20936,6 +21113,61 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "report": "build/reports/tests/index.html",
                 "reportCopy": "1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/ca070e8d/tests/index.html",
                 "note": "Changes requested on 2 findings, 1 on the code and 1 on the tests, 1 of them minor. They touch two Rows: where the nested builds get their dependencies, and the workflow's gating test. The nested build of the markers' end-to-end test names Maven Central in its build script, which the mirror script leaves alone as planned, so it still asks Maven Central for its dependencies. On the tests, only the integration test reads the mirror script, and that set does not run before a commit. The test check ran 32 test classes of `build-logic`: 238 tests passed (84 gating, 114 component, 2 integration, 26 deterministic, 12 nonfunctional), none failed, and 4 integration tests were skipped, as they run on Linux only. The plan is re-passed to settle how that sample build asks the mirror, and the fixes are made beside it, then Quality Review 2."
+              },
+              {
+                "pass": 2,
+                "verdict": "changes-requested",
+                "date": "2026-12-25",
+                "at": "2026-12-25T18:26:22Z",
+                "findings": {
+                  "test": 2,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 1,
+                  "other": 1
+                },
+                "route": "remediation",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/949b5d33/tests/index.html",
+                "note": "Changes requested on 2 findings, both on the tests, 1 of them minor; the code check passed. They touch two Rows: where the nested builds get their dependencies, and the workflow's gating test. The gating tests, which run before a commit, hold too little of what puts the mirror first. `WorkflowsGatingTest` reads only the mirror's address in the script, so the script could stop using the mirror and the test would still pass. `MarkersConsumersGatingTest` looks only for the place where the markers' sample reads that address, so the sample could stop taking the mirror and the test would still pass. The test check ran 18 test classes of `build-logic` and `markers-core`: 116 tests passed (95 gating, 9 component, 3 integration, 9 end-to-end), none failed, and 4 integration tests were skipped, as they run on Linux only. The fixes follow, then Quality Review 3, the last one the run allows."
+              },
+              {
+                "pass": 3,
+                "verdict": "changes-requested",
+                "date": "2026-12-25",
+                "at": "2026-12-25T18:34:24Z",
+                "findings": {
+                  "test": 1,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 1
+                },
+                "route": "remediation",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/dda89436/tests/index.html",
+                "note": "Changes requested on 1 finding, on the tests; the code check passed. It touches one Row, the workflow's gating test. `WorkflowsGatingTest`, which runs before a commit, holds the mirror's address, the system property and the block that runs on the settings, but not the body of the function that puts the mirror first. That body could stop doing so and the test would still pass. The test check ran 38 test classes of `build-logic` and `markers-core`: 268 tests passed (95 gating, 123 component, 3 integration, 26 deterministic, 9 end-to-end, 12 nonfunctional), none failed, and 4 integration tests were skipped, as they run on Linux only. The fix follows, then Quality Review 4: the user has allowed more than three review passes in this repository."
+              },
+              {
+                "pass": 4,
+                "verdict": "changes-requested",
+                "date": "2026-12-25",
+                "at": "2026-12-25T18:42:41Z",
+                "findings": {
+                  "test": 1,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 1,
+                  "other": 0
+                },
+                "route": "on-the-spot",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/f2745465/tests/index.html",
+                "note": "Changes requested on 1 finding, a minor one on the tests; the code check passed. It touches one Row, the workflow's gating test. The mirror script is in the list of files whose changes rerun the tests that read them, but no test held that entry. Had it been dropped, a change to the script would not have rerun them. The test check ran 31 test classes of `build-logic` and `markers-core`: 235 tests passed (95 gating, 114 component, 26 deterministic), none failed and none were skipped. The integration, end-to-end and nonfunctional tests were not run again. The fix, one more test in `WorkflowsGatingTest`, is made on the spot with no further review.",
+                "inPlace": "fixed"
               }
             ],
             "qaMax": 3,
@@ -20943,7 +21175,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "fixOf": 5,
             "landed": null,
             "reconciliation": {
-              "state": "planned",
+              "state": "partial",
               "landed": null,
               "total": null
             },
@@ -20995,14 +21227,77 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-25T17:35:30Z",
                   "to": "2026-12-25T17:40:55Z",
                   "ms": 325000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Resolution",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-25T17:40:55Z",
+                  "to": "2026-12-25T17:54:30Z",
+                  "ms": 815000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-25T17:54:30Z",
+                  "to": "2026-12-25T18:26:22Z",
+                  "ms": 1912000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-25T18:26:22Z",
+                  "to": "2026-12-25T18:28:50Z",
+                  "ms": 148000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-25T18:28:50Z",
+                  "to": "2026-12-25T18:34:24Z",
+                  "ms": 334000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 3",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-25T18:34:24Z",
+                  "to": "2026-12-25T18:36:20Z",
+                  "ms": 116000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 4",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-25T18:36:20Z",
+                  "to": "2026-12-25T18:42:41Z",
+                  "ms": 381000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 4",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-25T18:42:41Z",
+                  "to": "2026-12-25T18:44:33Z",
+                  "ms": 112000
                 }
               ],
-              "activeMs": 2267000,
+              "activeMs": 6085000,
               "untimed": 1,
               "rows": 5,
               "asBuilt": {
-                "partially-built": 2,
-                "as-planned": 2,
+                "amended": 3,
+                "as-planned": 1,
                 "pending": 1
               },
               "qa": [
@@ -21015,6 +21310,36 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                     "code": 1
                   },
                   "route": "re-plan-then-remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-25T18:26:22Z",
+                  "findings": {
+                    "test": 2,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 3,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-25T18:34:24Z",
+                  "findings": {
+                    "test": 1,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 4,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-25T18:42:41Z",
+                  "findings": {
+                    "test": 1,
+                    "code": 0
+                  },
+                  "route": "on-the-spot"
                 }
               ],
               "sized": "2026-12-25T16:52:29Z",
@@ -21449,11 +21774,18 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         ],
         "unscheduled": [
           {
+            "issue": 73,
+            "title": "verifyJavaFloor skips versioned classes that the floor's own Java release loads",
+            "labels": [],
+            "created": "2026-12-25",
+            "system": "published-output-checks"
+          },
+          {
             "issue": 71,
             "title": "Check the Java floor of a module that is not published",
             "labels": [],
             "created": "2026-12-25",
-            "system": null
+            "system": "published-output-checks"
           },
           {
             "issue": 56,
@@ -21504,11 +21836,11 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "4a6462cd2ec40652913e63e4a1201e7e0540191e",
+      "head": "91e870fa604454e94077430fa8b6bd2ce77d5b71",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-25T17:30:41Z",
+        "generated": "2026-12-25T18:32:13Z",
         "asOf": "2026-12-25"
       },
       "links": {
@@ -21553,7 +21885,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/OrganizationPage",
-        "generated": "2026-12-25T17:30:41Z",
+        "generated": "2026-12-25T18:32:13Z",
         "asOf": "2026-12-25",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -23179,10 +23511,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "folder": "../33-java-floor/",
             "branch": "feat/issue-33-java-floor",
             "system": "shared",
-            "step": "remediation",
-            "detail": "The plan is corrected first: which classes under META-INF/versions/ the guard reads, and the tests that hold its wiring. The code follows it.",
-            "since": "2026-12-25T17:28:34Z",
-            "updated": "2026-12-25T17:28:34Z",
+            "step": "qa",
+            "detail": "The guard with its completed tests is under review.",
+            "since": "2026-12-25T18:30:18Z",
+            "updated": "2026-12-25T18:30:18Z",
             "qa": [
               {
                 "pass": 1,
@@ -23199,6 +23531,29 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 },
                 "route": "re-plan-then-remediation",
                 "note": "All 24 tests of the included build pass, and `verifyJavaFloor` passes in the three modules. Changes requested, with eight findings. The one in the code: the guard skips every class under `META-INF/versions/`, though Java 21 loads the ones there for release 21 and below, so a class above the floor among them goes unseen. The seven in the tests: several ways the guard's wiring could break have no test. The plan is corrected first, because it leaves those classes out too, and the code follows it. The findings touch the guard and the included build that sets it up."
+              },
+              {
+                "pass": 2,
+                "verdict": "changes-requested",
+                "date": "2026-12-25",
+                "at": "2026-12-25T18:25:15Z",
+                "findings": {
+                  "test": 5,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 4,
+                  "other": 1
+                },
+                "route": "remediation",
+                "note": "The code is right: all 26 tests of the included build pass, and `verifyJavaFloor` passes in the three modules. Changes requested for five cases that no test covers: that Gradle runs the guard's check at all, a versioned class in a folder or in a package, a missing runtime dependency, the cause the guard gives when it cannot read a file, and the guard still running when it has no class to read. The correction adds the missing cases to the tests and leaves the guard as it is."
+              },
+              {
+                "pass": 3,
+                "verdict": "running",
+                "date": "2026-12-25",
+                "at": "2026-12-25T18:30:18Z",
+                "findings": {}
               }
             ],
             "qaMax": 3,
@@ -23206,7 +23561,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "fixOf": null,
             "landed": null,
             "reconciliation": {
-              "state": "planned",
+              "state": "partial",
               "landed": null,
               "total": null
             },
@@ -23276,13 +23631,41 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-25T17:08:24Z",
                   "to": "2026-12-25T17:28:34Z",
                   "ms": 1210000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Resolution",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-25T17:28:34Z",
+                  "to": "2026-12-25T18:02:40Z",
+                  "ms": 2046000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-25T18:02:40Z",
+                  "to": "2026-12-25T18:25:15Z",
+                  "ms": 1355000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-25T18:25:15Z",
+                  "to": "2026-12-25T18:30:18Z",
+                  "ms": 303000
                 }
               ],
-              "activeMs": 34076000,
+              "activeMs": 37780000,
               "untimed": 1,
               "rows": 8,
               "asBuilt": {
-                "as-planned": 6,
+                "as-planned": 5,
+                "amended": 1,
                 "pending": 2
               },
               "qa": [
@@ -23295,6 +23678,23 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                     "code": 1
                   },
                   "route": "re-plan-then-remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-25T18:25:15Z",
+                  "findings": {
+                    "test": 5,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 3,
+                  "verdict": "running",
+                  "at": "2026-12-25T18:30:18Z",
+                  "findings": {},
+                  "route": null
                 }
               ],
               "sized": "2026-12-25T02:51:48Z",
@@ -23488,7 +23888,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": ".dashboards",
       "url": "https://github.com/SpartanLaboratories/.dashboards",
       "defaultBranch": "main",
-      "head": "796226ece61977ac61f6c3957d8bdf084e619cf6",
+      "head": "ac64cde6c5c853f975bf7a65812061c4288f8a30",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
