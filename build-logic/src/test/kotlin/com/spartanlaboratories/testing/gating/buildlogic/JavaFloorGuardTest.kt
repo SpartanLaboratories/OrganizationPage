@@ -25,6 +25,7 @@ import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertTrue
 import org.junit.jupiter.api.io.TempDir
 //endregion
 
@@ -43,6 +44,9 @@ class JavaFloorGuardTest {
             report.set(directory.resolve("report.txt"))
         }
 
+    // As Gradle runs the task: a task without an action is up to date and checks nothing.
+    private fun VerifyJavaFloor.runActions() = actions.toList().forEach { it.execute(this) }
+
     @Test
     fun aModuleThatTakesThePluginIsCompiledToItsFloorAndGuarded() {
         val project = inMemoryProject(directory, "organizationpage.java-floor", "org.jetbrains.kotlin.jvm")
@@ -55,10 +59,14 @@ class JavaFloorGuardTest {
     }
 
     @Test
-    fun aModuleAtItsFloorPasses() = guard(major = 65).verify()
+    fun aModuleAtItsFloorPasses() {
+        guard(major = 65).runActions()
+
+        assertTrue(directory.resolve("report.txt").exists())
+    }
 
     @Test
     fun aModuleAboveItsFloorFails() {
-        assertFailsWith<VerificationException> { guard(major = 66).verify() }
+        assertFailsWith<VerificationException> { guard(major = 66).runActions() }
     }
 }

@@ -46,18 +46,19 @@ class JavaFloorScanTest {
 
     @Test
     fun aVersionedClassIsLeftOutOnlyWhenItsReleaseIsAboveTheFloor() {
-        val versioned = listOf("17", "21", "22", "next").map { "META-INF/versions/$it/A.class" to classHeader(66) }
-        val jar = directory.resolve("multi.jar").asJar("A.class" to classHeader(52), *versioned.toTypedArray())
+        val versioned = listOf("17/a/A", "21/a/A", "22/a/A", "22/module-info", "next/a/A")
+            .map { "META-INF/versions/$it.class" to classHeader(66) }
+        val classes = arrayOf("a/A.class" to classHeader(52), *versioned.toTypedArray())
+        val violations = listOf("17", "21", "next")
+            .map { "out!META-INF/versions/$it/a/A.class: class-file major 66 (Java 22), above 65 (Java 21)" }
 
-        assertEquals(
-            FloorScan(
-                4,
-                listOf("17", "21", "next").map {
-                    "multi.jar!META-INF/versions/$it/A.class: class-file major 66 (Java 22), above 65 (Java 21)"
-                },
-            ),
-            JavaFloorScan.classFiles(jar, javaFloor = 21).getOrThrow(),
-        )
+        listOf(directory.resolve("f/out").withFiles(*classes), directory.resolve("j/out").asJar(*classes)).forEach {
+            val scan = JavaFloorScan.classFiles(it, javaFloor = 21).getOrThrow()
+
+            assertEquals(4, scan.checked, "$it")
+            // As sets: a folder gives its files in no fixed order.
+            assertEquals(violations.toSet(), scan.violations.toSet(), "$it")
+        }
     }
 
     @Test

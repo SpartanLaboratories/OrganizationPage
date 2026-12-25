@@ -19,6 +19,7 @@ import org.gradle.api.tasks.VerificationException
 //region 3. Utility / Catch-all
 // 3.1 Java Standard library
 import java.io.File
+import java.util.zip.ZipException
 //endregion
 
 //region 4. Programming Infrastructure and Support
@@ -27,6 +28,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertIs
 import org.junit.jupiter.api.io.TempDir
 //endregion
 
@@ -144,6 +146,16 @@ class VerifyJavaFloorTest {
         val failure = assertFailsWith<GradleException> { guard { runtimeClasspath.from(broken) }.verify() }
 
         assertEquals(":verifyJavaFloor: cannot read $broken", failure.message)
+        assertIs<ZipException>(failure.cause)
+    }
+
+    @Test
+    fun aDependencyThatIsMissingFails() {
+        val missing = directory.resolve("libs/missing.jar")
+
+        val failure = assertFailsWith<GradleException> { guard { runtimeClasspath.from(missing) }.verify() }
+
+        assertEquals(":verifyJavaFloor: cannot read $missing", failure.message)
     }
 
     @Test
@@ -170,6 +182,8 @@ class VerifyJavaFloorTest {
         assertEquals(setOf(own, dependency), guard.inputs.files.files)
         assertEquals(mapOf("javaFloor" to 21, "variants" to declared), guard.inputs.properties)
         assertEquals(setOf(report), guard.outputs.files.files)
+        // With source files declared, Gradle would skip the task when there are none, and the module would pass.
+        assertFalse(guard.inputs.hasSourceFiles)
     }
 
     private companion object {
