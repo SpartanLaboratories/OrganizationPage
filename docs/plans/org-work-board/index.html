@@ -613,7 +613,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-25T17:29:06Z",
+  "generated": "2026-12-25T17:48:55Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -624,7 +624,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-25T17:26:05Z",
+        "generated": "2026-12-25T17:41:01Z",
         "asOf": "2026-12-25"
       },
       "links": {
@@ -698,7 +698,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/WebTools",
-        "generated": "2026-12-25T17:26:05Z",
+        "generated": "2026-12-25T17:41:01Z",
         "asOf": "2026-12-25",
         "links": {
           "repoBoard": "../../dashboards/index.html",
@@ -1061,11 +1061,19 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "folder": "../41-rate-bound-drop-warnings/",
             "branch": "feat/issue-41-rate-bound-drop-warnings",
             "system": "webtools-udp",
-            "step": "implementation",
-            "detail": "The limit on repeated warnings exists with its fixed list of kinds, its run-once timer and its test support, and nothing uses it yet. Its 25 tests pass, 800,000 contended calls counted exactly among them.",
-            "since": "2026-12-25T17:21:45Z",
-            "updated": "2026-12-25T17:25:26Z",
-            "qa": [],
+            "step": "qa",
+            "detail": "Quality Review 1 running.",
+            "since": "2026-12-25T17:39:32Z",
+            "updated": "2026-12-25T17:39:32Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "running",
+                "date": "2026-12-25",
+                "at": "2026-12-25T17:39:32Z",
+                "findings": {}
+              }
+            ],
             "qaMax": 3,
             "status": "building",
             "fixOf": null,
@@ -1132,15 +1140,33 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-25T17:19:26Z",
                   "to": "2026-12-25T17:21:45Z",
                   "ms": 139000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-25T17:21:45Z",
+                  "to": "2026-12-25T17:39:32Z",
+                  "ms": 1067000
                 }
               ],
-              "activeMs": 33868000,
+              "activeMs": 34935000,
               "untimed": 1,
               "rows": 7,
               "asBuilt": {
-                "pending": 7
+                "amended": 1,
+                "as-planned": 6
               },
-              "qa": [],
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "running",
+                  "at": "2026-12-25T17:39:32Z",
+                  "findings": {},
+                  "route": null
+                }
+              ],
               "sized": "2026-12-25T02:14:13Z",
               "merged": null
             },
@@ -12038,7 +12064,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-25T17:28:54Z",
+        "generated": "2026-12-25T17:30:30Z",
         "asOf": "2026-12-25"
       },
       "links": {
@@ -12066,7 +12092,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanGraphics",
-        "generated": "2026-12-25T17:28:54Z",
+        "generated": "2026-12-25T17:30:30Z",
         "asOf": "2026-12-25",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -12524,7 +12550,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               "next": null,
               "units": []
             },
-            "systemName": "",
+            "systemName": "SpartanGraphics",
             "run": null,
             "group": "22",
             "order": 0
@@ -14575,11 +14601,11 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "SpartanLabsBuildFramework",
       "url": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
       "defaultBranch": "main",
-      "head": "5ef76dd68df79b1b0e955bc1a527a2975a114a3c",
+      "head": "f7a472684f5a1abcd451b079684d525bbdd2c37a",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-25T17:28:04Z",
+        "generated": "2026-12-25T17:48:38Z",
         "asOf": "2026-12-25"
       },
       "links": {
@@ -14662,20 +14688,17 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         "46": {
           "path": "docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/dashboard.html",
           "ref": "fix/issue-46-testkit-maven-central-429"
+        },
+        "65": {
+          "path": "docs/plans/65-roadmap-after-1-0-0/dashboard.html",
+          "ref": "main"
         }
       },
-      "unlinked": [
-        {
-          "issue": 65,
-          "path": "docs/plans/65-roadmap-after-1-0-0/dashboard.html",
-          "branch": null,
-          "why": "not on main, and on no branch recorded for it"
-        }
-      ],
+      "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-25T17:28:04Z",
+        "generated": "2026-12-25T17:48:38Z",
         "asOf": "2026-12-25",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -14776,7 +14799,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "key": "65",
             "issue": 65,
             "title": "Roadmap after 1.0.0",
-            "board": null
+            "board": "../65-roadmap-after-1-0-0/dashboard.html"
           },
           {
             "key": "other",
@@ -14996,8 +15019,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               }
             ],
             "blocks": [],
-            "board": null,
-            "folder": null,
+            "board": "../65-roadmap-after-1-0-0/dashboard.html",
+            "folder": "../65-roadmap-after-1-0-0/",
             "branch": null,
             "system": null,
             "step": "implementation",
@@ -20891,13 +20914,32 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "folder": "../1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/",
             "branch": "fix/issue-46-testkit-maven-central-429",
             "system": "continuous-integration",
-            "step": "implementation",
-            "detail": "Branch `fix/issue-46-testkit-maven-central-429` cut; implementation starts at fix: The mirror script, the workflow step and their tests, test-first.",
-            "since": "2026-12-25T17:28:00Z",
-            "updated": "2026-12-25T17:28:00Z",
-            "qa": [],
+            "step": "remediation",
+            "detail": "Resolution: 2 stages current in parallel: Settle how the sample build that names Maven Central asks the mirror | Fixes for Quality Review 1's findings.",
+            "since": "2026-12-25T17:40:55Z",
+            "updated": "2026-12-25T17:40:55Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-25",
+                "at": "2026-12-25T17:40:55Z",
+                "findings": {
+                  "test": 1,
+                  "code": 1
+                },
+                "severity": {
+                  "minor": 1,
+                  "other": 1
+                },
+                "route": "re-plan-then-remediation",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/ca070e8d/tests/index.html",
+                "note": "Changes requested on 2 findings, 1 on the code and 1 on the tests, 1 of them minor. They touch two Rows: where the nested builds get their dependencies, and the workflow's gating test. The nested build of the markers' end-to-end test names Maven Central in its build script, which the mirror script leaves alone as planned, so it still asks Maven Central for its dependencies. On the tests, only the integration test reads the mirror script, and that set does not run before a commit. The test check ran 32 test classes of `build-logic`: 238 tests passed (84 gating, 114 component, 2 integration, 26 deterministic, 12 nonfunctional), none failed, and 4 integration tests were skipped, as they run on Linux only. The plan is re-passed to settle how that sample build asks the mirror, and the fixes are made beside it, then Quality Review 2."
+              }
+            ],
             "qaMax": 3,
-            "status": "planning",
+            "status": "building",
             "fixOf": 5,
             "landed": null,
             "reconciliation": {
@@ -20935,15 +20977,46 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-25T17:23:43Z",
                   "to": "2026-12-25T17:28:00Z",
                   "ms": 257000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-25T17:28:00Z",
+                  "to": "2026-12-25T17:35:30Z",
+                  "ms": 450000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-25T17:35:30Z",
+                  "to": "2026-12-25T17:40:55Z",
+                  "ms": 325000
                 }
               ],
-              "activeMs": 1492000,
+              "activeMs": 2267000,
               "untimed": 1,
               "rows": 5,
               "asBuilt": {
-                "pending": 5
+                "partially-built": 2,
+                "as-planned": 2,
+                "pending": 1
               },
-              "qa": [],
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-25T17:40:55Z",
+                  "findings": {
+                    "test": 1,
+                    "code": 1
+                  },
+                  "route": "re-plan-then-remediation"
+                }
+              ],
               "sized": "2026-12-25T16:52:29Z",
               "merged": null
             },
@@ -21203,7 +21276,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "title": "Roadmap after 1.0.0",
             "state": "OPEN",
             "spans": "repositories",
-            "board": null,
+            "board": "../65-roadmap-after-1-0-0/dashboard.html",
             "items": [
               {
                 "issue": 9,
@@ -21431,11 +21504,11 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "d14d78afe0f5bdfc614ba9e3b1e3e8a4f93aa45d",
+      "head": "4a6462cd2ec40652913e63e4a1201e7e0540191e",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-25T17:09:49Z",
+        "generated": "2026-12-25T17:30:41Z",
         "asOf": "2026-12-25"
       },
       "links": {
@@ -21480,7 +21553,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/OrganizationPage",
-        "generated": "2026-12-25T17:09:49Z",
+        "generated": "2026-12-25T17:30:41Z",
         "asOf": "2026-12-25",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -23106,17 +23179,26 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "folder": "../33-java-floor/",
             "branch": "feat/issue-33-java-floor",
             "system": "shared",
-            "step": "qa",
-            "detail": "All three stages are built and the plan's checks hold; the tests and the code are under review.",
-            "since": "2026-12-25T17:08:24Z",
-            "updated": "2026-12-25T17:08:24Z",
+            "step": "remediation",
+            "detail": "The plan is corrected first: which classes under META-INF/versions/ the guard reads, and the tests that hold its wiring. The code follows it.",
+            "since": "2026-12-25T17:28:34Z",
+            "updated": "2026-12-25T17:28:34Z",
             "qa": [
               {
                 "pass": 1,
-                "verdict": "running",
+                "verdict": "changes-requested",
                 "date": "2026-12-25",
-                "at": "2026-12-25T17:08:24Z",
-                "findings": {}
+                "at": "2026-12-25T17:28:34Z",
+                "findings": {
+                  "test": 7,
+                  "code": 1
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 8
+                },
+                "route": "re-plan-then-remediation",
+                "note": "All 24 tests of the included build pass, and `verifyJavaFloor` passes in the three modules. Changes requested, with eight findings. The one in the code: the guard skips every class under `META-INF/versions/`, though Java 21 loads the ones there for release 21 and below, so a class above the floor among them goes unseen. The seven in the tests: several ways the guard's wiring could break have no test. The plan is corrected first, because it leaves those classes out too, and the code follows it. The findings touch the guard and the included build that sets it up."
               }
             ],
             "qaMax": 3,
@@ -23185,9 +23267,18 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-25T16:56:30Z",
                   "to": "2026-12-25T17:08:24Z",
                   "ms": 714000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-25T17:08:24Z",
+                  "to": "2026-12-25T17:28:34Z",
+                  "ms": 1210000
                 }
               ],
-              "activeMs": 32866000,
+              "activeMs": 34076000,
               "untimed": 1,
               "rows": 8,
               "asBuilt": {
@@ -23197,10 +23288,13 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               "qa": [
                 {
                   "pass": 1,
-                  "verdict": "running",
-                  "at": "2026-12-25T17:08:24Z",
-                  "findings": {},
-                  "route": null
+                  "verdict": "changes-requested",
+                  "at": "2026-12-25T17:28:34Z",
+                  "findings": {
+                    "test": 7,
+                    "code": 1
+                  },
+                  "route": "re-plan-then-remediation"
                 }
               ],
               "sized": "2026-12-25T02:51:48Z",
