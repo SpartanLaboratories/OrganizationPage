@@ -1,13 +1,14 @@
 # Consequences: a Java floor apart from the toolchain
 
-What this change does to its surroundings and what it leaves behind. The design is in [`plan.md`](plan.md).
+What this change does to its surroundings and what it leaves behind. The design is in [`plan.md`](plan.md);
+what was built and measured is in [`final-implementation.md`](final-implementation.md).
 
 ## Published artifacts
 
 None changes and no version moves: nothing is published from this repository. The modules compile to the same
-class files, and the site and the server jar carry what they carried before. What is new is a declaration:
-`shared`'s JVM variants name Java 21 as the release they run on (`org.gradle.jvm.version`), which only `server`
-reads.
+class files, and the site and the server jar carry what they carried before
+([measurements](final-implementation.md#measurements)). What is new is a declaration: `shared`'s JVM variants
+name Java 21 as the release they run on (`org.gradle.jvm.version`), which only `server` reads.
 
 ## Blast radius
 
@@ -18,15 +19,25 @@ reads.
   has lost the plugin's line. The case to expect is a dependency update: a library compiled for a Java above 21
   fails the build of its pull request, also when its metadata names no Java release and no test loads it. What a
   multi-release jar keeps for releases above 21 does not count.
-- **CI and the deploy build.** Their commands stay and run more: `build-logic`'s 26 tests and the three guards.
+- **CI and the deploy build.** Their commands stay and run more: `build-logic`'s 29 tests and the three guards.
   The deploy build therefore also stops, before staging, when one of these fails. No workflow file changes, and
   staging and approval are as they were. A change to `build-logic/` alone starts a deployment to staging, as any
   other build change does.
 - **Every Gradle command compiles `build-logic` first,** a dry run included, because the modules take a plugin
   from it; once compiled it is up to date. A machine or a job with nothing stored downloads 45 files more,
   104.5 MB ([plan, section 9](plan.md#9-risks-and-edge-cases)).
-- **The image build** compiles `build-logic` too and does not run its tests. `.dockerignore` now leaves out
-  `.gradle` and `.kotlin` folders at any depth, not the root's alone.
+- **The build downloads a second Kotlin Gradle plugin,** 2.4.10, beside the modules' own 2.4.20. Gradle
+  9.8.0's `kotlin-dsl` brings it to compile `build-logic`, and no module can be configured without it. So when
+  its download is refused, any Gradle command ends before anything is compiled, as a CI job does when Maven
+  Central answers 429 (too many requests). CI's Gradle cache, which the [plan](plan.md#9-risks-and-edge-cases)
+  counts on for these files, is written by the deploy build on `main` alone, so a run on a branch finds them
+  there only once `main` has stored them. Trying a refused download again is part of
+  [#59](https://github.com/SpartanLaboratories/OrganizationPage/issues/59), and storing the files part of
+  [#60](https://github.com/SpartanLaboratories/OrganizationPage/issues/60). The second plugin goes when
+  `build-logic/` does ([follow-ups](#follow-ups)).
+- **The image build** compiles `build-logic` too, without its tests, and what a local build keeps in `.gradle`
+  and `.kotlin` folders stays out of it at any depth. Neither is tried in an image
+  ([known gaps](#known-gaps)).
 - **Moving either release** starts in one file,
   `build-logic/src/main/kotlin/organizationpage.java-floor.gradle.kts`. The `Dockerfile` and the workflows name
   their own ([known gaps](#known-gaps)).
@@ -78,14 +89,21 @@ None: the issue is one unit.
   design has [a test](../12-untracked-yarn-lock/architecture.md#64-the-workflow-checks) that every Gradle build
   file is among the files that decide a stored set, so `build-logic`'s join that list. The stored Gradle part,
   put at about 455 MB there, grows by the 104.5 MB above.
+- **[SpartanLabsBuildFramework#73](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/73)**
+  and **[WebTools#131](https://github.com/SpartanLaboratories/WebTools/issues/131)**, the floor checks of two
+  other repositories. Both leave out every class under `META-INF/versions/`, so they pass a class that is too
+  new for the floor although the floor's own Java loads it. The guard here holds such a class to the floor.
+  For this repository only the framework's matters, once its check replaces this one
+  ([follow-ups](#follow-ups)).
 
 ## Follow-ups
 
-1. **Move the three modules onto SpartanLabsBuildFramework.** This repository is to adopt the framework once it
-   covers them, and `build-logic/` holds the floor until then. The framework's
+1. **Move the three modules onto SpartanLabsBuildFramework.** This repository is to adopt the framework once
+   it covers them ([plan, section 4](plan.md#4-non-goals)), and `build-logic/` holds the floor until then. The
+   framework's
    [roadmap](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/blob/main/docs/plans/65-roadmap-after-1-0-0/architecture.md#103-what-waits-and-for-what)
-   has each application's move filed as an issue in its own repository once SpartanLabsBuildFramework#67 has landed,
-   so none is filed here now.
+   has each application's move filed as an issue in its own repository once SpartanLabsBuildFramework#67 has
+   landed, so none is filed here now.
 
    **What it waits for.** The framework is at 1.0.0 and has a plugin for none of the three:
 
@@ -112,24 +130,30 @@ None: the issue is one unit.
 
    - **The floor at 21.** The framework's default is 11, so each module has to set `javaFloor = 21`. Its default
      toolchain is 21 already.
-   - **The guard.** The framework's `verifyJavaFloor` comes with its publishing plugin alone, and nothing here is
-     published. SpartanLabsBuildFramework#67 names the Java floor and no check of it. A plain swap would
+   - **The guard.** The framework's `verifyJavaFloor` comes with its publishing plugin alone, and nothing here
+     is published. SpartanLabsBuildFramework#67 names the Java floor and no check of it. A plain swap would
      therefore drop the guard: the modules would still compile to the floor, and nothing would check their
-     dependencies or the releases they declare. The check of a module that is not published is
-     [SpartanLabsBuildFramework#71](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/71)
-     (open), and until the framework has it, the move keeps this one. The line that names the three guards in the
-     root's `check` fails the build when a module has none, so it has to outlast the move. Nothing is lost when
-     `./gradlew check` still runs a `verifyJavaFloor` in each of the three modules and every report names Java 21.
+     dependencies or the releases they declare. The framework has two issues open for this:
+     [SpartanLabsBuildFramework#71](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/71),
+     the check of a module that is not published, and
+     [SpartanLabsBuildFramework#73](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/73),
+     the versioned classes that its check leaves out and this guard does not. Until both are done, the move
+     keeps this guard. The line that names the three guards in the root's `check` fails the build when a
+     module has none, so it has to outlast the move. Nothing is lost when `./gradlew check` still runs a
+     `verifyJavaFloor` in each of the three modules and every report names Java 21.
 
    The framework brings its own Kotlin plugin, version 2.5.0 in its release 1.0.0. This build is at 2.4.20, so the
    move updates Kotlin as well, and `web` with it, since the build has one Kotlin version.
 
 ## Known gaps
 
-- **The image build is not tried.** No CI job builds the image, so nothing shows that it still builds with
-  `build-logic/` in it. The [plan](plan.md#3-assumptions) takes it to behave as the same Gradle command does
-  outside the image. `docker build -t organization-page .` on a machine with Docker settles it. The deployment
-  does not use the image.
+- **The image build is not tried.** No workflow builds the image: CI builds the server jar, and the deployment
+  builds and uploads the static site alone. So nothing shows that the image still builds with `build-logic/`
+  in it, or that `.dockerignore`'s new patterns leave out what they should. The plan's
+  [assumption](plan.md#3-assumptions), that the image build behaves as the same Gradle command does outside
+  it, is neither confirmed nor refuted; that command builds the jar outside an image
+  ([measurements](final-implementation.md#measurements)). `docker build -t organization-page .` on a machine
+  with Docker settles it. Nothing that is deployed uses the image.
 - **A new JVM module that never takes the plugin's line has no floor,** and no check notices, because the root's
   `check` names the three modules there are. The README says to add both.
 - **Nothing fails if the root's `check` loses its own block.** `build-logic`'s tests would then no longer run in CI
