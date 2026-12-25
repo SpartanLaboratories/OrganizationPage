@@ -1106,12 +1106,20 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "19 open besides [#33](issue:33) · 2026-12-25",
+      "sub": "19 open besides [#34](issue:34) · 2026-12-25",
       "body": [
         {
           "id": "issues",
           "kind": "issues",
           "rows": [
+            {
+              "id": "organizationpage-124",
+              "issue": 124,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "No workflow builds the Docker image",
+              "board": true,
+              "badges": [{"id": "deployment", "text": "deployment", "system": "deployment"}]
+            },
             {
               "id": "organizationpage-118",
               "issue": 118,
@@ -1254,13 +1262,6 @@
               "title": "Production target check compares folder strings, not resolved paths",
               "board": true,
               "badges": [{"id": "deployment", "text": "deployment", "system": "deployment"}, {"id": "bug", "text": "bug", "kind": "bug"}]
-            },
-            {
-              "id": "organizationpage-34",
-              "issue": 34,
-              "repo": "SpartanLaboratories/OrganizationPage",
-              "title": "Group imports as the Commenting page sets out",
-              "board": true
             }
           ]
         },

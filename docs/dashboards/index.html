@@ -2033,12 +2033,20 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "19 open besides [#33](issue:33) · 2026-12-25",
+      "sub": "19 open besides [#34](issue:34) · 2026-12-25",
       "body": [
         {
           "id": "issues",
           "kind": "issues",
           "rows": [
+            {
+              "id": "organizationpage-124",
+              "issue": 124,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "No workflow builds the Docker image",
+              "board": true,
+              "badges": [{"id": "deployment", "text": "deployment", "system": "deployment"}]
+            },
             {
               "id": "organizationpage-118",
               "issue": 118,
@@ -2181,13 +2189,6 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
               "title": "Production target check compares folder strings, not resolved paths",
               "board": true,
               "badges": [{"id": "deployment", "text": "deployment", "system": "deployment"}, {"id": "bug", "text": "bug", "kind": "bug"}]
-            },
-            {
-              "id": "organizationpage-34",
-              "issue": 34,
-              "repo": "SpartanLaboratories/OrganizationPage",
-              "title": "Group imports as the Commenting page sets out",
-              "board": true
             }
           ]
         },
@@ -2252,34 +2253,34 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
     {"slug": "organizationpage", "name": "OrganizationPage", "kind": "repo", "parent": null, "status": "built",
      "function": "The Spartan Laboratories website: a Kotlin multi-module build whose shared models and copy feed a Compose HTML frontend and a Ktor server, and the deployment system that moves it to the live host.",
      "paths": ["."], "version": null,
-     "asIs": {"ref": "feat/issue-33-java-floor", "sha": "b1d6dd7", "date": "2026-12-25T19:16:38Z"},
-     "lastAmended": {"issue": 33, "sha": "b1d6dd7"},
+     "asIs": {"ref": "docs/issue-34-import-grouping", "sha": "07b1ae8", "date": "2026-12-25T23:34:06Z"},
+     "lastAmended": {"issue": 34, "sha": "07b1ae8"},
      "board": "index.html", "dsl": "workspace.dsl",
      "partPaths": {"repo.web.lockRule": ["kotlin-js-store/yarn.lock"], "repo.deploy.gradleJob": [".github/actions/gradle-job/"], "repo.deploy.storeDefinition": [".github/actions/dependency-store/"], "repo.deploy.dependenciesWorkflow": [".github/workflows/dependencies.yml"]}},
 
     {"slug": "shared", "name": "shared", "kind": "system", "parent": null, "status": "built",
      "function": "Data models, API routes, JSON configuration and the site copy, the single contract between the backend and the frontend.",
      "paths": ["shared/"], "version": "0.1.0",
-     "asIs": {"ref": "feat/issue-33-java-floor", "sha": "b1d6dd7", "date": "2026-12-25T19:16:38Z"},
-     "lastAmended": {"issue": 33, "sha": "b1d6dd7"}},
+     "asIs": {"ref": "docs/issue-34-import-grouping", "sha": "07b1ae8", "date": "2026-12-25T23:34:06Z"},
+     "lastAmended": {"issue": 34, "sha": "07b1ae8"}},
 
     {"slug": "server", "name": "server", "kind": "system", "parent": null, "status": "built",
      "function": "Ktor backend on Netty: the JSON API under /api and the compiled frontend with its API reference, packaged as one runnable jar.",
      "paths": ["server/"], "version": "0.1.0",
-     "asIs": {"ref": "feat/issue-33-java-floor", "sha": "b1d6dd7", "date": "2026-12-25T19:16:38Z"},
-     "lastAmended": {"issue": 33, "sha": "b1d6dd7"}},
+     "asIs": {"ref": "docs/issue-34-import-grouping", "sha": "07b1ae8", "date": "2026-12-25T23:34:06Z"},
+     "lastAmended": {"issue": 34, "sha": "07b1ae8"}},
 
     {"slug": "web", "name": "web", "kind": "system", "parent": null, "status": "built",
      "function": "Compose HTML frontend in Kotlin/JS: builds to a static site that renders its bundled copy and, when the Ktor server hosts it, the live copy from the API, and carries the generated API reference at docs/api/.",
      "paths": ["web/"], "version": "0.1.0",
-     "asIs": {"ref": "feat/issue-14-link-boards-from-footer", "sha": "a99b064", "date": "2026-12-22T00:46:02Z"},
-     "lastAmended": {"issue": 14, "sha": "a99b064"}},
+     "asIs": {"ref": "docs/issue-34-import-grouping", "sha": "07b1ae8", "date": "2026-12-25T23:34:06Z"},
+     "lastAmended": {"issue": 34, "sha": "07b1ae8"}},
 
     {"slug": "deployment", "name": "deployment", "kind": "system", "parent": null, "status": "built",
      "function": "Moves repository content to the live host on two paths: the site through staging and a person's approval to production, and docs/ straight to the documents folder; the test-only workflow-checks module holds its workflows' regression tests.",
      "paths": [".github/", "Dockerfile", "workflow-checks/"], "version": null,
-     "asIs": {"ref": "feat/issue-33-java-floor", "sha": "b1d6dd7", "date": "2026-12-25T19:16:38Z"},
-     "lastAmended": {"issue": 33, "sha": "b1d6dd7"}}
+     "asIs": {"ref": "docs/issue-34-import-grouping", "sha": "07b1ae8", "date": "2026-12-25T23:34:06Z"},
+     "lastAmended": {"issue": 34, "sha": "07b1ae8"}}
   ]
 }
 </script>
@@ -2290,18 +2291,18 @@ span.draw-failed{display:inline-block;margin:0 4px;padding:0 5px;font-size:11px}
 {
   "slug": "organizationpage",
   "version": null,
-  "asIs": {"ref": "feat/issue-33-java-floor", "sha": "b1d6dd7", "date": "2026-12-25T19:16:38Z"},
-  "lastAmended": {"issue": 33, "title": "Set a Java floor apart from the toolchain", "sha": "b1d6dd7"},
-  "written": {"sha": "b1d6dd7"},
-  "consumers": {"computed": {"sha": "b1d6dd7", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-25T20:10:58Z", "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}, "systems": []},
-  "figures": {"computed": {"sha": "b1d6dd7", "from": "git"}, "systems": [{"slug": "shared", "source": {"files": 5, "lines": 220}, "types": {"public": 11, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 3, "tests": 10}}, {"slug": "server", "source": {"files": 5, "lines": 177}, "types": {"public": 1, "internal": 1}, "seams": 0, "dump": null, "tests": {"classes": 4, "tests": 21}}, {"slug": "web", "source": {"files": 6, "lines": 640}, "types": {"public": 3, "internal": 1}, "seams": 0, "dump": null, "tests": null}, {"slug": "deployment", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 4, "tests": 21}}]}
+  "asIs": {"ref": "docs/issue-34-import-grouping", "sha": "07b1ae8", "date": "2026-12-25T23:34:06Z"},
+  "lastAmended": {"issue": 34, "title": "Group imports as the Commenting page sets out", "sha": "07b1ae8"},
+  "written": {"sha": "07b1ae8"},
+  "consumers": {"computed": {"sha": "07b1ae8", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-25T23:55:16Z", "scanned": {"read": 11, "noCheckout": 2, "noCheckoutPublic": [".dashboards", ".scripts"]}, "systems": []},
+  "figures": {"computed": {"sha": "07b1ae8", "from": "git"}, "systems": [{"slug": "shared", "source": {"files": 5, "lines": 235}, "types": {"public": 11, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 3, "tests": 10}}, {"slug": "server", "source": {"files": 5, "lines": 201}, "types": {"public": 1, "internal": 1}, "seams": 0, "dump": null, "tests": {"classes": 4, "tests": 21}}, {"slug": "web", "source": {"files": 6, "lines": 668}, "types": {"public": 3, "internal": 1}, "seams": 0, "dump": null, "tests": null}, {"slug": "deployment", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 4, "tests": 21}}]}
 }
 </script>
 
 <!-- A verbatim copy of workspace.dsl (scripts/embed.js … dsl). -->
 <script type="text/plain" id="dsl">
 // OrganizationPage — C4 model as code (Structurizr DSL): the repository's systems and how they interact. Source of truth for docs/dashboards/index.html.
-// As-is at OrganizationPage feat/issue-33-java-floor b1d6dd7 (2026-12-25), the three Gradle modules at 0.1.0. Code is authoritative on any conflict.
+// As-is at OrganizationPage docs/issue-34-import-grouping 07b1ae8 (2026-12-25), the three Gradle modules at 0.1.0. Code is authoritative on any conflict.
 // The parts tagged Planned are designed in docs/plans/12-untracked-yarn-lock/architecture.md and not built: they are drawn dashed. The containers' built pieces are the containers themselves.
 workspace "OrganizationPage" "The Spartan Laboratories website and the deployment system that puts it live." {
 
@@ -2351,11 +2352,11 @@ workspace "OrganizationPage" "The Spartan Laboratories website and the deploymen
     }
 
     views {
-        systemContext repo "Context" "OrganizationPage and who touches it, as built at feat/issue-33-java-floor b1d6dd7." {
+        systemContext repo "Context" "OrganizationPage and who touches it, as built at docs/issue-34-import-grouping 07b1ae8." {
             include *
             autoLayout lr
         }
-        container repo "Containers" "The systems in the repository, as built at feat/issue-33-java-floor b1d6dd7." {
+        container repo "Containers" "The systems in the repository, as built at docs/issue-34-import-grouping 07b1ae8." {
             include *
             autoLayout lr
         }
@@ -2363,7 +2364,7 @@ workspace "OrganizationPage" "The Spartan Laboratories website and the deploymen
             include *
             autoLayout lr
         }
-        dynamic repo "SitePush" "A push to main that changes the site, from build to production, as built at feat/issue-33-java-floor b1d6dd7." {
+        dynamic repo "SitePush" "A push to main that changes the site, from build to production, as built at docs/issue-34-import-grouping 07b1ae8." {
             maintainer -> repo.deploy "push to main, outside docs/ or under docs/brand/ or docs/dokka/"
             repo.deploy -> repo.web "jsBrowserDistribution with the API reference, then the site artifact"
             repo.deploy -> spaceship "mark every page, then upload to the staging folder"

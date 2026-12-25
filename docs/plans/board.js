@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/OrganizationPage",
-  "generated": "2026-12-25T20:16:54Z",
+  "generated": "2026-12-25T23:55:30Z",
   "asOf": "2026-12-25",
   "tree": {
     "ref": "main",
-    "sha": "b1d6dd7"
+    "sha": "07b1ae8"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -1623,19 +1623,20 @@ window.dashboardLive&&window.dashboardLive("board",
     {
       "issue": 33,
       "title": "Set a Java floor apart from the toolchain",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-11-21",
       "parent": null,
       "waitsOn": [],
       "blocks": [],
       "board": "33-java-floor/dashboard.html",
       "folder": "33-java-floor/",
-      "branch": "feat/issue-33-java-floor",
+      "branch": null,
       "system": "shared",
-      "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
-      "since": "2026-12-25T19:12:21Z",
-      "updated": "2026-12-25T20:16:49Z",
+      "step": "landed",
+      "detail": "Landed in PR #123.",
+      "since": "2026-12-25T20:30:59Z",
+      "updated": "2026-12-25T20:30:59Z",
       "qa": [
         {
           "pass": 1,
@@ -1688,15 +1689,20 @@ window.dashboardLive&&window.dashboardLive("board",
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 123,
+        "merge": "bc8cbb2e816771ce8cb8aa928a9ba2ce9afb6456",
+        "version": null,
+        "date": "2026-12-25"
+      },
       "reconciliation": {
-        "state": "partial",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "shared",
       "run": {
         "visits": [
@@ -1807,9 +1813,36 @@ window.dashboardLive&&window.dashboardLive("board",
             "from": "2026-12-25T19:08:25Z",
             "to": "2026-12-25T19:12:21Z",
             "ms": 236000
+          },
+          {
+            "step": "document",
+            "label": "Document",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-25T19:12:21Z",
+            "to": "2026-12-25T20:23:57Z",
+            "ms": 4296000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-25T20:23:57Z",
+            "to": "2026-12-25T20:24:33Z",
+            "ms": 36000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-25T20:24:33Z",
+            "to": "2026-12-25T20:27:39Z",
+            "ms": 186000
           }
         ],
-        "activeMs": 39425000,
+        "activeMs": 43943000,
         "untimed": 1,
         "rows": 8,
         "asBuilt": {
@@ -1849,7 +1882,7 @@ window.dashboardLive&&window.dashboardLive("board",
           }
         ],
         "sized": "2026-12-25T02:51:48Z",
-        "merged": null
+        "merged": "2026-12-25T20:27:39Z"
       },
       "group": "other",
       "order": 6
@@ -1881,6 +1914,13 @@ window.dashboardLive&&window.dashboardLive("board",
     }
   ],
   "unscheduled": [
+    {
+      "issue": 124,
+      "title": "No workflow builds the Docker image",
+      "labels": [],
+      "created": "2026-12-25",
+      "system": "deployment"
+    },
     {
       "issue": 118,
       "title": "The build framework's card on the organization's page",
@@ -2023,13 +2063,6 @@ window.dashboardLive&&window.dashboardLive("board",
       "created": "2026-11-21",
       "system": null,
       "unassigned": true
-    },
-    {
-      "issue": 33,
-      "title": "Set a Java floor apart from the toolchain",
-      "labels": [],
-      "created": "2026-11-21",
-      "system": "shared"
     }
   ]
 }

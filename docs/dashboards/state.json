@@ -1,9 +1,9 @@
 {
   "slug": "organizationpage",
   "version": null,
-  "asIs": {"ref": "feat/issue-33-java-floor", "sha": "b1d6dd7", "date": "2026-12-25T19:16:38Z"},
-  "lastAmended": {"issue": 33, "title": "Set a Java floor apart from the toolchain", "sha": "b1d6dd7"},
-  "written": {"sha": "b1d6dd7"},
-  "consumers": {"computed": {"sha": "b1d6dd7", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-25T20:10:58Z", "scanned": {"read": 9, "noCheckout": 4, "noCheckoutPublic": ["MagicBot", ".scripts", "MyGameClient", "RivenFell"]}, "systems": []},
-  "figures": {"computed": {"sha": "b1d6dd7", "from": "git"}, "systems": [{"slug": "shared", "source": {"files": 5, "lines": 220}, "types": {"public": 11, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 3, "tests": 10}}, {"slug": "server", "source": {"files": 5, "lines": 177}, "types": {"public": 1, "internal": 1}, "seams": 0, "dump": null, "tests": {"classes": 4, "tests": 21}}, {"slug": "web", "source": {"files": 6, "lines": 640}, "types": {"public": 3, "internal": 1}, "seams": 0, "dump": null, "tests": null}, {"slug": "deployment", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 4, "tests": 21}}]}
+  "asIs": {"ref": "docs/issue-34-import-grouping", "sha": "07b1ae8", "date": "2026-12-25T23:34:06Z"},
+  "lastAmended": {"issue": 34, "title": "Group imports as the Commenting page sets out", "sha": "07b1ae8"},
+  "written": {"sha": "07b1ae8"},
+  "consumers": {"computed": {"sha": "07b1ae8", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-25T23:55:16Z", "scanned": {"read": 11, "noCheckout": 2, "noCheckoutPublic": [".dashboards", ".scripts"]}, "systems": []},
+  "figures": {"computed": {"sha": "07b1ae8", "from": "git"}, "systems": [{"slug": "shared", "source": {"files": 5, "lines": 235}, "types": {"public": 11, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 3, "tests": 10}}, {"slug": "server", "source": {"files": 5, "lines": 201}, "types": {"public": 1, "internal": 1}, "seams": 0, "dump": null, "tests": {"classes": 4, "tests": 21}}, {"slug": "web", "source": {"files": 6, "lines": 668}, "types": {"public": 3, "internal": 1}, "seams": 0, "dump": null, "tests": null}, {"slug": "deployment", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 4, "tests": 21}}]}
 }

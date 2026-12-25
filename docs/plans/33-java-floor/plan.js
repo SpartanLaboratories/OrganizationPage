@@ -10,7 +10,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Java floor",
   "issueTitle": "Set a Java floor apart from the toolchain",
   "function": "The organization's build policy has every repository that builds for the JVM set a Java floor, the oldest Java release its compiled output runs on, apart from the toolchain that runs the build, and no lower than 11. The three modules that compile for the JVM, `shared`, `server` and `workflow-checks`, set a toolchain of 21 and nothing else, so 21 is their floor by default and not by choice. This work chooses the floor, compiles the three modules to it from one place, publishes it as the `TargetJvmVersion` attribute and has `check` guard it. `web` compiles to JavaScript and has no Java floor.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-25T02:51:48Z",
   "parent": null,
   "fixOf": null,
@@ -20,7 +20,586 @@ window.dashboardLive&&window.dashboardLive("plan",
     "sha": "bbdd5d56b222302804ef9e45d9fcbbddac8df84f",
     "date": "2026-12-24"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "bc8cbb2e816771ce8cb8aa928a9ba2ce9afb6456",
+    "merge": "bc8cbb2e816771ce8cb8aa928a9ba2ce9afb6456",
+    "pr": 123,
+    "date": "2026-12-25",
+    "at": "2026-12-25T20:27:39Z",
+    "footprint": {
+      "computed": {
+        "base": "4d70ccb",
+        "merge": "bc8cbb2",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 42,
+        "add": 21451,
+        "del": 1049,
+        "byKind": {
+          "code": {
+            "files": 1,
+            "add": 3,
+            "del": 2
+          },
+          "tests": {
+            "files": 7,
+            "add": 669,
+            "del": 0
+          },
+          "build": {
+            "files": 12,
+            "add": 431,
+            "del": 11
+          },
+          "documents": {
+            "files": 6,
+            "add": 2547,
+            "del": 6
+          },
+          "boards": {
+            "files": 16,
+            "add": 17801,
+            "del": 1030
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 20,
+          "add": 20323,
+          "del": 1030,
+          "kinds": {
+            "documents": 2522,
+            "boards": 18831
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "docs/plans/",
+              "files": 15,
+              "add": 20179,
+              "del": 928,
+              "kinds": {
+                "documents": 2522,
+                "boards": 18585
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "docs/plans/33-java-floor/",
+                  "files": 7,
+                  "add": 15792,
+                  "del": 0,
+                  "kinds": {
+                    "documents": 2522,
+                    "boards": 13270
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "docs/plans/33-java-floor/superseded/",
+                      "files": 1,
+                      "add": 1097,
+                      "del": 0,
+                      "kinds": {
+                        "documents": 1097
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "docs/plans/32-log-unhandled-errors/",
+                  "files": 3,
+                  "add": 2606,
+                  "del": 546,
+                  "kinds": {
+                    "boards": 3152
+                  },
+                  "system": null
+                },
+                {
+                  "path": "docs/plans/org-work-board/",
+                  "files": 2,
+                  "add": 848,
+                  "del": 282,
+                  "kinds": {
+                    "boards": 1130
+                  },
+                  "system": null
+                }
+              ]
+            },
+            {
+              "path": "docs/dashboards/",
+              "files": 5,
+              "add": 144,
+              "del": 102,
+              "kinds": {
+                "boards": 246
+              },
+              "system": null
+            }
+          ]
+        },
+        {
+          "path": "build-logic/",
+          "files": 13,
+          "add": 1079,
+          "del": 0,
+          "kinds": {
+            "tests": 669,
+            "build": 410
+          },
+          "system": null,
+          "children": [
+            {
+              "path": "build-logic/src/",
+              "files": 11,
+              "add": 1037,
+              "del": 0,
+              "kinds": {
+                "tests": 669,
+                "build": 368
+              },
+              "system": null,
+              "children": [
+                {
+                  "path": "build-logic/src/test/",
+                  "files": 7,
+                  "add": 669,
+                  "del": 0,
+                  "kinds": {
+                    "tests": 669
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "build-logic/src/test/kotlin/",
+                      "files": 7,
+                      "add": 669,
+                      "del": 0,
+                      "kinds": {
+                        "tests": 669
+                      },
+                      "system": null
+                    }
+                  ]
+                },
+                {
+                  "path": "build-logic/src/main/",
+                  "files": 4,
+                  "add": 368,
+                  "del": 0,
+                  "kinds": {
+                    "build": 368
+                  },
+                  "system": null,
+                  "children": [
+                    {
+                      "path": "build-logic/src/main/kotlin/",
+                      "files": 4,
+                      "add": 368,
+                      "del": 0,
+                      "kinds": {
+                        "build": 368
+                      },
+                      "system": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "gradle/",
+          "files": 1,
+          "add": 7,
+          "del": 0,
+          "kinds": {
+            "build": 7
+          },
+          "system": null
+        },
+        {
+          "path": "server/",
+          "files": 1,
+          "add": 1,
+          "del": 4,
+          "kinds": {
+            "build": 5
+          },
+          "system": "server"
+        },
+        {
+          "path": "workflow-checks/",
+          "files": 1,
+          "add": 1,
+          "del": 4,
+          "kinds": {
+            "build": 5
+          },
+          "system": "deployment"
+        },
+        {
+          "path": "shared/",
+          "files": 1,
+          "add": 1,
+          "del": 2,
+          "kinds": {
+            "build": 3
+          },
+          "system": "shared"
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/plans/33-java-floor/dashboard.html",
+          "add": 8227,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/33-java-floor/plan.js",
+          "add": 2523,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/33-java-floor/plan.json",
+          "add": 2520,
+          "del": 0,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/33-java-floor/plan.md",
+          "add": 1146,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/33-java-floor/superseded/plan-2026-12-25.md",
+          "add": 1097,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/plans/32-log-unhandled-errors/dashboard.html",
+          "add": 870,
+          "del": 182,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/32-log-unhandled-errors/plan.js",
+          "add": 868,
+          "del": 182,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/32-log-unhandled-errors/plan.json",
+          "add": 868,
+          "del": 182,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/org-work-board/board.json",
+          "add": 424,
+          "del": 141,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/org-work-board/index.html",
+          "add": 424,
+          "del": 141,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/index.html",
+          "add": 333,
+          "del": 50,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.js",
+          "add": 300,
+          "del": 25,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/plans/board.json",
+          "add": 300,
+          "del": 25,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlaboratories/testing/integration/buildlogic/VerifyJavaFloorTest.kt",
+          "add": 228,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/plans/33-java-floor/consequences.md",
+          "add": 168,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlaboratories/testing/integration/buildlogic/JavaReleasesTest.kt",
+          "add": 159,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/main/kotlin/com/spartanlaboratories/buildlogic/JavaFloorScan.kt",
+          "add": 146,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/index.html",
+          "add": 81,
+          "del": 60,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/main/kotlin/com/spartanlaboratories/buildlogic/VerifyJavaFloor.kt",
+          "add": 118,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "docs/plans/33-java-floor/final-implementation.md",
+          "add": 111,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/main/kotlin/com/spartanlaboratories/buildlogic/JavaReleases.kt",
+          "add": 91,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlaboratories/testing/integration/buildlogic/JavaFloorScanTest.kt",
+          "add": 83,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlaboratories/testing/gating/buildlogic/JavaFloorGuardTest.kt",
+          "add": 72,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/content.json",
+          "add": 44,
+          "del": 23,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlaboratories/testing/deterministic/buildlogic/JavaFloorScanTest.kt",
+          "add": 51,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlaboratories/testing/support/buildlogic/ClassFiles.kt",
+          "add": 45,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "build-logic/build.gradle.kts",
+          "add": 31,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/test/kotlin/com/spartanlaboratories/testing/support/buildlogic/InMemoryProject.kt",
+          "add": 31,
+          "del": 0,
+          "bin": false,
+          "kind": "tests",
+          "system": null
+        },
+        {
+          "path": "README.md",
+          "add": 24,
+          "del": 6,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/systems.json",
+          "add": 9,
+          "del": 9,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "build-logic/src/main/kotlin/organizationpage.java-floor.gradle.kts",
+          "add": 13,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "build-logic/settings.gradle.kts",
+          "add": 11,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "build.gradle.kts",
+          "add": 9,
+          "del": 1,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/state.json",
+          "add": 5,
+          "del": 5,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "docs/dashboards/workspace.dsl",
+          "add": 5,
+          "del": 5,
+          "bin": false,
+          "kind": "boards",
+          "system": null
+        },
+        {
+          "path": "gradle/libs.versions.toml",
+          "add": 7,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": ".dockerignore",
+          "add": 3,
+          "del": 2,
+          "bin": false,
+          "kind": "code",
+          "system": null
+        },
+        {
+          "path": "server/build.gradle.kts",
+          "add": 1,
+          "del": 4,
+          "bin": false,
+          "kind": "build",
+          "system": "server"
+        },
+        {
+          "path": "workflow-checks/build.gradle.kts",
+          "add": 1,
+          "del": 4,
+          "bin": false,
+          "kind": "build",
+          "system": "deployment"
+        },
+        {
+          "path": "shared/build.gradle.kts",
+          "add": 1,
+          "del": 2,
+          "bin": false,
+          "kind": "build",
+          "system": "shared"
+        },
+        {
+          "path": "settings.gradle.kts",
+          "add": 2,
+          "del": 0,
+          "bin": false,
+          "kind": "build",
+          "system": null
+        },
+        {
+          "path": "CHANGELOG.md",
+          "add": 1,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "shared",
@@ -48,10 +627,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-25T19:12:21Z",
-    "updated": "2026-12-25T20:21:40Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-25T20:30:59Z",
+    "updated": "2026-12-25T20:30:59Z",
+    "detail": "Landed in PR #123.",
     "steps": [
       "sizing",
       "interview",
@@ -66,9 +645,7 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -283,9 +860,8 @@ window.dashboardLive&&window.dashboardLive("plan",
     },
     "open": [],
     "event": {
-      "name": "document",
-      "at": "2026-12-25T20:21:40Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-25T20:30:59Z"
     },
     "history": {
       "sizing": [
@@ -864,6 +1440,106 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-25T19:12:21Z",
+          "ended": "2026-12-25T20:23:57Z",
+          "endedBy": "landing",
+          "to": "landing",
+          "event": {
+            "name": "document",
+            "at": "2026-12-25T20:21:40Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Documentation review",
+                "state": "done",
+                "started": "2026-12-25T19:17:26Z",
+                "finished": "2026-12-25T19:28:31Z",
+                "report": "Eleven corrections to comments and KDoc are being made: what the guard does with an unreadable class or an odd folder name, the class-file format it reads, and a few comments that say too little or too much."
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile documentation",
+                "state": "done",
+                "started": "2026-12-25T19:28:31Z",
+                "finished": "2026-12-25T19:44:30Z",
+                "report": "The comments and KDoc are corrected after two reviews; no code changed, and all 29 tests pass."
+              },
+              {
+                "id": "dokka-check",
+                "name": "Dokka check",
+                "state": "done",
+                "started": "2026-12-25T19:44:30Z",
+                "finished": "2026-12-25T19:45:11Z",
+                "report": "The API reference builds with no warning; the plan's documents are being brought in line with the build."
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile plan",
+                "state": "done",
+                "started": "2026-12-25T19:45:11Z",
+                "finished": "2026-12-25T20:07:25Z",
+                "report": "The plan's documents match the build: three deviations are recorded, and five known gaps and one follow-up are written down."
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-25T20:07:25Z",
+                "finished": "2026-12-25T20:08:59Z",
+                "report": "The README says which Java builds the project and which runs the server jar, and the CHANGELOG has the Java floor under Unreleased."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-25T20:10:21Z",
+                "finished": "2026-12-25T20:16:49Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-25T20:16:49Z",
+                "finished": "2026-12-25T20:21:40Z"
+              }
+            ]
+          }
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-25T20:23:57Z",
+          "ended": "2026-12-25T20:24:33Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-25T20:23:57Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-25T20:24:33Z",
+          "ended": "2026-12-25T20:30:59Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "merge",
+            "at": "2026-12-25T20:24:33Z",
+            "note": "merging"
+          },
+          "detail": "Merge: merging it."
+        }
       ]
     },
     "next": null,
@@ -1033,6 +1709,13 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-25",
       "ref": "plan.md",
       "note": "plan.md and consequences.md; three stages, S1 to S3, the last a check"
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-25",
+      "ref": "PR #123",
+      "note": "merged as bc8cbb2"
     }
   ],
   "trail": [
@@ -1221,6 +1904,22 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-25",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Landed in PR #123, merge bc8cbb2",
+      "ref": "PR #123"
     }
   ],
   "rows": [
@@ -1237,24 +1936,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "`shared/build.gradle.kts:8`, `server/build.gradle.kts:10`, `workflow-checks/build.gradle.kts:8` — `jvmToolchain(21)`, three times, the only Java release any Gradle file names",
           "`build.gradle.kts:28` — \"The build has no convention plugin, so the hook lives here\", of the Dokka configuration the root build applies to every module",
           "[The Java floor: a floor apart from the toolchain](https://github.com/SpartanLaboratories/.github/blob/main/policy/build/jvm/java-floor.md#a-floor-apart-from-the-toolchain) — the policy the build does not meet"
-        ]
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The included build `build-logic/` was added with one convention plugin, `organizationpage.java-floor`, and the root build includes it. CI's build command passed with it, without the tests of the modules whose code did not change."
-          },
-          {
-            "state": "as-planned",
-            "text": "The plugin's script holds `javaFloor` and `javaToolchain` as two values, both 21. In a copy each moved without the other: a floor of 17 under the toolchain of 21, and a toolchain of 23 over the floor of 21, both passed the guard."
-          },
-          {
-            "state": "as-planned",
-            "text": "`shared`, `server` and `workflow-checks` each took the line `id(\"organizationpage.java-floor\")`, and the three `jvmToolchain(21)` lines went."
-          }
         ]
       },
       "verdict": {
@@ -1401,7 +2082,25 @@ window.dashboardLive&&window.dashboardLive("plan",
           "summary": "The three modules take their Java releases and the guard from the organization's build framework, with nothing of this repository's own.",
           "source": "plan.md §2, §4; consequences.md, Follow-ups"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The included build `build-logic/` was added with one convention plugin, `organizationpage.java-floor`, and the root build includes it. CI's build command passed with it, without the tests of the modules whose code did not change."
+          },
+          {
+            "state": "as-planned",
+            "text": "The plugin's script holds `javaFloor` and `javaToolchain` as two values, both 21. In a copy each moved without the other: a floor of 17 under the toolchain of 21, and a toolchain of 23 over the floor of 21, both passed the guard."
+          },
+          {
+            "state": "as-planned",
+            "text": "`shared`, `server` and `workflow-checks` each took the line `id(\"organizationpage.java-floor\")`, and the three `jvmToolchain(21)` lines went."
+          }
+        ]
+      }
     },
     {
       "id": "shared-jvm-target",
@@ -1415,28 +2114,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         "evidence": [
           "`shared/build.gradle.kts:7-10` — `jvmToolchain(21)` and a bare `jvm()`: no `jvmTarget`, no `-Xjdk-release`",
           "the module's compiled JVM classes, `ApiRoutes.class` among them, carry class-file version 65, which is Java 21's"
-        ]
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The JVM side of `shared` was set to compile to the floor, 21. Its 32 class files came out byte for byte the baseline's."
-          },
-          {
-            "state": "as-planned",
-            "text": "The JavaScript side took no floor. The site built from it kept its 209 files, all the same but `web.js`, which has the same size and the same characters, with some interface lists in another order."
-          }
-        ],
-        "changes": [
-          {
-            "what": "The site was compared with one built from a copy of the change, at the baseline copy's folder depth and with its line endings, in place of the working tree's build.",
-            "why": "The source map `web.js.map` records each source's path relative to the build folder and its text with its line endings, so between two unlike folders it differs whatever the code. What the change builds is as planned; only this check differs.",
-            "when": "S3",
-            "link": "final-implementation.md#deviations"
-          }
         ]
       },
       "verdict": {
@@ -1524,7 +2201,29 @@ window.dashboardLive&&window.dashboardLive("plan",
           "summary": "Compile for Java 11, the lowest the policy allows, on the Java 21 toolchain.",
           "source": "plan.md §5.1"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The JVM side of `shared` was set to compile to the floor, 21. Its 32 class files came out byte for byte the baseline's."
+          },
+          {
+            "state": "as-planned",
+            "text": "The JavaScript side took no floor. The site built from it kept its 209 files, all the same but `web.js`, which has the same size and the same characters, with some interface lists in another order."
+          }
+        ],
+        "changes": [
+          {
+            "what": "The site was compared with one built from a copy of the change, at the baseline copy's folder depth and with its line endings, in place of the working tree's build.",
+            "why": "The source map `web.js.map` records each source's path relative to the build folder and its text with its line endings, so between two unlike folders it differs whatever the code. What the change builds is as planned; only this check differs.",
+            "when": "S3",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
+      }
     },
     {
       "id": "server-jvm-target",
@@ -1539,20 +2238,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "`server/build.gradle.kts:9-11` — `jvmToolchain(21)` alone: no `jvmTarget`, no `-Xjdk-release`",
           "the module's compiled classes, `ApplicationKt.class` among them, carry class-file version 65, which is Java 21's",
           "`Dockerfile:3` and `Dockerfile:8` — the image builds on a Java 21 JDK and runs the jar on a Java 21 JRE"
-        ]
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`server` was set to compile to the floor, 21, and its `kotlin { }` block went. Its 46 class files came out byte for byte the baseline's, and the jar answered on Java 21 and 23 and was refused by Java 17."
-          },
-          {
-            "state": "as-planned",
-            "text": "In a copy with the toolchain at 23 and the floor at 21, JDK 23 compiled the module and the guard still read class-file version 65, which is Java 21's."
-          }
         ]
       },
       "verdict": {
@@ -1631,7 +2316,21 @@ window.dashboardLive&&window.dashboardLive("plan",
           "summary": "Compile the server for Java 11, the lowest the policy allows.",
           "source": "plan.md §2, §5.1"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`server` was set to compile to the floor, 21, and its `kotlin { }` block went. Its 46 class files came out byte for byte the baseline's, and the jar answered on Java 21 and 23 and was refused by Java 17."
+          },
+          {
+            "state": "as-planned",
+            "text": "In a copy with the toolchain at 23 and the floor at 21, JDK 23 compiled the module and the guard still read class-file version 65, which is Java 21's."
+          }
+        ]
+      }
     },
     {
       "id": "workflow-checks-jvm-target",
@@ -1646,16 +2345,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "`workflow-checks/build.gradle.kts:7-9` — `jvmToolchain(21)` alone: no `jvmTarget`, no `-Xjdk-release`",
           "`workflow-checks/build.gradle.kts:1-2` — the module \"holds only tests\"",
           "the module's compiled test classes carry class-file version 65, which is Java 21's"
-        ]
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "`workflow-checks` took the same floor, 21, and its `kotlin { }` block went. Its 9 class files, all of them tests, came out byte for byte the baseline's."
-          }
         ]
       },
       "verdict": {
@@ -1713,7 +2402,17 @@ window.dashboardLive&&window.dashboardLive("plan",
           "summary": "The module stays outside the plugin, on the toolchain's release.",
           "source": "plan.md §5.2"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`workflow-checks` took the same floor, 21, and its `kotlin { }` block went. Its 9 class files, all of them tests, came out byte for byte the baseline's."
+          }
+        ]
+      }
     },
     {
       "id": "published-floor",
@@ -1728,20 +2427,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "no Gradle file in the repository names `TargetJvmVersion`",
           "`server/build.gradle.kts:24` — `implementation(projects.shared)`, the dependency the attribute is matched on",
           "[The Java floor: the worked example](https://github.com/SpartanLaboratories/.github/blob/main/policy/build/jvm/java-floor.md#the-worked-example) — WebTools publishes its floor as this attribute"
-        ]
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "summary": null,
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The JVM variants of `shared` declare 21 as `org.gradle.jvm.version`, set on its JVM target. In a copy where they declared 17, the guard of `shared` failed."
-          },
-          {
-            "state": "as-planned",
-            "text": "The variants of `server` and `workflow-checks` declare 21 too, taken from the `--release` of their Java compile task. The guard read 3 variants on `server` and 2 on `workflow-checks`, each at the floor."
-          }
         ]
       },
       "verdict": {
@@ -1810,7 +2495,21 @@ window.dashboardLive&&window.dashboardLive("plan",
           "summary": "Set nothing and rely on what Gradle derives for each module.",
           "source": "plan.md §2, §5.3"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The JVM variants of `shared` declare 21 as `org.gradle.jvm.version`, set on its JVM target. In a copy where they declared 17, the guard of `shared` failed."
+          },
+          {
+            "state": "as-planned",
+            "text": "The variants of `server` and `workflow-checks` declare 21 too, taken from the `--release` of their Java compile task. The guard read 3 variants on `server` and 2 on `workflow-checks`, each at the floor."
+          }
+        ]
+      }
     },
     {
       "id": "floor-check",
@@ -1825,74 +2524,6 @@ window.dashboardLive&&window.dashboardLive("plan",
           "no Gradle file in the repository registers a task that reads class files, and none adds one to `check`",
           "`.github/workflows/ci.yml:28` and `.github/workflows/ci.yml:56` — CI sets up Java 21 and no other release",
           "[The Java floor: the worked example](https://github.com/SpartanLaboratories/.github/blob/main/policy/build/jvm/java-floor.md#the-worked-example) — WebTools guards its floor with a `verifyJavaFloor` task in `check`"
-        ]
-      },
-      "asBuilt": {
-        "state": "amended",
-        "summary": null,
-        "statements": [
-          {
-            "state": "amended",
-            "text": "`verifyJavaFloor` was put in the `check` of all three modules and passes on each. In a copy, a runtime dependency compiled for Java 22 and a variant declaring 17 failed exactly the guards of `server` and `shared`, and neither left a report. After Quality Review 1 it also holds a class under `META-INF/versions/N/` to the floor, unless N is above the floor."
-          },
-          {
-            "state": "as-planned",
-            "text": "It reads the compiled classes, the runtime class path and the declared variants. With the floor lowered to 17 in a copy it read class-file version 61, which is Java 17's."
-          },
-          {
-            "state": "amended",
-            "text": "The root's `check` depends on the included build's, so CI's build command runs its tests with the guards. There are 29 tests after Quality Review 3, all passing. Since Quality Review 1 the root's `check` also names the guards of the three modules, so a module that loses the plugin's line fails the build. A repeated run of the guard was up to date and reused the configuration cache."
-          }
-        ],
-        "changes": [
-          {
-            "what": "A class under `META-INF/versions/N/` is left out only when N is above the floor, in place of leaving out every class there.",
-            "why": "Java 21 loads the versioned classes for release 21 and below, so one above the floor among them would stop it, and the guard would not have seen it.",
-            "when": "Quality Review 1 · Resolution",
-            "link": "plan.md#54-the-guard"
-          },
-          {
-            "what": "The root's `check` names the `verifyJavaFloor` of `shared`, `server` and `workflow-checks`, beside the included build's tests.",
-            "why": "A module that loses the plugin's line loses its guard with it. `server` or `workflow-checks` would then compile for whatever Java release runs Gradle, and the build would pass; now Gradle does not find the task and the build fails.",
-            "when": "Quality Review 1 · Resolution",
-            "link": "plan.md#55-how-the-build-reaches-the-shared-build"
-          },
-          {
-            "what": "The included build has 26 tests, in place of 24, and no component test: `VerifyJavaFloorTest` (11) and the part of `JavaFloorScanTest` that reads files (4) are integration tests, and the deterministic part keeps 3.",
-            "why": "Quality Review 1 found several ways the guard's wiring could break with no test. The integration set holds the tests that read files.",
-            "when": "Quality Review 1 · Resolution",
-            "link": "plan.md#8-test-plan"
-          },
-          {
-            "what": "The included build has 27 tests, in place of 26: the added one, `aDependencyThatIsMissingFails`, holds that a missing entry of the runtime class path stops the guard with `cannot read` and its path.",
-            "why": "Quality Review 2 found no test for it. A folder of the module's own classes may be missing, a dependency may not.",
-            "when": "Quality Review 2 · Correction",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "Five of the planned tests hold more than the plan says: that Gradle runs the guard's check at all, that a versioned class is treated alike in a folder and in a jar, in a package and outside one, that a file that cannot be read is named with its cause, and that the guard also runs in a module with no class to read.",
-            "why": "Each of these could have broken with every test passing. The guard itself did not change.",
-            "when": "Quality Review 2 · Correction",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The included build has 29 tests, in place of 27: `everyFolderAndEveryDependencyIsChecked` holds that a class above the floor is named in the first of two class folders and in the first of two jars, and `aRunThatCannotReadADependencyLeavesNoReportOfAnEarlierPass` that a run stopped by a missing jar leaves no report.",
-            "why": "Quality Review 3 found no test for either: a later folder or jar could have taken the place of an earlier one, and an earlier run's report could have stayed. The guard itself did not change.",
-            "when": "Quality Review 3 · Correction",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "A sixth planned test holds more than the plan says: `aModuleWithNothingToCheckFails` gives the guard a class folder that does not exist, in place of no folder.",
-            "why": "The plugin always gives the guard folders, so the test has to hold that classes are counted, not folders.",
-            "when": "Quality Review 3 · Correction",
-            "link": "final-implementation.md#deviations"
-          },
-          {
-            "what": "The comments and KDoc of the included build and of the root's build files are not the plan's text; the code is. Most say more, one says less, the regular expression that reads a versioned folder's name has a language hint, and the longest test class is grouped into regions.",
-            "why": "The organization's documentation standard asks for a declaration's preconditions and for the format, order and thread of code that reads files, for the hint on a regular expression and for regions in a long file.",
-            "when": "Document · Reconcile documentation",
-            "link": "final-implementation.md#deviations"
-          }
         ]
       },
       "verdict": {
@@ -2016,7 +2647,75 @@ window.dashboardLive&&window.dashboardLive("plan",
           "summary": "No task of its own: `jvmTarget` and `--release` are taken to have done their work.",
           "source": "plan.md §5.4"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "amended",
+        "summary": null,
+        "statements": [
+          {
+            "state": "amended",
+            "text": "`verifyJavaFloor` was put in the `check` of all three modules and passes on each. In a copy, a runtime dependency compiled for Java 22 and a variant declaring 17 failed exactly the guards of `server` and `shared`, and neither left a report. After Quality Review 1 it also holds a class under `META-INF/versions/N/` to the floor, unless N is above the floor."
+          },
+          {
+            "state": "as-planned",
+            "text": "It reads the compiled classes, the runtime class path and the declared variants. With the floor lowered to 17 in a copy it read class-file version 61, which is Java 17's."
+          },
+          {
+            "state": "amended",
+            "text": "The root's `check` depends on the included build's, so CI's build command runs its tests with the guards. There are 29 tests after Quality Review 3, all passing. Since Quality Review 1 the root's `check` also names the guards of the three modules, so a module that loses the plugin's line fails the build. A repeated run of the guard was up to date and reused the configuration cache."
+          }
+        ],
+        "changes": [
+          {
+            "what": "A class under `META-INF/versions/N/` is left out only when N is above the floor, in place of leaving out every class there.",
+            "why": "Java 21 loads the versioned classes for release 21 and below, so one above the floor among them would stop it, and the guard would not have seen it.",
+            "when": "Quality Review 1 · Resolution",
+            "link": "plan.md#54-the-guard"
+          },
+          {
+            "what": "The root's `check` names the `verifyJavaFloor` of `shared`, `server` and `workflow-checks`, beside the included build's tests.",
+            "why": "A module that loses the plugin's line loses its guard with it. `server` or `workflow-checks` would then compile for whatever Java release runs Gradle, and the build would pass; now Gradle does not find the task and the build fails.",
+            "when": "Quality Review 1 · Resolution",
+            "link": "plan.md#55-how-the-build-reaches-the-shared-build"
+          },
+          {
+            "what": "The included build has 26 tests, in place of 24, and no component test: `VerifyJavaFloorTest` (11) and the part of `JavaFloorScanTest` that reads files (4) are integration tests, and the deterministic part keeps 3.",
+            "why": "Quality Review 1 found several ways the guard's wiring could break with no test. The integration set holds the tests that read files.",
+            "when": "Quality Review 1 · Resolution",
+            "link": "plan.md#8-test-plan"
+          },
+          {
+            "what": "The included build has 27 tests, in place of 26: the added one, `aDependencyThatIsMissingFails`, holds that a missing entry of the runtime class path stops the guard with `cannot read` and its path.",
+            "why": "Quality Review 2 found no test for it. A folder of the module's own classes may be missing, a dependency may not.",
+            "when": "Quality Review 2 · Correction",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "Five of the planned tests hold more than the plan says: that Gradle runs the guard's check at all, that a versioned class is treated alike in a folder and in a jar, in a package and outside one, that a file that cannot be read is named with its cause, and that the guard also runs in a module with no class to read.",
+            "why": "Each of these could have broken with every test passing. The guard itself did not change.",
+            "when": "Quality Review 2 · Correction",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The included build has 29 tests, in place of 27: `everyFolderAndEveryDependencyIsChecked` holds that a class above the floor is named in the first of two class folders and in the first of two jars, and `aRunThatCannotReadADependencyLeavesNoReportOfAnEarlierPass` that a run stopped by a missing jar leaves no report.",
+            "why": "Quality Review 3 found no test for either: a later folder or jar could have taken the place of an earlier one, and an earlier run's report could have stayed. The guard itself did not change.",
+            "when": "Quality Review 3 · Correction",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "A sixth planned test holds more than the plan says: `aModuleWithNothingToCheckFails` gives the guard a class folder that does not exist, in place of no folder.",
+            "why": "The plugin always gives the guard folders, so the test has to hold that classes are counted, not folders.",
+            "when": "Quality Review 3 · Correction",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The comments and KDoc of the included build and of the root's build files are not the plan's text; the code is. Most say more, one says less, the regular expression that reads a versioned folder's name has a language hint, and the longest test class is grouped into regions.",
+            "why": "The organization's documentation standard asks for a declaration's preconditions and for the format, order and thread of code that reads files, for the hint on a regular expression and for regions in a long file.",
+            "when": "Document · Reconcile documentation",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
+      }
     },
     {
       "id": "stated-java-release",
@@ -2030,19 +2729,6 @@ window.dashboardLive&&window.dashboardLive("plan",
         "evidence": [
           "`README.md:32` — \"JDK 21\", the one Java release the README names",
           "`README.md:69-70` — the server jar is deployed \"to a host that runs a JVM or containers\""
-        ]
-      },
-      "asBuilt": {
-        "state": "as-planned",
-        "statements": [
-          {
-            "state": "as-planned",
-            "text": "The README's Requirements name Java 21 or later to run the server jar, and its hosting section sends the jar to a host that runs that. The changelog has the Java floor among its unreleased entries."
-          },
-          {
-            "state": "as-planned",
-            "text": "The Requirements name JDK 21 to build, on a line of its own, and say which file sets both releases and what `./gradlew check` refuses."
-          }
         ]
       },
       "verdict": {
@@ -2118,7 +2804,20 @@ window.dashboardLive&&window.dashboardLive("plan",
           "summary": "The README goes on naming JDK 21 as the one Java release.",
           "source": "plan.md §7"
         }
-      ]
+      ],
+      "asBuilt": {
+        "state": "as-planned",
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The README's Requirements name Java 21 or later to run the server jar, and its hosting section sends the jar to a host that runs that. The changelog has the Java floor among its unreleased entries."
+          },
+          {
+            "state": "as-planned",
+            "text": "The Requirements name JDK 21 to build, on a line of its own, and say which file sets both releases and what `./gradlew check` refuses."
+          }
+        ]
+      }
     },
     {
       "id": "java-in-image-and-workflows",
@@ -2193,7 +2892,7 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "impact": {
-    "basis": "plan",
+    "basis": "as-built",
     "summary": "Nothing published changes and no version moves: the modules compile to the same class files, and the site and the server jar carry what they carried before. What is new is what the build says and refuses: `shared` declares Java 21 as the release it runs on, and `./gradlew check` fails on a class, a runtime dependency or a JVM variant that breaks the floor, and when one of the three modules has lost the plugin's line. CI and the deploy build run that check with their commands unchanged.",
     "none": null,
     "release": {
@@ -2239,7 +2938,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "system",
         "effect": "additive",
         "system": "shared",
-        "summary": "It compiles `build-logic` first, a dry run included, and finds it up to date after that. A machine or a job with nothing stored downloads 45 files more, 104.5 MB.",
+        "summary": "It compiles `build-logic` first, a dry run included, and finds it up to date after that. A machine or a job with nothing stored downloads 45 files more, 104.5 MB, a second Kotlin Gradle plugin among them, and when that download is refused the command ends before anything is compiled. A CI run on a branch finds these files stored only once `main` has stored them.",
         "link": "consequences.md#blast-radius"
       },
       {
@@ -2320,6 +3019,14 @@ window.dashboardLive&&window.dashboardLive("plan",
         "system": "shared"
       },
       {
+        "what": "CI and the deploy build run 26 tests of the included build, in place of 24.",
+        "why": "Quality Review 1 found several ways the guard's wiring could break with no test.",
+        "when": "Quality Review 1 · Resolution",
+        "ref": "plan.md#8-test-plan",
+        "entry": "downstream.1",
+        "system": "deployment"
+      },
+      {
         "what": "CI and the deploy build run 27 tests of the included build, in place of 26.",
         "why": "Quality Review 2 asked for a test of a missing runtime dependency.",
         "when": "Quality Review 2 · Correction",
@@ -2334,8 +3041,24 @@ window.dashboardLive&&window.dashboardLive("plan",
         "ref": "final-implementation.md#deviations",
         "entry": "downstream.1",
         "system": "deployment"
+      },
+      {
+        "what": "No Gradle command can start without the second Kotlin Gradle plugin that compiles `build-logic`, and a run on a branch finds the new files stored only once `main` has stored them.",
+        "why": "The plan counted on CI's Gradle cache to keep these files. Only the deploy build on `main` writes that cache, so a refused download can end a branch's run before anything is compiled.",
+        "when": "Document · Reconcile plan",
+        "ref": "consequences.md#blast-radius",
+        "entry": "downstream.4",
+        "system": "shared"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "4d70ccb",
+        "merge": "bc8cbb2",
+        "from": "git"
+      },
+      "dumps": []
+    }
   },
   "tests": {
     "updated": "2026-12-25T19:12:02Z",
@@ -2477,7 +3200,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   "followUps": [
     {
       "name": "Move the three modules onto SpartanLabsBuildFramework",
-      "note": "Once the framework covers them: `shared` waits for SpartanLaboratories/SpartanLabsBuildFramework#15, `server` for SpartanLaboratories/SpartanLabsBuildFramework#67, and `workflow-checks`, which holds only tests, for SpartanLaboratories/SpartanLabsBuildFramework#71, which is also to check the floor of a module that is not published. The move has to keep the floor at 21, where the framework's default is 11, and a guard in each of the three modules; it also updates Kotlin. The framework's roadmap has the move filed as an issue here once SpartanLaboratories/SpartanLabsBuildFramework#67 has landed, so no issue here tracks it yet."
+      "note": "Once the framework covers them: `shared` waits for SpartanLaboratories/SpartanLabsBuildFramework#15, `server` for SpartanLaboratories/SpartanLabsBuildFramework#67, and `workflow-checks`, which holds only tests, for SpartanLaboratories/SpartanLabsBuildFramework#71, which is also to check the floor of a module that is not published. The move has to keep the floor at 21, where the framework's default is 11, and a guard in each of the three modules: this repository's own until SpartanLaboratories/SpartanLabsBuildFramework#71 is done and SpartanLaboratories/SpartanLabsBuildFramework#73 too, the versioned classes the framework's check leaves out. It also updates Kotlin. The framework's roadmap has the move filed as an issue here once SpartanLaboratories/SpartanLabsBuildFramework#67 has landed, so no issue here tracks it yet."
     }
   ],
   "documents": [
