@@ -49,9 +49,9 @@ window.dashboardLive&&window.dashboardLive("plan",
   ],
   "wip": {
     "step": "qa",
-    "since": "2026-12-25T17:08:24Z",
-    "updated": "2026-12-25T17:08:24Z",
-    "detail": "All three stages are built and the plan's checks hold; the tests and the code are under review.",
+    "since": "2026-12-25T18:02:40Z",
+    "updated": "2026-12-25T18:02:40Z",
+    "detail": "The corrected guard and its tests are under review.",
     "steps": [
       "sizing",
       "interview",
@@ -104,7 +104,12 @@ window.dashboardLive&&window.dashboardLive("plan",
         "answered": "2026-12-25T08:17:13Z"
       }
     ],
-    "plan": null,
+    "plan": {
+      "state": "re-pass",
+      "from": "qa",
+      "pass": 1,
+      "since": "2026-12-25T17:28:34Z"
+    },
     "stages": [
       {
         "id": "S1",
@@ -262,12 +267,39 @@ window.dashboardLive&&window.dashboardLive("plan",
         "result": "passed"
       }
     ],
-    "remediation": null,
+    "remediation": {
+      "pass": 1,
+      "route": "re-plan-then-remediation",
+      "steps": [
+        {
+          "id": "re-pass",
+          "name": "Plan re-pass for Quality Review 1's findings",
+          "state": "done",
+          "started": "2026-12-25T17:28:34Z",
+          "finished": "2026-12-25T17:55:55Z",
+          "report": "The plan is corrected. The guard leaves out a class under META-INF/versions/N/ only when N is above the floor, the root's check names the three modules' guards so a module that loses its floor fails the build, and the tests that read files move to the integration tests."
+        },
+        {
+          "id": "fixes",
+          "name": "Fixes for Quality Review 1's findings",
+          "state": "done",
+          "started": "2026-12-25T17:55:55Z",
+          "finished": "2026-12-25T18:02:40Z",
+          "report": "The build is at the corrected plan. All 26 tests pass, the guard holds in the three modules, and each fault put in on purpose is caught."
+        },
+        {
+          "id": "review",
+          "name": "Quality Review 2",
+          "state": "current",
+          "started": "2026-12-25T18:02:40Z"
+        }
+      ]
+    },
     "open": [],
     "event": {
       "name": "qa-pass",
-      "at": "2026-12-25T17:08:24Z",
-      "note": "Quality Review 1: running"
+      "at": "2026-12-25T18:02:40Z",
+      "note": "Quality Review 2: running"
     },
     "history": {
       "sizing": [
@@ -601,15 +633,123 @@ window.dashboardLive&&window.dashboardLive("plan",
             }
           ]
         }
+      ],
+      "qa": [
+        {
+          "since": "2026-12-25T17:08:24Z",
+          "ended": "2026-12-25T17:28:34Z",
+          "endedBy": "qa-pass",
+          "to": "remediation",
+          "event": {
+            "name": "qa-pass",
+            "at": "2026-12-25T17:08:24Z",
+            "note": "Quality Review 1: running"
+          },
+          "detail": "All three stages are built and the plan's checks hold; the tests and the code are under review.",
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-25",
+              "at": "2026-12-25T17:28:34Z",
+              "findings": {
+                "test": 7,
+                "code": 1
+              },
+              "severity": {
+                "minor": 0,
+                "other": 8
+              },
+              "route": "re-plan-then-remediation",
+              "note": "All 24 tests of the included build pass, and `verifyJavaFloor` passes in the three modules. Changes requested, with eight findings. The one in the code: the guard skips every class under `META-INF/versions/`, though Java 21 loads the ones there for release 21 and below, so a class above the floor among them goes unseen. The seven in the tests: several ways the guard's wiring could break have no test. The plan is corrected first, because it leaves those classes out too, and the code follows it. The findings touch the guard and the included build that sets it up."
+            }
+          ]
+        }
+      ],
+      "remediation": [
+        {
+          "since": "2026-12-25T17:28:34Z",
+          "ended": "2026-12-25T18:02:40Z",
+          "endedBy": "qa-pass",
+          "to": "qa",
+          "event": {
+            "name": "implementation-stage",
+            "at": "2026-12-25T18:02:40Z",
+            "note": "2 of 3 stages done; the next current"
+          },
+          "detail": "The build is at the corrected plan. All 26 tests pass, the guard holds in the three modules, and each fault put in on purpose is caught.",
+          "remediation": {
+            "pass": 1,
+            "route": "re-plan-then-remediation",
+            "steps": [
+              {
+                "id": "re-pass",
+                "name": "Plan re-pass for Quality Review 1's findings",
+                "state": "done",
+                "started": "2026-12-25T17:28:34Z",
+                "finished": "2026-12-25T17:55:55Z",
+                "report": "The plan is corrected. The guard leaves out a class under META-INF/versions/N/ only when N is above the floor, the root's check names the three modules' guards so a module that loses its floor fails the build, and the tests that read files move to the integration tests."
+              },
+              {
+                "id": "fixes",
+                "name": "Fixes for Quality Review 1's findings",
+                "state": "done",
+                "started": "2026-12-25T17:55:55Z",
+                "finished": "2026-12-25T18:02:40Z",
+                "report": "The build is at the corrected plan. All 26 tests pass, the guard holds in the three modules, and each fault put in on purpose is caught."
+              },
+              {
+                "id": "review",
+                "name": "Quality Review 2",
+                "state": "current",
+                "started": "2026-12-25T18:02:40Z"
+              }
+            ]
+          },
+          "qa": [
+            {
+              "pass": 1,
+              "verdict": "changes-requested",
+              "date": "2026-12-25",
+              "at": "2026-12-25T17:28:34Z",
+              "findings": {
+                "test": 7,
+                "code": 1
+              },
+              "severity": {
+                "minor": 0,
+                "other": 8
+              },
+              "route": "re-plan-then-remediation",
+              "note": "All 24 tests of the included build pass, and `verifyJavaFloor` passes in the three modules. Changes requested, with eight findings. The one in the code: the guard skips every class under `META-INF/versions/`, though Java 21 loads the ones there for release 21 and below, so a class above the floor among them goes unseen. The seven in the tests: several ways the guard's wiring could break have no test. The plan is corrected first, because it leaves those classes out too, and the code follows it. The findings touch the guard and the included build that sets it up."
+            }
+          ]
+        }
       ]
     },
     "next": null,
     "qa": [
       {
         "pass": 1,
+        "verdict": "changes-requested",
+        "date": "2026-12-25",
+        "at": "2026-12-25T17:28:34Z",
+        "findings": {
+          "test": 7,
+          "code": 1
+        },
+        "severity": {
+          "minor": 0,
+          "other": 8
+        },
+        "route": "re-plan-then-remediation",
+        "note": "All 24 tests of the included build pass, and `verifyJavaFloor` passes in the three modules. Changes requested, with eight findings. The one in the code: the guard skips every class under `META-INF/versions/`, though Java 21 loads the ones there for release 21 and below, so a class above the floor among them goes unseen. The seven in the tests: several ways the guard's wiring could break have no test. The plan is corrected first, because it leaves those classes out too, and the code follows it. The findings touch the guard and the included build that sets it up."
+      },
+      {
+        "pass": 2,
         "verdict": "running",
         "date": "2026-12-25",
-        "at": "2026-12-25T17:08:24Z",
+        "at": "2026-12-25T18:02:40Z",
         "findings": {}
       }
     ],
@@ -719,6 +859,31 @@ window.dashboardLive&&window.dashboardLive("plan",
       "date": "2026-12-25",
       "column": "built",
       "label": "Quality Review 1: running"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Quality Review 1: changes requested, 8 findings (8 other; 7 test, 1 code)"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Resolution: Plan re-pass for Quality Review 1's findings current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Resolution: 1 stage done; Fixes for Quality Review 1's findings current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Resolution: 2 stages done; Quality Review 2 current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Quality Review 2: running"
     }
   ],
   "rows": [
@@ -785,7 +950,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#52-what-a-module-takes",
               "heading": "5.2 What a module takes",
               "paragraph": "One line in its `plugins` block:",
-              "hash": "dd45ada5652a"
+              "hash": "8b0b697ae803"
             }
           }
         ],
@@ -947,7 +1112,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#52-what-a-module-takes",
               "heading": "5.2 What a module takes",
               "paragraph": "One line in its `plugins` block:",
-              "hash": "dd45ada5652a"
+              "hash": "8b0b697ae803"
             }
           },
           {
@@ -956,8 +1121,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "plan.md#4-non-goals",
               "heading": "4. Non-goals",
-              "paragraph": "Moving the modules onto SpartanLabsBuildFramework. This repository will move onto it once its plugins cover these modules (SpartanLaboratories/SpartanLabsBuildFramework#15 and SpartanLaboratories/SpartanLabsBuildFramework#67); until then `build-logic/` holds the floor. The move is a follow-up. · Any other convention in `build-logic/`: the Dokka hook stays in the root build file (the root applies Dokka itself), and the modules keep their own functions for the tasks of single test sets. · `web` and the JavaScript side of `shared`: no JVM output, no floor. · Publishing: nothing is published, and …",
-              "hash": "741c1b64ab01"
+              "paragraph": "Moving the modules onto SpartanLabsBuildFramework. This repository will move onto it once its plugins cover these modules (SpartanLaboratories/SpartanLabsBuildFramework#15, SpartanLaboratories/SpartanLabsBuildFramework#67 and SpartanLaboratories/SpartanLabsBuildFramework#71); until then `build-logic/` holds the floor. The move is a follow-up. · Any other convention in `build-logic/`: the Dokka hook stays in the root build file (the root applies Dokka itself), and the modules keep their own functions for the tasks of single test sets. · `web` and the JavaScript side of `shared`: no JVM output, …",
+              "hash": "c7dbc1dab1ea"
             }
           }
         ],
@@ -1063,7 +1228,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#52-what-a-module-takes",
               "heading": "5.2 What a module takes",
               "paragraph": "One line in its `plugins` block:",
-              "hash": "dd45ada5652a"
+              "hash": "8b0b697ae803"
             }
           },
           {
@@ -1166,7 +1331,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#52-what-a-module-takes",
               "heading": "5.2 What a module takes",
               "paragraph": "One line in its `plugins` block:",
-              "hash": "dd45ada5652a"
+              "hash": "8b0b697ae803"
             }
           }
         ],
@@ -1326,20 +1491,40 @@ window.dashboardLive&&window.dashboardLive("plan",
         ]
       },
       "asBuilt": {
-        "state": "as-planned",
+        "state": "amended",
         "summary": null,
         "statements": [
           {
-            "state": "as-planned",
-            "text": "`verifyJavaFloor` was put in the `check` of all three modules and passes on each. In a copy, a runtime dependency compiled for Java 22 and a variant declaring 17 failed exactly the guards of `server` and `shared`, and neither left a report."
+            "state": "amended",
+            "text": "`verifyJavaFloor` was put in the `check` of all three modules and passes on each. In a copy, a runtime dependency compiled for Java 22 and a variant declaring 17 failed exactly the guards of `server` and `shared`, and neither left a report. After Quality Review 1 it also holds a class under `META-INF/versions/N/` to the floor, unless N is above the floor."
           },
           {
             "state": "as-planned",
             "text": "It reads the compiled classes, the runtime class path and the declared variants. With the floor lowered to 17 in a copy it read class-file version 61, which is Java 17's."
           },
           {
-            "state": "as-planned",
-            "text": "The root's `check` depends on the included build's, so CI's build command ran its 24 tests with the guards. A repeated run of the guard was up to date and reused the configuration cache."
+            "state": "amended",
+            "text": "The root's `check` depends on the included build's, so CI's build command runs its tests with the guards. After Quality Review 1 there are 26 tests, all passing, and the root's `check` also names the guards of the three modules, so a module that loses the plugin's line fails the build. A repeated run of the guard was up to date and reused the configuration cache."
+          }
+        ],
+        "changes": [
+          {
+            "what": "A class under `META-INF/versions/N/` is left out only when N is above the floor, in place of leaving out every class there.",
+            "why": "Java 21 loads the versioned classes for release 21 and below, so one above the floor among them would stop it, and the guard would not have seen it.",
+            "when": "Quality Review 1 · Resolution",
+            "link": "plan.md#54-the-guard"
+          },
+          {
+            "what": "The root's `check` names the `verifyJavaFloor` of `shared`, `server` and `workflow-checks`, beside the included build's tests.",
+            "why": "A module that loses the plugin's line loses its guard with it. `server` or `workflow-checks` would then compile for whatever Java release runs Gradle, and the build would pass; now Gradle does not find the task and the build fails.",
+            "when": "Quality Review 1 · Resolution",
+            "link": "plan.md#55-how-the-build-reaches-the-shared-build"
+          },
+          {
+            "what": "The included build has 26 tests, in place of 24, and no component test: `VerifyJavaFloorTest` (11) and the part of `JavaFloorScanTest` that reads files (4) are integration tests, and the deterministic part keeps 3.",
+            "why": "Quality Review 1 found several ways the guard's wiring could break with no test. The integration set holds the tests that read files.",
+            "when": "Quality Review 1 · Resolution",
+            "link": "plan.md#8-test-plan"
           }
         ]
       },
@@ -1353,7 +1538,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#54-the-guard",
               "heading": "5.4 The guard",
               "paragraph": "`verifyJavaFloor` reads what the build produced, not the settings that should have produced it, because the compiler settings say nothing about a dependency or a variant. It reads:",
-              "hash": "1f0a42089cf4"
+              "hash": "ca114f5db7ca"
             }
           },
           {
@@ -1363,7 +1548,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#54-the-guard",
               "heading": "5.4 The guard",
               "paragraph": "`verifyJavaFloor` reads what the build produced, not the settings that should have produced it, because the compiler settings say nothing about a dependency or a variant. It reads:",
-              "hash": "1f0a42089cf4"
+              "hash": "ca114f5db7ca"
             }
           },
           {
@@ -1373,7 +1558,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#55-how-the-build-reaches-the-shared-build",
               "heading": "5.5 How the build reaches the shared build",
               "paragraph": "The root's `check` depends on `:build-logic:check`.",
-              "hash": "b08c2ecc05c7"
+              "hash": "ec5fcbc38059"
             }
           }
         ],
@@ -1493,7 +1678,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#7-documentation-impact",
               "heading": "7. Documentation impact",
               "paragraph": "Level 1, inline: KDoc on `build-logic`'s `internal` declarations, the shared test helpers among them, and comments on the plugin's two values and in the build files, as 6.3 to 6.7 and 6.11 give them; the root build file's comment on the Dokka hook (6.9). · Level 2, the API reference: none. `build-logic` is not part of the Dokka aggregate, and no documented declaration of `shared`, `server` or `web` changes. · Level 3, `README.md`: · *Modules*, a new paragraph after the diagram's block: \"`build-logic/` is not a module: it is an included build with one convention plugin, …",
-              "hash": "979671df100e"
+              "hash": "64ad6279ba20"
             }
           },
           {
@@ -1503,7 +1688,7 @@ window.dashboardLive&&window.dashboardLive("plan",
               "ref": "plan.md#7-documentation-impact",
               "heading": "7. Documentation impact",
               "paragraph": "Level 1, inline: KDoc on `build-logic`'s `internal` declarations, the shared test helpers among them, and comments on the plugin's two values and in the build files, as 6.3 to 6.7 and 6.11 give them; the root build file's comment on the Dokka hook (6.9). · Level 2, the API reference: none. `build-logic` is not part of the Dokka aggregate, and no documented declaration of `shared`, `server` or `web` changes. · Level 3, `README.md`: · *Modules*, a new paragraph after the diagram's block: \"`build-logic/` is not a module: it is an included build with one convention plugin, …",
-              "hash": "979671df100e"
+              "hash": "64ad6279ba20"
             }
           }
         ],
@@ -1592,8 +1777,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "plan.md#4-non-goals",
               "heading": "4. Non-goals",
-              "paragraph": "Moving the modules onto SpartanLabsBuildFramework. This repository will move onto it once its plugins cover these modules (SpartanLaboratories/SpartanLabsBuildFramework#15 and SpartanLaboratories/SpartanLabsBuildFramework#67); until then `build-logic/` holds the floor. The move is a follow-up. · Any other convention in `build-logic/`: the Dokka hook stays in the root build file (the root applies Dokka itself), and the modules keep their own functions for the tasks of single test sets. · `web` and the JavaScript side of `shared`: no JVM output, no floor. · Publishing: nothing is published, and …",
-              "hash": "741c1b64ab01"
+              "paragraph": "Moving the modules onto SpartanLabsBuildFramework. This repository will move onto it once its plugins cover these modules (SpartanLaboratories/SpartanLabsBuildFramework#15, SpartanLaboratories/SpartanLabsBuildFramework#67 and SpartanLaboratories/SpartanLabsBuildFramework#71); until then `build-logic/` holds the floor. The move is a follow-up. · Any other convention in `build-logic/`: the Dokka hook stays in the root build file (the root applies Dokka itself), and the modules keep their own functions for the tasks of single test sets. · `web` and the JavaScript side of `shared`: no JVM output, …",
+              "hash": "c7dbc1dab1ea"
             }
           },
           {
@@ -1602,8 +1787,8 @@ window.dashboardLive&&window.dashboardLive("plan",
             "excerpt": {
               "ref": "plan.md#4-non-goals",
               "heading": "4. Non-goals",
-              "paragraph": "Moving the modules onto SpartanLabsBuildFramework. This repository will move onto it once its plugins cover these modules (SpartanLaboratories/SpartanLabsBuildFramework#15 and SpartanLaboratories/SpartanLabsBuildFramework#67); until then `build-logic/` holds the floor. The move is a follow-up. · Any other convention in `build-logic/`: the Dokka hook stays in the root build file (the root applies Dokka itself), and the modules keep their own functions for the tasks of single test sets. · `web` and the JavaScript side of `shared`: no JVM output, no floor. · Publishing: nothing is published, and …",
-              "hash": "741c1b64ab01"
+              "paragraph": "Moving the modules onto SpartanLabsBuildFramework. This repository will move onto it once its plugins cover these modules (SpartanLaboratories/SpartanLabsBuildFramework#15, SpartanLaboratories/SpartanLabsBuildFramework#67 and SpartanLaboratories/SpartanLabsBuildFramework#71); until then `build-logic/` holds the floor. The move is a follow-up. · Any other convention in `build-logic/`: the Dokka hook stays in the root build file (the root applies Dokka itself), and the modules keep their own functions for the tasks of single test sets. · `web` and the JavaScript side of `shared`: no JVM output, …",
+              "hash": "c7dbc1dab1ea"
             }
           }
         ],
@@ -1622,7 +1807,7 @@ window.dashboardLive&&window.dashboardLive("plan",
   ],
   "impact": {
     "basis": "plan",
-    "summary": "Nothing published changes and no version moves: the modules compile to the same class files, and the site and the server jar carry what they carried before. What is new is what the build says and refuses: `shared` declares Java 21 as the release it runs on, and `./gradlew check` fails on a class, a runtime dependency or a JVM variant that breaks the floor. CI and the deploy build run that check with their commands unchanged.",
+    "summary": "Nothing published changes and no version moves: the modules compile to the same class files, and the site and the server jar carry what they carried before. What is new is what the build says and refuses: `shared` declares Java 21 as the release it runs on, and `./gradlew check` fails on a class, a runtime dependency or a JVM variant that breaks the floor, and when one of the three modules has lost the plugin's line. CI and the deploy build run that check with their commands unchanged.",
     "none": null,
     "release": {
       "bump": "none",
@@ -1635,7 +1820,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "operator",
         "effect": "behaviour",
         "system": "server",
-        "summary": "A library compiled for a Java above 21 fails the build of its pull request, even when its metadata names no Java release and no test loads it. Before, nothing noticed.",
+        "summary": "A library compiled for a Java above 21 fails the build of its pull request, even when its metadata names no Java release and no test loads it. What a multi-release jar keeps for releases above 21 does not count. Before, nothing noticed.",
         "link": "consequences.md#blast-radius"
       },
       {
@@ -1643,7 +1828,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "kind": "system",
         "effect": "behaviour",
         "system": "deployment",
-        "summary": "Their commands stay and run more: the included build's 24 tests and the three guards. The deploy build therefore also stops, before staging, when one of these fails. No workflow file changes, and staging and approval are as they were.",
+        "summary": "Their commands stay and run more: the included build's 26 tests and the three guards. The deploy build therefore also stops, before staging, when one of these fails. No workflow file changes, and staging and approval are as they were.",
         "link": "consequences.md#blast-radius"
       },
       {
@@ -1708,7 +1893,7 @@ window.dashboardLive&&window.dashboardLive("plan",
         "who": "Whoever adds a module that builds for the JVM",
         "need": "required",
         "system": "shared",
-        "summary": "Give it the plugin's line, `id(\"organizationpage.java-floor\")`. Without it the module has no floor, and no check notices; the README says to add it.",
+        "summary": "Give it the plugin's line, `id(\"organizationpage.java-floor\")`, and name its `verifyJavaFloor` in the root's `check`. Without the line the module has no floor, and no check notices, because the root's `check` names the three modules there are; the README is to say to add both.",
         "link": "consequences.md#known-gaps"
       },
       {
@@ -1729,10 +1914,28 @@ window.dashboardLive&&window.dashboardLive("plan",
     "api": [],
     "conversion": [],
     "source": "consequences.md",
-    "link": "consequences.md#blast-radius"
+    "link": "consequences.md#blast-radius",
+    "changes": [
+      {
+        "what": "A class that a multi-release jar keeps for Java 21 or an older release is held to the floor as well; only what it keeps for releases above 21 does not count.",
+        "why": "Java 21 loads those classes, and the first plan left out every class a jar keeps for a certain release.",
+        "when": "Quality Review 1 · Resolution",
+        "ref": "consequences.md#blast-radius",
+        "entry": "downstream.0",
+        "system": "server"
+      },
+      {
+        "what": "`check` also fails when one of the three modules has lost the plugin's line, and a new JVM module's guard is to be named in the root's `check` as well.",
+        "why": "Without it, a module that lost its floor would build with no failure.",
+        "when": "Quality Review 1 · Resolution",
+        "ref": "consequences.md#known-gaps",
+        "entry": "adaptation.0",
+        "system": "shared"
+      }
+    ]
   },
   "tests": {
-    "updated": "2026-12-25T16:59:53Z",
+    "updated": "2026-12-25T18:02:40Z",
     "added": [
       {
         "class": "JavaFloorGuardTest",
@@ -1743,18 +1946,32 @@ window.dashboardLive&&window.dashboardLive("plan",
         "rows": [
           "floor-check"
         ],
-        "stage": "S1"
+        "stage": "S1",
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T18:02:40Z"
+        }
       },
       {
         "class": "VerifyJavaFloorTest",
         "module": "build-logic",
-        "testSet": "component",
-        "path": "build-logic/src/test/kotlin/com/spartanlaboratories/testing/component/buildlogic/VerifyJavaFloorTest.kt",
-        "tests": 9,
+        "testSet": "integration",
+        "path": "build-logic/src/test/kotlin/com/spartanlaboratories/testing/integration/buildlogic/VerifyJavaFloorTest.kt",
+        "tests": 11,
         "rows": [
           "floor-check"
         ],
-        "stage": "S1"
+        "stage": "S1",
+        "result": {
+          "state": "passed",
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T18:02:40Z"
+        }
       },
       {
         "class": "JavaReleasesTest",
@@ -1768,28 +1985,94 @@ window.dashboardLive&&window.dashboardLive("plan",
           "published-floor",
           "floor-check"
         ],
-        "stage": "S1"
+        "stage": "S1",
+        "result": {
+          "state": "passed",
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T18:02:40Z"
+        }
       },
       {
-        "class": "JavaFloorScanTest",
+        "class": "com.spartanlaboratories.testing.integration.buildlogic.JavaFloorScanTest",
         "module": "build-logic",
-        "testSet": "deterministic",
-        "path": "build-logic/src/test/kotlin/com/spartanlaboratories/testing/deterministic/buildlogic/JavaFloorScanTest.kt",
-        "tests": 7,
+        "testSet": "integration",
+        "path": "build-logic/src/test/kotlin/com/spartanlaboratories/testing/integration/buildlogic/JavaFloorScanTest.kt",
+        "tests": 4,
         "rows": [
           "floor-check"
         ],
-        "stage": "S1"
+        "stage": "S1",
+        "result": {
+          "state": "passed",
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T18:02:40Z"
+        }
+      },
+      {
+        "class": "com.spartanlaboratories.testing.deterministic.buildlogic.JavaFloorScanTest",
+        "module": "build-logic",
+        "testSet": "deterministic",
+        "path": "build-logic/src/test/kotlin/com/spartanlaboratories/testing/deterministic/buildlogic/JavaFloorScanTest.kt",
+        "tests": 3,
+        "rows": [
+          "floor-check"
+        ],
+        "stage": "S1",
+        "result": {
+          "state": "passed",
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "at": "2026-12-25T18:02:40Z"
+        }
       }
     ],
     "amended": [],
-    "relevant": []
+    "relevant": [],
+    "other": {
+      "byModule": {
+        "server": {
+          "gating": {
+            "classes": 1,
+            "tests": 1
+          },
+          "integration": {
+            "classes": 2,
+            "tests": 16
+          }
+        },
+        "shared": {
+          "gating": {
+            "classes": 1,
+            "tests": 3
+          },
+          "component": {
+            "classes": 1,
+            "tests": 3
+          }
+        },
+        "workflow-checks": {
+          "gating": {
+            "classes": 2,
+            "tests": 6
+          },
+          "integration": {
+            "classes": 2,
+            "tests": 15
+          }
+        }
+      }
+    }
   },
   "roadmap": null,
   "followUps": [
     {
       "name": "Move the three modules onto SpartanLabsBuildFramework",
-      "note": "Once the framework covers them: `shared` waits for SpartanLaboratories/SpartanLabsBuildFramework#15, `server` for SpartanLaboratories/SpartanLabsBuildFramework#67, and no issue covers a module that holds only tests, such as `workflow-checks`. The move has to keep the floor at 21, where the framework's default is 11, and a guard for modules that are not published, which the framework does not have; it also updates Kotlin. No issue here tracks it yet."
+      "note": "Once the framework covers them: `shared` waits for SpartanLaboratories/SpartanLabsBuildFramework#15, `server` for SpartanLaboratories/SpartanLabsBuildFramework#67, and `workflow-checks`, which holds only tests, for SpartanLaboratories/SpartanLabsBuildFramework#71, which is also to check the floor of a module that is not published. The move has to keep the floor at 21, where the framework's default is 11, and a guard in each of the three modules; it also updates Kotlin. The framework's roadmap has the move filed as an issue here once SpartanLaboratories/SpartanLabsBuildFramework#67 has landed, so no issue here tracks it yet."
     }
   ],
   "documents": [
@@ -1806,12 +2089,17 @@ window.dashboardLive&&window.dashboardLive("plan",
     {
       "label": "Consequences",
       "path": "consequences.md",
-      "note": "what check refuses, the blast radius, adoption, the neighbouring issues, one follow-up and four known gaps"
+      "note": "what check refuses, the blast radius, adoption, the neighbouring issues, one follow-up and five known gaps"
     },
     {
       "label": "final-implementation.md",
       "path": "final-implementation.md",
       "note": "the as-built record: one deviation from the plan, in how the site was compared"
+    },
+    {
+      "label": "superseded/plan-2026-12-25.md",
+      "path": "superseded/plan-2026-12-25.md",
+      "note": "the plan before its correction after Quality Review 1"
     }
   ],
   "notes": {

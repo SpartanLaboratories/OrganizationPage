@@ -25,14 +25,15 @@ Baseline `bbdd5d5`.
 - **No check.** No task reads what the build produced for its Java release.
 - **No JVM output.** `web` and the JavaScript side of `shared` have none.
 - **What runs the server.** The server jar needs Java 21: Java 17 refuses it (`UnsupportedClassVersionError`, 65.0 against 61.0), Java 21 and 23 run it. The image builds on `eclipse-temurin:21-jdk` and runs on `eclipse-temurin:21-jre` (`Dockerfile:3`, `Dockerfile:8`). CI and the deploy build set up Java 21 (`.github/workflows/ci.yml:28` and `:56`, `.github/workflows/deploy-spaceship.yml:68`). The deployment publishes the static site alone, so today the jar runs only where someone starts it or the image.
-- **Runtime dependencies.** `kotlin-logging-jvm` 8.0.7 has a `module-info.class` of Java 17 (major 61), logback 1.6.4 is Java 11's, and every other class is Java 8's or older. A floor from 17 up passes them; below 17 the guard would need an exception for that one file.
+- **Runtime dependencies.** `kotlin-logging-jvm` 8.0.7 has a `module-info.class` of Java 17 (major 61), logback 1.6.4 is Java 11's, and every other class is Java 8's or older, save those that multi-release jars keep for newer runtimes: 39 on `server`'s class path, in `META-INF/versions/9` and `11`, all Java 9's. A floor from 17 up passes them all; below 17 the guard would need an exception for that one file.
 - **Gradle and the compiler.**
   - `-Xjdk-release` limits the Java API to the release, and the compiler refuses one that differs from `jvmTarget` ([compiler reference](https://kotlinlang.org/docs/compiler-reference.html#xjdk-release-version)).
   - `check` does not run an included build's `check` by itself: a root task has to depend on it ([composite builds](https://docs.gradle.org/9.8.0/userguide/composite_builds.html#included_build_task_dependencies)).
   - `org.gradle.jvm.version` is the attribute, and a consumer accepts a library of its own release or a lower one ([variant attributes](https://docs.gradle.org/9.8.0/userguide/variant_attributes.html#sec:jvm-default-attributes)).
+  - Of a multi-release jar, a runtime loads the classes under `META-INF/versions/N/` for every N up to its own release ([JAR specification](https://docs.oracle.com/en/java/javase/21/docs/specs/jar/jar.html#multi-release-jar-files)). A class of major 66 (Java 22) under `versions/17` or `versions/21` stops Java 21 with an `UnsupportedClassVersionError`; under `versions/22` Java 21 never looks at it.
   - Without a toolchain resolver, which this build has not, Gradle does not download a missing JDK and fails ([toolchains](https://docs.gradle.org/9.8.0/userguide/toolchains.html#sec:provisioning)).
 - **Versions.** Gradle 9.8.0 (its `kotlin-dsl` plugin is 6.7.6 and compiles with Kotlin 2.4.10), Kotlin 2.4.20. The configuration cache is on (`gradle.properties:4`).
-- **The build framework** is at 1.0.0. It has no plugin for a multiplatform library (SpartanLaboratories/SpartanLabsBuildFramework#15, open), none for a JVM application (SpartanLaboratories/SpartanLabsBuildFramework#67, open), and none for a module that holds only tests. Its `verifyJavaFloor` comes with its publishing plugin alone.
+- **The build framework** is at 1.0.0. It has no plugin for a multiplatform library (SpartanLaboratories/SpartanLabsBuildFramework#15, open), none for a JVM application (SpartanLaboratories/SpartanLabsBuildFramework#67, open), and none for a module that holds only tests. Its `verifyJavaFloor` comes with its publishing plugin alone (both SpartanLaboratories/SpartanLabsBuildFramework#71, open).
 
 ## 3. Assumptions
 
@@ -40,7 +41,7 @@ Baseline `bbdd5d5`.
 
 ## 4. Non-goals
 
-- Moving the modules onto SpartanLabsBuildFramework. This repository will move onto it once its plugins cover these modules (SpartanLaboratories/SpartanLabsBuildFramework#15 and SpartanLaboratories/SpartanLabsBuildFramework#67); until then `build-logic/` holds the floor. The move is a [follow-up](consequences.md#follow-ups).
+- Moving the modules onto SpartanLabsBuildFramework. This repository will move onto it once its plugins cover these modules (SpartanLaboratories/SpartanLabsBuildFramework#15, SpartanLaboratories/SpartanLabsBuildFramework#67 and SpartanLaboratories/SpartanLabsBuildFramework#71); until then `build-logic/` holds the floor. The move is a [follow-up](consequences.md#follow-ups).
 - Any other convention in `build-logic/`: the Dokka hook stays in the root build file (the root applies Dokka itself), and the modules keep their own functions for the tasks of single test sets.
 - `web` and the JavaScript side of `shared`: no JVM output, no floor.
 - Publishing: nothing is published, and no version moves.
@@ -92,6 +93,7 @@ flowchart LR
     fn --> guard["verifyJavaFloor"]
     guard --> modulecheck["the module's check"]
     rootcheck["the root's check"] --> logic[":build-logic:check"]
+    rootcheck --> guard
 ```
 
 ### 5.3 The declared release
@@ -106,19 +108,25 @@ On a Kotlin/JVM module, Gradle writes the floor on the variants from the Java co
 - the module's resolved runtime class path;
 - the variants another project compiles against or runs with.
 
-A variant must declare the floor itself: an older release would promise a Java the output does not run on, and a newer one would turn away a consumer that can use it. Classes under `META-INF/versions/` are left out: only a runtime of that release or a newer one loads them, so they do not keep an older runtime from using the jar.
+A variant must declare the floor itself: an older release would promise a Java the output does not run on, and a newer one would turn away a consumer that can use it.
 
-An empty check fails (`no class to check`, `no variant to check`), so a wiring mistake cannot pass as a clean result. A floor below 11 is refused. The task is part of `check`, is up to date and cacheable when nothing it reads changed, and works with the configuration cache.
+**Classes for newer runtimes.** A class under `META-INF/versions/N/` is left out only when N is above the floor: a runtime of the floor's release never loads it, so it does not keep that runtime from using the jar. With N at the floor or below, that runtime does load it, and it is held to the floor like any other class. A class in a folder there whose name is no number is checked too. No jar here has one, and checking it can at worst stop the build without need.
+
+**What counts as a pass.** A guard that finds no class of the module or no variant fails (`no class to check`, `no variant to check`). An empty runtime class path passes with a count of 0, because a module may have no dependency; that each module's own runtime class path is what the guard gets is held by a test ([section 8](#8-test-plan)). A floor below 11 is refused.
+
+**When it runs.** The task is part of `check` and works with the configuration cache. All it reads is declared to Gradle as an input, the class folders with the tasks that fill them, and its report as its output. So it is up to date, or taken from the build cache, only when nothing it reads has changed.
 
 A pass writes one line to `build/reports/java-floor/verifyJavaFloor.txt`. Measured on Gradle 9.8.0 with the change applied to the baseline:
 
-- `shared`: `Java 21 floor (class-file major 65, org.gradle.jvm.version 21): 32 classes, 1391 runtime dependency classes, 2 variants`
-- `server`: `Java 21 floor (class-file major 65, org.gradle.jvm.version 21): 46 classes, 12528 runtime dependency classes, 3 variants`
-- `workflow-checks`: `Java 21 floor (class-file major 65, org.gradle.jvm.version 21): 9 classes, 1026 runtime dependency classes, 2 variants`
+- `shared`: `Java 21 floor (class-file major 65, org.gradle.jvm.version 21): 32 classes, 1394 runtime dependency classes, 2 variants`
+- `server`: `Java 21 floor (class-file major 65, org.gradle.jvm.version 21): 46 classes, 12567 runtime dependency classes, 3 variants`
+- `workflow-checks`: `Java 21 floor (class-file major 65, org.gradle.jvm.version 21): 9 classes, 1027 runtime dependency classes, 2 variants`
 
 ### 5.5 How the build reaches the shared build
 
 The root's `check` depends on `:build-logic:check`.
+
+It also names the `verifyJavaFloor` of `shared`, `server` and `workflow-checks` by path. Each of the three is in its own module's `check` already, so `./gradlew check` and `./gradlew build` run no task more for it. It is there for a module that loses the plugin's line: Gradle does not find the task it names, and the build fails before any of the modules' tasks runs. Without it, `server` or `workflow-checks` would then compile for whatever Java release runs Gradle, and the build would pass. The framework's task has the same name, so the line stays when the modules move onto it.
 
 | Command | Who runs it | `build-logic`'s tests and the three guards |
 |---|---|---|
@@ -129,7 +137,7 @@ The root's `check` depends on `:build-logic:check`.
 | `./gradlew :server:buildFatJar` | the image build (`Dockerfile:6`) | `build-logic` is only compiled |
 | `./gradlew :workflow-checks:test` | a developer | `build-logic` is only compiled |
 
-The deploy workflow's push filter starts with `'**'` and excludes only `docs/**`, with two folders under it put back (`.github/workflows/deploy-spaceship.yml:24-28`; `DeployPushFilterTest` holds the list), so a change to `build-logic/` alone starts a deployment as any other build change does. Staging and approval are untouched: no workflow file changes, and the deploy build now stops before staging on two more things, a failing test of `build-logic` and a broken floor.
+The deploy workflow's push filter starts with `'**'` and excludes only `docs/**`, with two folders under it put back (`.github/workflows/deploy-spaceship.yml:24-28`; `DeployPushFilterTest` holds the list), so a change to `build-logic/` alone starts a deployment as any other build change does. Staging and approval are untouched: no workflow file changes, and the deploy build now stops before staging on two more things, a failing test of `build-logic` and a floor that is broken or missing.
 
 ### 5.6 Failure, mutability and logging
 
@@ -138,6 +146,7 @@ The deploy workflow's push filter starts with `'**'` and excludes only `docs/**`
 | A root of the scan is missing or cannot be read | An expected failure: `JavaFloorScan.classFiles` returns `Result<FloorScan>`, and the task unwraps it into a `GradleException` with the cause |
 | The floor is broken, or there is nothing to check | The task throws `VerificationException`, so Gradle treats it as a failed verification and `--continue` goes on |
 | The floor is below 11 | The task throws `InvalidUserDataException` |
+| A module has lost the plugin's line | Gradle cannot work out what the root's `check` depends on: `Task with name 'verifyJavaFloor' not found in project ':server'` |
 | The toolchain is below the floor | The Kotlin compiler refuses it, for example `'-Xjdk-release=23' option is not supported by used JDK` |
 
 All data types are immutable and the scan object has no state. The task runs on Gradle's worker thread and shares nothing. It logs nothing: a pass writes its line to the report, and a failure is the exception's message, which lists at most twenty findings.
@@ -240,12 +249,11 @@ fun registerSetTest(name: String, set: String) = tasks.register<Test>(name) {
 }
 
 registerSetTest("gatingTest", "gating")
-registerSetTest("componentTest", "component")
 registerSetTest("integrationTest", "integration")
 registerSetTest("deterministicTest", "deterministic")
 ```
 
-The Kotlin Gradle plugin is `compileOnly`: each module applies it itself, so `build-logic` puts no second copy on a module's class path. `kotlin-dsl` comes from the Gradle Plugin Portal, which the root's plugins already use. `build-logic/` has no `gradle.properties` or wrapper of its own: the root's wrapper runs it, also alone (`./gradlew -p build-logic check`).
+The Kotlin Gradle plugin is `compileOnly`: each module applies it itself, so `build-logic` puts no second copy on a module's class path. `kotlin-dsl` comes from the Gradle Plugin Portal, which the root's plugins already use. `build-logic/` has no `gradle.properties` or wrapper of its own: the root's wrapper runs it, also alone (`./gradlew -p build-logic check`). A test set has a task when it has tests, as in the modules, so there is none for the component set ([section 8](#8-test-plan)).
 
 ### 6.4 The convention plugin
 
@@ -421,6 +429,9 @@ internal object JavaFloorScan {
     /** A class file's major version is the Java release it was compiled for plus this. */
     private const val MAJOR_OFFSET = 44
 
+    /** The path of a class a multi-release jar keeps for one Java release and later ones; the group is that release. */
+    private val VERSIONED = Regex("""META-INF/versions/(\d+)/.*""")
+
     /**
      * The class-file major version of a Java release.
      *
@@ -431,7 +442,8 @@ internal object JavaFloorScan {
 
     /**
      * Checks the class-file version of every class of a jar or a folder, from the first eight bytes of each. A class
-     * under `META-INF/versions/` is left out: only a runtime of that release or a newer one loads it.
+     * under `META-INF/versions/N/` is left out when N is above [javaFloor], because a runtime of the floor's release
+     * never loads it.
      *
      * @param root a jar, or a folder of class files.
      * @param javaFloor the Java release no class may be above.
@@ -440,8 +452,8 @@ internal object JavaFloorScan {
      */
     fun classFiles(root: File, javaFloor: Int): Result<FloorScan> = runCatching {
         val headers = when {
-            root.isDirectory -> folderHeaders(root)
-            root.isFile -> jarHeaders(root)
+            root.isDirectory -> folderHeaders(root, javaFloor)
+            root.isFile -> jarHeaders(root, javaFloor)
             else -> throw FileNotFoundException("$root does not exist")
         }
         FloorScan(
@@ -465,19 +477,21 @@ internal object JavaFloorScan {
     )
 
     //region reading class files
-    private fun isCheckedClass(path: String): Boolean =
-        path.endsWith(".class") && !path.startsWith("META-INF/versions/")
+    private fun isCheckedClass(path: String, javaFloor: Int): Boolean {
+        val release = VERSIONED.matchEntire(path)?.groupValues?.get(1)?.toIntOrNull()
+        return path.endsWith(".class") && (release == null || release <= javaFloor)
+    }
 
-    private fun folderHeaders(folder: File): List<Pair<String, ByteArray>> = folder.walkTopDown()
+    private fun folderHeaders(folder: File, javaFloor: Int): List<Pair<String, ByteArray>> = folder.walkTopDown()
         .filter { it.isFile }
         .map { it.relativeTo(folder).invariantSeparatorsPath to it }
-        .filter { (path, _) -> isCheckedClass(path) }
+        .filter { (path, _) -> isCheckedClass(path, javaFloor) }
         .map { (path, file) -> path to file.inputStream().use(::header) }
         .toList()
 
-    private fun jarHeaders(jar: File): List<Pair<String, ByteArray>> = ZipFile(jar).use { zip ->
+    private fun jarHeaders(jar: File, javaFloor: Int): List<Pair<String, ByteArray>> = ZipFile(jar).use { zip ->
         zip.entries().asSequence()
-            .filter { isCheckedClass(it.name) }
+            .filter { isCheckedClass(it.name, javaFloor) }
             .map { entry -> entry.name to zip.getInputStream(entry).use(::header) }
             .toList()
     }
@@ -529,9 +543,9 @@ import java.io.File
  * The task `verifyJavaFloor`: fails when the module is not at its Java floor.
  *
  * It reads what the build produced, not the compiler settings that should have produced it. It fails when a class of
- * [classes] or of [runtimeClasspath] is above the floor's class-file major version, `META-INF/versions/` left out;
- * when a variant of [variants] declares an `org.gradle.jvm.version` other than the floor, or none; and when there is
- * no class in [classes] or no variant to check.
+ * [classes] or of [runtimeClasspath] is above the floor's class-file major version, save one under
+ * `META-INF/versions/N/` with N above the floor; when a variant of [variants] declares an `org.gradle.jvm.version`
+ * other than the floor, or none; and when there is no class in [classes] or no variant to check.
  *
  * It deletes [report] at the start of each run, so a failing run leaves none, and writes one line to it when it passes.
  */
@@ -682,7 +696,7 @@ The plugin line goes first in `plugins { }`, and `jvmToolchain(21)` goes. In `se
 
 ### 6.9 build.gradle.kts
 
-One sentence of the Dokka hook's comment changes, and the root's `check` gains its line.
+One sentence of the Dokka hook's comment changes, and the root's `check` gains its block (5.5).
 
 ```diff
 @@ -25,7 +25,7 @@
@@ -694,14 +708,18 @@ One sentence of the Dokka hook's comment changes, and the root's `check` gains i
  //  - failOnWarning: without it a broken KDoc link is only a warning and the build passes.
  //  - reportUndocumented is left at its default (off): many existing public declarations carry no KDoc yet.
  allprojects {
-@@ -50,3 +50,7 @@
+@@ -50,3 +50,11 @@
          builtBy(tasks.named("dokkaGeneratePublicationHtml"))
      }
  }
 +
 +// `check` does not reach an included build by itself: this runs build-logic's tests with every other test, in
-+// `./gradlew build` and `./gradlew check` alike.
-+tasks.check { dependsOn(gradle.includedBuild("build-logic").task(":check")) }
++// `./gradlew build` and `./gradlew check` alike. It names the guard of each JVM module as well, so a module that has
++// lost its Java floor fails the build.
++tasks.check {
++    dependsOn(gradle.includedBuild("build-logic").task(":check"))
++    dependsOn(":shared:verifyJavaFloor", ":server:verifyJavaFloor", ":workflow-checks:verifyJavaFloor")
++}
 ```
 
 ### 6.10 .dockerignore
@@ -748,10 +766,11 @@ import java.util.zip.ZipOutputStream
  * The eight-byte header of a class file, which is all of it the Java-floor check reads.
  *
  * @param major the class-file major version, such as 65 for Java 21.
- * @return the magic number, minor version 0 and [major], big-endian.
+ * @param minor the minor version, such as 65535 for a class that uses preview features.
+ * @return the magic number, [minor] and [major], big-endian.
  */
-internal fun classHeader(major: Int): ByteArray =
-    ByteBuffer.allocate(8).putInt(0xCAFEBABE.toInt()).putInt(major).array()
+internal fun classHeader(major: Int, minor: Int = 0): ByteArray =
+    ByteBuffer.allocate(8).putInt(0xCAFEBABE.toInt()).putShort(minor.toShort()).putShort(major.toShort()).array()
 
 /**
  * Writes files into this folder, creating it and the folders of each path.
@@ -845,18 +864,25 @@ internal fun inMemoryProject(directory: File, vararg plugins: String): Project =
 | `aModuleAtItsFloorPasses` | `guard(major = 65)` | `verify()` returns |
 | `aModuleAboveItsFloorFails` | `guard(major = 66)` | `verify()` throws `VerificationException` |
 
-#### VerifyJavaFloorTest (component)
+#### VerifyJavaFloorTest (integration)
 
-`testing/component/buildlogic/VerifyJavaFloorTest.kt`. Class KDoc, fixture and constant:
+`testing/integration/buildlogic/VerifyJavaFloorTest.kt`. Class KDoc, fixture and constant:
 
 ```kotlin
-/** The guard task on its own, over class files of a header alone: what it passes, what it fails and what it says. */
+/**
+ * The guard task on its own, over class files of a header alone: what it passes, what it fails, what it says and what
+ * makes Gradle run it again.
+ */
 ```
 
 ```kotlin
     @TempDir lateinit var directory: File
 
     private val own by lazy { directory.resolve("classes").withFiles("a/Own.class" to classHeader(65)) }
+    private val dependency by lazy {
+        directory.resolve("libs/old.jar").asJar("b/Old.class" to classHeader(52), "b/Older.class" to classHeader(50))
+    }
+    private val declared = listOf("apiElements", "runtimeElements", "mainSourceElements").map { LibraryVariant(it, 21) }
     private val report get() = directory.resolve("report.txt")
 
     // A module that holds to a Java 21 floor, before the test changes it.
@@ -864,8 +890,8 @@ internal fun inMemoryProject(directory: File, vararg plugins: String): Project =
         inMemoryProject(directory).tasks.register("verifyJavaFloor", VerifyJavaFloor::class.java).get().apply {
             javaFloor.set(21)
             classes.from(own)
-            runtimeClasspath.from(directory.resolve("libs/old.jar").asJar("b/Old.class" to classHeader(52)))
-            variants.set(listOf(LibraryVariant("apiElements", 21)))
+            runtimeClasspath.from(dependency)
+            variants.set(declared)
             report.set(this@VerifyJavaFloorTest.report)
             change()
         }
@@ -883,19 +909,21 @@ internal fun inMemoryProject(directory: File, vararg plugins: String): Project =
     }
 ```
 
-`findingsOf` returns a failure's lines after the first, so each finding starts with two spaces, a hyphen and a space.
+`findingsOf` returns a failure's lines after the first, so each finding starts with two spaces, a hyphen and a space. The module of the fixture has 1 class, 2 dependency classes and 3 variants, so a count in the wrong place shows.
 
 | Test | Given | Expected |
 |---|---|---|
-| `aModuleAtItsFloorPassesAndIsReported` | `classes` also has the folder `no-java-source`, which does not exist | passes, and the report is `"$HELD: 1 classes, 1 runtime dependency classes, 1 variants\n"` |
+| `aModuleAtItsFloorPassesAndIsReported` | `classes` also has the folder `no-java-source`, which does not exist | passes, and the report is `"$HELD: 1 classes, 2 runtime dependency classes, 3 variants\n"` |
+| `theOrganizationsLowestFloorIsAccepted` | `javaFloor.set(11)`; `classes.setFrom` the folder `java-11` with `a/Own.class` of major 55; one variant, `apiElements` of 11 | passes, and the report is `"Java 11 floor (class-file major 55, org.gradle.jvm.version 11): 1 classes, 2 runtime dependency classes, 1 variants\n"` |
+| `aFloorBelowTheOrganizationsIsRefused` | `javaFloor.set(10)` | `InvalidUserDataException`, message `":verifyJavaFloor: the Java floor is 10, and the organization allows none below 11"` |
 | `aClassAboveTheFloorFails` | `own` also has `a/New.class` of major 66 | findings `listOf("  - classes!a/New.class: class-file major 66 (Java 22), above 65 (Java 21)")` |
 | `aDependencyAboveTheFloorFails` | the runtime class path also has `libs/too-new.jar` with `c/New.class` of major 69 | findings `listOf("  - too-new.jar!c/New.class: class-file major 69 (Java 25), above 65 (Java 21)")` |
-| `aVariantOfAnotherReleaseOrOfNoneFails` | two more variants: `jvmApiElements` of `null`, `runtimeElements` of 23 | findings `"  - variant 'jvmApiElements' declares org.gradle.jvm.version nothing, not 21"`, `"  - variant 'runtimeElements' declares org.gradle.jvm.version 23, not 21"` |
+| `aVariantOfAnotherReleaseOrOfNoneFails` | two more variants: `jvmApiElements` of `null`, `jvmRuntimeElements` of 23 | findings `"  - variant 'jvmApiElements' declares org.gradle.jvm.version nothing, not 21"`, `"  - variant 'jvmRuntimeElements' declares org.gradle.jvm.version 23, not 21"` |
 | `aModuleWithNothingToCheckFails` | `classes.setFrom()` and `variants.empty()` | findings `"  - no class to check"`, `"  - no variant to check"` |
+| `aDependencyThatCannotBeReadFails` | the runtime class path also has `libs/broken.jar` of four zero bytes, held in `broken` | `GradleException`, message `":verifyJavaFloor: cannot read $broken"` |
 | `theListOfFindingsStopsAtTwenty` | 25 more variants, `v1` to `v25`, of `null` | 21 finding lines, the last `"  - and 5 more"` |
 | `aFailureLeavesNoReportOfAnEarlierPass` | a pass, then `a/New.class` of major 66 added to `own` and a second run | the second run fails as `findingsOf` expects, and the report does not exist |
-| `aFloorBelowTheOrganizationsIsRefused` | `javaFloor.set(10)` | `InvalidUserDataException`, message `":verifyJavaFloor: the Java floor is 10, and the organization allows none below 11"` |
-| `aDependencyThatCannotBeReadFails` | the runtime class path also has `libs/broken.jar` of four zero bytes, held in `broken` | `GradleException`, message `":verifyJavaFloor: cannot read $broken"` |
+| `gradleTracksAllItReadsAndWrites` | `guard()`, which is not run | `inputs.files.files` is `setOf(own, dependency)`, `inputs.properties` is `mapOf("javaFloor" to 21, "variants" to declared)`, and `outputs.files.files` is `setOf(report)` |
 
 #### JavaReleasesTest (integration)
 
@@ -940,24 +968,26 @@ internal fun inMemoryProject(directory: File, vararg plugins: String): Project =
         assertEquals(21, toolchain.languageVersion.get().asInt())
     }
 
+    // classFolders: each folder the guard reads and the task that fills it, which has to run first.
     private fun assertGuards(
         project: Project,
         runtimeClasspath: String,
-        classFolders: Set<String>,
+        classFolders: Map<String, String>,
         variants: Set<String>,
     ) {
         val guard = project.guard()
+        fun inProject(file: File): String = file.relativeTo(project.projectDir).invariantSeparatorsPath
         assertEquals(17, guard.javaFloor.get())
-        assertEquals(
-            classFolders,
-            guard.classes.files.map { it.relativeTo(project.projectDir).invariantSeparatorsPath }.toSet(),
-        )
+        assertEquals(classFolders.keys, guard.classes.files.map(::inProject).toSet())
+        val runFirst = guard.taskDependencies.getDependencies(guard).map { it.name }
+        assertTrue(runFirst.containsAll(classFolders.values), "$runFirst")
         // The configuration itself, not its files: resolving it would need a repository.
         assertEquals(
             listOf<Any?>(project.configurations.getByName(runtimeClasspath)),
             guard.runtimeClasspath.from.map { (it as Provider<*>).get() },
         )
         assertEquals(variants.map { LibraryVariant(it, 17) }.toSet(), guard.variants.get().toSet())
+        assertEquals("build/reports/java-floor/verifyJavaFloor.txt", inProject(guard.report.get().asFile))
         val check = project.tasks.getByName("check")
         assertContains(check.taskDependencies.getDependencies(check), guard)
     }
@@ -966,22 +996,35 @@ internal fun inMemoryProject(directory: File, vararg plugins: String): Project =
 | Test | Given | Expected |
 |---|---|---|
 | `aKotlinJvmModuleCompilesToTheFloorOnTheToolchain` | `kotlinJvm()` | `assertCompilesToTheFloor` with `setOf("compileKotlin", "compileTestKotlin")`: `JvmTarget.JVM_17`, `-Xjdk-release=17`, `release` 17 on every Java compilation, toolchain 21 |
-| `aKotlinJvmModuleIsGuarded` | `kotlinJvm()` | `assertGuards` with `runtimeClasspath = "runtimeClasspath"`, class folders `build/classes/kotlin/main`, `build/classes/java/main`, `build/classes/kotlin/test`, `build/classes/java/test`, variants `setOf("apiElements", "runtimeElements")` |
+| `aKotlinJvmModuleIsGuarded` | `kotlinJvm()` | `assertGuards` with `runtimeClasspath = "runtimeClasspath"`, the class folders `build/classes/kotlin/main` to `compileKotlin`, `build/classes/java/main` to `compileJava`, `build/classes/kotlin/test` to `compileTestKotlin` and `build/classes/java/test` to `compileTestJava`, variants `setOf("apiElements", "runtimeElements")` |
 | `aMultiplatformModuleCompilesItsJvmSideToTheFloorOnTheToolchain` | `multiplatform()` | `assertCompilesToTheFloor` with `setOf("compileKotlinJvm", "compileTestKotlinJvm")` |
-| `aMultiplatformModuleIsGuardedOnItsJvmSide` | `multiplatform()` | `assertGuards` with `runtimeClasspath = "jvmRuntimeClasspath"`, class folders `build/classes/kotlin/jvm/main`, `build/classes/java/jvmMain`, `build/classes/kotlin/jvm/test`, `build/classes/java/jvmTest`, variants `setOf("jvmApiElements", "jvmRuntimeElements")`; and `jsRuntimeElements` has no `TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE` (`assertNull`) |
-| `theConventionPluginGuardsAModuleWhicheverPluginComesFirst` | `organizationpage.java-floor` then `org.jetbrains.kotlin.jvm`, and the reverse, each in a project under `directory.resolve("$index")` | in both, `guard.classes.files.size` is 4 and the first Java compilation's `options.release` equals `guard.javaFloor`; the assertion message is `plugins.first()` |
+| `aMultiplatformModuleIsGuardedOnItsJvmSide` | `multiplatform()` | `assertGuards` with `runtimeClasspath = "jvmRuntimeClasspath"`, the class folders `build/classes/kotlin/jvm/main` to `compileKotlinJvm`, `build/classes/java/jvmMain` to `compileJvmMainJava`, `build/classes/kotlin/jvm/test` to `compileTestKotlinJvm` and `build/classes/java/jvmTest` to `compileJvmTestJava`, variants `setOf("jvmApiElements", "jvmRuntimeElements")`; and `jsRuntimeElements` has no `TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE` (`assertNull`) |
+| `theConventionPluginSetsUpAModuleWhicheverPluginComesFirst` | `organizationpage.java-floor` with `org.jetbrains.kotlin.jvm` and with `org.jetbrains.kotlin.multiplatform`, each pair in both orders, each project under `directory.resolve("$index")`; the multiplatform ones have a `jvm()` target | in all four, `guard.classes.files.size` is 4, the two variants declare `guard.javaFloor`, the first Java compilation's `options.release` equals it, and the toolchain is set and not below it; the assertion message is `"$plugins"` |
+
+The modules apply `organizationpage.java-floor` before their Kotlin plugin, `shared` before the multiplatform one. The last test holds that order; the other four apply the Kotlin plugin first.
+
+#### JavaFloorScanTest (integration)
+
+`testing/integration/buildlogic/JavaFloorScanTest.kt`: `JavaFloorScan.classFiles`, which reads files. Its one fixture is `@TempDir lateinit var directory: File`. Class KDoc:
+
+```kotlin
+/** The scan of class files in real jars and folders. */
+```
+
+| Test | Given | Expected |
+|---|---|---|
+| `aFolderAndAJarOfTheSameClassesScanAlike` | `a/Old.class` (52), `a/Floor.class` (65), `a/New.class` (66, with minor version 65535, as a class with preview features has) and `a/notes.txt` (one byte), written as the folder `f/out` and as the jar `j/out`; floor 21 | both are `FloorScan(3, listOf("out!a/New.class: class-file major 66 (Java 22), above 65 (Java 21)"))` |
+| `aVersionedClassIsLeftOutOnlyWhenItsReleaseIsAboveTheFloor` | `multi.jar` with `A.class` (52) and `META-INF/versions/<folder>/A.class` (66) for the folders `17`, `21`, `22` and `next`; floor 21 | `FloorScan(4, …)` with `"multi.jar!META-INF/versions/<folder>/A.class: class-file major 66 (Java 22), above 65 (Java 21)"` for `17`, `21` and `next`, in this order |
+| `aFileThatIsNoClassFileIsAViolation` | a folder `out` with `Text.class` holding the text `not a class` and `Cut.class` holding `classHeader(65).copyOf(7)`; floor 21 | violations, as a set, `"out!Text.class: not a class file"`, `"out!Cut.class: not a class file"` |
+| `aRootThatCannotBeReadIsAFailure` | `missing.jar`, which does not exist, and `broken.jar` of four zero bytes | the first fails with a `FileNotFoundException`, the second is a failure |
 
 #### JavaFloorScanTest (deterministic)
 
-`testing/deterministic/buildlogic/JavaFloorScanTest.kt`. No class KDoc; its one fixture is `@TempDir lateinit var directory: File`.
+`testing/deterministic/buildlogic/JavaFloorScanTest.kt`: what in `JavaFloorScan` maps a value to a value. No class KDoc and no fixture.
 
 | Test | Given | Expected |
 |---|---|---|
 | `aJavaReleaseHasItsClassFileMajorVersion` | releases 11, 17 and 21 | `listOf(55, 61, 65)` |
-| `aFolderAndAJarOfTheSameClassesScanAlike` | `a/Old.class` (52), `a/Floor.class` (65), `a/New.class` (66) and `a/notes.txt` (one byte), written as the folder `f/out` and as the jar `j/out`; floor 21 | both are `FloorScan(3, listOf("out!a/New.class: class-file major 66 (Java 22), above 65 (Java 21)"))` |
-| `aClassForANewerRuntimeAloneIsLeftOut` | `multi.jar` with `A.class` (52) and `META-INF/versions/25/A.class` (69); floor 21 | `FloorScan(1, emptyList())` |
-| `aFileThatIsNoClassFileIsAViolation` | a folder `out` with `Text.class` holding the text `not a class` and `Cut.class` holding `classHeader(65).copyOf(7)`; floor 21 | violations, as a set, `"out!Text.class: not a class file"`, `"out!Cut.class: not a class file"` |
-| `aRootThatCannotBeReadIsAFailure` | `missing.jar`, which does not exist, and `broken.jar` of four zero bytes | the first fails with a `FileNotFoundException`, the second is a failure |
 | `aVariantMustDeclareTheFloorItself` | variants `same` (21), `older` (17), `newer` (23), `none` (`null`); floor 21 | `FloorScan(4, listOf("variant 'older' declares org.gradle.jvm.version 17, not 21", "variant 'newer' declares org.gradle.jvm.version 23, not 21", "variant 'none' declares org.gradle.jvm.version nothing, not 21"))` |
 | `scansAddUp` | `one = FloorScan(1, listOf("a"))` | `one + FloorScan(2, listOf("b"))` is `FloorScan(3, listOf("a", "b"))`, and `one + FloorScan.EMPTY` is `one` |
 
@@ -990,7 +1033,7 @@ internal fun inMemoryProject(directory: File, vararg plugins: String): Project =
 - **Level 1, inline:** KDoc on `build-logic`'s `internal` declarations, the shared test helpers among them, and comments on the plugin's two values and in the build files, as 6.3 to 6.7 and 6.11 give them; the root build file's comment on the Dokka hook (6.9).
 - **Level 2, the API reference:** none. `build-logic` is not part of the Dokka aggregate, and no documented declaration of `shared`, `server` or `web` changes.
 - **Level 3, `README.md`:**
-  - *Modules*, a new paragraph after the diagram's block: "`build-logic/` is not a module: it is an included build with one convention plugin, `organizationpage.java-floor`, which sets the Java releases of the three modules that build for the JVM and guards their Java floor. A new JVM module takes it with that one line in its `plugins` block."
+  - *Modules*, a new paragraph after the diagram's block: "`build-logic/` is not a module: it is an included build with one convention plugin, `organizationpage.java-floor`, which sets the Java releases of the three modules that build for the JVM and guards their Java floor. A new JVM module takes it with `id("organizationpage.java-floor")` in its `plugins` block and has its `verifyJavaFloor` added to the root's `check` in `build.gradle.kts`, which fails the build when a module it names has lost the plugin."
   - *Requirements*: the one item becomes these two, followed by a paragraph.
     - "JDK 21 to build (the Gradle wrapper downloads Gradle; the Kotlin plugin downloads Node.js for the web build)"
     - "Java 21 or later to run the server jar"
@@ -1016,31 +1059,37 @@ Test paths are under `build-logic/src/test/kotlin/com/spartanlaboratories/testin
 | Set | Test | Path | What it holds |
 |---|---|---|---|
 | gating | `JavaFloorGuardTest` (new, 3 tests) | `gating/buildlogic/` | The plugin's line puts a module at its floor and under the guard, and the guard passes a module at its floor and fails one above it |
-| component | `VerifyJavaFloorTest` (new, 9 tests) | `component/buildlogic/` | The guard task on its own: what it passes, each way it fails, what it says, and the report |
-| integration | `JavaReleasesTest` (new, 5 tests) | `integration/buildlogic/` | What the function and the plugin set on the real Kotlin/JVM and multiplatform plugins |
-| deterministic | `JavaFloorScanTest` (new, 7 tests) | `deterministic/buildlogic/` | The scans: class-file majors, jars and folders, what is left out, what cannot be read, variants, adding up |
+| component | none | — | The new code either reads files, which the integration set holds, or maps a value to a value, which the deterministic set holds. The set has no task in `build-logic` |
+| integration | `VerifyJavaFloorTest` (new, 11 tests) | `integration/buildlogic/` | The guard task on its own, over real files: what it passes, each way it fails, what it says, the report, and what Gradle tracks for it |
+| integration | `JavaFloorScanTest` (new, 4 tests) | `integration/buildlogic/` | The scan of class files: jars and folders, which versioned classes are left out, what is no class file, what cannot be read |
+| integration | `JavaReleasesTest` (new, 5 tests) | `integration/buildlogic/` | What the function and the plugin set on the real Kotlin/JVM and multiplatform plugins, in either order: the compilers, the toolchain, the declared release, and what the guard is given and waits for |
+| deterministic | `JavaFloorScanTest` (new, 3 tests) | `deterministic/buildlogic/` | Class-file majors, the releases the variants declare, adding up |
 | e2e | none | — | No flow crosses the stack: the change is in the build |
 | nonfunctional | none | — | No behaviour of the site or the server changes |
 | uat | The staged site, viewed by a person | https://spartanlaboratories.org/staging/ | Section 11 |
 
 **The floor below the toolchain.** Floor and toolchain are both 21 in the build, so the integration tests set 17 under 21 and check that each value goes where it belongs.
 
-**The guard failing.** A class above the floor, a dependency above it, a variant of another release or of none, nothing to check, an unreadable dependency: each has a test, since the build at 21 never shows one.
+**The guard failing.** A class above the floor, a dependency above it, a variant of another release or of none, nothing to check, an unreadable dependency: each has a test, since the build at 21 never shows one. The limits have theirs as well: a floor of 11 is accepted and one of 10 refused, and a versioned class counts at the floor's own release and not at the next.
 
-**Runs.** `./gradlew :build-logic:check` runs all 24 tests; `./gradlew :build-logic:gatingTest`, `:build-logic:componentTest`, `:build-logic:integrationTest` and `:build-logic:deterministicTest` run one set each. The modules' own tests are not run for this change: their code does not change and their 87 class files come out byte for byte the same ([S3](#12-stages), `output`), which proves them unaffected. CI runs them on the pull request as always.
+**A pass that should not be one.** An input Gradle does not know of, or class folders without the tasks that fill them, would leave the guard up to date, or taken from the build cache, after a change it has to see. Two tests hold this: `gradleTracksAllItReadsAndWrites`, and the class folders with their compile tasks in `JavaReleasesTest`.
 
-**What no test covers:** the image build ([section 3](#3-assumptions)), and a new JVM module that never takes the plugin's line.
+**Runs.** `./gradlew :build-logic:check` runs all 26 tests; `./gradlew :build-logic:gatingTest`, `:build-logic:integrationTest` and `:build-logic:deterministicTest` run one set each. The modules' own tests are not run for this change: their code does not change and their 87 class files come out byte for byte the same ([S3](#12-stages), `output`), which proves them unaffected. CI runs them on the pull request as always.
+
+**What no test covers:** the image build ([section 3](#3-assumptions)), a new JVM module that never takes the plugin's line, and the loss of the root's own `check` block ([section 9](#9-risks-and-edge-cases)). One of the three modules losing the plugin's line needs no test: the build itself fails then (5.5).
 
 ## 9. Risks and edge cases
 
 - **New downloads:** 45 files, 104.5 MB (Gradle's `kotlin-dsl` plugin and its Kotlin 2.4.10 compiler, and the JUnit 5.14.5 files), from the two hosts the build already uses. CI keeps them in its Gradle cache; the image build downloads them each time. Failed downloads are the most common cause of failed runs (#59), and the store of dependencies of #60 has to hold these too.
-- **Time:** `build-logic`'s tests add about 20 seconds to a clean `check`, and nothing when nothing changed.
+- **Time:** `build-logic` and its tests take up to 20 seconds of a clean `check`, and nothing when nothing changed.
 - **Moving a value later:** raising `javaToolchain` needs that JDK wherever the build runs, because the build has no toolchain resolver: CI, the deploy build and the image's build stage install 21 alone. Raising `javaFloor` needs the image's runtime and every host of the jar to follow. The releases are written in the plugin, the `Dockerfile` and the workflows separately (non-goal).
 - **Matching:** Gradle now refuses `shared` for `server` if `shared` declares a newer release than `server` asks for. Both come from one value, so it takes a module that overrides it.
 - **Overrides:** a module's own override of `jvmTarget` or of the attribute is caught, by Kotlin's check that Java and Kotlin targets agree, by the guard, or by Gradle's matching.
 - **The guard reads class-file versions.** A dependency compiled for Java 21 that calls a newer Java API passes it. The modules' own code cannot, because `-Xjdk-release` and `--release` refuse the call.
 - **Test-only dependencies are not read:** the guard reads each module's runtime class path, not its test runtime class path, so `workflow-checks`' test dependencies are outside it. The tests run on the toolchain, so one compiled for a release above the floor and no higher than the toolchain's goes unnoticed. It ships nothing.
-- **A new JVM module** has no floor until it takes the plugin's line, and nothing notices; the README says to add it.
+- **A new JVM module** has no floor until it takes the plugin's line, and nothing notices, because the root's `check` names the three modules there are. The README says to add both.
+- **The root's `check` block** is what runs `build-logic`'s tests and notices a module that lost its floor, and nothing fails if the block itself is lost. The modules' guards still run then, each in its own module's `check`. No second check watches the block: it would be one more line of the same kind, which could be lost the same way, and the shared build is kept small until the modules move onto the build framework.
+- **A versioned class of a jar that does not mark itself multi-release** is held to the floor although no runtime loads it. All 38 jars that have such classes on the modules' runtime class paths are marked, so the guard does not read the mark.
 - **One copy of the Kotlin plugin:** `build-logic` compiles against it and does not carry it, so the modules keep loading the copy the root declares.
 
 ## 10. Version control
@@ -1079,10 +1128,12 @@ S3 in detail. `build`, `output`'s baseline, `apart` and `breaks` do not depend o
 3. **`apart`.** In one copy, first set `javaFloor = 17`: `./gradlew verifyJavaFloor` passes and the reports read `Java 17 floor (class-file major 61, org.gradle.jvm.version 17)`. Then set `javaFloor = 21` and `javaToolchain = 23`: it passes with the Java 21 line, compiled by JDK 23. `./gradlew javaToolchains` lists the machine's JDKs.
 4. **`breaks`.** In another copy, make two edits in the build files and add one jar:
    - `server/build.gradle.kts` gains `dependencies { runtimeOnly(files("libs/too-new.jar")) }`.
-   - `server/libs/too-new.jar` is a jar holding one file, `TooNew.class`, of the eight bytes `CA FE BA BE 00 00 00 42` (major 66, Java 22).
+   - `server/libs/too-new.jar` is a jar holding `TooNew.class`, `META-INF/versions/21/Versioned.class` and `META-INF/versions/22/Versioned.class`, each of the eight bytes `CA FE BA BE 00 00 00 42` (major 66, Java 22).
    - `shared/build.gradle.kts` gains `afterEvaluate { kotlin.jvm().attributes.attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 17) }`, with `org.gradle.api.attributes.java.TargetJvmVersion` imported.
 
-   `./gradlew check --continue` with the same four `-x` fails on exactly two tasks: `:server:verifyJavaFloor` with `too-new.jar!TooNew.class: class-file major 66 (Java 22), above 65 (Java 21)`, and `:shared:verifyJavaFloor` with `variant 'jvmApiElements' declares org.gradle.jvm.version 17, not 21` and the same for `jvmRuntimeElements`. Neither leaves a report.
+   `./gradlew check --continue` with the same four `-x` fails on exactly two tasks: `:server:verifyJavaFloor` with `too-new.jar!TooNew.class: class-file major 66 (Java 22), above 65 (Java 21)` and the same for `META-INF/versions/21/Versioned.class`, and `:shared:verifyJavaFloor` with `variant 'jvmApiElements' declares org.gradle.jvm.version 17, not 21` and the same for `jvmRuntimeElements`. The class under `versions/22` is not named, and neither task leaves a report.
+
+   Then take `id("organizationpage.java-floor")` out of `workflow-checks/build.gradle.kts`: `./gradlew check` fails before any of the modules' tasks runs, with `Task with name 'verifyJavaFloor' not found in project ':workflow-checks'`.
 5. **`server`.** `java -jar server/build/libs/organization-page-server.jar`, with a free `PORT` in the environment, on Java 21 and on Java 23: `/api/health` and `/` answer 200. On Java 17 it does not start: `UnsupportedClassVersionError`, class-file version 65.0 against 61.0. Stop each server after its check.
 6. **`status`.** `git status --untracked-files=all` lists only the files of section 6 and this folder's documents and board files. Delete `kotlin-js-store/yarn.lock` if the build left it, and delete the copies.
 
