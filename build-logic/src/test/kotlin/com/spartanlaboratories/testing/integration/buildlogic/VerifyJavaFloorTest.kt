@@ -116,6 +116,24 @@ class VerifyJavaFloorTest {
     }
 
     @Test
+    fun everyFolderAndEveryDependencyIsChecked() {
+        val newer = directory.resolve("newer").withFiles("a/New.class" to classHeader(66))
+        val tooNew = directory.resolve("libs/too-new.jar").asJar("c/New.class" to classHeader(69))
+
+        assertEquals(
+            listOf(
+                "  - newer!a/New.class: class-file major 66 (Java 22), above 65 (Java 21)",
+                "  - too-new.jar!c/New.class: class-file major 69 (Java 25), above 65 (Java 21)",
+            ),
+            // The one above the floor comes first, so the scan of the one after it must not take its place.
+            findingsOf {
+                classes.setFrom(newer, own)
+                runtimeClasspath.setFrom(tooNew, dependency)
+            },
+        )
+    }
+
+    @Test
     fun aVariantOfAnotherReleaseOrOfNoneFails() {
         assertEquals(
             listOf(
@@ -133,7 +151,7 @@ class VerifyJavaFloorTest {
         assertEquals(
             listOf("  - no class to check", "  - no variant to check"),
             findingsOf {
-                classes.setFrom()
+                classes.setFrom(directory.resolve("no-classes"))
                 variants.empty()
             },
         )
@@ -172,6 +190,16 @@ class VerifyJavaFloorTest {
         own.withFiles("a/New.class" to classHeader(66))
 
         findingsOf {}
+        assertFalse(report.exists())
+    }
+
+    @Test
+    fun aRunThatCannotReadADependencyLeavesNoReportOfAnEarlierPass() {
+        guard().verify()
+
+        assertFailsWith<GradleException> {
+            guard { runtimeClasspath.from(directory.resolve("libs/missing.jar")) }.verify()
+        }
         assertFalse(report.exists())
     }
 
