@@ -10,11 +10,11 @@ window.dashboardLive&&window.dashboardLive("plan",
   "title": "Java floor",
   "issueTitle": "Set a Java floor apart from the toolchain",
   "function": "The organization's build policy has every repository that builds for the JVM set a Java floor, the oldest Java release its compiled output runs on, apart from the toolchain that runs the build, and no lower than 11. The three modules that compile for the JVM, `shared`, `server` and `workflow-checks`, set a toolchain of 21 and nothing else, so 21 is their floor by default and not by choice. This work chooses the floor, compiles the three modules to it from one place, publishes it as the `TargetJvmVersion` attribute and has `check` guard it. `web` compiles to JavaScript and has no Java floor.",
-  "status": "planned",
+  "status": "building",
   "sized": "2026-12-25T02:51:48Z",
   "parent": null,
   "fixOf": null,
-  "branch": null,
+  "branch": "feat/issue-33-java-floor",
   "baseline": {
     "ref": "main",
     "sha": "bbdd5d56b222302804ef9e45d9fcbbddac8df84f",
@@ -48,10 +48,10 @@ window.dashboardLive&&window.dashboardLive("plan",
     }
   ],
   "wip": {
-    "step": "branch",
-    "since": "2026-12-25T16:51:20Z",
-    "updated": "2026-12-25T16:51:20Z",
-    "detail": "The plan stands as written, with no open question: one included build holds the Java floor and the toolchain's release, both 21, and guards the floor.",
+    "step": "qa",
+    "since": "2026-12-25T17:08:24Z",
+    "updated": "2026-12-25T17:08:24Z",
+    "detail": "All three stages are built and the plan's checks hold; the tests and the code are under review.",
     "steps": [
       "sizing",
       "interview",
@@ -66,7 +66,9 @@ window.dashboardLive&&window.dashboardLive("plan",
       "merge",
       "landed"
     ],
-    "current": [],
+    "current": [
+      "built"
+    ],
     "questions": [],
     "research": null,
     "interview": [
@@ -103,12 +105,169 @@ window.dashboardLive&&window.dashboardLive("plan",
       }
     ],
     "plan": null,
-    "stages": [],
+    "stages": [
+      {
+        "id": "S1",
+        "name": "The shared build",
+        "state": "done",
+        "rows": [
+          "floor-in-one-place",
+          "shared-jvm-target",
+          "published-floor",
+          "floor-check"
+        ],
+        "brief": "One included build holds the floor, the toolchain and the guard, with tests that break the floor in each way.",
+        "kind": "work",
+        "steps": [
+          {
+            "id": "catalog",
+            "name": "The catalog entries",
+            "state": "done",
+            "finished": "2026-12-25T16:58:02Z"
+          },
+          {
+            "id": "build",
+            "name": "The included build",
+            "state": "done",
+            "finished": "2026-12-25T16:58:22Z"
+          },
+          {
+            "id": "scan",
+            "name": "The class-file scan",
+            "state": "done",
+            "finished": "2026-12-25T16:58:38Z"
+          },
+          {
+            "id": "guard",
+            "name": "The guard task",
+            "state": "done",
+            "finished": "2026-12-25T16:58:48Z"
+          },
+          {
+            "id": "releases",
+            "name": "The two releases and their plugin",
+            "state": "done",
+            "finished": "2026-12-25T16:59:03Z"
+          },
+          {
+            "id": "tests",
+            "name": "The tests",
+            "state": "done",
+            "finished": "2026-12-25T16:59:39Z"
+          }
+        ],
+        "started": "2026-12-25T16:56:30Z",
+        "finished": "2026-12-25T16:59:53Z",
+        "report": "The included build build-logic/ is in place as planned: the catalog entries, the convention plugin organizationpage.java-floor with javaFloor and javaToolchain both 21, the class-file scan and the task verifyJavaFloor. Its own check passes with all 24 tests (gating 3, component 9, integration 5, deterministic 7), and each set's own task runs its set. No module takes it yet."
+      },
+      {
+        "id": "S2",
+        "name": "The modules",
+        "state": "done",
+        "rows": [
+          "floor-in-one-place",
+          "shared-jvm-target",
+          "server-jvm-target",
+          "workflow-checks-jvm-target",
+          "published-floor",
+          "floor-check"
+        ],
+        "brief": "The three JVM modules take their Java releases from the shared build, and check runs its tests.",
+        "kind": "work",
+        "steps": [
+          {
+            "id": "include",
+            "name": "The include line",
+            "state": "done",
+            "finished": "2026-12-25T17:00:15Z"
+          },
+          {
+            "id": "modules",
+            "name": "The three modules",
+            "state": "done",
+            "finished": "2026-12-25T17:00:56Z"
+          },
+          {
+            "id": "check",
+            "name": "The root's check",
+            "state": "done",
+            "finished": "2026-12-25T17:01:21Z"
+          },
+          {
+            "id": "image",
+            "name": "What the image build copies",
+            "state": "done",
+            "finished": "2026-12-25T17:01:28Z"
+          }
+        ],
+        "started": "2026-12-25T16:59:53Z",
+        "finished": "2026-12-25T17:01:35Z",
+        "report": "The root build includes build-logic, and shared, server and workflow-checks take organizationpage.java-floor with one line each; their jvmToolchain(21) lines are gone. verifyJavaFloor passes on all three with the lines the plan measured (32, 46 and 9 classes). The root's check runs the shared build's tests: dry runs of the five commands of section 5.5 reach the tests and the three guards exactly where its table says. The image build's ignore list now matches .gradle and .kotlin at any depth."
+      },
+      {
+        "id": "S3",
+        "name": "Checks",
+        "state": "done",
+        "rows": [
+          "floor-in-one-place",
+          "shared-jvm-target",
+          "server-jvm-target",
+          "workflow-checks-jvm-target",
+          "published-floor",
+          "floor-check"
+        ],
+        "brief": "The build passes with the guard in it, the guard fails on each break, and what the modules compile to is unchanged.",
+        "kind": "check",
+        "steps": [
+          {
+            "id": "build",
+            "name": "The build with the guard",
+            "state": "done",
+            "finished": "2026-12-25T17:04:35Z"
+          },
+          {
+            "id": "output",
+            "name": "Classes and site against the baseline",
+            "state": "done",
+            "finished": "2026-12-25T17:06:36Z"
+          },
+          {
+            "id": "apart",
+            "name": "The floor and the toolchain apart",
+            "state": "done",
+            "finished": "2026-12-25T17:06:36Z"
+          },
+          {
+            "id": "breaks",
+            "name": "The guard failing in the build",
+            "state": "done",
+            "finished": "2026-12-25T17:05:19Z"
+          },
+          {
+            "id": "server",
+            "name": "The server jar on three Java releases",
+            "state": "done",
+            "finished": "2026-12-25T17:05:44Z"
+          },
+          {
+            "id": "status",
+            "name": "Stray files",
+            "state": "done",
+            "finished": "2026-12-25T17:07:29Z"
+          }
+        ],
+        "started": "2026-12-25T17:01:35Z",
+        "finished": "2026-12-25T17:07:36Z",
+        "report": "All six checks hold. The build passes with the guard and the shared build's 24 tests in it, and a repeated guard run is up to date from the configuration cache. All 87 class files are byte for byte the baseline's, and the site's 209 files are the same but for web.js, of the same size. With the floor at 17 the guard passes at class-file major 61; with the floor at 21 and the toolchain at 23 it passes at 65, compiled by JDK 23. A dependency for Java 22 and a variant declaring 17 fail exactly server's and shared's guard, with no report left. The server jar answers on Java 21 and 23 and is refused by Java 17. No stray file is left.",
+        "result": "passed"
+      }
+    ],
     "remediation": null,
     "open": [],
     "event": {
-      "name": "plan-accepted",
-      "at": "2026-12-25T16:51:20Z"
+      "name": "qa-pass",
+      "at": "2026-12-25T17:08:24Z",
+      "note": "Quality Review 1: running"
     },
     "history": {
       "sizing": [
@@ -257,10 +416,203 @@ window.dashboardLive&&window.dashboardLive("plan",
             ]
           }
         }
+      ],
+      "branch": [
+        {
+          "since": "2026-12-25T16:51:20Z",
+          "ended": "2026-12-25T16:56:30Z",
+          "endedBy": "branch-cut",
+          "to": "implementation",
+          "event": {
+            "name": "plan-accepted",
+            "at": "2026-12-25T16:51:20Z"
+          },
+          "detail": "The plan stands as written, with no open question: one included build holds the Java floor and the toolchain's release, both 21, and guards the floor.",
+          "branch": "feat/issue-33-java-floor"
+        }
+      ],
+      "implementation": [
+        {
+          "since": "2026-12-25T16:56:30Z",
+          "ended": "2026-12-25T17:08:24Z",
+          "endedBy": "qa-pass",
+          "to": "qa",
+          "event": {
+            "name": "implementation-stage",
+            "at": "2026-12-25T17:07:36Z",
+            "note": "S3 reported done; Quality Review next"
+          },
+          "detail": "All six checks hold. The build passes with the guard and the shared build's 24 tests in it, and a repeated guard run is up to date from the configuration cache. All 87 class files are byte for byte the baseline's, and the site's 209 files are the same but for web.js, of the same size. With the floor at 17 the guard passes at class-file major 61; with the floor at 21 and the toolchain at 23 it passes at 65, compiled by JDK 23. A dependency for Java 22 and a variant declaring 17 fail exactly server's and shared's guard, with no report left. The server jar answers on Java 21 and 23 and is refused by Java 17. No stray file is left.",
+          "stages": [
+            {
+              "id": "S1",
+              "name": "The shared build",
+              "state": "done",
+              "rows": [
+                "floor-in-one-place",
+                "shared-jvm-target",
+                "published-floor",
+                "floor-check"
+              ],
+              "brief": "One included build holds the floor, the toolchain and the guard, with tests that break the floor in each way.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "catalog",
+                  "name": "The catalog entries",
+                  "state": "done",
+                  "finished": "2026-12-25T16:58:02Z"
+                },
+                {
+                  "id": "build",
+                  "name": "The included build",
+                  "state": "done",
+                  "finished": "2026-12-25T16:58:22Z"
+                },
+                {
+                  "id": "scan",
+                  "name": "The class-file scan",
+                  "state": "done",
+                  "finished": "2026-12-25T16:58:38Z"
+                },
+                {
+                  "id": "guard",
+                  "name": "The guard task",
+                  "state": "done",
+                  "finished": "2026-12-25T16:58:48Z"
+                },
+                {
+                  "id": "releases",
+                  "name": "The two releases and their plugin",
+                  "state": "done",
+                  "finished": "2026-12-25T16:59:03Z"
+                },
+                {
+                  "id": "tests",
+                  "name": "The tests",
+                  "state": "done",
+                  "finished": "2026-12-25T16:59:39Z"
+                }
+              ],
+              "started": "2026-12-25T16:56:30Z",
+              "finished": "2026-12-25T16:59:53Z",
+              "report": "The included build build-logic/ is in place as planned: the catalog entries, the convention plugin organizationpage.java-floor with javaFloor and javaToolchain both 21, the class-file scan and the task verifyJavaFloor. Its own check passes with all 24 tests (gating 3, component 9, integration 5, deterministic 7), and each set's own task runs its set. No module takes it yet."
+            },
+            {
+              "id": "S2",
+              "name": "The modules",
+              "state": "done",
+              "rows": [
+                "floor-in-one-place",
+                "shared-jvm-target",
+                "server-jvm-target",
+                "workflow-checks-jvm-target",
+                "published-floor",
+                "floor-check"
+              ],
+              "brief": "The three JVM modules take their Java releases from the shared build, and check runs its tests.",
+              "kind": "work",
+              "steps": [
+                {
+                  "id": "include",
+                  "name": "The include line",
+                  "state": "done",
+                  "finished": "2026-12-25T17:00:15Z"
+                },
+                {
+                  "id": "modules",
+                  "name": "The three modules",
+                  "state": "done",
+                  "finished": "2026-12-25T17:00:56Z"
+                },
+                {
+                  "id": "check",
+                  "name": "The root's check",
+                  "state": "done",
+                  "finished": "2026-12-25T17:01:21Z"
+                },
+                {
+                  "id": "image",
+                  "name": "What the image build copies",
+                  "state": "done",
+                  "finished": "2026-12-25T17:01:28Z"
+                }
+              ],
+              "started": "2026-12-25T16:59:53Z",
+              "finished": "2026-12-25T17:01:35Z",
+              "report": "The root build includes build-logic, and shared, server and workflow-checks take organizationpage.java-floor with one line each; their jvmToolchain(21) lines are gone. verifyJavaFloor passes on all three with the lines the plan measured (32, 46 and 9 classes). The root's check runs the shared build's tests: dry runs of the five commands of section 5.5 reach the tests and the three guards exactly where its table says. The image build's ignore list now matches .gradle and .kotlin at any depth."
+            },
+            {
+              "id": "S3",
+              "name": "Checks",
+              "state": "done",
+              "rows": [
+                "floor-in-one-place",
+                "shared-jvm-target",
+                "server-jvm-target",
+                "workflow-checks-jvm-target",
+                "published-floor",
+                "floor-check"
+              ],
+              "brief": "The build passes with the guard in it, the guard fails on each break, and what the modules compile to is unchanged.",
+              "kind": "check",
+              "steps": [
+                {
+                  "id": "build",
+                  "name": "The build with the guard",
+                  "state": "done",
+                  "finished": "2026-12-25T17:04:35Z"
+                },
+                {
+                  "id": "output",
+                  "name": "Classes and site against the baseline",
+                  "state": "done",
+                  "finished": "2026-12-25T17:06:36Z"
+                },
+                {
+                  "id": "apart",
+                  "name": "The floor and the toolchain apart",
+                  "state": "done",
+                  "finished": "2026-12-25T17:06:36Z"
+                },
+                {
+                  "id": "breaks",
+                  "name": "The guard failing in the build",
+                  "state": "done",
+                  "finished": "2026-12-25T17:05:19Z"
+                },
+                {
+                  "id": "server",
+                  "name": "The server jar on three Java releases",
+                  "state": "done",
+                  "finished": "2026-12-25T17:05:44Z"
+                },
+                {
+                  "id": "status",
+                  "name": "Stray files",
+                  "state": "done",
+                  "finished": "2026-12-25T17:07:29Z"
+                }
+              ],
+              "started": "2026-12-25T17:01:35Z",
+              "finished": "2026-12-25T17:07:36Z",
+              "report": "All six checks hold. The build passes with the guard and the shared build's 24 tests in it, and a repeated guard run is up to date from the configuration cache. All 87 class files are byte for byte the baseline's, and the site's 209 files are the same but for web.js, of the same size. With the floor at 17 the guard passes at class-file major 61; with the floor at 21 and the toolchain at 23 it passes at 65, compiled by JDK 23. A dependency for Java 22 and a variant declaring 17 fail exactly server's and shared's guard, with no report left. The server jar answers on Java 21 and 23 and is refused by Java 17. No stray file is left.",
+              "result": "passed"
+            }
+          ]
+        }
       ]
     },
     "next": null,
-    "qa": [],
+    "qa": [
+      {
+        "pass": 1,
+        "verdict": "running",
+        "date": "2026-12-25",
+        "at": "2026-12-25T17:08:24Z",
+        "findings": {}
+      }
+    ],
     "qaMax": 3,
     "waitingOn": null,
     "resume": null,
@@ -342,6 +694,31 @@ window.dashboardLive&&window.dashboardLive("plan",
       "column": "verdict",
       "label": "Plan accepted",
       "ref": "plan.md"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Branch `feat/issue-33-java-floor` cut; implementation starts at S1"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "S1 done; S2 current: The modules"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "S2 done; S3 current: Checks"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Implementation done (3 stages); Quality Review next"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Quality Review 1: running"
     }
   ],
   "rows": [
@@ -361,7 +738,22 @@ window.dashboardLive&&window.dashboardLive("plan",
         ]
       },
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The included build `build-logic/` was added with one convention plugin, `organizationpage.java-floor`, and the root build includes it. CI's build command passed with it, without the tests of the modules whose code did not change."
+          },
+          {
+            "state": "as-planned",
+            "text": "The plugin's script holds `javaFloor` and `javaToolchain` as two values, both 21. In a copy each moved without the other: a floor of 17 under the toolchain of 21, and a toolchain of 23 over the floor of 21, both passed the guard."
+          },
+          {
+            "state": "as-planned",
+            "text": "`shared`, `server` and `workflow-checks` each took the line `id(\"organizationpage.java-floor\")`, and the three `jvmToolchain(21)` lines went."
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -524,7 +916,26 @@ window.dashboardLive&&window.dashboardLive("plan",
         ]
       },
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The JVM side of `shared` was set to compile to the floor, 21. Its 32 class files came out byte for byte the baseline's."
+          },
+          {
+            "state": "as-planned",
+            "text": "The JavaScript side took no floor. The site built from it kept its 209 files, all the same but `web.js`, which has the same size and the same characters, with some interface lists in another order."
+          }
+        ],
+        "changes": [
+          {
+            "what": "The site was compared with one built from a copy of the change, at the baseline copy's folder depth and with its line endings, in place of the working tree's build.",
+            "why": "The source map `web.js.map` records each source's path relative to the build folder and its text with its line endings, so between two unlike folders it differs whatever the code. What the change builds is as planned; only this check differs.",
+            "when": "S3",
+            "link": "final-implementation.md#deviations"
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -629,7 +1040,18 @@ window.dashboardLive&&window.dashboardLive("plan",
         ]
       },
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`server` was set to compile to the floor, 21, and its `kotlin { }` block went. Its 46 class files came out byte for byte the baseline's, and the jar answered on Java 21 and 23 and was refused by Java 17."
+          },
+          {
+            "state": "as-planned",
+            "text": "In a copy with the toolchain at 23 and the floor at 21, JDK 23 compiled the module and the guard still read class-file version 65, which is Java 21's."
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -725,7 +1147,14 @@ window.dashboardLive&&window.dashboardLive("plan",
         ]
       },
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`workflow-checks` took the same floor, 21, and its `kotlin { }` block went. Its 9 class files, all of them tests, came out byte for byte the baseline's."
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -800,7 +1229,18 @@ window.dashboardLive&&window.dashboardLive("plan",
         ]
       },
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "The JVM variants of `shared` declare 21 as `org.gradle.jvm.version`, set on its JVM target. In a copy where they declared 17, the guard of `shared` failed."
+          },
+          {
+            "state": "as-planned",
+            "text": "The variants of `server` and `workflow-checks` declare 21 too, taken from the `--release` of their Java compile task. The guard read 3 variants on `server` and 2 on `workflow-checks`, each at the floor."
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -886,7 +1326,22 @@ window.dashboardLive&&window.dashboardLive("plan",
         ]
       },
       "asBuilt": {
-        "state": "pending"
+        "state": "as-planned",
+        "summary": null,
+        "statements": [
+          {
+            "state": "as-planned",
+            "text": "`verifyJavaFloor` was put in the `check` of all three modules and passes on each. In a copy, a runtime dependency compiled for Java 22 and a variant declaring 17 failed exactly the guards of `server` and `shared`, and neither left a report."
+          },
+          {
+            "state": "as-planned",
+            "text": "It reads the compiled classes, the runtime class path and the declared variants. With the floor lowered to 17 in a copy it read class-file version 61, which is Java 17's."
+          },
+          {
+            "state": "as-planned",
+            "text": "The root's `check` depends on the included build's, so CI's build command ran its 24 tests with the guards. A repeated run of the guard was up to date and reused the configuration cache."
+          }
+        ]
       },
       "verdict": {
         "kind": "build",
@@ -1276,7 +1731,60 @@ window.dashboardLive&&window.dashboardLive("plan",
     "source": "consequences.md",
     "link": "consequences.md#blast-radius"
   },
-  "tests": null,
+  "tests": {
+    "updated": "2026-12-25T16:59:53Z",
+    "added": [
+      {
+        "class": "JavaFloorGuardTest",
+        "module": "build-logic",
+        "testSet": "gating",
+        "path": "build-logic/src/test/kotlin/com/spartanlaboratories/testing/gating/buildlogic/JavaFloorGuardTest.kt",
+        "tests": 3,
+        "rows": [
+          "floor-check"
+        ],
+        "stage": "S1"
+      },
+      {
+        "class": "VerifyJavaFloorTest",
+        "module": "build-logic",
+        "testSet": "component",
+        "path": "build-logic/src/test/kotlin/com/spartanlaboratories/testing/component/buildlogic/VerifyJavaFloorTest.kt",
+        "tests": 9,
+        "rows": [
+          "floor-check"
+        ],
+        "stage": "S1"
+      },
+      {
+        "class": "JavaReleasesTest",
+        "module": "build-logic",
+        "testSet": "integration",
+        "path": "build-logic/src/test/kotlin/com/spartanlaboratories/testing/integration/buildlogic/JavaReleasesTest.kt",
+        "tests": 5,
+        "rows": [
+          "floor-in-one-place",
+          "shared-jvm-target",
+          "published-floor",
+          "floor-check"
+        ],
+        "stage": "S1"
+      },
+      {
+        "class": "JavaFloorScanTest",
+        "module": "build-logic",
+        "testSet": "deterministic",
+        "path": "build-logic/src/test/kotlin/com/spartanlaboratories/testing/deterministic/buildlogic/JavaFloorScanTest.kt",
+        "tests": 7,
+        "rows": [
+          "floor-check"
+        ],
+        "stage": "S1"
+      }
+    ],
+    "amended": [],
+    "relevant": []
+  },
   "roadmap": null,
   "followUps": [
     {
@@ -1299,6 +1807,11 @@ window.dashboardLive&&window.dashboardLive("plan",
       "label": "Consequences",
       "path": "consequences.md",
       "note": "what check refuses, the blast radius, adoption, the neighbouring issues, one follow-up and four known gaps"
+    },
+    {
+      "label": "final-implementation.md",
+      "path": "final-implementation.md",
+      "note": "the as-built record: one deviation from the plan, in how the site was compared"
     }
   ],
   "notes": {
