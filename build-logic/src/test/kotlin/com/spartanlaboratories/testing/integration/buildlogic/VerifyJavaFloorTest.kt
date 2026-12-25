@@ -39,6 +39,7 @@ import org.junit.jupiter.api.io.TempDir
 class VerifyJavaFloorTest {
     @TempDir lateinit var directory: File
 
+    //region the guard under test
     private val own by lazy { directory.resolve("classes").withFiles("a/Own.class" to classHeader(65)) }
     private val dependency by lazy {
         directory.resolve("libs/old.jar").asJar("b/Old.class" to classHeader(52), "b/Older.class" to classHeader(50))
@@ -62,7 +63,9 @@ class VerifyJavaFloorTest {
         assertEquals(":verifyJavaFloor: the module breaks its $HELD:", lines.first())
         return lines.drop(1)
     }
+    //endregion
 
+    //region the floor
     @Test
     fun aModuleAtItsFloorPassesAndIsReported() {
         guard { classes.from(directory.resolve("no-java-source")) }.verify()
@@ -94,7 +97,9 @@ class VerifyJavaFloorTest {
             failure.message,
         )
     }
+    //endregion
 
+    //region what fails
     @Test
     fun aClassAboveTheFloorFails() {
         own.withFiles("a/New.class" to classHeader(66))
@@ -183,7 +188,9 @@ class VerifyJavaFloorTest {
         assertEquals(21, findings.size)
         assertEquals("  - and 5 more", findings.last())
     }
+    //endregion
 
+    //region the report and what Gradle tracks
     @Test
     fun aFailureLeavesNoReportOfAnEarlierPass() {
         guard().verify()
@@ -213,6 +220,7 @@ class VerifyJavaFloorTest {
         // With source files declared, Gradle would skip the task when there are none, and the module would pass.
         assertFalse(guard.inputs.hasSourceFiles)
     }
+    //endregion
 
     private companion object {
         const val HELD = "Java 21 floor (class-file major 65, org.gradle.jvm.version 21)"

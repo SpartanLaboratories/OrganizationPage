@@ -12,7 +12,7 @@ import java.util.zip.ZipFile
 
 /**
  * A variant of a module that another project compiles against or runs with, as the Java-floor check reads it.
- * Immutable. Serializable, because Gradle stores the inputs of a task between builds.
+ * Immutable and serializable, as the input of a task has to be.
  *
  * @property name the variant's name, such as `apiElements`.
  * @property javaRelease the Java release it declares as `org.gradle.jvm.version`, or `null` when it declares none.
@@ -23,7 +23,7 @@ internal data class LibraryVariant(val name: String, val javaRelease: Int?) : Se
  * What a scan looked at and what it found. Immutable: [plus] returns a new scan.
  *
  * @property checked how many classes or variants the scan examined.
- * @property violations one line for each that breaks the floor; empty when everything holds to it.
+ * @property violations one line for each that breaks the floor or is no class file; empty when there is none.
  */
 internal data class FloorScan(val checked: Int, val violations: List<String>) {
     /**
@@ -53,7 +53,10 @@ internal object JavaFloorScan {
     private const val MAJOR_OFFSET = 44
 
     /** The path of a class a multi-release jar keeps for one Java release and later ones; the group is that release. */
-    private val VERSIONED = Regex("""META-INF/versions/(\d+)/.*""")
+    private val VERSIONED = Regex(
+        //language=RegExp
+        """META-INF/versions/(\d+)/.*"""
+    )
 
     /**
      * The class-file major version of a Java release.
@@ -64,14 +67,18 @@ internal object JavaFloorScan {
     fun classFileMajor(javaRelease: Int): Int = javaRelease + MAJOR_OFFSET
 
     /**
-     * Checks the class-file version of every class of a jar or a folder, from the first eight bytes of each. A class
-     * under `META-INF/versions/N/` is left out when N is above [javaFloor], because a runtime of the floor's release
-     * never loads it.
+     * Checks the class-file version of every class of a jar or a folder. A class under `META-INF/versions/N/` is left
+     * out when N is above [javaFloor], because a runtime of the floor's release never loads it. In a folder there whose
+     * name is no number, or one too large for an Int, it is checked.
+     *
+     * It reads the first eight bytes of each class, big-endian: the magic number `0xCAFEBABE` in four, then the minor
+     * and the major version in two each. The minor version is ignored. A jar's classes are read in the order of its
+     * entries, a folder's in no set order, and the violations keep that order.
      *
      * @param root a jar, or a folder of class files.
      * @param javaFloor the Java release no class may be above.
-     * @return the scan, with a violation for each class above [javaFloor] or without a class file's header; or a
-     *   failure when [root] does not exist or cannot be read.
+     * @return the scan, with a violation for each class that is above [javaFloor], has fewer than eight bytes or starts
+     *   with another magic number; or a failure when [root] does not exist or cannot be read.
      */
     fun classFiles(root: File, javaFloor: Int): Result<FloorScan> = runCatching {
         val headers = when {
@@ -102,11 +109,14 @@ internal object JavaFloorScan {
     //region reading class files
     private fun isCheckedClass(path: String, javaFloor: Int): Boolean {
         val release = VERSIONED.matchEntire(path)?.groupValues?.get(1)?.toIntOrNull()
+        // Null when the class is not versioned, or when its folder's name is no number or too large for an Int: that
+        // names no release that could leave the class out, so it is checked.
         return path.endsWith(".class") && (release == null || release <= javaFloor)
     }
 
     private fun folderHeaders(folder: File, javaFloor: Int): List<Pair<String, ByteArray>> = folder.walkTopDown()
         .filter { it.isFile }
+        // VERSIONED matches forward slashes, which a jar's entries have and a Windows path has not.
         .map { it.relativeTo(folder).invariantSeparatorsPath to it }
         .filter { (path, _) -> isCheckedClass(path, javaFloor) }
         .map { (path, file) -> path to file.inputStream().use(::header) }
@@ -122,9 +132,11 @@ internal object JavaFloorScan {
     private fun header(classFile: InputStream): ByteArray = classFile.readNBytes(HEADER_BYTES)
 
     private fun violation(location: String, header: ByteArray, javaFloor: Int): String? {
-        // Big-endian: the magic number in four bytes, then the minor and the major version in two bytes each.
+        // A ByteBuffer reads big-endian unless it is told otherwise.
         val fields = ByteBuffer.wrap(header)
         if (header.size < HEADER_BYTES || fields.getInt() != CLASS_MAGIC) return "$location: not a class file"
+        // This int is the minor and the major version together, and the mask keeps the major. The minor is not checked:
+        // a class with preview features carries 0xFFFF there.
         val major = fields.getInt() and 0xFFFF
         val highest = classFileMajor(javaFloor)
         return if (major <= highest) null

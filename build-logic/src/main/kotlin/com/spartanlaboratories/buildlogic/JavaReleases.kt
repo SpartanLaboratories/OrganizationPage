@@ -29,12 +29,14 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
  * It works on a Kotlin/JVM module and on a multiplatform one, called before or after the Kotlin plugin is applied, and
  * leaves a multiplatform module's other targets as they are.
  *
- * @param javaFloor the oldest Java release the module's compiled output runs on, such as 21.
+ * @param javaFloor the oldest Java release the module's compiled output runs on, such as 21; 11 or later, or
+ *   `verifyJavaFloor` fails.
  * @param javaToolchain the JDK release that compiles and tests the module, such as 21. The Kotlin compiler refuses one
- *   below [javaFloor].
+ *   below [javaFloor]. That JDK has to be installed: the build has no toolchain resolver, so Gradle downloads none.
  */
 internal fun Project.configureJavaReleases(javaFloor: Int, javaToolchain: Int) {
     //region the releases
+    // The Kotlin compilations and the tests follow the Java extension's toolchain.
     pluginManager.withPlugin("java-base") {
         extensions.configure<JavaPluginExtension> {
             toolchain.languageVersion.set(JavaLanguageVersion.of(javaToolchain))
@@ -59,6 +61,7 @@ internal fun Project.configureJavaReleases(javaFloor: Int, javaToolchain: Int) {
         variants.set(provider { libraryVariants() })
         report.set(layout.buildDirectory.file("reports/java-floor/verifyJavaFloor.txt"))
     }
+    // lifecycle-base registers `check`, and may be applied after this function is called.
     pluginManager.withPlugin("lifecycle-base") { tasks.named("check") { dependsOn(verifyJavaFloor) } }
 
     fun guard(target: KotlinTarget, runtimeClasspath: String) = verifyJavaFloor.configure {

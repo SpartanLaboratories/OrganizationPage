@@ -19,7 +19,7 @@ internal fun classHeader(major: Int, minor: Int = 0): ByteArray =
     ByteBuffer.allocate(8).putInt(0xCAFEBABE.toInt()).putShort(minor.toShort()).putShort(major.toShort()).array()
 
 /**
- * Writes files into this folder, creating it and the folders of each path.
+ * Writes files into this folder, creating the folders of each path.
  *
  * @param files each file's path in the folder and its bytes.
  * @return this folder.

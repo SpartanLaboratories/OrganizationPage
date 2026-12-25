@@ -25,7 +25,7 @@ dokka {
 
 // One place for what every Dokka configuration must carry, the root aggregate and each module alike:
 // each module renders its own pages with its own configuration, and the root block styles only the
-// aggregate index. The root applies Dokka itself, so the hook lives here and not in build-logic.
+// aggregate index.
 //  - failOnWarning: without it a broken KDoc link is only a warning and the build passes.
 //  - reportUndocumented is left at its default (off): many existing public declarations carry no KDoc yet.
 allprojects {
