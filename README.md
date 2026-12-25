@@ -20,6 +20,13 @@ shared  <──  server
    └──────  web  ──(static bundle embedded into)──>  server
 ```
 
+`build-logic/` is not a module: it is an included build with one convention plugin,
+`organizationpage.java-floor`, which sets the Java releases of the three modules that
+build for the JVM and guards their Java floor. A new JVM module takes it with
+`id("organizationpage.java-floor")` in its `plugins` block and has its `verifyJavaFloor`
+added to the root's `check` in `build.gradle.kts`, which fails the build when a module
+it names has lost the plugin.
+
 The frontend renders the content compiled into its bundle straight away, so it works as
 plain static files. When it is served by the Ktor server it also fetches
 `/api/organization` and shows the live copy.
@@ -29,7 +36,14 @@ To change the site's text, edit
 
 ## Requirements
 
-- JDK 21 (the Gradle wrapper downloads Gradle; the Kotlin plugin downloads Node.js for the web build)
+- JDK 21 to build (the Gradle wrapper downloads Gradle; the Kotlin plugin downloads Node.js for the web build)
+- Java 21 or later to run the server jar
+
+Both releases are set in
+`build-logic/src/main/kotlin/organizationpage.java-floor.gradle.kts`: `javaToolchain` is
+the JDK that compiles and tests, `javaFloor` the oldest Java release the compiled output
+runs on. `./gradlew check` fails when a compiled class or a runtime dependency needs a
+newer Java than the floor, or when a module's JVM variants do not declare it.
 
 ## Common tasks
 
@@ -42,6 +56,8 @@ To change the site's text, edit
 ./gradlew :server:buildFatJar            # server/build/libs/organization-page-server.jar (includes the site)
 ./gradlew dokkaGeneratePublicationHtml   # API reference of all three modules -> build/dokka/html
 ./gradlew :workflow-checks:test          # regression tests of the deployment workflows
+./gradlew verifyJavaFloor                # the Java floor of the three JVM modules
+./gradlew :build-logic:check             # tests of the shared build (build-logic)
 ```
 
 The frontend dev server does not serve the reference (`docs/api/` is a 404 there); open
@@ -66,9 +82,10 @@ Two deployment shapes are supported:
    `web/build/dist/js/productionExecutable`, which includes the API reference at
    `/docs/api/`. The page renders from the bundled content; the `/api` call simply falls
    back when no backend is present.
-2. **Full stack.** To run the Ktor backend, deploy the server jar (or the `Dockerfile`
-   image) to a host that runs a JVM or containers, such as a Spaceship VPS. That one
-   process serves the API, the site and the reference at `/docs/api/`:
+2. **Full stack.** To run the Ktor backend, deploy the server jar to a host that runs
+   Java 21 or later, or the `Dockerfile` image to a host that runs containers, such as a
+   Spaceship VPS. That one process serves the API, the site and the reference at
+   `/docs/api/`:
 
    ```bash
    docker build -t organization-page .
@@ -160,8 +177,9 @@ production uses.
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs `./gradlew build` and builds the server jar on pull
-requests and on pushes to branches other than `main`. The jar is attached to the run as
+`.github/workflows/ci.yml` runs `./gradlew build`, which also runs `build-logic`'s
+tests and the Java-floor check, and builds the server jar on pull requests and on
+pushes to branches other than `main`. The jar is attached to the run as
 an artifact. A second job, `docs` ("API docs (Dokka)"), runs
 `./gradlew dokkaGeneratePublicationHtml` and fails on any documentation warning, a broken
 KDoc link included.

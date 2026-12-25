@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `workflow-checks`, a test-only module with regression tests of the deploy workflow's staging marking and push filter.
 - `API docs →` links on the project cards: the WebTools card and a new MyGameTools card link to the API reference each project publishes. `Project` carries the address in the optional `apiDocsUrl`, which `/api/organization` includes when it is set.
 - `Boards` link in the site footer, to the published state and work boards at https://spartanlaboratories.org/OrganizationPage/docs/. It opens in a new tab and leads to the same address from production, staging and the site the server serves.
+- A Java floor for `shared`, `server` and `workflow-checks`: Java 21 is the oldest Java their compiled output runs on, set apart from the JDK 21 that builds them. One convention plugin in the new included build `build-logic/` holds both releases, and `shared`'s JVM variants declare the floor as `org.gradle.jvm.version`, which they did not before. `./gradlew check` fails when a compiled class or a runtime dependency needs a newer Java than the floor, or when a module's JVM variants do not declare it (`verifyJavaFloor`), and also runs `build-logic`'s tests.
 
 ### Changed
 
