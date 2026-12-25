@@ -613,7 +613,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-24T15:43:15Z",
+  "generated": "2026-12-25T01:57:33Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -3782,8 +3782,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T15:39:45Z",
-        "asOf": "2026-12-24"
+        "generated": "2026-12-25T01:51:22Z",
+        "asOf": "2026-12-25"
       },
       "links": {
         "workBoard": "docs/plans/index.html",
@@ -3883,12 +3883,19 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           "ref": "main"
         }
       },
-      "unlinked": [],
+      "unlinked": [
+        {
+          "issue": 70,
+          "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/dashboard.html",
+          "branch": "docs/issue-4-core-foundation-plan",
+          "why": "on docs/issue-4-core-foundation-plan, not on GitHub yet"
+        }
+      ],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-24T15:39:45Z",
-        "asOf": "2026-12-24",
+        "generated": "2026-12-25T01:51:22Z",
+        "asOf": "2026-12-25",
         "links": {
           "repoBoard": "../../dashboards/index.html"
         },
@@ -3991,6 +3998,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "board": "docs/dashboards/logging-events/index.html"
           },
           {
+            "slug": "settings",
+            "name": "Settings",
+            "slot": 11,
+            "top": "Settings",
+            "status": "planned",
+            "board": null
+          },
+          {
             "slug": "repository-swap",
             "name": "Repository swap",
             "slot": 0,
@@ -4056,7 +4071,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "key": "4",
             "issue": 4,
             "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
-            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html"
+            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html"
           },
           {
             "key": "other",
@@ -5504,14 +5519,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "hold": "blocks"
               }
             ],
-            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
             "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/",
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "7 of 9 units landed; #70 up next.",
+            "detail": "7 of 9 units landed; #70 in progress; #72 up next.",
             "since": "2026-12-07T00:33:53Z",
-            "updated": "2026-12-24T15:35:38Z",
+            "updated": "2026-12-24T16:27:52Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -5531,10 +5546,16 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               "left": 0,
               "planned": false,
               "done": false,
-              "current": [],
+              "current": [
+                {
+                  "issue": 70,
+                  "slug": "typed-settings",
+                  "step": "plan"
+                }
+              ],
               "next": {
-                "issue": 70,
-                "slug": "typed-settings",
+                "issue": 72,
+                "slug": "configuration",
                 "blockedBy": []
               },
               "units": [
@@ -5578,7 +5599,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "n": 7,
                   "issue": 70,
                   "name": "Typed settings",
-                  "state": "todo"
+                  "state": "current"
                 },
                 {
                   "n": 8,
@@ -8269,22 +8290,62 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "hold": "blocks"
               }
             ],
-            "board": null,
-            "folder": null,
+            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/dashboard.html",
+            "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/70-typed-settings/",
             "branch": null,
-            "system": "kotlinbottools",
-            "step": null,
-            "detail": "Filed as #70; its run has not started. It starts once #67 and #69 have landed.",
+            "system": "settings",
+            "step": "plan",
+            "detail": "The plan is drafted: a new setting package with Setting<T> and four functions on the settings store, 49 new test cases in six new classes and one landed one, and the texts of the documents, in six stages.",
+            "since": "2026-12-25T01:36:30Z",
+            "updated": "2026-12-25T01:51:11Z",
             "qa": [],
-            "qaMax": null,
-            "status": "next",
+            "qaMax": 3,
+            "status": "planning",
+            "fixOf": null,
             "landed": null,
             "reconciliation": null,
-            "active": false,
-            "next": true,
-            "blockedBy": [],
-            "systemName": "KotlinBottools",
-            "run": null,
+            "active": true,
+            "systemName": "Settings",
+            "run": {
+              "visits": [
+                {
+                  "step": "interview",
+                  "label": "Interview",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-24T16:27:52Z",
+                  "to": "2026-12-24T16:45:30Z",
+                  "ms": 1058000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 67,
+                  "from": "2026-12-24T16:45:30Z",
+                  "to": "2026-12-24T16:45:30Z",
+                  "ms": 0
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan · visit 1",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-24T16:45:30Z",
+                  "to": "2026-12-24T16:51:53Z",
+                  "ms": 383000
+                }
+              ],
+              "activeMs": 1441000,
+              "untimed": 1,
+              "rows": 8,
+              "asBuilt": {
+                "pending": 8
+              },
+              "qa": [],
+              "sized": "2026-12-24T16:27:52Z",
+              "merged": null
+            },
             "group": "4",
             "order": 7
           },
@@ -8317,7 +8378,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "hold": "enables"
               }
             ],
-            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/dashboard.html",
+            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/dashboard.html",
             "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/71-storage-subscriptions-and-erasure/",
             "branch": null,
             "system": "storage",
@@ -8627,10 +8688,12 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "detail": "Filed as #72; its run has not started. It starts once #67 and #68 have landed.",
             "qa": [],
             "qaMax": null,
-            "status": "not-started",
+            "status": "next",
             "landed": null,
             "reconciliation": null,
             "active": false,
+            "next": true,
+            "blockedBy": [],
             "systemName": "Bot runtime",
             "run": null,
             "group": "4",
@@ -11501,7 +11564,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "issue": 4,
             "title": "Phase 2 — Core foundation: ids, failures, settings, storage ports and configuration",
             "state": "OPEN",
-            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
             "items": [
               {
                 "issue": 64,
@@ -14098,12 +14161,12 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "SpartanLabsBuildFramework",
       "url": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
       "defaultBranch": "main",
-      "head": "4236194957039ba01d4329171595b383961d79f0",
+      "head": "5ef76dd68df79b1b0e955bc1a527a2975a114a3c",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T05:29:49Z",
-        "asOf": "2026-12-24"
+        "generated": "2026-12-25T01:54:15Z",
+        "asOf": "2026-12-25"
       },
       "links": {
         "workBoard": "docs/plans/index.html",
@@ -14187,8 +14250,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-24T05:29:49Z",
-        "asOf": "2026-12-24",
+        "generated": "2026-12-25T01:54:15Z",
+        "asOf": "2026-12-25",
         "links": {
           "repoBoard": "../../dashboards/index.html"
         },
@@ -19386,10 +19449,55 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             },
             "group": "other",
             "order": 17
+          },
+          {
+            "issue": 65,
+            "title": "Roadmap after 1.0.0",
+            "state": "OPEN",
+            "created": "2026-12-24",
+            "parent": null,
+            "waitsOn": [],
+            "blocks": [],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": null,
+            "step": null,
+            "detail": "",
+            "qa": [],
+            "status": "merged",
+            "tracker": {
+              "branch": null,
+              "pr": {
+                "number": 66,
+                "state": "MERGED"
+              }
+            },
+            "active": false,
+            "landed": null,
+            "reconciliation": null,
+            "systemName": null,
+            "run": null,
+            "group": "other",
+            "order": 18
           }
         ],
         "roadmap": [],
         "unscheduled": [
+          {
+            "issue": 65,
+            "title": "Roadmap after 1.0.0",
+            "labels": [],
+            "created": "2026-12-24",
+            "system": null
+          },
+          {
+            "issue": 63,
+            "title": "The umbrella-jar check does not notice a module folder that does not exist",
+            "labels": [],
+            "created": "2026-12-24",
+            "system": "published-output-checks"
+          },
           {
             "issue": 57,
             "title": "The framework's own build does not refuse a release of one module beside an upload of another",
@@ -19547,7 +19655,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "a7b2c6aaf864531e07554ce0e28f0c9263abde97",
+      "head": "db0132c2ac16b323d651bf5be7e6fcdae0837232",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
@@ -21389,7 +21497,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-24T15:39:57Z",
+        "generated": "2026-12-24T16:29:06Z",
         "asOf": "2026-12-24"
       },
       "links": {
@@ -21425,7 +21533,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/.dashboards",
-        "generated": "2026-12-24T15:39:57Z",
+        "generated": "2026-12-24T16:29:06Z",
         "asOf": "2026-12-24",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -21513,7 +21621,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 {
                   "issue": 7,
                   "slug": "js-preview",
-                  "step": "qa"
+                  "step": "remediation",
+                  "route": "re-plan-then-remediation"
                 }
               ],
               "next": {
@@ -22486,10 +22595,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "folder": "../1-contract-and-dashboards-js/7-js-preview/",
             "branch": "feat/issue-7-js-preview",
             "system": "dashboards-js",
-            "step": "qa",
-            "detail": "Every end of a line is on the drawn edge of what it joins, an oval box, a pill and a chevron step included, and the missing tests are added; all 508 tests and the type check pass.",
-            "since": "2026-12-24T15:39:36Z",
-            "updated": "2026-12-24T15:39:36Z",
+            "step": "remediation",
+            "detail": "An arrow to a canvas is to end on the canvas's drawn edge, the 11 tests are to be added and two statements of the plan corrected. One more review then looks at these changes alone.",
+            "since": "2026-12-24T16:28:54Z",
+            "updated": "2026-12-24T16:28:54Z",
             "qa": [
               {
                 "pass": 1,
@@ -22541,10 +22650,19 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "pass": 4,
-                "verdict": "running",
+                "verdict": "changes-requested",
                 "date": "2026-12-24",
-                "at": "2026-12-24T15:39:36Z",
-                "findings": {}
+                "at": "2026-12-24T16:08:40Z",
+                "findings": {
+                  "test": 11,
+                  "code": 3
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 14
+                },
+                "route": "re-plan-then-remediation",
+                "note": "All 508 tests pass, and lines end on every outline the plan names. Changes requested, with three findings in the code and the plan's words and eleven in the tests: an Arrow to a canvas narrower than the page ends past the canvas's drawn edge, two statements of the plan need a correction, and eleven tests are worth adding. How the work goes on waits for an answer: the fixes checked alone, a full review after them, or the limit stated."
               }
             ],
             "qaMax": 3,
@@ -22667,9 +22785,18 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-24T14:15:00Z",
                   "to": "2026-12-24T15:39:36Z",
                   "ms": 5076000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 4",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-24T15:39:36Z",
+                  "to": "2026-12-24T16:08:40Z",
+                  "ms": 1744000
                 }
               ],
-              "activeMs": 24940000,
+              "activeMs": 26684000,
               "untimed": 1,
               "rows": 8,
               "asBuilt": {
@@ -22709,10 +22836,13 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 },
                 {
                   "pass": 4,
-                  "verdict": "running",
-                  "at": "2026-12-24T15:39:36Z",
-                  "findings": {},
-                  "route": null
+                  "verdict": "changes-requested",
+                  "at": "2026-12-24T16:08:40Z",
+                  "findings": {
+                    "test": 11,
+                    "code": 3
+                  },
+                  "route": "re-plan-then-remediation"
                 }
               ],
               "sized": "2026-12-24T00:23:11Z",
