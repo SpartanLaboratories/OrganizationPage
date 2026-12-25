@@ -1,26 +1,26 @@
 {
   "repo": "SpartanLaboratories/OrganizationPage",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "systems": [
     {"slug": "organizationpage", "name": "OrganizationPage", "kind": "repo", "parent": null, "status": "built",
      "function": "The Spartan Laboratories website: a Kotlin multi-module build whose shared models and copy feed a Compose HTML frontend and a Ktor server, and the deployment system that moves it to the live host.",
      "paths": ["."], "version": null,
-     "asIs": {"ref": "fix/issue-32-log-errors-with-kotlin-logging", "sha": "7f6bb1f", "date": "2026-12-24T01:58:20Z"},
-     "lastAmended": {"issue": 32, "sha": "7f6bb1f"},
+     "asIs": {"ref": "feat/issue-33-java-floor", "sha": "b1d6dd7", "date": "2026-12-25T19:16:38Z"},
+     "lastAmended": {"issue": 33, "sha": "b1d6dd7"},
      "board": "index.html", "dsl": "workspace.dsl",
      "partPaths": {"repo.web.lockRule": ["kotlin-js-store/yarn.lock"], "repo.deploy.gradleJob": [".github/actions/gradle-job/"], "repo.deploy.storeDefinition": [".github/actions/dependency-store/"], "repo.deploy.dependenciesWorkflow": [".github/workflows/dependencies.yml"]}},
 
     {"slug": "shared", "name": "shared", "kind": "system", "parent": null, "status": "built",
      "function": "Data models, API routes, JSON configuration and the site copy, the single contract between the backend and the frontend.",
      "paths": ["shared/"], "version": "0.1.0",
-     "asIs": {"ref": "feat/issue-13-project-api-docs-links", "sha": "1815b69", "date": "2026-12-20T19:40:41Z"},
-     "lastAmended": {"issue": 13, "sha": "1815b69"}},
+     "asIs": {"ref": "feat/issue-33-java-floor", "sha": "b1d6dd7", "date": "2026-12-25T19:16:38Z"},
+     "lastAmended": {"issue": 33, "sha": "b1d6dd7"}},
 
     {"slug": "server", "name": "server", "kind": "system", "parent": null, "status": "built",
      "function": "Ktor backend on Netty: the JSON API under /api and the compiled frontend with its API reference, packaged as one runnable jar.",
      "paths": ["server/"], "version": "0.1.0",
-     "asIs": {"ref": "fix/issue-32-log-errors-with-kotlin-logging", "sha": "7f6bb1f", "date": "2026-12-24T01:58:20Z"},
-     "lastAmended": {"issue": 32, "sha": "7f6bb1f"}},
+     "asIs": {"ref": "feat/issue-33-java-floor", "sha": "b1d6dd7", "date": "2026-12-25T19:16:38Z"},
+     "lastAmended": {"issue": 33, "sha": "b1d6dd7"}},
 
     {"slug": "web", "name": "web", "kind": "system", "parent": null, "status": "built",
      "function": "Compose HTML frontend in Kotlin/JS: builds to a static site that renders its bundled copy and, when the Ktor server hosts it, the live copy from the API, and carries the generated API reference at docs/api/.",
@@ -31,7 +31,7 @@
     {"slug": "deployment", "name": "deployment", "kind": "system", "parent": null, "status": "built",
      "function": "Moves repository content to the live host on two paths: the site through staging and a person's approval to production, and docs/ straight to the documents folder; the test-only workflow-checks module holds its workflows' regression tests.",
      "paths": [".github/", "Dockerfile", "workflow-checks/"], "version": null,
-     "asIs": {"ref": "docs/issue-12-locked-resilient-dependencies", "sha": "0760ce8", "date": "2026-12-13T21:08:09Z"},
-     "lastAmended": {"issue": 12, "sha": "0760ce8"}}
+     "asIs": {"ref": "feat/issue-33-java-floor", "sha": "b1d6dd7", "date": "2026-12-25T19:16:38Z"},
+     "lastAmended": {"issue": 33, "sha": "b1d6dd7"}}
   ]
 }

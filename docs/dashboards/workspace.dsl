@@ -1,5 +1,5 @@
 // OrganizationPage — C4 model as code (Structurizr DSL): the repository's systems and how they interact. Source of truth for docs/dashboards/index.html.
-// As-is at OrganizationPage fix/issue-32-log-errors-with-kotlin-logging 7f6bb1f (2026-12-24), the three Gradle modules at 0.1.0. Code is authoritative on any conflict.
+// As-is at OrganizationPage feat/issue-33-java-floor b1d6dd7 (2026-12-25), the three Gradle modules at 0.1.0. Code is authoritative on any conflict.
 // The parts tagged Planned are designed in docs/plans/12-untracked-yarn-lock/architecture.md and not built: they are drawn dashed. The containers' built pieces are the containers themselves.
 workspace "OrganizationPage" "The Spartan Laboratories website and the deployment system that puts it live." {
 
@@ -13,7 +13,7 @@ workspace "OrganizationPage" "The Spartan Laboratories website and the deploymen
 
         repo = softwareSystem "OrganizationPage" "The Spartan Laboratories website: three Gradle modules, the workflows that deploy them and those workflows' tests." {
             shared = container "shared" "Data models, API routes, JSON configuration and the site copy." "Kotlin Multiplatform (JVM + JS) · 0.1.0"
-            server = container "server" "The JSON API under /api, the compiled frontend and the API reference, as one runnable jar." "Ktor on Netty, Kotlin/JVM · 0.1.0"
+            server = container "server" "The JSON API under /api, the compiled frontend and the API reference, as one runnable jar for Java 21 or later." "Ktor on Netty, Kotlin/JVM · 0.1.0"
             web    = container "web" "The browser UI, built to a static site of index.html, web.js, the logo and the API reference under docs/api/." "Compose HTML, Kotlin/JS · 0.1.0" {
                 // ---- planned, not built (drawn dashed and faded; only Planned is dashed) ----
                 lockRule = component "The lock rule" "Planned: the committed kotlin-js-store/yarn.lock and three yarn settings in the root build file; a lock file that is missing or no longer matches fails the build and names kotlinUpgradeYarnLock, and nothing replaces the file by itself." "Kotlin Gradle plugin yarn settings · yarn.lock · .gitattributes" "Internal,Planned"
@@ -49,11 +49,11 @@ workspace "OrganizationPage" "The Spartan Laboratories website and the deploymen
     }
 
     views {
-        systemContext repo "Context" "OrganizationPage and who touches it, as built at fix/issue-32-log-errors-with-kotlin-logging 7f6bb1f." {
+        systemContext repo "Context" "OrganizationPage and who touches it, as built at feat/issue-33-java-floor b1d6dd7." {
             include *
             autoLayout lr
         }
-        container repo "Containers" "The systems in the repository, as built at fix/issue-32-log-errors-with-kotlin-logging 7f6bb1f." {
+        container repo "Containers" "The systems in the repository, as built at feat/issue-33-java-floor b1d6dd7." {
             include *
             autoLayout lr
         }
@@ -61,7 +61,7 @@ workspace "OrganizationPage" "The Spartan Laboratories website and the deploymen
             include *
             autoLayout lr
         }
-        dynamic repo "SitePush" "A push to main that changes the site, from build to production, as built at fix/issue-32-log-errors-with-kotlin-logging 7f6bb1f." {
+        dynamic repo "SitePush" "A push to main that changes the site, from build to production, as built at feat/issue-33-java-floor b1d6dd7." {
             maintainer -> repo.deploy "push to main, outside docs/ or under docs/brand/ or docs/dokka/"
             repo.deploy -> repo.web "jsBrowserDistribution with the API reference, then the site artifact"
             repo.deploy -> spaceship "mark every page, then upload to the staging folder"
