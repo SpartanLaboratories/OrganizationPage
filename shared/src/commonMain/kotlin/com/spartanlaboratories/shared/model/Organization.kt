@@ -1,6 +1,10 @@
 package com.spartanlaboratories.shared.model
 
+//region 3. Utility / Catch-all
+// 3.2 Kotlin
+// 3.2.2 Kotlinx extensions
 import kotlinx.serialization.Serializable
+//endregion
 
 /**
  * Everything the public site needs to render the organization page.

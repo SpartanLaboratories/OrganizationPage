@@ -1,20 +1,30 @@
 package com.spartanlaboratories.server
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlaboratories.shared.api.ApiJson
 import com.spartanlaboratories.shared.api.ApiRoutes
 import com.spartanlaboratories.shared.content.OrganizationContent
 import com.spartanlaboratories.shared.model.Health
 import com.spartanlaboratories.shared.model.Organization
+//endregion
+
+//region 2. Intended Function
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.contentType
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import io.ktor.server.testing.ApplicationTestBuilder
 import io.ktor.server.testing.testApplication
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+//endregion
 
 class ApplicationTest {
     private fun testApp(block: suspend ApplicationTestBuilder.() -> Unit) = testApplication {

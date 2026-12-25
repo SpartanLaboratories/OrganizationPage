@@ -1,6 +1,9 @@
 package com.spartanlaboratories.testing.support.workflows
 
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.io.File
+//endregion
 
 /**
  * `.github/workflows/deploy-spaceship.yml` read as text, with LF line endings. Gradle runs a test from

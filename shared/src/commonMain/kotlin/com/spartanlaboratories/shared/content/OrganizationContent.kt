@@ -1,5 +1,7 @@
 package com.spartanlaboratories.shared.content
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlaboratories.shared.model.Contact
 import com.spartanlaboratories.shared.model.FocusArea
 import com.spartanlaboratories.shared.model.Link
@@ -8,6 +10,7 @@ import com.spartanlaboratories.shared.model.Person
 import com.spartanlaboratories.shared.model.Project
 import com.spartanlaboratories.shared.model.ProjectStatus
 import com.spartanlaboratories.shared.model.Subsidiary
+//endregion
 
 /**
  * The single source of truth for the site's copy.

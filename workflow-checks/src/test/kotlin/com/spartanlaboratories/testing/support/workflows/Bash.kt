@@ -1,6 +1,9 @@
 package com.spartanlaboratories.testing.support.workflows
 
+//region 3. Utility / Catch-all
+// 3.1 Java Standard library
 import java.io.File
+//endregion
 
 /** Finds a bash to run workflow step bodies with: `bash` on the PATH, or the one Git for Windows ships. */
 object Bash {

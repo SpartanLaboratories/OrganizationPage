@@ -1,11 +1,19 @@
 package com.spartanlaboratories.web.data
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlaboratories.shared.api.ApiJson
 import com.spartanlaboratories.shared.api.ApiRoutes
 import com.spartanlaboratories.shared.content.OrganizationContent
 import com.spartanlaboratories.shared.model.Organization
+//endregion
+
+//region 3. Utility / Catch-all
+// 3.2 Kotlin
+// 3.2.2 Kotlinx extensions
 import kotlinx.browser.window
 import kotlinx.coroutines.await
+//endregion
 
 /**
  * Supplies the organization content to the UI.

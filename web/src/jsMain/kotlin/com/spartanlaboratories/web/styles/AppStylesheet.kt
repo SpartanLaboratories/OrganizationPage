@@ -1,6 +1,8 @@
 package com.spartanlaboratories.web.styles
 
+//region 2. Intended Function
 import org.jetbrains.compose.web.css.*
+//endregion
 
 private object Palette {
     val background = Color("#0b1120")
