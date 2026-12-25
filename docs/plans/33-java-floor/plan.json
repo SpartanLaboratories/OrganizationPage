@@ -46,10 +46,10 @@
     }
   ],
   "wip": {
-    "step": "qa",
-    "since": "2026-12-25T18:30:18Z",
-    "updated": "2026-12-25T18:30:18Z",
-    "detail": "The guard with its completed tests is under review.",
+    "step": "document",
+    "since": "2026-12-25T19:12:21Z",
+    "updated": "2026-12-25T19:12:21Z",
+    "detail": "The change is complete; the branch is brought up to date with main before its documentation is reviewed.",
     "steps": [
       "sizing",
       "interview",
@@ -266,30 +266,24 @@
       }
     ],
     "remediation": {
-      "pass": 2,
-      "route": "remediation",
+      "pass": 3,
+      "route": "on-the-spot",
       "steps": [
         {
           "id": "fixes",
-          "name": "Fixes for Quality Review 2's findings",
+          "name": "Fixes for Quality Review 3's findings",
           "state": "done",
-          "started": "2026-12-25T18:25:22Z",
-          "finished": "2026-12-25T18:30:18Z",
-          "report": "The five missing cases are tested, one by a new test and the others by widening tests there were. All 27 tests pass, and the guard itself did not change."
-        },
-        {
-          "id": "review",
-          "name": "Quality Review 3",
-          "state": "current",
-          "started": "2026-12-25T18:30:18Z"
+          "started": "2026-12-25T19:08:25Z",
+          "finished": "2026-12-25T19:12:02Z",
+          "report": "The three cases are tested, two by new tests and one by a test there was, and each fault they are for makes its test fail. All 29 tests pass."
         }
       ]
     },
     "open": [],
     "event": {
-      "name": "qa-pass",
-      "at": "2026-12-25T18:30:18Z",
-      "note": "Quality Review 3: running"
+      "name": "document",
+      "at": "2026-12-25T19:12:21Z",
+      "note": "0 of 7 stages done"
     },
     "history": {
       "sizing": [
@@ -684,6 +678,35 @@
               "note": "The code is right: all 26 tests of the included build pass, and `verifyJavaFloor` passes in the three modules. Changes requested for five cases that no test covers: that Gradle runs the guard's check at all, a versioned class in a folder or in a package, a missing runtime dependency, the cause the guard gives when it cannot read a file, and the guard still running when it has no class to read. The correction adds the missing cases to the tests and leaves the guard as it is."
             }
           ]
+        },
+        {
+          "since": "2026-12-25T18:30:18Z",
+          "ended": "2026-12-25T18:53:47Z",
+          "endedBy": "qa-pass",
+          "to": "remediation",
+          "event": {
+            "name": "qa-pass",
+            "at": "2026-12-25T18:30:18Z",
+            "note": "Quality Review 3: running"
+          },
+          "detail": "The guard with its completed tests is under review.",
+          "qa": [
+            {
+              "pass": 3,
+              "verdict": "changes-requested",
+              "date": "2026-12-25",
+              "at": "2026-12-25T18:53:47Z",
+              "findings": {
+                "test": 3,
+                "code": 0
+              },
+              "severity": {
+                "minor": 1,
+                "other": 2
+              },
+              "note": "The code is right, and all 27 tests of the included build pass. Changes requested for three cases that no test covers: that the guard counts every class folder and every jar, not only the last; a module whose class folders are all missing; and a dependency that cannot be read, which must leave no report of an earlier run of the guard."
+            }
+          ]
         }
       ],
       "remediation": [
@@ -794,6 +817,50 @@
               "note": "The code is right: all 26 tests of the included build pass, and `verifyJavaFloor` passes in the three modules. Changes requested for five cases that no test covers: that Gradle runs the guard's check at all, a versioned class in a folder or in a package, a missing runtime dependency, the cause the guard gives when it cannot read a file, and the guard still running when it has no class to read. The correction adds the missing cases to the tests and leaves the guard as it is."
             }
           ]
+        },
+        {
+          "since": "2026-12-25T19:08:25Z",
+          "ended": "2026-12-25T19:12:21Z",
+          "endedBy": "document",
+          "to": "document",
+          "event": {
+            "name": "implementation-stage",
+            "at": "2026-12-25T19:12:02Z",
+            "note": "1 of 1 stage done"
+          },
+          "detail": "The three cases are tested, two by new tests and one by a test there was, and each fault they are for makes its test fail. All 29 tests pass.",
+          "remediation": {
+            "pass": 3,
+            "route": "on-the-spot",
+            "steps": [
+              {
+                "id": "fixes",
+                "name": "Fixes for Quality Review 3's findings",
+                "state": "done",
+                "started": "2026-12-25T19:08:25Z",
+                "finished": "2026-12-25T19:12:02Z",
+                "report": "The three cases are tested, two by new tests and one by a test there was, and each fault they are for makes its test fail. All 29 tests pass."
+              }
+            ]
+          },
+          "qa": [
+            {
+              "pass": 3,
+              "verdict": "changes-requested",
+              "date": "2026-12-25",
+              "at": "2026-12-25T18:53:47Z",
+              "findings": {
+                "test": 3,
+                "code": 0
+              },
+              "severity": {
+                "minor": 1,
+                "other": 2
+              },
+              "note": "The code is right, and all 27 tests of the included build pass. Changes requested for three cases that no test covers: that the guard counts every class folder and every jar, not only the last; a module whose class folders are all missing; and a dependency that cannot be read, which must leave no report of an earlier run of the guard.",
+              "route": "on-the-spot"
+            }
+          ]
         }
       ]
     },
@@ -833,10 +900,19 @@
       },
       {
         "pass": 3,
-        "verdict": "running",
+        "verdict": "changes-requested",
         "date": "2026-12-25",
-        "at": "2026-12-25T18:30:18Z",
-        "findings": {}
+        "at": "2026-12-25T18:53:47Z",
+        "findings": {
+          "test": 3,
+          "code": 0
+        },
+        "severity": {
+          "minor": 1,
+          "other": 2
+        },
+        "note": "The code is right, and all 27 tests of the included build pass. Changes requested for three cases that no test covers: that the guard counts every class folder and every jar, not only the last; a module whose class folders are all missing; and a dependency that cannot be read, which must leave no report of an earlier run of the guard.",
+        "route": "on-the-spot"
       }
     ],
     "qaMax": 3,
@@ -853,8 +929,67 @@
         "since": "2026-12-25T03:08:23Z",
         "ended": "2026-12-25T08:17:13Z",
         "by": "halted"
+      },
+      {
+        "step": "remediation",
+        "since": "2026-12-25T18:53:47Z",
+        "ended": "2026-12-25T19:08:25Z",
+        "by": "halted"
       }
-    ]
+    ],
+    "asked": [
+      {
+        "step": "remediation",
+        "text": "Three cases of the Java floor check still have no test, though the code is right in each. How should the work go on?",
+        "options": [
+          "Add the three tests and go on to the documents",
+          "Add the three tests and review the change once more",
+          "Go on as it is and record the three as known gaps"
+        ],
+        "answer": null,
+        "asked": "2026-12-25T18:53:47Z",
+        "answered": "2026-12-25T19:08:25Z"
+      }
+    ],
+    "document": {
+      "tasks": [
+        {
+          "id": "documentation-review",
+          "name": "Documentation review",
+          "state": "todo"
+        },
+        {
+          "id": "reconcile-documentation",
+          "name": "Reconcile documentation",
+          "state": "todo"
+        },
+        {
+          "id": "dokka-check",
+          "name": "Dokka check",
+          "state": "todo"
+        },
+        {
+          "id": "reconcile-plan",
+          "name": "Reconcile plan",
+          "state": "todo"
+        },
+        {
+          "id": "readme-changelog",
+          "name": "README and CHANGELOG",
+          "state": "todo"
+        },
+        {
+          "id": "state-boards",
+          "name": "State boards",
+          "state": "todo"
+        },
+        {
+          "id": "document-landing",
+          "name": "Document commit",
+          "state": "todo"
+        }
+      ]
+    }
   },
   "milestones": [
     {
@@ -990,6 +1125,36 @@
       "date": "2026-12-25",
       "column": "built",
       "label": "Quality Review 3: running"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Quality Review 3: changes requested, 3 findings (1 minor, 2 other; 3 test)"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Halted at Correction: waiting on you (how the last three missing test cases of the floor check are handled)"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Resumed at the Correction of Quality Review 3"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Correction of Quality Review 3: Fixes for Quality Review 3's findings current"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Correction of Quality Review 3: 1 stage done; every stage done"
+    },
+    {
+      "date": "2026-12-25",
+      "column": "built",
+      "label": "Document: 0 of 7 stages done"
     }
   ],
   "rows": [
@@ -1610,7 +1775,7 @@
           },
           {
             "state": "amended",
-            "text": "The root's `check` depends on the included build's, so CI's build command runs its tests with the guards. There are 27 tests after Quality Review 2, all passing. Since Quality Review 1 the root's `check` also names the guards of the three modules, so a module that loses the plugin's line fails the build. A repeated run of the guard was up to date and reused the configuration cache."
+            "text": "The root's `check` depends on the included build's, so CI's build command runs its tests with the guards. There are 29 tests after Quality Review 3, all passing. Since Quality Review 1 the root's `check` also names the guards of the three modules, so a module that loses the plugin's line fails the build. A repeated run of the guard was up to date and reused the configuration cache."
           }
         ],
         "changes": [
@@ -1642,6 +1807,18 @@
             "what": "Five of the planned tests hold more than the plan says: that Gradle runs the guard's check at all, that a versioned class is treated alike in a folder and in a jar, in a package and outside one, that a file that cannot be read is named with its cause, and that the guard also runs in a module with no class to read.",
             "why": "Each of these could have broken with every test passing. The guard itself did not change.",
             "when": "Quality Review 2 · Correction",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "The included build has 29 tests, in place of 27: `everyFolderAndEveryDependencyIsChecked` holds that a class above the floor is named in the first of two class folders and in the first of two jars, and `aRunThatCannotReadADependencyLeavesNoReportOfAnEarlierPass` that a run stopped by a missing jar leaves no report.",
+            "why": "Quality Review 3 found no test for either: a later folder or jar could have taken the place of an earlier one, and an earlier run's report could have stayed. The guard itself did not change.",
+            "when": "Quality Review 3 · Correction",
+            "link": "final-implementation.md#deviations"
+          },
+          {
+            "what": "A sixth planned test holds more than the plan says: `aModuleWithNothingToCheckFails` gives the guard a class folder that does not exist, in place of no folder.",
+            "why": "The plugin always gives the guard folders, so the test has to hold that classes are counted, not folders.",
+            "when": "Quality Review 3 · Correction",
             "link": "final-implementation.md#deviations"
           }
         ]
@@ -1946,7 +2123,7 @@
         "kind": "system",
         "effect": "behaviour",
         "system": "deployment",
-        "summary": "Their commands stay and run more: the included build's 27 tests and the three guards. The deploy build therefore also stops, before staging, when one of these fails. No workflow file changes, and staging and approval are as they were.",
+        "summary": "Their commands stay and run more: the included build's 29 tests and the three guards. The deploy build therefore also stops, before staging, when one of these fails. No workflow file changes, and staging and approval are as they were.",
         "link": "consequences.md#blast-radius"
       },
       {
@@ -2057,11 +2234,19 @@
         "ref": "final-implementation.md#deviations",
         "entry": "downstream.1",
         "system": "deployment"
+      },
+      {
+        "what": "CI and the deploy build run 29 tests of the included build, in place of 27.",
+        "why": "Quality Review 3 asked for three more cases; two of them took a new test.",
+        "when": "Quality Review 3 · Correction",
+        "ref": "final-implementation.md#deviations",
+        "entry": "downstream.1",
+        "system": "deployment"
       }
     ]
   },
   "tests": {
-    "updated": "2026-12-25T18:30:18Z",
+    "updated": "2026-12-25T19:12:02Z",
     "added": [
       {
         "class": "JavaFloorGuardTest",
@@ -2078,7 +2263,7 @@
           "passed": 3,
           "failed": 0,
           "skipped": 0,
-          "at": "2026-12-25T18:30:18Z"
+          "at": "2026-12-25T19:12:02Z"
         }
       },
       {
@@ -2086,17 +2271,17 @@
         "module": "build-logic",
         "testSet": "integration",
         "path": "build-logic/src/test/kotlin/com/spartanlaboratories/testing/integration/buildlogic/VerifyJavaFloorTest.kt",
-        "tests": 12,
+        "tests": 14,
         "rows": [
           "floor-check"
         ],
         "stage": "S1",
         "result": {
           "state": "passed",
-          "passed": 12,
+          "passed": 14,
           "failed": 0,
           "skipped": 0,
-          "at": "2026-12-25T18:30:18Z"
+          "at": "2026-12-25T19:12:02Z"
         }
       },
       {
@@ -2117,7 +2302,7 @@
           "passed": 5,
           "failed": 0,
           "skipped": 0,
-          "at": "2026-12-25T18:30:18Z"
+          "at": "2026-12-25T19:12:02Z"
         }
       },
       {
@@ -2135,7 +2320,7 @@
           "passed": 4,
           "failed": 0,
           "skipped": 0,
-          "at": "2026-12-25T18:30:18Z",
+          "at": "2026-12-25T19:12:02Z",
           "pass": null
         }
       },
@@ -2154,7 +2339,7 @@
           "passed": 3,
           "failed": 0,
           "skipped": 0,
-          "at": "2026-12-25T18:30:18Z",
+          "at": "2026-12-25T19:12:02Z",
           "pass": null
         }
       }
