@@ -1,11 +1,8 @@
 // Tests of the GitHub Actions workflows. This module holds only tests: they need none of the
 // site's build, and they are the deployment workflows' regression guard.
 plugins {
+    id("organizationpage.java-floor")
     alias(libs.plugins.kotlin.jvm)
-}
-
-kotlin {
-    jvmToolchain(21)
 }
 
 dependencies {

@@ -69,7 +69,7 @@
             "t": "server",
             "s": "Ktor on Netty, Kotlin/JVM · 0.1.0",
             "d": {
-              "role": "The JSON API under /api and the compiled frontend from one jar, organization-page-server.jar, which also serves the API reference at /docs/api/ through the same static resources. The deploy workflows upload the web bundle only; the jar or the Dockerfile image needs a host that runs a JVM or containers."
+              "role": "The JSON API under /api and the compiled frontend from one jar, organization-page-server.jar, which also serves the API reference at /docs/api/ through the same static resources. The deploy workflows upload the web bundle only; the jar needs a host with Java 21 or later, the Dockerfile image one that runs containers."
             }
           },
           {
@@ -122,7 +122,7 @@
           "kind": "process",
           "created": "when java -jar, ./gradlew :server:run or the Dockerfile image starts it",
           "runs": "EngineMain reads application.yaml and starts Netty on PORT (default 8080) and HOST (default 0.0.0.0).",
-          "note": "Runs until the JVM stops; the repository holds no shutdown hook of its own.",
+          "note": "Needs Java 21 or later. Runs until the JVM stops; the repository holds no shutdown hook of its own.",
           "start": {"kind": "eager", "word": "eager"},
           "short": "EngineMain starts Netty from application.yaml",
           "shown": "server JVM {kind|process}"
@@ -163,7 +163,7 @@
           "kind": "process",
           "created": "on a pull request or a push to any branch but main, on ubuntu-24.04",
           "runs": "./gradlew build :server:buildFatJar, and uploads the server jar as a 7-day artifact.",
-          "note": "Concurrency group ci-<ref>: a newer run cancels the one in progress. It never deploys.",
+          "note": "Its check also runs build-logic's tests and the Java-floor guard of shared, server and workflow-checks. Concurrency group ci-<ref>: a newer run cancels the one in progress. It never deploys.",
           "start": {"kind": "cond", "word": "if pull request or branch"},
           "short": "build, tests and the server jar",
           "shown": "CI build {kind|process}"
@@ -185,7 +185,7 @@
           "kind": "process",
           "created": "on a push to main that changes a file outside docs/, or under docs/brand/ or docs/dokka/, or Run workflow, on ubuntu-24.04",
           "runs": "./gradlew check :web:jsBrowserDistribution, which generates the API reference into the site, writes build-info.json and stores the site artifact for 90 days.",
-          "note": "Of docs/, only docs/brand/ and docs/dokka/ feed this build, so a push that changes only other files under docs/ does not start it. A documentation warning fails the build.",
+          "note": "Of docs/, only docs/brand/ and docs/dokka/ feed this build, so a push that changes only other files under docs/ does not start it. A documentation warning fails the build, and so does a module that breaks its Java floor.",
           "start": {"kind": "cond", "word": "if it touches the site"},
           "short": "tests, the API reference and the site artifact",
           "shown": "Deploy build {kind|process}"
@@ -467,7 +467,7 @@
             "from": "deployment",
             "to": "server",
             "label": "./gradlew check",
-            "n": "The build job runs every module's tests: shared's, server's and the deploy workflow's own in workflow-checks. web has none."
+            "n": "The build job runs every module's tests: shared's, server's and the deploy workflow's own in workflow-checks. web has none. It also runs build-logic's tests and checks the Java floor of shared, server and workflow-checks."
           },
           {
             "id": "jsbrowserdistribution",
@@ -623,7 +623,7 @@
             {
               "id": "ftps-workflows-do-not-deploy",
               "kind": "note",
-              "text": "**The FTPS workflows do not deploy it**: the jar or the Dockerfile image needs a host that runs a JVM or containers.",
+              "text": "**The FTPS workflows do not deploy it**: the jar needs a host with Java 21 or later, the Dockerfile image one that runs containers.",
               "phase": "stop"
             }
           ]
@@ -695,7 +695,7 @@
               "system": "deployment",
               "cells": [
                 {"text": "deployment", "head": true},
-                "fails closed: a bad target (a staging folder that resolves to production or to the FTP root, however written, among them), a missing approval gate, a refused file name or a site artifact without its API reference stops the job; a documentation warning fails the build that makes the site; the live-site check retries its request 3 times"
+                "fails closed: a bad target (a staging folder that resolves to production or to the FTP root, however written, among them), a missing approval gate, a refused file name or a site artifact without its API reference stops the job; a documentation warning fails the build that makes the site, and a compiled class or a runtime dependency above the Java floor, or a JVM variant that does not declare it, fails `check` in CI and in that build; the live-site check retries its request 3 times"
               ]
             },
             {
@@ -761,7 +761,7 @@
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "11 classes",
+      "sub": "11 classes, and 5 of the build's own",
       "body": [
         {
           "id": "table",
@@ -848,6 +848,11 @@
           "text": "deployment's four classes are the test-only `workflow-checks` module's, which ships nothing: the push filter and the staging target check in gating, the staging marking step and the staging target check in integration. shared's `gatingTest` and `componentTest` tasks run its two sets on the JVM; `check` runs every test on the JVM and on Node. server's `gatingTest` and `integrationTest` tasks run its two sets, and `test` runs every test. Its gating test and one integration test check the 500 answer to an uncaught exception and the record it leaves in the log; the other integration test checks the API reference and that the served `web.js` carries the footer's boards address, the default `publish-docs.yml` gives `DOCS_URL`, and that workflow is an input of server's test tasks. The test report is `build/reports/tests/index.html`, a build output."
         },
         {
+          "id": "build-logic-s-five-classes-belong",
+          "kind": "text",
+          "text": "Five more classes, 29 tests, belong to no system: they test the build's own convention plugin, in the included build `build-logic/`. One is in gating, three in integration and one in deterministic, and the root's `check` runs them all."
+        },
+        {
           "id": "applicationtest-organizationcontenttest-still-sit-in",
           "kind": "text",
           "text": "{gap|`ApplicationTest` and `OrganizationContentTest` still sit in their module's own package, outside the `testing.<set>` packages.}"
@@ -866,18 +871,27 @@
             {
               "id": "shared",
               "system": "shared",
-              "cells": [{"text": "shared", "head": true}, "`0.1.0` · no published artifact · {gap|no ABI check or deprecation policy}"]
+              "cells": [
+                {"text": "shared", "head": true},
+                "`0.1.0` · no published artifact · Java floor 21: its JVM variants declare it as `org.gradle.jvm.version`, and `verifyJavaFloor` fails `check` when a class, a runtime dependency or a variant breaks it · {gap|no ABI check or deprecation policy}"
+              ]
             },
             {
               "id": "server",
               "system": "server",
-              "cells": [{"text": "server", "head": true}, "`0.1.0` · no published artifact; `organization-page-server.jar` is a run target"]
+              "cells": [
+                {"text": "server", "head": true},
+                "`0.1.0` · no published artifact; `organization-page-server.jar` is a run target and needs Java 21 or later, a floor `verifyJavaFloor` holds in `check`"
+              ]
             },
             {"id": "web", "system": "web", "cells": [{"text": "web", "head": true}, "`0.1.0` · no published artifact; the site is its output"]},
             {
               "id": "deployment",
               "system": "deployment",
-              "cells": [{"text": "deployment", "head": true}, "no version · the `deploy-spaceship.yml` file name is kept so GitHub's Run workflow button stays"]
+              "cells": [
+                {"text": "deployment", "head": true},
+                "no version · its `workflow-checks` module is held to the same Java floor, 21 · the `deploy-spaceship.yml` file name is kept so GitHub's Run workflow button stays"
+              ]
             }
           ]
         }
@@ -998,7 +1012,7 @@
               "system": "web",
               "cells": [
                 {"text": "web", "head": true},
-                "staged first; production only after a person approves, and only from `main`; the API reference ships inside the same artifact, at `docs/api/`; {gap|production holds the build of 2026-11-22: no later build has reached it as of 2026-12-23}"
+                "staged first; production only after a person approves, and only from `main`; the API reference ships inside the same artifact, at `docs/api/`; {gap|production holds the build of 2026-11-22: no later build has reached it as of 2026-12-25}"
               ]
             },
             {
@@ -1027,7 +1041,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "1 item · 2026-12-23",
+      "sub": "1 item · 2026-12-25",
       "body": [
         {
           "id": "roadmap",
@@ -1092,12 +1106,20 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "19 open besides [#32](issue:32) · 2026-12-23",
+      "sub": "19 open besides [#33](issue:33) · 2026-12-25",
       "body": [
         {
           "id": "issues",
           "kind": "issues",
           "rows": [
+            {
+              "id": "organizationpage-118",
+              "issue": 118,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "The build framework's card on the organization's page",
+              "board": true,
+              "badges": [{"id": "shared", "text": "shared", "system": "shared"}]
+            },
             {
               "id": "organizationpage-95",
               "issue": 95,
@@ -1239,15 +1261,13 @@
               "repo": "SpartanLaboratories/OrganizationPage",
               "title": "Group imports as the Commenting page sets out",
               "board": true
-            },
-            {
-              "id": "organizationpage-33",
-              "issue": 33,
-              "repo": "SpartanLaboratories/OrganizationPage",
-              "title": "Set a Java floor apart from the toolchain",
-              "board": true
             }
           ]
+        },
+        {
+          "id": "unit-of-another-repository-s-roadmap",
+          "kind": "text",
+          "text": "[#118](issue:118) is a unit of the build framework's roadmap, [SpartanLabsBuildFramework#65](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/65)."
         }
       ]
     },
@@ -1271,7 +1291,7 @@
             },
             {
               "id": "issue-boards-7-8-9",
-              "text": "Issue boards: [#7](issue:7), [#8](issue:8), [#9](issue:9), [#12](issue:12), [#13](issue:13), [#14](issue:14), [#32](issue:32)"
+              "text": "Issue boards: [#7](issue:7), [#8](issue:8), [#9](issue:9), [#12](issue:12), [#13](issue:13), [#14](issue:14), [#32](issue:32), [#33](issue:33)"
             },
             {"id": "repository-work-board-every-planning", "text": "[Repository work board](work-board:): every planning and development run in the repository"}
           ]
@@ -1289,7 +1309,8 @@
       "12": "at:docs/plans/12-untracked-yarn-lock",
       "13": "at:docs/plans/13-project-api-docs-links",
       "14": "at:docs/plans/14-link-boards-from-footer",
-      "32": "at:docs/plans/32-log-unhandled-errors"
+      "32": "at:docs/plans/32-log-unhandled-errors",
+      "33": "at:docs/plans/33-java-floor"
     }
   }
 }

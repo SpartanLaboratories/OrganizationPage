@@ -613,18 +613,18 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-25T18:50:16Z",
+  "generated": "2026-12-25T20:17:08Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
       "name": "WebTools",
       "url": "https://github.com/SpartanLaboratories/WebTools",
       "defaultBranch": "master",
-      "head": "bf50b40a53348e4716d5d69e7d4187875ff8609a",
+      "head": "314d2656d5345da06f8a35e988be3c8c50394e85",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-25T18:35:01Z",
+        "generated": "2026-12-25T20:16:36Z",
         "asOf": "2026-12-25"
       },
       "links": {
@@ -643,7 +643,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         },
         "41": {
           "path": "docs/plans/41-rate-bound-drop-warnings/dashboard.html",
-          "ref": "feat/issue-41-rate-bound-drop-warnings"
+          "ref": "master"
         },
         "47": {
           "path": "docs/plans/55-http-client-stack/47-java-23-bytecode/dashboard.html",
@@ -698,7 +698,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/WebTools",
-        "generated": "2026-12-25T18:35:01Z",
+        "generated": "2026-12-25T20:16:36Z",
         "asOf": "2026-12-25",
         "links": {
           "repoBoard": "../../dashboards/index.html",
@@ -1052,19 +1052,20 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           {
             "issue": 41,
             "title": "webtools-udp: rate-bound the per-datagram-drop WARN logs on server and client",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-09-26",
             "parent": null,
             "waitsOn": [],
             "blocks": [],
-            "board": "../41-rate-bound-drop-warnings/dashboard.html",
+            "board": "view/41-rate-bound-drop-warnings/dashboard.html",
             "folder": "../41-rate-bound-drop-warnings/",
-            "branch": "feat/issue-41-rate-bound-drop-warnings",
+            "branch": null,
             "system": "webtools-udp",
-            "step": "document",
-            "detail": "Document: 0 of 7 stages done; Documentation review current.",
-            "since": "2026-12-25T18:33:22Z",
-            "updated": "2026-12-25T18:33:22Z",
+            "step": "landed",
+            "detail": "Landed in PR #132.",
+            "since": "2026-12-25T20:16:28Z",
+            "updated": "2026-12-25T20:16:28Z",
             "qa": [
               {
                 "pass": 1,
@@ -1123,15 +1124,20 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               }
             ],
             "qaMax": 3,
-            "status": "building",
+            "status": "landed",
             "fixOf": null,
-            "landed": null,
+            "landed": {
+              "pr": 132,
+              "merge": "314d2656d5345da06f8a35e988be3c8c50394e85",
+              "version": null,
+              "date": "2026-12-25"
+            },
             "reconciliation": {
-              "state": "planned",
+              "state": "as-built",
               "landed": null,
               "total": null
             },
-            "active": true,
+            "active": false,
             "systemName": "webtools-udp",
             "run": {
               "visits": [
@@ -1251,14 +1257,41 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-25T18:32:49Z",
                   "to": "2026-12-25T18:33:22Z",
                   "ms": 33000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-25T18:33:22Z",
+                  "to": "2026-12-25T19:55:21Z",
+                  "ms": 4919000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-25T19:55:21Z",
+                  "to": "2026-12-25T19:56:01Z",
+                  "ms": 40000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-25T19:56:01Z",
+                  "to": "2026-12-25T19:59:43Z",
+                  "ms": 222000
                 }
               ],
-              "activeMs": 38165000,
+              "activeMs": 43346000,
               "untimed": 1,
               "rows": 7,
               "asBuilt": {
-                "amended": 2,
-                "as-planned": 5
+                "amended": 3,
+                "as-planned": 4
               },
               "qa": [
                 {
@@ -1293,7 +1326,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 }
               ],
               "sized": "2026-12-25T02:14:13Z",
-              "merged": null
+              "merged": "2026-12-25T19:59:43Z"
             },
             "group": "other",
             "order": 2
@@ -3803,56 +3836,59 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "title": "verifyJavaFloor skips versioned classes that Java 11 loads",
             "labels": [],
             "created": "2026-12-25",
-            "system": null
+            "system": "gradle-build"
           },
           {
             "issue": 130,
             "title": "webtools-udp: bound the per-handshake INFO logs on the server",
             "labels": [],
             "created": "2026-12-25",
-            "system": null
+            "system": "webtools-udp"
           },
           {
             "issue": 129,
             "title": "Move the multiplatform modules onto the build framework",
             "labels": [],
             "created": "2026-12-25",
-            "system": null
+            "system": "gradle-build"
           },
           {
             "issue": 128,
             "title": "Move the JVM modules onto the build framework",
             "labels": [],
             "created": "2026-12-25",
-            "system": null
+            "system": "gradle-build"
           },
           {
             "issue": 126,
             "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
             "labels": [],
             "created": "2026-12-24",
-            "system": null
+            "system": null,
+            "unassigned": true
           },
           {
             "issue": 124,
             "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
             "labels": [],
             "created": "2026-12-24",
-            "system": null
+            "system": null,
+            "unassigned": true
           },
           {
             "issue": 122,
             "title": "The published POM's SCM connection uses git://, which GitHub no longer serves",
             "labels": [],
             "created": "2026-12-23",
-            "system": null
+            "system": "gradle-build"
           },
           {
             "issue": 116,
             "title": "Record the system type and adoption state of each system",
             "labels": [],
             "created": "2026-12-13",
-            "system": null
+            "system": null,
+            "unassigned": true
           },
           {
             "issue": 113,
@@ -3861,7 +3897,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               "type: bug"
             ],
             "created": "2026-11-30",
-            "system": null
+            "system": null,
+            "unassigned": true
           },
           {
             "issue": 111,
@@ -4057,13 +4094,6 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             ],
             "created": "2026-09-28",
             "system": "webtools-udp"
-          },
-          {
-            "issue": 41,
-            "title": "webtools-udp: rate-bound the per-datagram-drop WARN logs on server and client",
-            "labels": [],
-            "created": "2026-09-26",
-            "system": "webtools-udp"
           }
         ]
       }
@@ -4077,7 +4107,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-25T18:47:57Z",
+        "generated": "2026-12-25T20:14:47Z",
         "asOf": "2026-12-25"
       },
       "links": {
@@ -4190,7 +4220,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-25T18:47:57Z",
+        "generated": "2026-12-25T20:14:47Z",
         "asOf": "2026-12-25",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -5846,7 +5876,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 {
                   "issue": 72,
                   "slug": "configuration",
-                  "step": "qa"
+                  "step": "document"
                 }
               ],
               "next": null,
@@ -9122,17 +9152,63 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/",
             "branch": "feat/issue-72-configuration",
             "system": "bot-runtime",
-            "step": "qa",
-            "detail": "Quality Review 1 running.",
-            "since": "2026-12-25T18:46:15Z",
-            "updated": "2026-12-25T18:46:15Z",
+            "step": "document",
+            "detail": "Document: 5 of 7 stages done; State boards current.",
+            "since": "2026-12-25T19:11:17Z",
+            "updated": "2026-12-25T20:14:43Z",
             "qa": [
               {
                 "pass": 1,
-                "verdict": "running",
+                "verdict": "changes-requested",
                 "date": "2026-12-25",
-                "at": "2026-12-25T18:46:15Z",
-                "findings": {}
+                "at": "2026-12-25T18:53:05Z",
+                "findings": {
+                  "test": 10,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 2,
+                  "other": 8
+                },
+                "route": "remediation",
+                "note": "The code has no finding. All 803 tests this review ran, in 112 classes of three modules, passed, and none was skipped. All 10 findings are on the tests, 2 of them minor. They touch the declared keys, where a value comes from, the unknown keys, the two events, `BotConfig`, the failure that lists every problem, and the configuration tests as a whole."
+              },
+              {
+                "pass": 2,
+                "verdict": "changes-requested",
+                "date": "2026-12-25",
+                "at": "2026-12-25T19:03:20Z",
+                "findings": {
+                  "test": 2,
+                  "code": 2
+                },
+                "severity": {
+                  "minor": 2,
+                  "other": 2
+                },
+                "route": "remediation",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/949b5d33/tests/index.html",
+                "note": "All 776 tests this review ran, in 109 classes of `bottools-core`, passed, and none was skipped. It had 4 findings, 2 of them minor. Two component cases were missing: that a schema made from another keeps its checks and its reserved namespaces, and that the shard range is read by its property name. The changelog and the as-built record did not yet say, as the KDoc and the README did, that a problem never holds the text read for a key."
+              },
+              {
+                "pass": 3,
+                "verdict": "changes-requested",
+                "date": "2026-12-25",
+                "at": "2026-12-25T19:10:12Z",
+                "findings": {
+                  "test": 2,
+                  "code": 1
+                },
+                "severity": {
+                  "minor": 3,
+                  "other": 0
+                },
+                "route": "on-the-spot",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/dda89436/tests/index.html",
+                "note": "All 817 tests this review ran, in 112 classes of three modules, passed, and none was skipped. It had 3 findings, all minor, one of them counted under code though the review found no defect there. Two test cases were missing: one for the checks that a schema made from another keeps, and one for reading a properties file. They touch the declared keys, where a value comes from, and the configuration tests, and were to be added on the spot, with no further review.",
+                "inPlace": "fixed"
               }
             ],
             "qaMax": 3,
@@ -9140,7 +9216,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "fixOf": null,
             "landed": null,
             "reconciliation": {
-              "state": "planned",
+              "state": "partial",
               "landed": null,
               "total": null
             },
@@ -9201,22 +9277,100 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-25T18:29:50Z",
                   "to": "2026-12-25T18:46:15Z",
                   "ms": 985000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-25T18:46:15Z",
+                  "to": "2026-12-25T18:53:05Z",
+                  "ms": 410000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-25T18:53:05Z",
+                  "to": "2026-12-25T18:55:58Z",
+                  "ms": 173000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-25T18:55:58Z",
+                  "to": "2026-12-25T19:03:20Z",
+                  "ms": 442000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-25T19:03:20Z",
+                  "to": "2026-12-25T19:04:29Z",
+                  "ms": 69000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-25T19:04:29Z",
+                  "to": "2026-12-25T19:10:12Z",
+                  "ms": 343000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 3",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-25T19:10:12Z",
+                  "to": "2026-12-25T19:11:17Z",
+                  "ms": 65000
                 }
               ],
-              "activeMs": 7343000,
+              "activeMs": 8845000,
               "untimed": 1,
               "rows": 13,
               "asBuilt": {
-                "as-planned": 12,
+                "as-planned": 10,
+                "amended": 2,
                 "pending": 1
               },
               "qa": [
                 {
                   "pass": 1,
-                  "verdict": "running",
-                  "at": "2026-12-25T18:46:15Z",
-                  "findings": {},
-                  "route": null
+                  "verdict": "changes-requested",
+                  "at": "2026-12-25T18:53:05Z",
+                  "findings": {
+                    "test": 10,
+                    "code": 0
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-25T19:03:20Z",
+                  "findings": {
+                    "test": 2,
+                    "code": 2
+                  },
+                  "route": "remediation"
+                },
+                {
+                  "pass": 3,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-25T19:10:12Z",
+                  "findings": {
+                    "test": 2,
+                    "code": 1
+                  },
+                  "route": "on-the-spot"
                 }
               ],
               "sized": "2026-12-25T16:39:04Z",
@@ -12241,7 +12395,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-25T18:46:35Z",
+        "generated": "2026-12-25T19:33:06Z",
         "asOf": "2026-12-25"
       },
       "links": {
@@ -12269,7 +12423,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanGraphics",
-        "generated": "2026-12-25T18:46:35Z",
+        "generated": "2026-12-25T19:33:06Z",
         "asOf": "2026-12-25",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -12704,10 +12858,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "folder": "../22-split-game-client/",
             "branch": null,
             "system": null,
-            "step": "research",
-            "detail": "Research: 0 of 4 questions returned; open: `building-against-unreleased-libraries`, `generaltools-build-move`, `gametools-releases`, `stage-needs`.",
-            "since": "2026-12-25T18:40:51Z",
-            "updated": "2026-12-25T18:46:16Z",
+            "step": "architecture",
+            "detail": "56 of the 58 outside claims hold and no recommendation rests on the other two; the summary gives the needs of every SpartanUI and client stage, the place of GeneralTools' build move inside 3.0.0, and what GameTools' next two major releases hold.",
+            "since": "2026-12-25T19:31:27Z",
+            "updated": "2026-12-25T19:31:27Z",
             "qa": [],
             "qaMax": 3,
             "status": "planning",
@@ -14778,11 +14932,11 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "SpartanLabsBuildFramework",
       "url": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
       "defaultBranch": "main",
-      "head": "f7a472684f5a1abcd451b079684d525bbdd2c37a",
+      "head": "988ddeaff5c4b809a74939cb2aabf71f2b34bcc3",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-25T18:50:06Z",
+        "generated": "2026-12-25T19:58:37Z",
         "asOf": "2026-12-25"
       },
       "links": {
@@ -14864,7 +15018,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         },
         "46": {
           "path": "docs/plans/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/dashboard.html",
-          "ref": "fix/issue-46-testkit-maven-central-429"
+          "ref": "main"
         },
         "65": {
           "path": "docs/plans/65-roadmap-after-1-0-0/dashboard.html",
@@ -14875,7 +15029,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-25T18:50:06Z",
+        "generated": "2026-12-25T19:58:37Z",
         "asOf": "2026-12-25",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -14976,7 +15130,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "key": "65",
             "issue": 65,
             "title": "Roadmap after 1.0.0",
-            "board": "../65-roadmap-after-1-0-0/dashboard.html"
+            "board": "view/65-roadmap-after-1-0-0/dashboard.html"
           },
           {
             "key": "other",
@@ -15112,8 +15266,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "issue": 46,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-25T19:48:48Z",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -15196,40 +15352,34 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               }
             ],
             "blocks": [],
-            "board": "../65-roadmap-after-1-0-0/dashboard.html",
+            "board": "view/65-roadmap-after-1-0-0/dashboard.html",
             "folder": "../65-roadmap-after-1-0-0/",
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "0 of 31 units landed; #46 in progress; #23 up next.",
+            "detail": "1 of 31 units landed; #23 up next.",
             "since": "2026-12-25T16:52:29Z",
-            "updated": "2026-12-25T17:22:27Z",
+            "updated": "2026-12-25T19:56:13Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
             "fixOf": null,
             "landed": null,
             "reconciliation": {
-              "state": "planned",
-              "landed": 0,
+              "state": "partial",
+              "landed": 1,
               "total": 31
             },
             "active": false,
             "chain": {
               "total": 31,
-              "landed": 0,
+              "landed": 1,
               "dropped": 0,
               "deferred": 0,
               "left": 0,
               "planned": false,
               "done": false,
-              "current": [
-                {
-                  "issue": 46,
-                  "slug": "ci-dependency-resolution",
-                  "step": "branch"
-                }
-              ],
+              "current": [],
               "next": {
                 "issue": 23,
                 "slug": "self-hosting",
@@ -15240,7 +15390,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "n": 1,
                   "issue": 46,
                   "name": "CI's dependency resolution",
-                  "state": "current"
+                  "state": "done"
                 },
                 {
                   "n": 2,
@@ -21076,7 +21226,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           {
             "issue": 46,
             "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-12-20",
             "parent": null,
             "waitsOn": [],
@@ -21084,17 +21235,17 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 65,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               }
             ],
-            "board": "../1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/dashboard.html",
+            "board": "view/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/dashboard.html",
             "folder": "../1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/",
-            "branch": "fix/issue-46-testkit-maven-central-429",
+            "branch": null,
             "system": "continuous-integration",
-            "step": "document",
-            "detail": "Document: 0 of 7 stages done; Documentation review current.",
-            "since": "2026-12-25T18:44:33Z",
-            "updated": "2026-12-25T18:44:33Z",
+            "step": "landed",
+            "detail": "Landed in PR #75.",
+            "since": "2026-12-25T19:53:10Z",
+            "updated": "2026-12-25T19:53:10Z",
             "qa": [
               {
                 "pass": 1,
@@ -21171,15 +21322,20 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               }
             ],
             "qaMax": 3,
-            "status": "building",
+            "status": "landed",
             "fixOf": 5,
-            "landed": null,
+            "landed": {
+              "pr": 75,
+              "merge": "988ddeaff5c4b809a74939cb2aabf71f2b34bcc3",
+              "version": null,
+              "date": "2026-12-25"
+            },
             "reconciliation": {
-              "state": "partial",
+              "state": "as-built",
               "landed": null,
               "total": null
             },
-            "active": true,
+            "active": false,
             "systemName": "Continuous integration",
             "run": {
               "visits": [
@@ -21290,15 +21446,41 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-25T18:42:41Z",
                   "to": "2026-12-25T18:44:33Z",
                   "ms": 112000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-25T18:44:33Z",
+                  "to": "2026-12-25T19:36:53Z",
+                  "ms": 3140000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-25T19:36:53Z",
+                  "to": "2026-12-25T19:37:40Z",
+                  "ms": 47000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-25T19:37:40Z",
+                  "to": "2026-12-25T19:48:46Z",
+                  "ms": 666000
                 }
               ],
-              "activeMs": 6085000,
+              "activeMs": 9938000,
               "untimed": 1,
               "rows": 5,
               "asBuilt": {
                 "amended": 3,
-                "as-planned": 1,
-                "pending": 1
+                "as-planned": 2
               },
               "qa": [
                 {
@@ -21343,7 +21525,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 }
               ],
               "sized": "2026-12-25T16:52:29Z",
-              "merged": null
+              "merged": "2026-12-25T19:48:46Z"
             },
             "group": "other",
             "order": 31
@@ -21601,7 +21783,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "title": "Roadmap after 1.0.0",
             "state": "OPEN",
             "spans": "repositories",
-            "board": "../65-roadmap-after-1-0-0/dashboard.html",
+            "board": "view/65-roadmap-after-1-0-0/dashboard.html",
             "items": [
               {
                 "issue": 9,
@@ -21702,7 +21884,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 46,
                 "title": "CI on main fails at a66ec8b: Plugin tests (TestKit) nested builds get HTTP 429 from Maven Central",
-                "state": "OPEN"
+                "state": "CLOSED",
+                "stateReason": "COMPLETED"
               },
               {
                 "issue": 38,
@@ -21774,6 +21957,13 @@ span.wait-chip.st-closed{border-color:var(--muted)}
         ],
         "unscheduled": [
           {
+            "issue": 74,
+            "title": "The Pages workflow still resolves from Maven Central alone, so Central's HTTP 429 can fail a site deploy",
+            "labels": [],
+            "created": "2026-12-25",
+            "system": "project-site"
+          },
+          {
             "issue": 73,
             "title": "verifyJavaFloor skips versioned classes that the floor's own Java release loads",
             "labels": [],
@@ -21836,11 +22026,11 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "91e870fa604454e94077430fa8b6bd2ce77d5b71",
+      "head": "4d70ccb18f604a1b52be54c6702fb923805daa3c",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-25T18:32:13Z",
+        "generated": "2026-12-25T20:16:56Z",
         "asOf": "2026-12-25"
       },
       "links": {
@@ -21885,7 +22075,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/OrganizationPage",
-        "generated": "2026-12-25T18:32:13Z",
+        "generated": "2026-12-25T20:16:56Z",
         "asOf": "2026-12-25",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -23511,10 +23701,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "folder": "../33-java-floor/",
             "branch": "feat/issue-33-java-floor",
             "system": "shared",
-            "step": "qa",
-            "detail": "The guard with its completed tests is under review.",
-            "since": "2026-12-25T18:30:18Z",
-            "updated": "2026-12-25T18:30:18Z",
+            "step": "document",
+            "detail": "Document: 6 of 7 stages done; Document commit current.",
+            "since": "2026-12-25T19:12:21Z",
+            "updated": "2026-12-25T20:16:49Z",
             "qa": [
               {
                 "pass": 1,
@@ -23550,10 +23740,20 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "pass": 3,
-                "verdict": "running",
+                "verdict": "changes-requested",
                 "date": "2026-12-25",
-                "at": "2026-12-25T18:30:18Z",
-                "findings": {}
+                "at": "2026-12-25T18:53:47Z",
+                "findings": {
+                  "test": 3,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 1,
+                  "other": 2
+                },
+                "note": "The code is right, and all 27 tests of the included build pass. Changes requested for three cases that no test covers: that the guard counts every class folder and every jar, not only the last; a module whose class folders are all missing; and a dependency that cannot be read, which must leave no report of an earlier run of the guard.",
+                "route": "on-the-spot",
+                "inPlace": "fixed"
               }
             ],
             "qaMax": 3,
@@ -23658,15 +23858,32 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-25T18:25:15Z",
                   "to": "2026-12-25T18:30:18Z",
                   "ms": 303000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-25T18:30:18Z",
+                  "to": "2026-12-25T18:53:47Z",
+                  "ms": 1409000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 3",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-25T19:08:25Z",
+                  "to": "2026-12-25T19:12:21Z",
+                  "ms": 236000
                 }
               ],
-              "activeMs": 37780000,
+              "activeMs": 39425000,
               "untimed": 1,
               "rows": 8,
               "asBuilt": {
-                "as-planned": 5,
-                "amended": 1,
-                "pending": 2
+                "as-planned": 7,
+                "amended": 1
               },
               "qa": [
                 {
@@ -23691,10 +23908,13 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 },
                 {
                   "pass": 3,
-                  "verdict": "running",
-                  "at": "2026-12-25T18:30:18Z",
-                  "findings": {},
-                  "route": null
+                  "verdict": "changes-requested",
+                  "at": "2026-12-25T18:53:47Z",
+                  "findings": {
+                    "test": 3,
+                    "code": 0
+                  },
+                  "route": "on-the-spot"
                 }
               ],
               "sized": "2026-12-25T02:51:48Z",
@@ -23892,7 +24112,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-25T17:26:13Z",
+        "generated": "2026-12-25T19:55:08Z",
         "asOf": "2026-12-25"
       },
       "links": {
@@ -23921,11 +24141,18 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           "ref": "main"
         }
       },
-      "unlinked": [],
+      "unlinked": [
+        {
+          "issue": 8,
+          "path": "docs/plans/1-contract-and-dashboards-js/8-js-work-board/dashboard.html",
+          "branch": null,
+          "why": "not on main, and on no branch recorded for it"
+        }
+      ],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/.dashboards",
-        "generated": "2026-12-25T17:26:13Z",
+        "generated": "2026-12-25T19:55:08Z",
         "asOf": "2026-12-25",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -23970,7 +24197,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "key": "1",
             "issue": 1,
             "title": "The contract and dashboards-js: the repository, the contract and module 1 up to its first release",
-            "board": "view/1-contract-and-dashboards-js/dashboard.html"
+            "board": "../1-contract-and-dashboards-js/dashboard.html"
           }
         ],
         "rows": [
@@ -23982,14 +24209,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "parent": null,
             "waitsOn": [],
             "blocks": [],
-            "board": "view/1-contract-and-dashboards-js/dashboard.html",
+            "board": "../1-contract-and-dashboards-js/dashboard.html",
             "folder": "../1-contract-and-dashboards-js/",
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "4 of 10 units landed; #8 up next.",
+            "detail": "4 of 10 units landed; #8 in progress; #9 up next.",
             "since": "2026-12-20T01:34:57Z",
-            "updated": "2026-12-25T17:24:50Z",
+            "updated": "2026-12-25T18:49:35Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -24009,11 +24236,21 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               "left": 0,
               "planned": false,
               "done": false,
-              "current": [],
+              "current": [
+                {
+                  "issue": 8,
+                  "slug": "js-work-board",
+                  "step": "plan"
+                }
+              ],
               "next": {
-                "issue": 8,
-                "slug": "js-work-board",
-                "blockedBy": []
+                "issue": 9,
+                "slug": "js-org-work-board",
+                "blockedBy": [
+                  {
+                    "issue": 8
+                  }
+                ]
               },
               "units": [
                 {
@@ -24044,7 +24281,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "n": 5,
                   "issue": 8,
                   "name": "The repository work board's JavaScript definition",
-                  "state": "todo"
+                  "state": "current"
                 },
                 {
                   "n": 6,
@@ -24979,7 +25216,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "hold": "enables"
               }
             ],
-            "board": "view/1-contract-and-dashboards-js/7-js-preview/dashboard.html",
+            "board": "../1-contract-and-dashboards-js/7-js-preview/dashboard.html",
             "folder": "../1-contract-and-dashboards-js/7-js-preview/",
             "branch": null,
             "system": "dashboards-js",
@@ -25430,22 +25667,62 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "hold": "blocks"
               }
             ],
-            "board": null,
-            "folder": null,
+            "board": "../1-contract-and-dashboards-js/8-js-work-board/dashboard.html",
+            "folder": "../1-contract-and-dashboards-js/8-js-work-board/",
             "branch": null,
             "system": "dashboards-js",
-            "step": null,
-            "detail": "Filed as #8; its run has not started.",
+            "step": "plan",
+            "detail": "The unit's part of the design holds against the code as it stands: no scope, seam or tier changes, and two landed tests that would pass over the expected documents are to be fixed with it.",
+            "since": "2026-12-25T19:08:45Z",
+            "updated": "2026-12-25T19:54:49Z",
             "qa": [],
-            "qaMax": null,
-            "status": "next",
+            "qaMax": 3,
+            "status": "planning",
+            "fixOf": null,
             "landed": null,
             "reconciliation": null,
-            "active": false,
-            "next": true,
-            "blockedBy": [],
+            "active": true,
             "systemName": "dashboards-js",
-            "run": null,
+            "run": {
+              "visits": [
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 1",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-25T18:49:35Z",
+                  "to": "2026-12-25T19:05:49Z",
+                  "ms": 974000
+                },
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 2",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-25T19:08:08Z",
+                  "to": "2026-12-25T19:08:45Z",
+                  "ms": 37000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 67,
+                  "from": "2026-12-25T19:08:45Z",
+                  "to": "2026-12-25T19:08:45Z",
+                  "ms": 0
+                }
+              ],
+              "activeMs": 1011000,
+              "untimed": 1,
+              "rows": 10,
+              "asBuilt": {
+                "pending": 10
+              },
+              "qa": [],
+              "sized": "2026-12-25T18:49:35Z",
+              "merged": null
+            },
             "group": "1",
             "order": 5
           },
@@ -25483,10 +25760,16 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "detail": "Filed as #9; its run has not started.",
             "qa": [],
             "qaMax": null,
-            "status": "not-started",
+            "status": "next",
             "landed": null,
             "reconciliation": null,
             "active": false,
+            "next": true,
+            "blockedBy": [
+              {
+                "issue": 8
+              }
+            ],
             "systemName": "dashboards-js",
             "run": null,
             "group": "1",
@@ -25699,7 +25982,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "issue": 1,
             "title": "The contract and dashboards-js: the repository, the contract and module 1 up to its first release",
             "state": "OPEN",
-            "board": "view/1-contract-and-dashboards-js/dashboard.html",
+            "board": "../1-contract-and-dashboards-js/dashboard.html",
             "items": [
               {
                 "issue": 4,

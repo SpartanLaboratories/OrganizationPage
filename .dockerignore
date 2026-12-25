@@ -1,5 +1,6 @@
 .git
 .github
-.gradle
-.kotlin
+# At any depth: build-logic has local build state of its own, and a bare name matches at the root only.
+**/.gradle
+**/.kotlin
 **/build

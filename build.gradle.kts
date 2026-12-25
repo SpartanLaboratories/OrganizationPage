@@ -25,7 +25,7 @@ dokka {
 
 // One place for what every Dokka configuration must carry, the root aggregate and each module alike:
 // each module renders its own pages with its own configuration, and the root block styles only the
-// aggregate index. The build has no convention plugin, so the hook lives here.
+// aggregate index.
 //  - failOnWarning: without it a broken KDoc link is only a warning and the build passes.
 //  - reportUndocumented is left at its default (off): many existing public declarations carry no KDoc yet.
 allprojects {
@@ -49,4 +49,12 @@ configurations.consumable("apiReferenceElements") {
         type = ArtifactTypeDefinition.DIRECTORY_TYPE
         builtBy(tasks.named("dokkaGeneratePublicationHtml"))
     }
+}
+
+// `check` does not reach an included build by itself: this runs build-logic's tests with every other test, in
+// `./gradlew build` and `./gradlew check` alike. It names the guard of each JVM module as well, so a module that has
+// lost its Java floor fails the build.
+tasks.check {
+    dependsOn(gradle.includedBuild("build-logic").task(":check"))
+    dependsOn(":shared:verifyJavaFloor", ":server:verifyJavaFloor", ":workflow-checks:verifyJavaFloor")
 }

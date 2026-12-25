@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/OrganizationPage",
-  "generated": "2026-12-24T02:26:30Z",
-  "asOf": "2026-12-24",
+  "generated": "2026-12-25T20:16:54Z",
+  "asOf": "2026-12-25",
   "tree": {
-    "ref": "fix/issue-32-log-errors-with-kotlin-logging",
-    "sha": "7f6bb1f"
+    "ref": "main",
+    "sha": "b1d6dd7"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -1424,19 +1424,20 @@
     {
       "issue": 32,
       "title": "Log the server's unhandled errors through kotlin-logging",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-11-21",
       "parent": null,
       "waitsOn": [],
       "blocks": [],
       "board": "32-log-unhandled-errors/dashboard.html",
       "folder": "32-log-unhandled-errors/",
-      "branch": "fix/issue-32-log-errors-with-kotlin-logging",
+      "branch": null,
       "system": "server",
-      "step": "document",
-      "detail": "Document: 5 of 7 stages done; State boards current.",
-      "since": "2026-12-24T01:44:07Z",
-      "updated": "2026-12-24T02:21:42Z",
+      "step": "landed",
+      "detail": "Landed in PR #101.",
+      "since": "2026-12-24T03:24:04Z",
+      "updated": "2026-12-24T03:24:04Z",
       "qa": [
         {
           "pass": 1,
@@ -1474,15 +1475,20 @@
         }
       ],
       "qaMax": 3,
-      "status": "building",
+      "status": "landed",
       "fixOf": null,
-      "landed": null,
+      "landed": {
+        "pr": 101,
+        "merge": "992b3a6eb2756a1df914b6b0da3dfee1b931095b",
+        "version": null,
+        "date": "2026-12-24"
+      },
       "reconciliation": {
-        "state": "planned",
+        "state": "as-built",
         "landed": null,
         "total": null
       },
-      "active": true,
+      "active": false,
       "systemName": "server",
       "run": {
         "visits": [
@@ -1539,9 +1545,45 @@
             "from": "2026-12-24T01:37:26Z",
             "to": "2026-12-24T01:44:07Z",
             "ms": 401000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 1",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-24T01:44:07Z",
+            "to": "2026-12-24T02:33:05Z",
+            "ms": 2938000
+          },
+          {
+            "step": "document",
+            "label": "Document · visit 2",
+            "family": "landing",
+            "shade": 0,
+            "from": "2026-12-24T03:14:11Z",
+            "to": "2026-12-24T03:14:49Z",
+            "ms": 38000
+          },
+          {
+            "step": "landing",
+            "label": "Landing",
+            "family": "landing",
+            "shade": 50,
+            "from": "2026-12-24T03:14:49Z",
+            "to": "2026-12-24T03:17:56Z",
+            "ms": 187000
+          },
+          {
+            "step": "merge",
+            "label": "Merge",
+            "family": "landing",
+            "shade": 100,
+            "from": "2026-12-24T03:17:56Z",
+            "to": "2026-12-24T03:20:37Z",
+            "ms": 161000
           }
         ],
-        "activeMs": 2497000,
+        "activeMs": 5821000,
         "untimed": 1,
         "rows": 4,
         "asBuilt": {
@@ -1571,10 +1613,244 @@
           }
         ],
         "sized": "2026-12-24T01:02:30Z",
-        "merged": null
+        "merged": "2026-12-24T03:20:37Z"
       },
       "group": "other",
       "order": 5
+    },
+    {
+      "issue": 33,
+      "title": "Set a Java floor apart from the toolchain",
+      "state": "OPEN",
+      "created": "2026-11-21",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": "33-java-floor/dashboard.html",
+      "folder": "33-java-floor/",
+      "branch": "feat/issue-33-java-floor",
+      "system": "shared",
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-25T19:12:21Z",
+      "updated": "2026-12-25T20:16:49Z",
+      "qa": [
+        {
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T17:28:34Z",
+          "findings": {
+            "test": 7,
+            "code": 1
+          },
+          "severity": {
+            "minor": 0,
+            "other": 8
+          },
+          "route": "re-plan-then-remediation",
+          "note": "All 24 tests of the included build pass, and `verifyJavaFloor` passes in the three modules. Changes requested, with eight findings. The one in the code: the guard skips every class under `META-INF/versions/`, though Java 21 loads the ones there for release 21 and below, so a class above the floor among them goes unseen. The seven in the tests: several ways the guard's wiring could break have no test. The plan is corrected first, because it leaves those classes out too, and the code follows it. The findings touch the guard and the included build that sets it up."
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T18:25:15Z",
+          "findings": {
+            "test": 5,
+            "code": 0
+          },
+          "severity": {
+            "minor": 4,
+            "other": 1
+          },
+          "route": "remediation",
+          "note": "The code is right: all 26 tests of the included build pass, and `verifyJavaFloor` passes in the three modules. Changes requested for five cases that no test covers: that Gradle runs the guard's check at all, a versioned class in a folder or in a package, a missing runtime dependency, the cause the guard gives when it cannot read a file, and the guard still running when it has no class to read. The correction adds the missing cases to the tests and leaves the guard as it is."
+        },
+        {
+          "pass": 3,
+          "verdict": "changes-requested",
+          "date": "2026-12-25",
+          "at": "2026-12-25T18:53:47Z",
+          "findings": {
+            "test": 3,
+            "code": 0
+          },
+          "severity": {
+            "minor": 1,
+            "other": 2
+          },
+          "note": "The code is right, and all 27 tests of the included build pass. Changes requested for three cases that no test covers: that the guard counts every class folder and every jar, not only the last; a module whose class folders are all missing; and a dependency that cannot be read, which must leave no report of an earlier run of the guard.",
+          "route": "on-the-spot",
+          "inPlace": "fixed"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "shared",
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-25T02:51:48Z",
+            "to": "2026-12-25T03:08:23Z",
+            "ms": 995000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-25T08:17:13Z",
+            "to": "2026-12-25T08:20:22Z",
+            "ms": 189000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-25T08:20:22Z",
+            "to": "2026-12-25T08:20:22Z",
+            "ms": 0
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-25T08:20:22Z",
+            "to": "2026-12-25T16:51:20Z",
+            "ms": 30658000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-25T16:51:20Z",
+            "to": "2026-12-25T16:56:30Z",
+            "ms": 310000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-25T16:56:30Z",
+            "to": "2026-12-25T17:08:24Z",
+            "ms": 714000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T17:08:24Z",
+            "to": "2026-12-25T17:28:34Z",
+            "ms": 1210000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T17:28:34Z",
+            "to": "2026-12-25T18:02:40Z",
+            "ms": 2046000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T18:02:40Z",
+            "to": "2026-12-25T18:25:15Z",
+            "ms": 1355000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T18:25:15Z",
+            "to": "2026-12-25T18:30:18Z",
+            "ms": 303000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-25T18:30:18Z",
+            "to": "2026-12-25T18:53:47Z",
+            "ms": 1409000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 3",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-25T19:08:25Z",
+            "to": "2026-12-25T19:12:21Z",
+            "ms": 236000
+          }
+        ],
+        "activeMs": 39425000,
+        "untimed": 1,
+        "rows": 8,
+        "asBuilt": {
+          "as-planned": 7,
+          "amended": 1
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T17:28:34Z",
+            "findings": {
+              "test": 7,
+              "code": 1
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T18:25:15Z",
+            "findings": {
+              "test": 5,
+              "code": 0
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "changes-requested",
+            "at": "2026-12-25T18:53:47Z",
+            "findings": {
+              "test": 3,
+              "code": 0
+            },
+            "route": "on-the-spot"
+          }
+        ],
+        "sized": "2026-12-25T02:51:48Z",
+        "merged": null
+      },
+      "group": "other",
+      "order": 6
     }
   ],
   "roadmap": [
@@ -1603,6 +1879,13 @@
     }
   ],
   "unscheduled": [
+    {
+      "issue": 118,
+      "title": "The build framework's card on the organization's page",
+      "labels": [],
+      "created": "2026-12-25",
+      "system": "shared"
+    },
     {
       "issue": 95,
       "title": "No test covers the server's CORS origins, default headers or compression",
@@ -1744,15 +2027,7 @@
       "title": "Set a Java floor apart from the toolchain",
       "labels": [],
       "created": "2026-11-21",
-      "system": null,
-      "unassigned": true
-    },
-    {
-      "issue": 32,
-      "title": "Log the server's unhandled errors through kotlin-logging",
-      "labels": [],
-      "created": "2026-11-21",
-      "system": "server"
+      "system": "shared"
     }
   ]
 }
