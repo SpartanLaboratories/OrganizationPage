@@ -1,6 +1,7 @@
 package com.spartanlaboratories.web.components
 
-import androidx.compose.runtime.Composable
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlaboratories.shared.model.Contact
 import com.spartanlaboratories.shared.model.FocusArea
 import com.spartanlaboratories.shared.model.Organization
@@ -8,6 +9,10 @@ import com.spartanlaboratories.shared.model.Person
 import com.spartanlaboratories.shared.model.Project
 import com.spartanlaboratories.shared.model.Subsidiary
 import com.spartanlaboratories.web.styles.AppStylesheet
+//endregion
+
+//region 2. Intended Function
+import androidx.compose.runtime.Composable
 import org.jetbrains.compose.web.dom.A
 import org.jetbrains.compose.web.dom.Article
 import org.jetbrains.compose.web.dom.Div
@@ -19,6 +24,7 @@ import org.jetbrains.compose.web.dom.Section
 import org.jetbrains.compose.web.dom.Span
 import org.jetbrains.compose.web.dom.Text
 import org.jetbrains.compose.web.dom.Ul
+//endregion
 
 @Composable
 fun Hero(organization: Organization) {

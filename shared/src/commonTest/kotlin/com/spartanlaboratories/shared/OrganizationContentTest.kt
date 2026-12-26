@@ -1,11 +1,18 @@
 package com.spartanlaboratories.shared
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlaboratories.shared.api.ApiJson
 import com.spartanlaboratories.shared.content.OrganizationContent
 import com.spartanlaboratories.shared.model.Organization
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+//endregion
 
 class OrganizationContentTest {
     private val organization = OrganizationContent.organization

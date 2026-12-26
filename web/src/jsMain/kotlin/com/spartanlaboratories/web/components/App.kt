@@ -1,13 +1,19 @@
 package com.spartanlaboratories.web.components
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
+import com.spartanlaboratories.web.data.OrganizationRepository
+//endregion
+
+//region 2. Intended Function
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import com.spartanlaboratories.web.data.OrganizationRepository
 import org.jetbrains.compose.web.dom.Main
+//endregion
 
 @Composable
 fun App() {

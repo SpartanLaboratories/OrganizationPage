@@ -1,9 +1,16 @@
 package com.spartanlaboratories.testing.gating.workflows
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
 import com.spartanlaboratories.testing.support.workflows.DeployWorkflow
+//endregion
+
+//region 4. Programming Infrastructure and Support
+// 4.3 Testing
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+//endregion
 
 /**
  * The deploy workflow's push filter is ordered, and a mistake in it leaves no run and no error: GitHub

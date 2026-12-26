@@ -130,9 +130,9 @@ Baseline: `main` at `e9ace62`.
   `publish-docs.yml:103`.
 - **The workflow checks.** [`workflow-checks`](../../../workflow-checks/build.gradle.kts) is a
   module of tests only. Its reader, `DeployWorkflow`, reads the deploy workflow alone, as lines of
-  text (`support/workflows/DeployWorkflow.kt:10-41`); `Bash` finds a shell to run a step's body
-  with (`support/workflows/Bash.kt:6-27`). Three test classes each carry their own copy of the
-  code that runs a step (`integration/workflows/StagingMarkingTest.kt:49-63`,
+  text (`support/workflows/DeployWorkflow.kt:13-44`); `Bash` finds a shell to run a step's body
+  with (`support/workflows/Bash.kt:9-30`). Three test classes each carry their own copy of the
+  code that runs a step (`integration/workflows/StagingMarkingTest.kt:62-76`,
   `integration/workflows/StagingTargetCheckTest.kt:53-73`,
   `gating/workflows/StagingTargetCheckTest.kt:54-74`). The module declares `.github/workflows` as
   the only input of its tests (`workflow-checks/build.gradle.kts:17-21`) and runs two test sets,
