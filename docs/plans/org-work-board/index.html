@@ -613,7 +613,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-26T03:54:03Z",
+  "generated": "2026-12-26T05:46:42Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -15909,11 +15909,11 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "SpartanLabsBuildFramework",
       "url": "https://github.com/SpartanLaboratories/SpartanLabsBuildFramework",
       "defaultBranch": "main",
-      "head": "c60fbcfb0710c4a1b5a2541010d76f10a8b9ace3",
+      "head": "c9b3b6aebef5d44871065e3739eae297e5d45912",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-26T02:43:34Z",
+        "generated": "2026-12-26T05:44:20Z",
         "asOf": "2026-12-26"
       },
       "links": {
@@ -15973,6 +15973,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           "path": "docs/plans/1-jvm-build-framework/14-first-release/dashboard.html",
           "ref": "main"
         },
+        "23": {
+          "path": "docs/plans/23-self-hosting/dashboard.html",
+          "ref": "main"
+        },
         "33": {
           "path": "docs/plans/1-jvm-build-framework/3-repository-build/33-pom-scm-and-licence/dashboard.html",
           "ref": "main"
@@ -16002,18 +16006,11 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           "ref": "main"
         }
       },
-      "unlinked": [
-        {
-          "issue": 23,
-          "path": "docs/plans/23-self-hosting/dashboard.html",
-          "branch": null,
-          "why": "not on main, and on no branch recorded for it"
-        }
-      ],
+      "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-26T02:43:34Z",
+        "generated": "2026-12-26T05:44:20Z",
         "asOf": "2026-12-26",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -16114,7 +16111,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "key": "65",
             "issue": 65,
             "title": "Roadmap after 1.0.0",
-            "board": null
+            "board": "view/65-roadmap-after-1-0-0/dashboard.html"
           },
           {
             "key": "other",
@@ -16330,8 +16327,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "issue": 23,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-26T05:40:45Z",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -16372,14 +16371,14 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               }
             ],
             "blocks": [],
-            "board": null,
-            "folder": null,
+            "board": "view/65-roadmap-after-1-0-0/dashboard.html",
+            "folder": "../65-roadmap-after-1-0-0/",
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "1 of 37 units landed; #23 in progress; #57 up next.",
+            "detail": "2 of 37 units landed; #57 up next.",
             "since": "2026-12-25T16:52:29Z",
-            "updated": "2026-12-26T01:05:27Z",
+            "updated": "2026-12-26T05:41:24Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -16387,25 +16386,19 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "landed": null,
             "reconciliation": {
               "state": "partial",
-              "landed": 1,
+              "landed": 2,
               "total": 37
             },
             "active": false,
             "chain": {
               "total": 37,
-              "landed": 1,
+              "landed": 2,
               "dropped": 0,
               "deferred": 0,
               "left": 0,
               "planned": false,
               "done": false,
-              "current": [
-                {
-                  "issue": 23,
-                  "slug": "self-hosting",
-                  "step": null
-                }
-              ],
+              "current": [],
               "next": {
                 "issue": 57,
                 "slug": "own-release-guard",
@@ -16422,7 +16415,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "n": 2,
                   "issue": 23,
                   "name": "The framework built by its own release",
-                  "state": "current"
+                  "state": "done"
                 },
                 {
                   "n": 3,
@@ -20777,7 +20770,9 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "issue": 23,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-26T05:40:45Z",
                 "hold": "enables"
               },
               {
@@ -21368,7 +21363,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
           {
             "issue": 23,
             "title": "test-harness and acceptance-tests built by the latest release",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-12-07",
             "parent": null,
             "waitsOn": [
@@ -21385,33 +21381,74 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 79,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               },
               {
                 "issue": 65,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               }
             ],
-            "board": null,
-            "folder": null,
+            "board": "view/23-self-hosting/dashboard.html",
+            "folder": "../23-self-hosting/",
             "branch": null,
             "system": "test-harness",
-            "step": "plan",
-            "detail": "The consequences are recorded: no published file changes, the framework's latest release builds two of this repository's modules from now on, and six follow-ups are listed, first the conventions those two modules still switch off.",
-            "since": "2026-12-26T01:12:12Z",
-            "updated": "2026-12-26T02:31:52Z",
-            "qa": [],
+            "step": "landed",
+            "detail": "Landed in PR #81.",
+            "since": "2026-12-26T05:40:44Z",
+            "updated": "2026-12-26T05:40:44Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-26",
+                "at": "2026-12-26T03:36:47Z",
+                "findings": {
+                  "test": 6,
+                  "code": 2
+                },
+                "severity": {
+                  "minor": 4,
+                  "other": 4
+                },
+                "route": "re-plan-then-remediation",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "23-self-hosting/ca070e8d/tests/index.html"
+              },
+              {
+                "pass": 2,
+                "verdict": "changes-requested",
+                "date": "2026-12-26",
+                "at": "2026-12-26T04:13:16Z",
+                "findings": {
+                  "test": 0,
+                  "code": 3
+                },
+                "severity": {
+                  "minor": 3,
+                  "other": 0
+                },
+                "route": "on-the-spot",
+                "report": "build/reports/tests/index.html",
+                "reportCopy": "23-self-hosting/949b5d33/tests/index.html",
+                "inPlace": "fixed"
+              }
+            ],
             "qaMax": 3,
-            "status": "planning",
+            "status": "landed",
             "fixOf": null,
-            "landed": null,
+            "landed": {
+              "pr": 81,
+              "merge": "c9b3b6aebef5d44871065e3739eae297e5d45912",
+              "version": null,
+              "date": "2026-12-26"
+            },
             "reconciliation": {
-              "state": "planned",
+              "state": "as-built",
               "landed": null,
               "total": null
             },
-            "active": true,
+            "active": false,
             "systemName": "Test harness",
             "run": {
               "visits": [
@@ -21432,17 +21469,129 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                   "from": "2026-12-26T01:12:12Z",
                   "to": "2026-12-26T01:12:12Z",
                   "ms": 0
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-26T01:12:12Z",
+                  "to": "2026-12-26T02:33:53Z",
+                  "ms": 4901000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-26T02:33:53Z",
+                  "to": "2026-12-26T02:33:53Z",
+                  "ms": 0
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-26T02:33:53Z",
+                  "to": "2026-12-26T02:58:51Z",
+                  "ms": 1498000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-26T02:58:51Z",
+                  "to": "2026-12-26T03:36:47Z",
+                  "ms": 2276000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Resolution",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-26T03:36:47Z",
+                  "to": "2026-12-26T04:01:27Z",
+                  "ms": 1480000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-26T04:01:27Z",
+                  "to": "2026-12-26T04:13:16Z",
+                  "ms": 709000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-26T04:13:16Z",
+                  "to": "2026-12-26T04:15:42Z",
+                  "ms": 146000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-26T04:15:42Z",
+                  "to": "2026-12-26T05:25:24Z",
+                  "ms": 4182000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-26T05:25:24Z",
+                  "to": "2026-12-26T05:26:58Z",
+                  "ms": 94000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-26T05:26:58Z",
+                  "to": "2026-12-26T05:40:44Z",
+                  "ms": 826000
                 }
               ],
-              "activeMs": 452000,
+              "activeMs": 16564000,
               "untimed": 1,
               "rows": 12,
               "asBuilt": {
-                "pending": 12
+                "as-planned": 9,
+                "amended": 3
               },
-              "qa": [],
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-26T03:36:47Z",
+                  "findings": {
+                    "test": 6,
+                    "code": 2
+                  },
+                  "route": "re-plan-then-remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-26T04:13:16Z",
+                  "findings": {
+                    "test": 0,
+                    "code": 3
+                  },
+                  "route": "on-the-spot"
+                }
+              ],
               "sized": "2026-12-26T01:04:40Z",
-              "merged": null
+              "merged": "2026-12-26T05:40:44Z"
             },
             "group": "other",
             "order": 19
@@ -22380,8 +22529,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
                 "hold": "enables"
               }
             ],
-            "board": null,
-            "folder": null,
+            "board": "../1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/dashboard.html",
+            "folder": "../1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/",
             "branch": null,
             "system": "continuous-integration",
             "step": "landed",
@@ -23110,8 +23259,10 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               },
               {
                 "issue": 23,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-26T05:40:45Z",
+                "build": "pre-built",
                 "locality": "local-repository"
               }
             ],
@@ -23202,7 +23353,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
             "title": "Roadmap after 1.0.0",
             "state": "OPEN",
             "spans": "repositories",
-            "board": null,
+            "board": "view/65-roadmap-after-1-0-0/dashboard.html",
             "items": [
               {
                 "issue": 74,
@@ -23369,7 +23520,8 @@ span.wait-chip.st-closed{border-color:var(--muted)}
               {
                 "issue": 23,
                 "title": "test-harness and acceptance-tests built by the latest release",
-                "state": "OPEN"
+                "state": "CLOSED",
+                "stateReason": "COMPLETED"
               },
               {
                 "issue": 22,
@@ -23447,7 +23599,7 @@ span.wait-chip.st-closed{border-color:var(--muted)}
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "1f063a5b17327fa49aebdf341167b6895a8d3a32",
+      "head": "3d903911633788d52cf237c61929f9c71202c7d0",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
