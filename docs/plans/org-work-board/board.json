@@ -2,7 +2,7 @@
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-26T02:35:30Z",
+  "generated": "2026-12-26T03:54:03Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -13,8 +13,8 @@
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-25T23:13:48Z",
-        "asOf": "2026-12-25"
+        "generated": "2026-12-26T02:40:19Z",
+        "asOf": "2026-12-26"
       },
       "links": {
         "workBoard": "docs/plans/index.html",
@@ -87,8 +87,8 @@
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/WebTools",
-        "generated": "2026-12-25T23:13:48Z",
-        "asOf": "2026-12-25",
+        "generated": "2026-12-26T02:40:19Z",
+        "asOf": "2026-12-26",
         "links": {
           "repoBoard": "../../dashboards/index.html",
           "readme": "../README.md"
@@ -3496,8 +3496,8 @@
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-25T23:13:56Z",
-        "asOf": "2026-12-25"
+        "generated": "2026-12-26T03:35:28Z",
+        "asOf": "2026-12-26"
       },
       "links": {
         "workBoard": "docs/plans/index.html",
@@ -3605,12 +3605,19 @@
           "ref": "main"
         }
       },
-      "unlinked": [],
+      "unlinked": [
+        {
+          "issue": 94,
+          "path": "docs/plans/94-bottools-and-magicbot/dashboard.html",
+          "branch": null,
+          "why": "not on main, and on no branch recorded for it"
+        }
+      ],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-25T23:13:56Z",
-        "asOf": "2026-12-25",
+        "generated": "2026-12-26T03:35:28Z",
+        "asOf": "2026-12-26",
         "links": {
           "repoBoard": "../../dashboards/index.html"
         },
@@ -3780,7 +3787,7 @@
             "key": "1",
             "issue": 1,
             "title": "BotTools consolidation & MagicBot (tracking)",
-            "board": "view/1-bottools-consolidation/dashboard.html"
+            "board": null
           },
           {
             "key": "94",
@@ -3804,8 +3811,8 @@
             "parent": null,
             "waitsOn": [],
             "blocks": [],
-            "board": "view/1-bottools-consolidation/dashboard.html",
-            "folder": "../1-bottools-consolidation/",
+            "board": null,
+            "folder": null,
             "branch": null,
             "system": null,
             "step": "implementation",
@@ -5235,8 +5242,8 @@
                 "hold": "enables"
               }
             ],
-            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
-            "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/",
+            "board": null,
+            "folder": null,
             "branch": null,
             "system": null,
             "step": "landed",
@@ -6313,18 +6320,100 @@
             "folder": null,
             "branch": null,
             "system": null,
-            "step": null,
-            "detail": "",
+            "step": "architecture",
+            "detail": "The design is accepted after its check: one order of 36 entries over nine units in four repositories, with corrections to the needs between entries, the steps that hold one back, the values of the GitHub Project and the wording of the issues it amends.",
+            "since": "2026-12-26T01:29:14Z",
+            "updated": "2026-12-26T03:25:14Z",
             "qa": [],
-            "status": "not-started",
-            "tracker": {
-              "branch": null,
-              "pr": null
-            },
-            "active": false,
+            "qaMax": 3,
+            "status": "planning",
+            "fixOf": null,
             "landed": null,
             "reconciliation": null,
-            "systemName": null,
+            "active": false,
+            "chain": {
+              "total": 9,
+              "landed": 0,
+              "dropped": 0,
+              "deferred": 0,
+              "left": 0,
+              "planned": false,
+              "done": false,
+              "current": [
+                {
+                  "issue": 1,
+                  "slug": "bottools",
+                  "step": "implementation"
+                }
+              ],
+              "next": {
+                "issue": 1,
+                "repo": "SpartanLaboratories/MagicBot",
+                "slug": "magicbot",
+                "blockedBy": []
+              },
+              "units": [
+                {
+                  "n": 1,
+                  "issue": 1,
+                  "repo": "SpartanLaboratories/MagicBot",
+                  "name": "MagicBot: its design, its phases and its `1.0.0`",
+                  "state": "todo"
+                },
+                {
+                  "n": 2,
+                  "issue": 36,
+                  "repo": "SpartanLaboratories/.github",
+                  "name": "The release process and the publishing plugin",
+                  "state": "todo"
+                },
+                {
+                  "n": 3,
+                  "issue": null,
+                  "name": "A library's snapshots, published on a schedule",
+                  "state": "todo"
+                },
+                {
+                  "n": 4,
+                  "issue": 67,
+                  "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                  "name": "The framework's plugin for a JVM application",
+                  "state": "todo"
+                },
+                {
+                  "n": 5,
+                  "issue": 91,
+                  "name": "`TextCodecs.list` and an item whose stored form is empty",
+                  "state": "todo"
+                },
+                {
+                  "n": 6,
+                  "issue": 83,
+                  "name": "The logo and the version row on the site's dark headers",
+                  "state": "todo"
+                },
+                {
+                  "n": 7,
+                  "issue": 89,
+                  "name": "The library's build on the framework",
+                  "state": "todo"
+                },
+                {
+                  "n": 8,
+                  "issue": 1,
+                  "name": "The library: `bottools` to `1.0.0` and after",
+                  "state": "current"
+                },
+                {
+                  "n": 9,
+                  "issue": 9,
+                  "repo": "SpartanLaboratories/MagicBot",
+                  "name": "MagicBot's one site",
+                  "state": "todo"
+                }
+              ]
+            },
+            "systemName": "KotlinBottools, Build and CI skeleton, Text parsing and codecs, Another repository",
             "run": null,
             "group": "94",
             "order": 0
@@ -11338,8 +11427,8 @@
                 "hold": "enables"
               }
             ],
-            "board": "view/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/dashboard.html",
-            "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/",
+            "board": null,
+            "folder": null,
             "branch": null,
             "system": "bot-runtime",
             "step": "landed",
@@ -11599,6 +11688,105 @@
             },
             "group": "other",
             "order": 20
+          },
+          {
+            "issue": 83,
+            "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
+            "state": "OPEN",
+            "created": "2026-12-24",
+            "parent": null,
+            "waitsOn": [],
+            "blocks": [],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "build-and-ci-skeleton",
+            "step": null,
+            "detail": "",
+            "qa": [],
+            "status": "not-started",
+            "tracker": {
+              "branch": null,
+              "pr": null
+            },
+            "active": false,
+            "landed": null,
+            "reconciliation": null,
+            "systemName": "Build and CI skeleton",
+            "run": null,
+            "group": "other",
+            "order": 21
+          },
+          {
+            "issue": 89,
+            "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
+            "state": "OPEN",
+            "created": "2026-12-24",
+            "parent": null,
+            "waitsOn": [
+              {
+                "issue": 36,
+                "repo": "SpartanLaboratories/.github",
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-organization"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 65,
+                "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "build-and-ci-skeleton",
+            "step": null,
+            "detail": "",
+            "qa": [],
+            "status": "not-started",
+            "tracker": {
+              "branch": null,
+              "pr": null
+            },
+            "active": false,
+            "landed": null,
+            "reconciliation": null,
+            "systemName": "Build and CI skeleton",
+            "run": null,
+            "group": "other",
+            "order": 22
+          },
+          {
+            "issue": 91,
+            "title": "TextCodecs.list: parse accepts an item whose stored form is empty, which encode then refuses",
+            "state": "OPEN",
+            "created": "2026-12-25",
+            "parent": null,
+            "waitsOn": [],
+            "blocks": [],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "text-codecs",
+            "step": null,
+            "detail": "",
+            "qa": [],
+            "status": "not-started",
+            "tracker": {
+              "branch": null,
+              "pr": null
+            },
+            "active": false,
+            "landed": null,
+            "reconciliation": null,
+            "systemName": "Text parsing and codecs",
+            "run": null,
+            "group": "other",
+            "order": 23
           }
         ],
         "roadmap": [
@@ -11606,7 +11794,7 @@
             "issue": 1,
             "title": "BotTools consolidation & MagicBot (tracking)",
             "state": "OPEN",
-            "board": "view/1-bottools-consolidation/dashboard.html",
+            "board": null,
             "items": [
               {
                 "issue": 2,
@@ -11709,34 +11897,54 @@
             "state": "OPEN",
             "spans": "repositories",
             "board": null,
-            "items": []
+            "items": [
+              {
+                "issue": 1,
+                "repo": "SpartanLaboratories/MagicBot",
+                "title": null
+              },
+              {
+                "issue": 36,
+                "repo": "SpartanLaboratories/.github",
+                "title": null
+              },
+              {
+                "issue": 67,
+                "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                "title": null
+              },
+              {
+                "issue": 91,
+                "title": null,
+                "state": "OPEN"
+              },
+              {
+                "issue": 83,
+                "title": null,
+                "state": "OPEN"
+              },
+              {
+                "issue": 89,
+                "title": null,
+                "state": "OPEN"
+              },
+              {
+                "issue": 1,
+                "title": "BotTools consolidation & MagicBot (tracking)",
+                "state": "OPEN"
+              },
+              {
+                "issue": 9,
+                "repo": "SpartanLaboratories/MagicBot",
+                "title": null
+              }
+            ]
           }
         ],
         "unscheduled": [
           {
-            "issue": 91,
-            "title": "TextCodecs.list: parse accepts an item whose stored form is empty, which encode then refuses",
-            "labels": [],
-            "created": "2026-12-25",
-            "system": "text-codecs"
-          },
-          {
-            "issue": 89,
-            "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
-            "labels": [],
-            "created": "2026-12-24",
-            "system": "build-and-ci-skeleton"
-          },
-          {
             "issue": 85,
             "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
-            "labels": [],
-            "created": "2026-12-24",
-            "system": "build-and-ci-skeleton"
-          },
-          {
-            "issue": 83,
-            "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
             "labels": [],
             "created": "2026-12-24",
             "system": "build-and-ci-skeleton"
@@ -15094,7 +15302,7 @@
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-26T01:32:55Z",
+        "generated": "2026-12-26T02:43:34Z",
         "asOf": "2026-12-26"
       },
       "links": {
@@ -15183,11 +15391,18 @@
           "ref": "main"
         }
       },
-      "unlinked": [],
+      "unlinked": [
+        {
+          "issue": 23,
+          "path": "docs/plans/23-self-hosting/dashboard.html",
+          "branch": null,
+          "why": "not on main, and on no branch recorded for it"
+        }
+      ],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-        "generated": "2026-12-26T01:32:55Z",
+        "generated": "2026-12-26T02:43:34Z",
         "asOf": "2026-12-26",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -20551,7 +20766,7 @@
                 "state": "CLOSED",
                 "stateReason": "COMPLETED",
                 "closedAt": "2026-12-24T05:10:06Z",
-                "build": "clear",
+                "build": "pre-built",
                 "locality": "local-repository"
               }
             ],
@@ -20569,21 +20784,55 @@
             ],
             "board": null,
             "folder": null,
-            "branch": "feat/issue-23-self-hosting",
+            "branch": null,
             "system": "test-harness",
-            "step": null,
-            "detail": "",
+            "step": "plan",
+            "detail": "The consequences are recorded: no published file changes, the framework's latest release builds two of this repository's modules from now on, and six follow-ups are listed, first the conventions those two modules still switch off.",
+            "since": "2026-12-26T01:12:12Z",
+            "updated": "2026-12-26T02:31:52Z",
             "qa": [],
-            "status": "in-progress",
-            "tracker": {
-              "branch": "feat/issue-23-self-hosting",
-              "pr": null
-            },
-            "active": false,
+            "qaMax": 3,
+            "status": "planning",
+            "fixOf": null,
             "landed": null,
-            "reconciliation": null,
+            "reconciliation": {
+              "state": "planned",
+              "landed": null,
+              "total": null
+            },
+            "active": true,
             "systemName": "Test harness",
-            "run": null,
+            "run": {
+              "visits": [
+                {
+                  "step": "interview",
+                  "label": "Interview",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-26T01:04:40Z",
+                  "to": "2026-12-26T01:12:12Z",
+                  "ms": 452000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 67,
+                  "from": "2026-12-26T01:12:12Z",
+                  "to": "2026-12-26T01:12:12Z",
+                  "ms": 0
+                }
+              ],
+              "activeMs": 452000,
+              "untimed": 1,
+              "rows": 12,
+              "asBuilt": {
+                "pending": 12
+              },
+              "qa": [],
+              "sized": "2026-12-26T01:04:40Z",
+              "merged": null
+            },
             "group": "other",
             "order": 19
           },
@@ -21520,8 +21769,8 @@
                 "hold": "enables"
               }
             ],
-            "board": "view/1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/dashboard.html",
-            "folder": "../1-jvm-build-framework/5-ci/46-nested-builds-maven-central-429/",
+            "board": null,
+            "folder": null,
             "branch": null,
             "system": "continuous-integration",
             "step": "landed",
@@ -22550,13 +22799,6 @@
             "title": "The publication convention gives a Gradle plugin module without Kotlin a javadoc jar of a Dokka task it never registers",
             "labels": [],
             "created": "2026-12-23",
-            "system": "repository-build"
-          },
-          {
-            "issue": 39,
-            "title": "The publication convention's Kotlin/JVM branch does not name its Javadoc jar",
-            "labels": [],
-            "created": "2026-12-15",
             "system": "repository-build"
           },
           {
