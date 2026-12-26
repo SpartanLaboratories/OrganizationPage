@@ -2,7 +2,7 @@
   "schema": "org-work-board/2",
   "organization": "SpartanLaboratories",
   "url": "https://github.com/SpartanLaboratories",
-  "generated": "2026-12-26T05:46:42Z",
+  "generated": "2026-12-26T08:13:23Z",
   "repositories": [
     {
       "owner": "SpartanLaboratories",
@@ -3492,11 +3492,11 @@
       "name": "KotlinBottools",
       "url": "https://github.com/SpartanLaboratories/KotlinBottools",
       "defaultBranch": "main",
-      "head": "9af37daa20231e69b41b8e7ef01e8dfc0a0eaeee",
+      "head": "f4b27b021115f7510790822ab4f214bb96b22242",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-26T03:35:28Z",
+        "generated": "2026-12-26T08:00:20Z",
         "asOf": "2026-12-26"
       },
       "links": {
@@ -3603,20 +3603,17 @@
         "72": {
           "path": "docs/plans/1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/dashboard.html",
           "ref": "main"
+        },
+        "94": {
+          "path": "docs/plans/94-bottools-and-magicbot/dashboard.html",
+          "ref": "main"
         }
       },
-      "unlinked": [
-        {
-          "issue": 94,
-          "path": "docs/plans/94-bottools-and-magicbot/dashboard.html",
-          "branch": null,
-          "why": "not on main, and on no branch recorded for it"
-        }
-      ],
+      "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/KotlinBottools",
-        "generated": "2026-12-26T03:35:28Z",
+        "generated": "2026-12-26T08:00:20Z",
         "asOf": "2026-12-26",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -3787,13 +3784,13 @@
             "key": "1",
             "issue": 1,
             "title": "BotTools consolidation & MagicBot (tracking)",
-            "board": null
+            "board": "view/1-bottools-consolidation/dashboard.html"
           },
           {
             "key": "94",
             "issue": 94,
             "title": "Roadmap: bottools and MagicBot",
-            "board": null
+            "board": "view/94-bottools-and-magicbot/dashboard.html"
           },
           {
             "key": "other",
@@ -3810,15 +3807,21 @@
             "created": "2026-10-20",
             "parent": null,
             "waitsOn": [],
-            "blocks": [],
-            "board": null,
-            "folder": null,
+            "blocks": [
+              {
+                "issue": 94,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": "view/1-bottools-consolidation/dashboard.html",
+            "folder": "../1-bottools-consolidation/",
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "3 of 18 units landed; #5 up next.",
+            "detail": "3 of 24 units landed; #96 to #101 filed from the roadmap of #94; #5 up next.",
             "since": "2026-11-07T07:05:00Z",
-            "updated": "2026-12-25T20:56:59Z",
+            "updated": "2026-12-26T07:59:53Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -3827,11 +3830,11 @@
             "reconciliation": {
               "state": "partial",
               "landed": 3,
-              "total": 18
+              "total": 24
             },
             "active": false,
             "chain": {
-              "total": 18,
+              "total": 24,
               "landed": 3,
               "dropped": 0,
               "deferred": 0,
@@ -3894,6 +3897,12 @@
                   "state": "todo"
                 },
                 {
+                  "n": 19,
+                  "issue": 96,
+                  "name": "What MagicBot still needs of the library",
+                  "state": "todo"
+                },
+                {
                   "n": 9,
                   "issue": 10,
                   "name": "Stats provider framework",
@@ -3930,9 +3939,21 @@
                   "state": "todo"
                 },
                 {
+                  "n": 20,
+                  "issue": 97,
+                  "name": "Ready for 1.0.0",
+                  "state": "todo"
+                },
+                {
                   "n": 15,
                   "issue": 16,
-                  "name": "Release 1.0.0 and archive the predecessors",
+                  "name": "Release 1.0.0",
+                  "state": "todo"
+                },
+                {
+                  "n": 21,
+                  "issue": 98,
+                  "name": "The predecessors archived",
                   "state": "todo"
                 },
                 {
@@ -3942,9 +3963,27 @@
                   "state": "todo"
                 },
                 {
+                  "n": 22,
+                  "issue": 99,
+                  "name": "The test fixtures released",
+                  "state": "todo"
+                },
+                {
+                  "n": 23,
+                  "issue": 100,
+                  "name": "Two capabilities leave Experimental",
+                  "state": "todo"
+                },
+                {
                   "n": 17,
                   "issue": 18,
                   "name": "Poker plugin",
+                  "state": "todo"
+                },
+                {
+                  "n": 24,
+                  "issue": 101,
+                  "name": "The poker plugin released",
                   "state": "todo"
                 },
                 {
@@ -5242,8 +5281,8 @@
                 "hold": "enables"
               }
             ],
-            "board": null,
-            "folder": null,
+            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/dashboard.html",
+            "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/",
             "branch": null,
             "system": null,
             "step": "landed",
@@ -5372,17 +5411,28 @@
             ],
             "blocks": [
               {
+                "issue": 97,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 96,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 1,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
                 "issue": 16,
                 "state": "OPEN",
                 "hold": "blocks"
               },
               {
                 "issue": 7,
-                "state": "OPEN",
-                "hold": "blocks"
-              },
-              {
-                "issue": 18,
                 "state": "OPEN",
                 "hold": "blocks"
               }
@@ -5392,7 +5442,7 @@
             "branch": null,
             "system": "command-model",
             "step": null,
-            "detail": "Filed as #5; its run has not started. It starts once #4 has landed.",
+            "detail": "Filed as #5; its run has not started. It starts first.",
             "qa": [],
             "qaMax": null,
             "status": "next",
@@ -5440,6 +5490,22 @@
             ],
             "blocks": [
               {
+                "issue": 97,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 96,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 1,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
                 "issue": 5,
                 "repo": "SpartanLaboratories/MagicBot",
                 "state": "OPEN",
@@ -5468,7 +5534,7 @@
             "branch": null,
             "system": "storage",
             "step": null,
-            "detail": "Filed as #6; its run has not started. It starts once #4 has landed.",
+            "detail": "Filed as #6; its run has not started. No other unit blocks it.",
             "qa": [],
             "qaMax": null,
             "status": "not-started",
@@ -5528,6 +5594,22 @@
             ],
             "blocks": [
               {
+                "issue": 97,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 96,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 1,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
                 "issue": 5,
                 "repo": "SpartanLaboratories/MagicBot",
                 "state": "OPEN",
@@ -5580,7 +5662,7 @@
             "branch": null,
             "system": "bot-runtime",
             "step": null,
-            "detail": "Filed as #7; its run has not started. It starts once #4 and #5 have landed.",
+            "detail": "Filed as #7; its run has not started. It starts once #5 has landed.",
             "qa": [],
             "qaMax": null,
             "status": "not-started",
@@ -5626,6 +5708,22 @@
             ],
             "blocks": [
               {
+                "issue": 97,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 96,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 1,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
                 "issue": 2,
                 "repo": "SpartanLaboratories/MagicBot",
                 "state": "OPEN",
@@ -5662,7 +5760,7 @@
             "branch": null,
             "system": "outbound-http",
             "step": null,
-            "detail": "Filed as #8; its run has not started. It starts once #4 has landed.",
+            "detail": "Filed as #8; its run has not started. No other unit blocks it.",
             "qa": [],
             "qaMax": null,
             "status": "not-started",
@@ -5676,7 +5774,7 @@
           },
           {
             "issue": 9,
-            "title": "Phase 6b — WebTools adapter: the internal adapter, composite build, strict pin, alignment checks and CI lanes",
+            "title": "Phase 6b — WebTools adapter: the internal adapter, strict pins and alignment checks",
             "state": "OPEN",
             "created": "2026-10-20",
             "parent": 1,
@@ -5698,6 +5796,28 @@
               }
             ],
             "blocks": [
+              {
+                "issue": 2,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 97,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 96,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 1,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
               {
                 "issue": 3,
                 "repo": "SpartanLaboratories/MagicBot",
@@ -5743,6 +5863,68 @@
             "order": 8
           },
           {
+            "issue": 96,
+            "title": "What MagicBot's design still needs from the library",
+            "state": "OPEN",
+            "created": "2026-12-26",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 9,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 8,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 7,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 6,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 5,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 97,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "kotlinbottools",
+            "step": null,
+            "detail": "Filed as #96; its run has not started. It starts once #5, #6, #7, #8 and #9 have landed and the design of SpartanLaboratories/MagicBot#1 is on that repository's `main`.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "KotlinBottools",
+            "run": null,
+            "group": "1",
+            "order": 9
+          },
+          {
             "issue": 10,
             "title": "Phase 7 — Stats provider framework: provider SPI, account links, match tracker and game news",
             "state": "OPEN",
@@ -5769,6 +5951,11 @@
               }
             ],
             "blocks": [
+              {
+                "issue": 97,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
               {
                 "issue": 8,
                 "repo": "SpartanLaboratories/MagicBot",
@@ -5810,7 +5997,7 @@
             "branch": null,
             "system": "stats-framework",
             "step": null,
-            "detail": "Filed as #10; its run has not started. It starts once #7 and #8 have landed.",
+            "detail": "Filed as #10; its run has not started. It starts once #7, #8 and #9 have landed.",
             "qa": [],
             "qaMax": null,
             "status": "not-started",
@@ -5820,7 +6007,7 @@
             "systemName": "Stats framework",
             "run": null,
             "group": "1",
-            "order": 9
+            "order": 10
           },
           {
             "issue": 11,
@@ -5837,6 +6024,17 @@
               }
             ],
             "blocks": [
+              {
+                "issue": 5,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 97,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
               {
                 "issue": 4,
                 "repo": "SpartanLaboratories/MagicBot",
@@ -5864,7 +6062,7 @@
             "systemName": "Plugins",
             "run": null,
             "group": "1",
-            "order": 10
+            "order": 11
           },
           {
             "issue": 12,
@@ -5881,6 +6079,17 @@
               }
             ],
             "blocks": [
+              {
+                "issue": 5,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 97,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
               {
                 "issue": 16,
                 "state": "OPEN",
@@ -5902,7 +6111,7 @@
             "systemName": "Plugins",
             "run": null,
             "group": "1",
-            "order": 11
+            "order": 12
           },
           {
             "issue": 13,
@@ -5919,6 +6128,17 @@
               }
             ],
             "blocks": [
+              {
+                "issue": 5,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 97,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
               {
                 "issue": 16,
                 "state": "OPEN",
@@ -5940,7 +6160,7 @@
             "systemName": "Plugins",
             "run": null,
             "group": "1",
-            "order": 12
+            "order": 13
           },
           {
             "issue": 14,
@@ -5970,6 +6190,17 @@
             ],
             "blocks": [
               {
+                "issue": 5,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 97,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
                 "issue": 16,
                 "state": "OPEN",
                 "hold": "blocks"
@@ -5980,7 +6211,7 @@
             "branch": null,
             "system": "plugins",
             "step": null,
-            "detail": "Filed as #14; its run has not started. It starts once #7 and #8 have landed.",
+            "detail": "Filed as #14; its run has not started. It starts once #7, #8 and #9 have landed.",
             "qa": [],
             "qaMax": null,
             "status": "not-started",
@@ -5990,7 +6221,7 @@
             "systemName": "Plugins",
             "run": null,
             "group": "1",
-            "order": 13
+            "order": 14
           },
           {
             "issue": 15,
@@ -6020,6 +6251,17 @@
             ],
             "blocks": [
               {
+                "issue": 5,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 97,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
                 "issue": 16,
                 "state": "OPEN",
                 "hold": "blocks"
@@ -6030,7 +6272,7 @@
             "branch": null,
             "system": "plugins",
             "step": null,
-            "detail": "Filed as #15; its run has not started. It starts once #7 and #8 have landed.",
+            "detail": "Filed as #15; its run has not started. It starts once #7, #8 and #9 have landed.",
             "qa": [],
             "qaMax": null,
             "status": "not-started",
@@ -6040,15 +6282,185 @@
             "systemName": "Plugins",
             "run": null,
             "group": "1",
-            "order": 14
+            "order": 15
+          },
+          {
+            "issue": 97,
+            "title": "Ready for 1.0.0: the tiers settled and `legacy/` removed",
+            "state": "OPEN",
+            "created": "2026-12-26",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 5,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-organization"
+              },
+              {
+                "issue": 4,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-organization"
+              },
+              {
+                "issue": 3,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-organization"
+              },
+              {
+                "issue": 2,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-organization"
+              },
+              {
+                "issue": 89,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 15,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 14,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 13,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 12,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 11,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 10,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 96,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 9,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 8,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 7,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 6,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 5,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 10,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 16,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "kotlinbottools",
+            "step": null,
+            "detail": "Filed as #97; its run has not started. It starts once #5, #6, #7, #8, #9, #96, #10, #11, #12, #13, #14, #15, #89, SpartanLaboratories/MagicBot#2, SpartanLaboratories/MagicBot#3, SpartanLaboratories/MagicBot#4 and SpartanLaboratories/MagicBot#5 have landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "KotlinBottools",
+            "run": null,
+            "group": "1",
+            "order": 16
           },
           {
             "issue": 16,
-            "title": "Phase 17 — Release 1.0.0 to Maven Central and archive the predecessor repositories",
+            "title": "Phase 17 — Release 1.0.0 to Maven Central",
             "state": "OPEN",
             "created": "2026-10-20",
             "parent": 1,
             "waitsOn": [
+              {
+                "issue": 10,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-organization"
+              },
+              {
+                "issue": 47,
+                "repo": "SpartanLaboratories/.github",
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-organization"
+              },
+              {
+                "issue": 89,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 97,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
               {
                 "issue": 5,
                 "repo": "SpartanLaboratories/MagicBot",
@@ -6179,6 +6591,12 @@
             ],
             "blocks": [
               {
+                "issue": 11,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
                 "issue": 6,
                 "repo": "SpartanLaboratories/MagicBot",
                 "state": "OPEN",
@@ -6200,7 +6618,7 @@
             "branch": null,
             "system": "kotlinbottools",
             "step": null,
-            "detail": "Filed as #16; its run has not started. It starts once #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13, #14 and #15 have landed.",
+            "detail": "Filed as #16; its run has not started. It starts once #5, #6, #7, #8, #9, #10, #11, #12, #13, #14, #15, #97, #89, SpartanLaboratories/.github#47, SpartanLaboratories/MagicBot#2, SpartanLaboratories/MagicBot#3, SpartanLaboratories/MagicBot#4, SpartanLaboratories/MagicBot#5 and SpartanLaboratories/MagicBot#10 have landed.",
             "qa": [],
             "qaMax": null,
             "status": "not-started",
@@ -6210,7 +6628,40 @@
             "systemName": "KotlinBottools",
             "run": null,
             "group": "1",
-            "order": 15
+            "order": 17
+          },
+          {
+            "issue": 98,
+            "title": "Archive the predecessor repositories",
+            "state": "OPEN",
+            "created": "2026-12-26",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 11,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-organization"
+              }
+            ],
+            "blocks": [],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "kotlinbottools",
+            "step": null,
+            "detail": "Filed as #98; its run has not started. It starts once SpartanLaboratories/MagicBot#11 has landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "KotlinBottools",
+            "run": null,
+            "group": "1",
+            "order": 18
           },
           {
             "issue": 17,
@@ -6226,7 +6677,13 @@
                 "locality": "local-repository"
               }
             ],
-            "blocks": [],
+            "blocks": [
+              {
+                "issue": 99,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
             "board": null,
             "folder": null,
             "branch": null,
@@ -6242,7 +6699,92 @@
             "systemName": "KotlinBottools",
             "run": null,
             "group": "1",
-            "order": 16
+            "order": 19
+          },
+          {
+            "issue": 99,
+            "title": "Release the published test fixtures to Maven Central",
+            "state": "OPEN",
+            "created": "2026-12-26",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 17,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 12,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "kotlinbottools",
+            "step": null,
+            "detail": "Filed as #99; its run has not started. It starts once #17 has landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "KotlinBottools",
+            "run": null,
+            "group": "1",
+            "order": 20
+          },
+          {
+            "issue": 100,
+            "title": "The economy and achievements capabilities leave Experimental",
+            "state": "OPEN",
+            "created": "2026-12-26",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 8,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-organization"
+              },
+              {
+                "issue": 7,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-organization"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 101,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "stats-framework",
+            "step": null,
+            "detail": "Filed as #100; its run has not started. It starts once SpartanLaboratories/MagicBot#7 and SpartanLaboratories/MagicBot#8 have landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Stats framework",
+            "run": null,
+            "group": "1",
+            "order": 21
           },
           {
             "issue": 18,
@@ -6256,21 +6798,21 @@
                 "state": "OPEN",
                 "build": "blocking",
                 "locality": "local-repository"
-              },
-              {
-                "issue": 5,
-                "state": "OPEN",
-                "build": "blocking",
-                "locality": "local-repository"
               }
             ],
-            "blocks": [],
+            "blocks": [
+              {
+                "issue": 101,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
             "board": null,
             "folder": null,
             "branch": null,
             "system": "plugins",
             "step": null,
-            "detail": "Filed as #18; its run has not started. It starts once #5 and #16 have landed.",
+            "detail": "Filed as #18; its run has not started. It starts once #16 has landed.",
             "qa": [],
             "qaMax": null,
             "status": "not-started",
@@ -6280,7 +6822,52 @@
             "systemName": "Plugins",
             "run": null,
             "group": "1",
-            "order": 17
+            "order": 22
+          },
+          {
+            "issue": 101,
+            "title": "Release the poker plugin and the two settled capabilities to Maven Central",
+            "state": "OPEN",
+            "created": "2026-12-26",
+            "parent": 1,
+            "waitsOn": [
+              {
+                "issue": 18,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 100,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [
+              {
+                "issue": 13,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "kotlinbottools",
+            "step": null,
+            "detail": "Filed as #101; its run has not started. It starts once #18 and #100 have landed.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "KotlinBottools",
+            "run": null,
+            "group": "1",
+            "order": 23
           },
           {
             "issue": 19,
@@ -6305,7 +6892,7 @@
             "systemName": "KotlinBottools",
             "run": null,
             "group": "1",
-            "order": 18
+            "order": 24
           },
           {
             "issue": 94,
@@ -6314,22 +6901,86 @@
             "created": "2026-12-25",
             "parent": null,
             "spans": "repositories",
-            "waitsOn": [],
+            "waitsOn": [
+              {
+                "issue": 9,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-organization"
+              },
+              {
+                "issue": 1,
+                "repo": "SpartanLaboratories/MagicBot",
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-organization"
+              },
+              {
+                "issue": 1,
+                "state": "OPEN",
+                "build": "clear",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 89,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 83,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 91,
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-repository"
+              },
+              {
+                "issue": 67,
+                "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-organization"
+              },
+              {
+                "issue": 47,
+                "repo": "SpartanLaboratories/.github",
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-organization"
+              },
+              {
+                "issue": 36,
+                "repo": "SpartanLaboratories/.github",
+                "state": "OPEN",
+                "build": "blocking",
+                "locality": "local-organization"
+              }
+            ],
             "blocks": [],
-            "board": null,
-            "folder": null,
+            "board": "view/94-bottools-and-magicbot/dashboard.html",
+            "folder": "../94-bottools-and-magicbot/",
             "branch": null,
             "system": null,
-            "step": "architecture",
-            "detail": "The design is accepted after its check: one order of 36 entries over nine units in four repositories, with corrections to the needs between entries, the steps that hold one back, the values of the GitHub Project and the wording of the issues it amends.",
-            "since": "2026-12-26T01:29:14Z",
-            "updated": "2026-12-26T03:25:14Z",
+            "step": "sub-issues",
+            "detail": "1 of 9 units filed, 3 kept, 5 amended; each unit's board appears when its run starts.",
+            "since": "2026-12-26T07:15:27Z",
+            "updated": "2026-12-26T07:15:27Z",
             "qa": [],
             "qaMax": 3,
             "status": "planning",
             "fixOf": null,
             "landed": null,
-            "reconciliation": null,
+            "reconciliation": {
+              "state": "planned",
+              "landed": 0,
+              "total": 9
+            },
             "active": false,
             "chain": {
               "total": 9,
@@ -6347,62 +6998,63 @@
                 }
               ],
               "next": {
-                "issue": 1,
-                "repo": "SpartanLaboratories/MagicBot",
-                "slug": "magicbot",
+                "issue": 36,
+                "repo": "SpartanLaboratories/.github",
+                "slug": "release-process",
                 "blockedBy": []
               },
               "units": [
                 {
                   "n": 1,
-                  "issue": 1,
-                  "repo": "SpartanLaboratories/MagicBot",
-                  "name": "MagicBot: its design, its phases and its `1.0.0`",
-                  "state": "todo"
-                },
-                {
-                  "n": 2,
                   "issue": 36,
                   "repo": "SpartanLaboratories/.github",
                   "name": "The release process and the publishing plugin",
                   "state": "todo"
                 },
                 {
-                  "n": 3,
-                  "issue": null,
+                  "n": 2,
+                  "issue": 47,
+                  "repo": "SpartanLaboratories/.github",
                   "name": "A library's snapshots, published on a schedule",
                   "state": "todo"
                 },
                 {
-                  "n": 4,
+                  "n": 3,
                   "issue": 67,
                   "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                   "name": "The framework's plugin for a JVM application",
                   "state": "todo"
                 },
                 {
-                  "n": 5,
+                  "n": 4,
                   "issue": 91,
                   "name": "`TextCodecs.list` and an item whose stored form is empty",
                   "state": "todo"
                 },
                 {
-                  "n": 6,
+                  "n": 5,
                   "issue": 83,
                   "name": "The logo and the version row on the site's dark headers",
                   "state": "todo"
                 },
                 {
-                  "n": 7,
+                  "n": 6,
                   "issue": 89,
                   "name": "The library's build on the framework",
                   "state": "todo"
                 },
                 {
-                  "n": 8,
+                  "n": 7,
                   "issue": 1,
                   "name": "The library: `bottools` to `1.0.0` and after",
                   "state": "current"
+                },
+                {
+                  "n": 8,
+                  "issue": 1,
+                  "repo": "SpartanLaboratories/MagicBot",
+                  "name": "MagicBot: its design, its phases and its `1.0.0`",
+                  "state": "todo"
                 },
                 {
                   "n": 9,
@@ -11427,8 +12079,8 @@
                 "hold": "enables"
               }
             ],
-            "board": null,
-            "folder": null,
+            "board": "../1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/dashboard.html",
+            "folder": "../1-bottools-consolidation/4-phase-2-core-foundation/72-configuration/",
             "branch": null,
             "system": "bot-runtime",
             "step": "landed",
@@ -11696,7 +12348,13 @@
             "created": "2026-12-24",
             "parent": null,
             "waitsOn": [],
-            "blocks": [],
+            "blocks": [
+              {
+                "issue": 94,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
             "board": null,
             "folder": null,
             "branch": null,
@@ -11734,6 +12392,21 @@
             ],
             "blocks": [
               {
+                "issue": 16,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 97,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
+                "issue": 94,
+                "state": "OPEN",
+                "hold": "blocks"
+              },
+              {
                 "issue": 65,
                 "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                 "state": "OPEN",
@@ -11767,7 +12440,13 @@
             "created": "2026-12-25",
             "parent": null,
             "waitsOn": [],
-            "blocks": [],
+            "blocks": [
+              {
+                "issue": 94,
+                "state": "OPEN",
+                "hold": "blocks"
+              }
+            ],
             "board": null,
             "folder": null,
             "branch": null,
@@ -11794,7 +12473,7 @@
             "issue": 1,
             "title": "BotTools consolidation & MagicBot (tracking)",
             "state": "OPEN",
-            "board": null,
+            "board": "view/1-bottools-consolidation/dashboard.html",
             "items": [
               {
                 "issue": 2,
@@ -11836,7 +12515,7 @@
               },
               {
                 "issue": 9,
-                "title": "Phase 6b — WebTools adapter: the internal adapter, composite build, strict pin, alignment checks and CI lanes",
+                "title": "Phase 6b — WebTools adapter: the internal adapter, strict pins and alignment checks",
                 "state": "OPEN"
               },
               {
@@ -11871,7 +12550,7 @@
               },
               {
                 "issue": 16,
-                "title": "Phase 17 — Release 1.0.0 to Maven Central and archive the predecessor repositories",
+                "title": "Phase 17 — Release 1.0.0 to Maven Central",
                 "state": "OPEN"
               },
               {
@@ -11888,6 +12567,36 @@
                 "issue": 19,
                 "title": "Phase 23 — Desktop manager on SpartanUI and SpartanGraphics (unscheduled)",
                 "state": "OPEN"
+              },
+              {
+                "issue": 96,
+                "title": "What MagicBot's design still needs from the library",
+                "state": "OPEN"
+              },
+              {
+                "issue": 97,
+                "title": "Ready for 1.0.0: the tiers settled and `legacy/` removed",
+                "state": "OPEN"
+              },
+              {
+                "issue": 98,
+                "title": "Archive the predecessor repositories",
+                "state": "OPEN"
+              },
+              {
+                "issue": 99,
+                "title": "Release the published test fixtures to Maven Central",
+                "state": "OPEN"
+              },
+              {
+                "issue": 100,
+                "title": "The economy and achievements capabilities leave Experimental",
+                "state": "OPEN"
+              },
+              {
+                "issue": 101,
+                "title": "Release the poker plugin and the two settled capabilities to Maven Central",
+                "state": "OPEN"
               }
             ]
           },
@@ -11896,36 +12605,18 @@
             "title": "Roadmap: bottools and MagicBot",
             "state": "OPEN",
             "spans": "repositories",
-            "board": null,
+            "board": "view/94-bottools-and-magicbot/dashboard.html",
             "items": [
+              {
+                "issue": 9,
+                "repo": "SpartanLaboratories/MagicBot",
+                "title": "Adopt the organization's Dokka and project site standard",
+                "state": "OPEN"
+              },
               {
                 "issue": 1,
                 "repo": "SpartanLaboratories/MagicBot",
-                "title": null
-              },
-              {
-                "issue": 36,
-                "repo": "SpartanLaboratories/.github",
-                "title": null
-              },
-              {
-                "issue": 67,
-                "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-                "title": null
-              },
-              {
-                "issue": 91,
-                "title": null,
-                "state": "OPEN"
-              },
-              {
-                "issue": 83,
-                "title": null,
-                "state": "OPEN"
-              },
-              {
-                "issue": 89,
-                "title": null,
+                "title": "MagicBot: a public game-stats bot on bottools (tracking)",
                 "state": "OPEN"
               },
               {
@@ -11934,46 +12625,91 @@
                 "state": "OPEN"
               },
               {
-                "issue": 9,
-                "repo": "SpartanLaboratories/MagicBot",
-                "title": null
+                "issue": 89,
+                "title": "Move the build onto the organization's JVM build framework (SpartanLabsBuildFramework 1.0.0)",
+                "state": "OPEN"
+              },
+              {
+                "issue": 83,
+                "title": "The word \"SPARTAN\" in the current logo cannot be read on the site's and the API reference's dark headers",
+                "state": "OPEN"
+              },
+              {
+                "issue": 91,
+                "title": "TextCodecs.list: parse accepts an item whose stored form is empty, which encode then refuses",
+                "state": "OPEN"
+              },
+              {
+                "issue": 67,
+                "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+                "title": "Conventions for a JVM application",
+                "state": "OPEN"
+              },
+              {
+                "issue": 47,
+                "repo": "SpartanLaboratories/.github",
+                "title": "Automatic snapshots of a library's default branch",
+                "state": "OPEN"
+              },
+              {
+                "issue": 36,
+                "repo": "SpartanLaboratories/.github",
+                "title": "The release process recognises a module the publishing plugin publishes",
+                "state": "OPEN"
               }
             ]
+          },
+          {
+            "issue": 96,
+            "title": "What MagicBot's design still needs from the library",
+            "state": "OPEN",
+            "board": null,
+            "items": []
           }
         ],
         "unscheduled": [
           {
             "issue": 85,
             "title": "The Dokka theme leaves the version row black in the API reference's header on narrow screens",
-            "labels": [],
+            "labels": [
+              "type: bug"
+            ],
             "created": "2026-12-24",
             "system": "build-and-ci-skeleton"
           },
           {
             "issue": 79,
             "title": "The published POM's SCM connection uses git://, which GitHub no longer serves",
-            "labels": [],
+            "labels": [
+              "type: bug"
+            ],
             "created": "2026-12-23",
             "system": "build-and-ci-skeleton"
           },
           {
             "issue": 76,
             "title": "The failure message of verifyNoPublishedTestFixtures credits java-test-fixtures with all three variants",
-            "labels": [],
+            "labels": [
+              "type: bug"
+            ],
             "created": "2026-12-22",
             "system": "build-and-ci-skeleton"
           },
           {
             "issue": 74,
             "title": "Record the system type and adoption state of each system",
-            "labels": [],
+            "labels": [
+              "type: feature"
+            ],
             "created": "2026-12-13",
             "system": "kotlinbottools"
           },
           {
             "issue": 60,
             "title": "Planning documents name commits from before the history rewrite",
-            "labels": [],
+            "labels": [
+              "type: bug"
+            ],
             "created": "2026-12-05",
             "system": null,
             "unassigned": true
@@ -11981,14 +12717,18 @@
           {
             "issue": 58,
             "title": "Group imports as the Commenting page sets out",
-            "labels": [],
+            "labels": [
+              "type: bug"
+            ],
             "created": "2026-11-21",
             "system": "kotlinbottools"
           },
           {
             "issue": 56,
             "title": "Log through kotlin-logging instead of slf4j directly",
-            "labels": [],
+            "labels": [
+              "type: bug"
+            ],
             "created": "2026-11-21",
             "system": "kotlinbottools"
           },
@@ -13648,7 +14388,7 @@
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-26T01:47:19Z",
+        "generated": "2026-12-26T06:39:42Z",
         "asOf": "2026-12-26"
       },
       "links": {},
@@ -13659,6 +14399,10 @@
         },
         "20": {
           "path": "docs/plans/7-kotlin-multiplatform/20-jvm-logging/dashboard.html",
+          "ref": "feat/issue-7-kotlin-multiplatform"
+        },
+        "21": {
+          "path": "docs/plans/7-kotlin-multiplatform/21-module-split/dashboard.html",
           "ref": "feat/issue-7-kotlin-multiplatform"
         },
         "24": {
@@ -13674,18 +14418,11 @@
           "ref": "feat/issue-7-kotlin-multiplatform"
         }
       },
-      "unlinked": [
-        {
-          "issue": 21,
-          "path": "docs/plans/7-kotlin-multiplatform/21-module-split/dashboard.html",
-          "branch": "feat/issue-7-kotlin-multiplatform",
-          "why": "on feat/issue-7-kotlin-multiplatform, whose copy of the board is not on GitHub yet"
-        }
-      ],
+      "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/GeneralTools",
-        "generated": "2026-12-26T01:47:19Z",
+        "generated": "2026-12-26T06:39:42Z",
         "asOf": "2026-12-26",
         "links": {},
         "base": "../",
@@ -13721,12 +14458,6 @@
             "top": "Gradle build"
           },
           {
-            "slug": "java-floor",
-            "name": "Java floor",
-            "slot": 1,
-            "top": "Gradle build"
-          },
-          {
             "slug": "test-suite",
             "name": "Test suite",
             "slot": 9,
@@ -13735,6 +14466,12 @@
           {
             "slug": "publication-proof-and-release-set",
             "name": "Publication proof and release set",
+            "slot": 1,
+            "top": "Gradle build"
+          },
+          {
+            "slug": "java-floor",
+            "name": "Java floor",
             "slot": 1,
             "top": "Gradle build"
           },
@@ -13774,7 +14511,7 @@
             "key": "7",
             "issue": 7,
             "title": "Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)",
-            "board": null
+            "board": "view/7-kotlin-multiplatform/dashboard.html"
           }
         ],
         "rows": [
@@ -13805,14 +14542,14 @@
                 "hold": "blocks"
               }
             ],
-            "board": null,
+            "board": "view/7-kotlin-multiplatform/dashboard.html",
             "folder": null,
-            "branch": null,
+            "branch": "feat/issue-7-kotlin-multiplatform",
             "system": null,
             "step": "implementation",
-            "detail": "4 of 8 units landed; #21 in progress; #23 up next.",
+            "detail": "5 of 8 units landed into `feat/issue-7-kotlin-multiplatform`; #41 up next. Each unit lands into `feat/issue-7-kotlin-multiplatform`, and the tracking issue's own landing, after the last of them, merges it into the default branch.",
             "since": "2026-12-04T04:14:15Z",
-            "updated": "2026-12-25T23:14:38Z",
+            "updated": "2026-12-26T06:37:41Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -13820,34 +14557,38 @@
             "landed": null,
             "reconciliation": {
               "state": "partial",
-              "landed": 4,
-              "total": 9
+              "landed": 5,
+              "total": 8
             },
             "active": false,
             "chain": {
-              "total": 9,
-              "landed": 4,
+              "total": 8,
+              "landed": 5,
               "dropped": 0,
-              "deferred": 0,
+              "deferred": 1,
               "left": 0,
               "planned": false,
               "done": false,
-              "current": [
-                {
-                  "issue": 21,
-                  "slug": "module-split",
-                  "step": "branch"
-                }
-              ],
+              "current": [],
               "next": {
-                "issue": 23,
-                "slug": "java-floor",
+                "issue": 41,
+                "slug": "build-framework",
                 "blockedBy": [
                   {
-                    "issue": 21
+                    "issue": 36,
+                    "repo": "SpartanLaboratories/.github"
                   },
                   {
-                    "issue": 41
+                    "issue": 68,
+                    "repo": "SpartanLaboratories/SpartanLabsBuildFramework"
+                  },
+                  {
+                    "issue": 20,
+                    "repo": "SpartanLaboratories/SpartanLabsBuildFramework"
+                  },
+                  {
+                    "issue": 15,
+                    "repo": "SpartanLaboratories/SpartanLabsBuildFramework"
                   }
                 ]
               },
@@ -13880,13 +14621,7 @@
                   "n": 5,
                   "issue": 21,
                   "name": "Module split: core, desktop and the umbrella",
-                  "state": "current"
-                },
-                {
-                  "n": null,
-                  "issue": 23,
-                  "name": "Java floor 17, guarded in check",
-                  "state": "todo"
+                  "state": "done"
                 },
                 {
                   "n": 6,
@@ -14096,7 +14831,9 @@
               },
               {
                 "issue": 21,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-26T06:34:16Z",
                 "hold": "enables"
               }
             ],
@@ -14494,7 +15231,9 @@
               },
               {
                 "issue": 21,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-26T06:34:16Z",
                 "hold": "enables"
               }
             ],
@@ -14727,7 +15466,8 @@
           {
             "issue": 21,
             "title": "Split the multiplatform build into a core module and a module per device family before 3.0.0 ships",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-11-11",
             "parent": 7,
             "waitsOn": [
@@ -14752,43 +15492,94 @@
               {
                 "issue": 41,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               },
               {
                 "issue": 31,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               },
               {
                 "issue": 30,
                 "state": "OPEN",
-                "hold": "blocks"
-              },
-              {
-                "issue": 23,
-                "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               }
             ],
-            "board": null,
+            "board": "view/7-kotlin-multiplatform/21-module-split/dashboard.html",
             "folder": null,
             "branch": null,
             "system": "module-layout-and-published-shape",
-            "step": "branch",
-            "detail": "The plan is accepted: the library becomes a core module, a desktop module and an umbrella that are uploaded together, and no question is left open.",
-            "since": "2026-12-26T01:21:57Z",
-            "updated": "2026-12-26T01:21:57Z",
-            "qa": [],
+            "step": "landed",
+            "detail": "Landed in PR #49.",
+            "since": "2026-12-26T06:33:10Z",
+            "updated": "2026-12-26T06:33:10Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-26",
+                "at": "2026-12-26T01:43:41Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 7,
+                  "code": 2
+                },
+                "severity": {
+                  "minor": 1,
+                  "other": 8
+                },
+                "route": "re-plan-then-remediation"
+              },
+              {
+                "pass": 2,
+                "verdict": "changes-requested",
+                "date": "2026-12-26",
+                "at": "2026-12-26T02:55:19Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 3,
+                  "code": 1
+                },
+                "severity": {
+                  "minor": 0,
+                  "other": 4
+                },
+                "route": "re-plan-then-remediation"
+              },
+              {
+                "pass": 3,
+                "verdict": "changes-requested",
+                "date": "2026-12-26",
+                "at": "2026-12-26T03:59:07Z",
+                "findings": {
+                  "documentation": 0,
+                  "test": 5,
+                  "code": 1
+                },
+                "severity": {
+                  "minor": 5,
+                  "other": 1
+                },
+                "route": "on-the-spot",
+                "inPlace": "fixed"
+              }
+            ],
             "qaMax": 3,
-            "status": "planning",
+            "status": "landed",
             "fixOf": null,
-            "landed": null,
+            "landed": {
+              "pr": 49,
+              "merge": "167eaa2caa23f0f8488c2b1983eef397123439ad",
+              "version": null,
+              "date": "2026-12-26",
+              "into": "feat/issue-7-kotlin-multiplatform"
+            },
             "reconciliation": {
-              "state": "planned",
+              "state": "as-built",
               "landed": null,
               "total": null
             },
-            "active": true,
+            "active": false,
             "systemName": "Module layout and published shape",
             "run": {
               "visits": [
@@ -14800,75 +15591,163 @@
                   "from": "2026-12-25T23:14:38Z",
                   "to": "2026-12-26T01:21:57Z",
                   "ms": 7639000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-26T01:21:57Z",
+                  "to": "2026-12-26T01:22:56Z",
+                  "ms": 59000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-26T01:22:56Z",
+                  "to": "2026-12-26T01:32:03Z",
+                  "ms": 547000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-26T01:32:03Z",
+                  "to": "2026-12-26T01:43:41Z",
+                  "ms": 698000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Resolution",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-26T01:43:41Z",
+                  "to": "2026-12-26T02:33:46Z",
+                  "ms": 3005000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 2",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-26T02:33:46Z",
+                  "to": "2026-12-26T02:55:19Z",
+                  "ms": 1293000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Resolution of Quality Review 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-26T02:55:19Z",
+                  "to": "2026-12-26T03:31:00Z",
+                  "ms": 2141000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 3",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-26T03:31:00Z",
+                  "to": "2026-12-26T03:59:07Z",
+                  "ms": 1687000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 3 · visit 1",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-26T03:59:07Z",
+                  "to": "2026-12-26T03:59:36Z",
+                  "ms": 29000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction of Quality Review 3 · visit 2",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-26T04:18:27Z",
+                  "to": "2026-12-26T04:32:43Z",
+                  "ms": 856000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-26T04:32:43Z",
+                  "to": "2026-12-26T06:28:32Z",
+                  "ms": 6949000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-26T06:28:32Z",
+                  "to": "2026-12-26T06:29:07Z",
+                  "ms": 35000
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-26T06:29:07Z",
+                  "to": "2026-12-26T06:33:10Z",
+                  "ms": 243000
                 }
               ],
-              "activeMs": 7639000,
+              "activeMs": 25181000,
               "untimed": 2,
               "rows": 13,
               "asBuilt": {
-                "pending": 13
+                "as-planned": 5,
+                "amended": 8
               },
-              "qa": [],
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-26T01:43:41Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 7,
+                    "code": 2
+                  },
+                  "route": "re-plan-then-remediation"
+                },
+                {
+                  "pass": 2,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-26T02:55:19Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 3,
+                    "code": 1
+                  },
+                  "route": "re-plan-then-remediation"
+                },
+                {
+                  "pass": 3,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-26T03:59:07Z",
+                  "findings": {
+                    "documentation": 0,
+                    "test": 5,
+                    "code": 1
+                  },
+                  "route": "on-the-spot"
+                }
+              ],
               "sized": "2026-12-25T23:14:38Z",
-              "merged": null
+              "merged": "2026-12-26T06:33:10Z"
             },
             "group": "7",
             "order": 5
-          },
-          {
-            "issue": 23,
-            "title": "Set the Java floor apart from the toolchain and guard it in check",
-            "state": "OPEN",
-            "created": "2026-11-21",
-            "parent": 41,
-            "waitsOn": [
-              {
-                "issue": 25,
-                "state": "CLOSED",
-                "stateReason": "COMPLETED",
-                "closedAt": "2026-12-06T20:19:57Z",
-                "build": "pre-built",
-                "locality": "local-repository"
-              },
-              {
-                "issue": 21,
-                "state": "OPEN",
-                "build": "blocking",
-                "locality": "local-repository"
-              },
-              {
-                "issue": 41,
-                "state": "OPEN",
-                "build": "blocking",
-                "locality": "local-repository"
-              }
-            ],
-            "blocks": [],
-            "board": null,
-            "folder": null,
-            "branch": null,
-            "system": "java-floor",
-            "step": null,
-            "detail": "No unit of its own any more: #23 is settled with the build's move onto the build framework (#41), whose plugins bring the floor's setting and its guard. Until #41 lands, one constant, 17, drives the toolchain, the class-file target and the published attribute, and nothing in `check` guards it.",
-            "qa": [],
-            "qaMax": null,
-            "status": "next",
-            "landed": null,
-            "reconciliation": null,
-            "active": false,
-            "next": true,
-            "blockedBy": [
-              {
-                "issue": 21
-              },
-              {
-                "issue": 41
-              }
-            ],
-            "systemName": "Java floor",
-            "run": null,
-            "group": "7",
-            "order": 6
           },
           {
             "issue": 41,
@@ -14879,8 +15758,10 @@
             "waitsOn": [
               {
                 "issue": 21,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-26T06:34:16Z",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -14928,11 +15809,6 @@
                 "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
                 "state": "OPEN",
                 "hold": "blocks"
-              },
-              {
-                "issue": 23,
-                "state": "OPEN",
-                "hold": "blocks"
               }
             ],
             "board": null,
@@ -14940,17 +15816,52 @@
             "branch": null,
             "system": "build-logic",
             "step": null,
-            "detail": "Filed as #41; its run has not started. It starts once #21 has landed and the releases it waits for are out.",
+            "detail": "Filed as #41; its run has not started. It starts once the releases it waits for are out.",
             "qa": [],
             "qaMax": null,
-            "status": "not-started",
+            "status": "next",
             "landed": null,
             "reconciliation": null,
             "active": false,
+            "next": true,
+            "blockedBy": [
+              {
+                "issue": 36,
+                "repo": "SpartanLaboratories/.github"
+              },
+              {
+                "issue": 68,
+                "repo": "SpartanLaboratories/SpartanLabsBuildFramework"
+              },
+              {
+                "issue": 20,
+                "repo": "SpartanLaboratories/SpartanLabsBuildFramework"
+              },
+              {
+                "issue": 15,
+                "repo": "SpartanLaboratories/SpartanLabsBuildFramework"
+              },
+              {
+                "issue": 20,
+                "repo": "SpartanLaboratories/SpartanLabsBuildFramework"
+              },
+              {
+                "issue": 15,
+                "repo": "SpartanLaboratories/SpartanLabsBuildFramework"
+              },
+              {
+                "issue": 68,
+                "repo": "SpartanLaboratories/SpartanLabsBuildFramework"
+              },
+              {
+                "issue": 36,
+                "repo": "SpartanLaboratories/.github"
+              }
+            ],
             "systemName": "Build logic",
             "run": null,
             "group": "7",
-            "order": 7
+            "order": 6
           },
           {
             "issue": 30,
@@ -14967,8 +15878,10 @@
               },
               {
                 "issue": 21,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-26T06:34:16Z",
+                "build": "clear",
                 "locality": "local-repository"
               }
             ],
@@ -14984,7 +15897,7 @@
             "branch": null,
             "system": "test-suite",
             "step": null,
-            "detail": "Filed as #30; its run has not started. It starts once #21 and #41 have landed.",
+            "detail": "Filed as #30; its run has not started. It starts once #41 has landed.",
             "qa": [],
             "qaMax": null,
             "status": "not-started",
@@ -14994,7 +15907,7 @@
             "systemName": "Test suite",
             "run": null,
             "group": "7",
-            "order": 8
+            "order": 7
           },
           {
             "issue": 31,
@@ -15017,8 +15930,10 @@
               },
               {
                 "issue": 21,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-26T06:34:16Z",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -15060,7 +15975,7 @@
             "branch": null,
             "system": "publication-proof-and-release-set",
             "step": null,
-            "detail": "Filed as #31; its run has not started. It starts once #21, #41 and #30 have landed.",
+            "detail": "Filed as #31; its run has not started. It starts once #41 and #30 have landed.",
             "qa": [],
             "qaMax": null,
             "status": "not-started",
@@ -15068,6 +15983,40 @@
             "reconciliation": null,
             "active": false,
             "systemName": "Publication proof and release set",
+            "run": null,
+            "group": "7",
+            "order": 8
+          },
+          {
+            "issue": 23,
+            "title": "Set the Java floor apart from the toolchain and guard it in check",
+            "state": "OPEN",
+            "created": "2026-11-21",
+            "parent": 41,
+            "waitsOn": [
+              {
+                "issue": 25,
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-06T20:19:57Z",
+                "build": "pre-built",
+                "locality": "local-repository"
+              }
+            ],
+            "blocks": [],
+            "board": null,
+            "folder": null,
+            "branch": null,
+            "system": "java-floor",
+            "step": null,
+            "detail": "No unit of its own any more: #23 is settled with the build's move onto the build framework (#41), whose plugins bring the floor's setting and its guard. Until #41 lands, one constant, 17, drives the toolchain, the class-file target and the published attribute, and nothing in `check` guards it.",
+            "qa": [],
+            "qaMax": null,
+            "status": "not-started",
+            "landed": null,
+            "reconciliation": null,
+            "active": false,
+            "systemName": "Java floor",
             "run": null,
             "group": "7",
             "order": 9
@@ -15078,7 +16027,7 @@
             "issue": 7,
             "title": "Make GeneralTools Kotlin Multiplatform (Color and geometry usable from common code)",
             "state": "OPEN",
-            "board": null,
+            "board": "view/7-kotlin-multiplatform/dashboard.html",
             "items": [
               {
                 "issue": 26,
@@ -15107,7 +16056,8 @@
               {
                 "issue": 21,
                 "title": "Split the multiplatform build into a core module and a module per device family before 3.0.0 ships",
-                "state": "OPEN"
+                "state": "CLOSED",
+                "stateReason": "COMPLETED"
               },
               {
                 "issue": 30,
@@ -22988,7 +23938,7 @@
       "name": "OrganizationPage",
       "url": "https://github.com/SpartanLaboratories/OrganizationPage",
       "defaultBranch": "main",
-      "head": "3d903911633788d52cf237c61929f9c71202c7d0",
+      "head": "557f981425bbc28d39f826dc2c52999c3422b11f",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
@@ -25128,11 +26078,11 @@
       "name": ".dashboards",
       "url": "https://github.com/SpartanLaboratories/.dashboards",
       "defaultBranch": "main",
-      "head": "093237188bb73cf4c6864a5298682afb150df94f",
+      "head": "2447ddaefd56549340c98c48c64e24af2b192956",
       "source": {
         "file": "docs/plans/.live/board.json",
         "view": "live",
-        "generated": "2026-12-26T01:03:09Z",
+        "generated": "2026-12-26T08:10:33Z",
         "asOf": "2026-12-26"
       },
       "links": {
@@ -25163,13 +26113,17 @@
         "8": {
           "path": "docs/plans/1-contract-and-dashboards-js/8-js-work-board/dashboard.html",
           "ref": "main"
+        },
+        "9": {
+          "path": "docs/plans/1-contract-and-dashboards-js/9-js-org-work-board/dashboard.html",
+          "ref": "main"
         }
       },
       "unlinked": [],
       "board": {
         "schema": "work-board/1",
         "repo": "SpartanLaboratories/.dashboards",
-        "generated": "2026-12-26T01:03:09Z",
+        "generated": "2026-12-26T08:10:33Z",
         "asOf": "2026-12-26",
         "links": {
           "repoBoard": "../../dashboards/index.html"
@@ -25199,6 +26153,14 @@
             "top": "dashboards-js",
             "status": "built",
             "board": null
+          },
+          {
+            "slug": "dashboards-js-board-definitions",
+            "name": "Board definitions",
+            "slot": 1,
+            "top": "dashboards-js",
+            "status": "built",
+            "board": "docs/dashboards/dashboards-js-board-definitions/index.html"
           },
           {
             "slug": "dashboards-js-elements",
@@ -25231,9 +26193,9 @@
             "branch": null,
             "system": null,
             "step": "implementation",
-            "detail": "5 of 10 units landed; #9 up next.",
+            "detail": "6 of 10 units landed; #10 up next.",
             "since": "2026-12-20T01:34:57Z",
-            "updated": "2026-12-26T00:59:53Z",
+            "updated": "2026-12-26T06:59:24Z",
             "qa": [],
             "qaMax": 3,
             "status": "building",
@@ -25241,13 +26203,13 @@
             "landed": null,
             "reconciliation": {
               "state": "partial",
-              "landed": 5,
+              "landed": 6,
               "total": 10
             },
             "active": false,
             "chain": {
               "total": 10,
-              "landed": 5,
+              "landed": 6,
               "dropped": 0,
               "deferred": 0,
               "left": 0,
@@ -25255,8 +26217,8 @@
               "done": false,
               "current": [],
               "next": {
-                "issue": 9,
-                "slug": "js-org-work-board",
+                "issue": 10,
+                "slug": "js-plan-board-core",
                 "blockedBy": []
               },
               "units": [
@@ -25294,7 +26256,7 @@
                   "n": 6,
                   "issue": 9,
                   "name": "The org work board's JavaScript definition",
-                  "state": "todo"
+                  "state": "done"
                 },
                 {
                   "n": 7,
@@ -26673,18 +27635,20 @@
               },
               {
                 "issue": 9,
-                "state": "OPEN",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-26T06:59:25Z",
                 "hold": "enables"
               }
             ],
-            "board": "view/1-contract-and-dashboards-js/8-js-work-board/dashboard.html",
+            "board": "../1-contract-and-dashboards-js/8-js-work-board/dashboard.html",
             "folder": "../1-contract-and-dashboards-js/8-js-work-board/",
             "branch": null,
             "system": "dashboards-js",
             "step": "landed",
             "detail": "Landed in PR #48.",
-            "since": "2026-12-26T00:59:53Z",
-            "updated": "2026-12-26T00:59:53Z",
+            "since": "2026-12-26T00:59:54Z",
+            "updated": "2026-12-26T00:59:54Z",
             "qa": [
               {
                 "pass": 1,
@@ -26877,26 +27841,26 @@
                   "family": "landing",
                   "shade": 0,
                   "from": "2026-12-25T23:38:07Z",
-                  "to": "2026-12-26T00:59:31Z",
-                  "ms": 4884000
+                  "to": "2026-12-26T00:56:47Z",
+                  "ms": 4720000
                 },
                 {
                   "step": "landing",
                   "label": "Landing",
                   "family": "landing",
                   "shade": 50,
-                  "from": "2026-12-26T00:59:31Z",
-                  "to": "2026-12-26T00:59:41Z",
-                  "ms": 10000
+                  "from": "2026-12-26T00:56:47Z",
+                  "to": "2026-12-26T00:59:53Z",
+                  "ms": 186000
                 },
                 {
                   "step": "merge",
                   "label": "Merge",
                   "family": "landing",
                   "shade": 100,
-                  "from": "2026-12-26T00:59:41Z",
+                  "from": "2026-12-26T00:59:53Z",
                   "to": "2026-12-26T00:59:53Z",
-                  "ms": 12000
+                  "ms": 0
                 }
               ],
               "activeMs": 21945000,
@@ -26947,7 +27911,8 @@
           {
             "issue": 9,
             "title": "The org work board's JavaScript definition",
-            "state": "OPEN",
+            "state": "CLOSED",
+            "stateReason": "COMPLETED",
             "created": "2026-12-20",
             "parent": 1,
             "waitsOn": [
@@ -26964,30 +27929,181 @@
               {
                 "issue": 19,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               },
               {
                 "issue": 13,
                 "state": "OPEN",
-                "hold": "blocks"
+                "hold": "enables"
               }
             ],
-            "board": null,
-            "folder": null,
+            "board": "view/1-contract-and-dashboards-js/9-js-org-work-board/dashboard.html",
+            "folder": "../1-contract-and-dashboards-js/9-js-org-work-board/",
             "branch": null,
-            "system": "dashboards-js",
-            "step": null,
-            "detail": "Filed as #9; its run has not started.",
-            "qa": [],
-            "qaMax": null,
-            "status": "next",
-            "landed": null,
-            "reconciliation": null,
+            "system": "dashboards-js-board-definitions",
+            "step": "landed",
+            "detail": "Landed in PR #51.",
+            "since": "2026-12-26T06:59:24Z",
+            "updated": "2026-12-26T06:59:24Z",
+            "qa": [
+              {
+                "pass": 1,
+                "verdict": "changes-requested",
+                "date": "2026-12-26",
+                "at": "2026-12-26T05:24:59Z",
+                "findings": {
+                  "test": 8,
+                  "code": 0
+                },
+                "severity": {
+                  "minor": 8,
+                  "other": 0
+                },
+                "route": "on-the-spot",
+                "note": "Of 893 tests 892 pass, and one is skipped, which only Windows runs. Changes requested, with eight minor findings, all in the tests and none in the code: six fallbacks are reached by no component case, one of them covered before the shared parts moved, and two cases stand at the path of a module they no longer test. They are put right on the spot, with no further review.",
+                "inPlace": "fixed"
+              }
+            ],
+            "qaMax": 3,
+            "status": "landed",
+            "fixOf": null,
+            "landed": {
+              "pr": 51,
+              "merge": "2447ddaefd56549340c98c48c64e24af2b192956",
+              "version": null,
+              "date": "2026-12-26"
+            },
+            "reconciliation": {
+              "state": "as-built",
+              "landed": null,
+              "total": null
+            },
             "active": false,
-            "next": true,
-            "blockedBy": [],
-            "systemName": "dashboards-js",
-            "run": null,
+            "systemName": "Board definitions",
+            "run": {
+              "visits": [
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 1",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-26T01:24:52Z",
+                  "to": "2026-12-26T02:00:41Z",
+                  "ms": 2149000
+                },
+                {
+                  "step": "interview",
+                  "label": "Interview · visit 2",
+                  "family": "planning",
+                  "shade": 33,
+                  "from": "2026-12-26T02:02:54Z",
+                  "to": "2026-12-26T02:06:33Z",
+                  "ms": 219000
+                },
+                {
+                  "step": "research",
+                  "label": "Research",
+                  "family": "planning",
+                  "shade": 67,
+                  "from": "2026-12-26T02:06:33Z",
+                  "to": "2026-12-26T02:06:33Z",
+                  "ms": 0
+                },
+                {
+                  "step": "plan",
+                  "label": "Plan",
+                  "family": "planning",
+                  "shade": 100,
+                  "from": "2026-12-26T02:06:33Z",
+                  "to": "2026-12-26T04:19:47Z",
+                  "ms": 7994000
+                },
+                {
+                  "step": "branch",
+                  "label": "Branch",
+                  "family": "build",
+                  "shade": 0,
+                  "from": "2026-12-26T04:19:47Z",
+                  "to": "2026-12-26T04:21:15Z",
+                  "ms": 88000
+                },
+                {
+                  "step": "implementation",
+                  "label": "Implementation",
+                  "family": "build",
+                  "shade": 100,
+                  "from": "2026-12-26T04:21:15Z",
+                  "to": "2026-12-26T05:12:11Z",
+                  "ms": 3056000
+                },
+                {
+                  "step": "qa",
+                  "label": "Quality Review 1",
+                  "family": "checking",
+                  "shade": 0,
+                  "from": "2026-12-26T05:12:11Z",
+                  "to": "2026-12-26T05:24:59Z",
+                  "ms": 768000
+                },
+                {
+                  "step": "remediation",
+                  "label": "Correction",
+                  "family": "checking",
+                  "shade": 100,
+                  "from": "2026-12-26T05:24:59Z",
+                  "to": "2026-12-26T05:31:01Z",
+                  "ms": 362000
+                },
+                {
+                  "step": "document",
+                  "label": "Document",
+                  "family": "landing",
+                  "shade": 0,
+                  "from": "2026-12-26T05:31:01Z",
+                  "to": "2026-12-26T06:59:24Z",
+                  "ms": 5303000
+                },
+                {
+                  "step": "landing",
+                  "label": "Landing",
+                  "family": "landing",
+                  "shade": 50,
+                  "from": "2026-12-26T06:59:24Z",
+                  "to": "2026-12-26T06:59:24Z",
+                  "ms": 0
+                },
+                {
+                  "step": "merge",
+                  "label": "Merge",
+                  "family": "landing",
+                  "shade": 100,
+                  "from": "2026-12-26T06:59:24Z",
+                  "to": "2026-12-26T06:59:24Z",
+                  "ms": 0
+                }
+              ],
+              "activeMs": 19939000,
+              "untimed": 1,
+              "rows": 9,
+              "asBuilt": {
+                "as-planned": 8,
+                "amended": 1
+              },
+              "qa": [
+                {
+                  "pass": 1,
+                  "verdict": "changes-requested",
+                  "at": "2026-12-26T05:24:59Z",
+                  "findings": {
+                    "test": 8,
+                    "code": 0
+                  },
+                  "route": "on-the-spot"
+                }
+              ],
+              "sized": "2026-12-26T01:24:52Z",
+              "merged": "2026-12-26T06:59:24Z"
+            },
             "group": "1",
             "order": 6
           },
@@ -27032,10 +28148,12 @@
             "detail": "Filed as #10; its run has not started.",
             "qa": [],
             "qaMax": null,
-            "status": "not-started",
+            "status": "next",
             "landed": null,
             "reconciliation": null,
             "active": false,
+            "next": true,
+            "blockedBy": [],
             "systemName": "dashboards-js",
             "run": null,
             "group": "1",
@@ -27151,8 +28269,10 @@
               },
               {
                 "issue": 9,
-                "state": "OPEN",
-                "build": "blocking",
+                "state": "CLOSED",
+                "stateReason": "COMPLETED",
+                "closedAt": "2026-12-26T06:59:25Z",
+                "build": "clear",
                 "locality": "local-repository"
               },
               {
@@ -27239,7 +28359,8 @@
               {
                 "issue": 9,
                 "title": "The org work board's JavaScript definition",
-                "state": "OPEN"
+                "state": "CLOSED",
+                "stateReason": "COMPLETED"
               },
               {
                 "issue": 10,
@@ -27391,6 +28512,20 @@
           }
         ],
         "unscheduled": [
+          {
+            "issue": 50,
+            "title": "The figure of issues filed and landed can give a later day as the board's date",
+            "labels": [],
+            "created": "2026-12-26",
+            "system": "dashboards-js-board-definitions"
+          },
+          {
+            "issue": 49,
+            "title": "A repository named in another letter case counts as another repository on a work board",
+            "labels": [],
+            "created": "2026-12-26",
+            "system": "dashboards-js-board-definitions"
+          },
           {
             "issue": 43,
             "title": "Add to the design: repositories keep their boards' data, not the drawn boards",
