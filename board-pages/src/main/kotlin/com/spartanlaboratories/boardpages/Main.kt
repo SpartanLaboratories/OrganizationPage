@@ -22,7 +22,8 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 private val logger = KotlinLogging.logger {}
 
 private const val USAGE = """Usage:
-  board-pages pages --plan <plan.json> --source <folder> --out <folder> --report <pages.json>"""
+  board-pages pages --plan <plan.json> --source <folder> --out <folder> --report <pages.json>
+  board-pages site --plan <plan.json> --results <folder> --out <folder> --copies <copies.json>"""
 
 /** What the module is asked to do in one start. */
 internal sealed interface Command {
@@ -35,6 +36,16 @@ internal sealed interface Command {
      * @property report where the counts of what was written go.
      */
     data class Pages(val plan: Path, val source: Path, val out: Path, val report: Path) : Command
+
+    /**
+     * Work out which copies stand after a run's uploads, and write the index and the files every page shares.
+     *
+     * @property plan the run's plan.
+     * @property results the folder of the upload results. It may be missing.
+     * @property out where the index and `_site/` go.
+     * @property copies where the new list of copies goes.
+     */
+    data class Site(val plan: Path, val results: Path, val out: Path, val copies: Path) : Command
 }
 
 /**
@@ -51,6 +62,7 @@ internal fun command(args: List<String>): Result<Command> = runCatching {
     }
     when (args.firstOrNull()) {
         "pages" -> options("plan", "source", "out", "report").let { (plan, source, out, report) -> Command.Pages(plan, source, out, report) }
+        "site" -> options("plan", "results", "out", "copies").let { (plan, results, out, copies) -> Command.Site(plan, results, out, copies) }
         else -> throw IllegalArgumentException(USAGE)
     }
 }
@@ -64,6 +76,7 @@ internal fun command(args: List<String>): Result<Command> = runCatching {
  */
 internal fun run(command: Command): Result<Unit> = when (command) {
     is Command.Pages -> writePages(command)
+    is Command.Site -> writeIndex(command)
 }
 
 /** The report of `pages`: what `limit.sh` puts into the plan. */
@@ -86,15 +99,25 @@ private fun writePages(command: Command.Pages): Result<Unit> = readPlan(command.
     command.report.createParentDirectories().writeText(planJson.encodeToString(PagesReport(written)))
 }
 
+private fun writeIndex(command: Command.Site): Result<Unit> = readPlan(command.plan).mapCatching { plan ->
+    val results = readResults(command.results).getOrThrow()
+    logger.info { "Writing the index after ${results.size} results." }
+    val copies = liveCopiesAfter(plan, results)
+    writeCopies(copies, command.copies).getOrThrow()
+    writeSite(copies, command.out).getOrThrow()
+    logger.info { "The index names ${copies.count { it.commit != null }} copies." }
+}
+
 /**
  * The page maker of the boards publish. It turns the boards and documents that the listed repositories commit into the
  * pages under `/boards/` on the site, and it touches neither the site nor GitHub: the workflow's scripts fetch what it
  * reads and upload what it writes.
  *
  * A run starts it for one command and it ends when that is done. `pages` prepares the copies that change, before the
- * run knows whether they fit the size limit. The parts, in the order the work passes through them: [readPlan] reads
- * what the run decided, [writeCopy] makes one repository's folder, [DocumentConverter] makes one document's page, and
- * [page] puts the frame around it.
+ * run knows whether they fit the size limit; `site` writes the index once the uploads are over. The parts, in the order
+ * the work passes through them: [readPlan] reads what the run decided, [writeCopy] makes one repository's folder,
+ * [DocumentConverter] makes one document's page, [page] puts the frame around it, [liveCopiesAfter] works out what
+ * stands on the site, and [writeSite] writes the index and the files every page shares.
  *
  * It ends with 0 when the command was carried out, 1 when it failed and 2 when the arguments make no command.
  *
