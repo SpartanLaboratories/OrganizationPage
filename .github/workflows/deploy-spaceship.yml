@@ -41,16 +41,9 @@ on:
 permissions:
   contents: read
 
-# Folders are paths as the FTP login sees them (it starts in the hosting account's home
-# folder). Each default below is overridden by the repository variable its line reads.
-# publish-docs.yml repeats the production and staging defaults; keep them in step.
+# Each default below is overridden by the repository variable its line reads.
 env:
-  PRODUCTION_REMOTE_DIR: ${{ vars.SPACESHIP_REMOTE_DIR || '/spartanlaboratories.org' }}
   PRODUCTION_URL: ${{ vars.SPACESHIP_PRODUCTION_URL || 'https://spartanlaboratories.org' }}
-  # Staging is a subfolder of the production site (staging.spartanlaboratories.org
-  # redirects to it), so production deploys must never clean their target folder; the
-  # published documents sit inside it too.
-  STAGING_REMOTE_DIR: ${{ vars.SPACESHIP_STAGING_REMOTE_DIR || '/spartanlaboratories.org/staging' }}
   STAGING_URL: ${{ vars.SPACESHIP_STAGING_URL || 'https://spartanlaboratories.org/staging/' }}
 
 jobs:
@@ -103,9 +96,24 @@ jobs:
       cancel-in-progress: false
 
     steps:
+      - name: Checkout deploy action
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: .github/actions
+
+      - name: Read the site folders
+        id: folders
+        uses: ./.github/actions/site-folders
+        with:
+          production: ${{ vars.SPACESHIP_REMOTE_DIR }}
+          staging: ${{ vars.SPACESHIP_STAGING_REMOTE_DIR }}
+
       - name: Check staging target
         id: target
         shell: bash
+        env:
+          PRODUCTION_REMOTE_DIR: ${{ steps.folders.outputs.production }}
+          STAGING_REMOTE_DIR: ${{ steps.folders.outputs.staging }}
         run: |
           set -euo pipefail
 
@@ -143,11 +151,6 @@ jobs:
           fi
 
           echo "remote_dir=$staging" >> "$GITHUB_OUTPUT"
-
-      - name: Checkout deploy action
-        uses: actions/checkout@v6
-        with:
-          sparse-checkout: .github/actions
 
       - name: Download site artifact
         uses: actions/download-artifact@v5
@@ -230,9 +233,23 @@ jobs:
       actions: read
 
     steps:
+      - name: Checkout deploy action
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: .github/actions
+
+      - name: Read the site folders
+        id: folders
+        uses: ./.github/actions/site-folders
+        with:
+          production: ${{ vars.SPACESHIP_REMOTE_DIR }}
+          staging: ${{ vars.SPACESHIP_STAGING_REMOTE_DIR }}
+
       - name: Check production target
         id: target
         shell: bash
+        env:
+          PRODUCTION_REMOTE_DIR: ${{ steps.folders.outputs.production }}
         run: |
           set -euo pipefail
           dir="/${PRODUCTION_REMOTE_DIR#/}"
@@ -262,11 +279,6 @@ jobs:
             exit 1
           fi
 
-      - name: Checkout deploy action
-        uses: actions/checkout@v6
-        with:
-          sparse-checkout: .github/actions
-
       - name: Download site artifact
         uses: actions/download-artifact@v5
         with:
@@ -284,8 +296,8 @@ jobs:
           protocol: ${{ vars.SPACESHIP_FTP_PROTOCOL }}
           port: ${{ vars.SPACESHIP_FTP_PORT }}
           timeout: ${{ vars.SPACESHIP_FTP_TIMEOUT }}
-          # Never clean: the production folder also holds the staging site and the
-          # published documents.
+          # Never clean: the production folder also holds the staging site, the published
+          # documents and the boards.
           clean-remote: "false"
 
       - name: Summary

@@ -1,6 +1,6 @@
-# Publish docs/ to the live site on every push to main that changes it. This is the
-# project's one exemption from staging and approval (docs/DEPLOYMENT.md, rule 10); the
-# site itself goes through deploy-spaceship.yml.
+# Publish docs/ to the live site on every push to main that changes it, with no staging and
+# no approval (docs/DEPLOYMENT.md, rule 10); the site itself goes through
+# deploy-spaceship.yml.
 name: OrganizationPage Docs Publish
 run-name: OrganizationPage docs publish of ${{ github.ref_name }}
 
@@ -16,11 +16,8 @@ on:
 permissions:
   contents: read
 
-# Folders are paths as the FTP login sees them. The first two read the same repository
-# variables as deploy-spaceship.yml; keep the two files' defaults in step.
+# Folders are paths as the FTP login sees them.
 env:
-  PRODUCTION_REMOTE_DIR: ${{ vars.SPACESHIP_REMOTE_DIR || '/spartanlaboratories.org' }}
-  STAGING_REMOTE_DIR: ${{ vars.SPACESHIP_STAGING_REMOTE_DIR || '/spartanlaboratories.org/staging' }}
   DOCS_REMOTE_DIR: ${{ vars.SPACESHIP_DOCS_REMOTE_DIR || '/spartanlaboratories.org/OrganizationPage/docs' }}
   DOCS_URL: ${{ vars.SPACESHIP_DOCS_URL || 'https://spartanlaboratories.org/OrganizationPage/docs/' }}
 
@@ -42,9 +39,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
+      - name: Read the site folders
+        id: folders
+        uses: ./.github/actions/site-folders
+        with:
+          production: ${{ vars.SPACESHIP_REMOTE_DIR }}
+          staging: ${{ vars.SPACESHIP_STAGING_REMOTE_DIR }}
+
       - name: Check publish target
         id: target
         shell: bash
+        env:
+          PRODUCTION_REMOTE_DIR: ${{ steps.folders.outputs.production }}
+          STAGING_REMOTE_DIR: ${{ steps.folders.outputs.staging }}
         run: |
           set -euo pipefail
 

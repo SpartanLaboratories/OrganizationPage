@@ -16,7 +16,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `workflow-checks`, a test-only module with regression tests of the deploy workflow's staging marking and push filter.
 - `API docs →` links on the project cards: the WebTools card and a new MyGameTools card link to the API reference each project publishes. `Project` carries the address in the optional `apiDocsUrl`, which `/api/organization` includes when it is set.
 - `Boards` link in the site footer, to the published state and work boards at https://spartanlaboratories.org/OrganizationPage/docs/. It opens in a new tab and leads to the same address from production, staging and the site the server serves.
-- A Java floor for `shared`, `server` and `workflow-checks`: Java 21 is the oldest Java their compiled output runs on, set apart from the JDK 21 that builds them. One convention plugin in the new included build `build-logic/` holds both releases, and `shared`'s JVM variants declare the floor as `org.gradle.jvm.version`, which they did not before. `./gradlew check` fails when a compiled class or a runtime dependency needs a newer Java than the floor, or when a module's JVM variants do not declare it (`verifyJavaFloor`), and also runs `build-logic`'s tests.
+- Boards publish (`OrganizationPage Boards Publish`): the boards and documents that each repository on the org work board commits under `docs/plans/` and `docs/dashboards/` go to https://spartanlaboratories.org/boards/, one folder per repository with an index, with no staging and no approval. It starts twice an hour and on a push to `main` that changes `docs/plans/`, `docs/dashboards/` or `board-pages/`, and can be started through the API and by hand. It uploads nothing until the repository variable `SPACESHIP_BOARDS_MAX_MB` is set and the first publish is started by hand.
+- `board-pages`, a module that makes the pages of the boards publish, and tests of the boards workflow in `workflow-checks`: its scripts, its uploader and whole runs of it.
+- A Java floor for `shared`, `server`, `workflow-checks` and `board-pages`: Java 21 is the oldest Java their compiled output runs on, set apart from the JDK 21 that builds them. One convention plugin in the new included build `build-logic/` holds both releases, and `shared`'s JVM variants declare the floor as `org.gradle.jvm.version`, which they did not before. `./gradlew check` fails when a compiled class or a runtime dependency needs a newer Java than the floor, or when a module's JVM variants do not declare it (`verifyJavaFloor`), and also runs `build-logic`'s tests.
 
 ### Changed
 
@@ -28,6 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The links of every project card sit in a row of their own, so the clickable area of each is its text and no longer the card's whole width.
 - The Spartan Laboratories logo is the redrawn one, in the site header and favicon and in the API reference.
 - The server logs an unhandled error through kotlin-logging. The record's logger is `com.spartanlaboratories.server.plugins.Http` instead of Ktor's application logger, `Application`.
+- The site deployment and the documents publish read the defaults of the production and staging folders from one place, the local action `.github/actions/site-folders`.
 
 ### Fixed
 

@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/OrganizationPage",
-  "generated": "2026-12-25T23:55:30Z",
-  "asOf": "2026-12-25",
+  "generated": "2026-12-29T17:12:09Z",
+  "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "07b1ae8"
+    "sha": "1a208f6"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -30,6 +30,14 @@ window.dashboardLive&&window.dashboardLive("board",
       "board": null
     },
     {
+      "slug": "organizationpage",
+      "name": "OrganizationPage",
+      "slot": 0,
+      "top": "OrganizationPage",
+      "status": "built",
+      "board": "docs/dashboards/index.html"
+    },
+    {
       "slug": "shared",
       "name": "shared",
       "slot": 1,
@@ -44,6 +52,14 @@ window.dashboardLive&&window.dashboardLive("board",
       "top": "server",
       "status": "built",
       "board": null
+    },
+    {
+      "slug": "boards-publish",
+      "name": "boards publish",
+      "slot": 5,
+      "top": "boards publish",
+      "status": "built",
+      "board": "docs/dashboards/boards-publish/index.html"
     }
   ],
   "groups": [
@@ -52,6 +68,12 @@ window.dashboardLive&&window.dashboardLive("board",
       "issue": 12,
       "title": "Local JS builds leave an untracked kotlin-js-store/yarn.lock",
       "board": "12-untracked-yarn-lock/dashboard.html"
+    },
+    {
+      "key": "131",
+      "issue": 131,
+      "title": "Roadmap for live boards on the website",
+      "board": null
     },
     {
       "key": "other",
@@ -241,6 +263,35 @@ window.dashboardLive&&window.dashboardLive("board",
       "run": null,
       "group": "12",
       "order": 3
+    },
+    {
+      "issue": 131,
+      "title": "Roadmap for live boards on the website",
+      "state": "OPEN",
+      "created": "2026-12-29",
+      "parent": null,
+      "spans": "repositories",
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": "docs/issue-131-roadmap-live-boards",
+      "system": "organizationpage",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "in-progress",
+      "tracker": {
+        "branch": "docs/issue-131-roadmap-live-boards",
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "OrganizationPage",
+      "run": null,
+      "group": "131",
+      "order": 0
     },
     {
       "issue": 7,
@@ -1886,6 +1937,264 @@ window.dashboardLive&&window.dashboardLive("board",
       },
       "group": "other",
       "order": 6
+    },
+    {
+      "issue": 34,
+      "title": "Group imports as the Commenting page sets out",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-21",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": null,
+      "unassigned": true,
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "landed",
+      "tracker": {
+        "branch": null,
+        "pr": {
+          "number": 126,
+          "state": "MERGED"
+        }
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "no system",
+      "run": null,
+      "group": "other",
+      "order": 7
+    },
+    {
+      "issue": 130,
+      "title": "Publish every repository's committed dashboards on the website",
+      "state": "OPEN",
+      "created": "2026-12-29",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": "130-publish-repository-boards/dashboard.html",
+      "folder": "130-publish-repository-boards/",
+      "branch": "feat/issue-130-publish-repository-boards",
+      "system": "boards-publish",
+      "step": "document",
+      "detail": "Document: 7 of 7 stages done; every stage done.",
+      "since": "2026-12-29T12:31:59Z",
+      "updated": "2026-12-29T13:49:01Z",
+      "qa": [
+        {
+          "note": "Changes requested, with 15 findings on the change as it stands at `001ecec`: eight in the tests and seven in the code, three of them minor. They touch eight of the twelve Rows. Copying the boards: uploads could go on after the upload step ran out of time; a copy whose record is damaged could not be removed, and the message named the wrong cause; and, minor, the GitHub token reached every step of the second job. Refusing copied files: a check that failed by itself read as nothing refused. The upload's target: a file whose size the site does not name counted as whole; no test for a file the site refuses to serve. The index: no test that its upload leaves the copies alone. Plan documents, minor: `HostileDocumentsTest` stands in the wrong test set. Keeping current: an answer of the site that broke off was read as a full one; no test for the control repository failing in a later round. The tests of the publish path: none of the action that gives the site's folders; none that the workflow's folder check and its two reports stay wired; none that hands one part's real output to the next; and, minor, the login check missed a step that takes every secret at once. Hosting space: a first publish without a limit could still send the index. The 237 tests the run lists, of the page maker, the workflows and the served API reference, all pass. One more fault came up while these were fixed and is none of the 15: a failing tool could make a repository look empty, which would have removed its copy; `a7ec561` fixes it. The plan was revised first where a finding needed it, and all 15 are fixed at `17523a5`.",
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-29",
+          "at": "2026-12-29T10:38:29Z",
+          "findings": {
+            "test": 8,
+            "code": 7
+          },
+          "severity": {
+            "minor": 3,
+            "other": 12
+          },
+          "route": "re-plan-then-remediation",
+          "report": "build/reports/tests/index.html"
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-29",
+          "at": "2026-12-29T12:01:13Z",
+          "findings": {
+            "test": 2,
+            "code": 2
+          },
+          "severity": {
+            "minor": 3,
+            "other": 1
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "note": "Changes requested, with four findings on the change as it stands at `17523a5`: two in the tests and two in the code, three of them minor. They touch five of the twelve Rows. The tests of the publish path and copying the boards: the test of whole runs has no run in which a repository is in trouble. Keeping current, both minor: no test holds the line that hands the input `resend` to the comparison, and a `git` call that fails could write a broken version id into the records, which would stop the next run. The index and the list of repositories, minor: in a start with `first-publish`, a `jq` that fails could begin the index's record anew over a good one, so a copy whose repository is off the list would stay public unnoticed. All 15 findings of Quality Review 1 are closed. The 262 tests the run lists all pass, and so does the build on GitHub. All four are fixed at `383a08d`, and so is a fault of the same kind in how a copy's own record is checked. The description of the input `first-publish` now says that without a size limit no copy is sent. The plan needed no new review."
+        },
+        {
+          "pass": 3,
+          "verdict": "approved",
+          "date": "2026-12-29",
+          "at": "2026-12-29T12:31:59Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          },
+          "report": "build/reports/tests/index.html"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
+      "landed": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "boards publish",
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-29T02:15:33Z",
+            "to": "2026-12-29T02:33:17Z",
+            "ms": 1064000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-29T02:47:58Z",
+            "to": "2026-12-29T03:09:13Z",
+            "ms": 1275000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-29T03:09:13Z",
+            "to": "2026-12-29T06:38:12Z",
+            "ms": 12539000
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-29T06:38:12Z",
+            "to": "2026-12-29T09:07:15Z",
+            "ms": 8943000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-29T09:07:15Z",
+            "to": "2026-12-29T09:10:13Z",
+            "ms": 178000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-29T09:10:13Z",
+            "to": "2026-12-29T10:25:20Z",
+            "ms": 4507000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-29T10:25:20Z",
+            "to": "2026-12-29T10:38:29Z",
+            "ms": 789000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-29T10:38:29Z",
+            "to": "2026-12-29T11:47:55Z",
+            "ms": 4166000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-29T11:47:55Z",
+            "to": "2026-12-29T12:01:13Z",
+            "ms": 798000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-29T12:01:13Z",
+            "to": "2026-12-29T12:20:10Z",
+            "ms": 1137000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-29T12:20:10Z",
+            "to": "2026-12-29T12:31:59Z",
+            "ms": 709000
+          }
+        ],
+        "activeMs": 36105000,
+        "untimed": 1,
+        "rows": 12,
+        "asBuilt": {
+          "amended": 7,
+          "as-planned": 5
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-29T10:38:29Z",
+            "findings": {
+              "test": 8,
+              "code": 7
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-29T12:01:13Z",
+            "findings": {
+              "test": 2,
+              "code": 2
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "approved",
+            "at": "2026-12-29T12:31:59Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-29T02:15:33Z",
+        "merged": null
+      },
+      "group": "other",
+      "order": 8
     }
   ],
   "roadmap": [
@@ -1911,9 +2220,75 @@ window.dashboardLive&&window.dashboardLive("board",
           "state": "OPEN"
         }
       ]
+    },
+    {
+      "issue": 131,
+      "title": "Roadmap for live boards on the website",
+      "state": "OPEN",
+      "spans": "repositories",
+      "board": null,
+      "items": []
     }
   ],
   "unscheduled": [
+    {
+      "issue": 142,
+      "title": "Nine relative links in the plan documents of #7 and #8 lead nowhere",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": null
+    },
+    {
+      "issue": 139,
+      "title": "The server's log lines carry the wrong year in the last days of some Decembers",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "server"
+    },
+    {
+      "issue": 137,
+      "title": "Uploads accept any certificate the FTP server shows",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "deployment"
+    },
+    {
+      "issue": 135,
+      "title": "Nothing checks where a staging or production upload landed",
+      "labels": [
+        "type: bug"
+      ],
+      "created": "2026-12-29",
+      "system": "deployment"
+    },
+    {
+      "issue": 134,
+      "title": "An upload fails or loses a file when a path changes between a file and a folder",
+      "labels": [
+        "type: bug"
+      ],
+      "created": "2026-12-29",
+      "system": "deployment"
+    },
+    {
+      "issue": 132,
+      "title": "Uploads can leave deleted files on the site when a folder with a matching name is deleted too",
+      "labels": [
+        "type: bug"
+      ],
+      "created": "2026-12-29",
+      "system": "deployment"
+    },
+    {
+      "issue": 130,
+      "title": "Publish every repository's committed dashboards on the website",
+      "labels": [
+        "enhancement",
+        "type: feature"
+      ],
+      "created": "2026-12-29",
+      "system": "boards-publish"
+    },
     {
       "issue": 124,
       "title": "No workflow builds the Docker image",
@@ -2055,14 +2430,6 @@ window.dashboardLive&&window.dashboardLive("board",
       ],
       "created": "2026-11-22",
       "system": "deployment"
-    },
-    {
-      "issue": 34,
-      "title": "Group imports as the Commenting page sets out",
-      "labels": [],
-      "created": "2026-11-21",
-      "system": null,
-      "unassigned": true
     }
   ]
 }

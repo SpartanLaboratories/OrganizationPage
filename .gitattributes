@@ -1,0 +1,5 @@
+*.sh text eol=lf
+*.mjs text eol=lf
+.github/scripts/boards/basic-ftp-6.2.8/** -text
+board-pages/src/main/resources/site/mermaid-11.17.2/** -text
+board-pages/src/test/resources/** -text

@@ -1,12 +1,12 @@
 {
   "repo": "SpartanLaboratories/OrganizationPage",
-  "updated": "2026-12-25",
+  "updated": "2026-12-29",
   "systems": [
     {"slug": "organizationpage", "name": "OrganizationPage", "kind": "repo", "parent": null, "status": "built",
-     "function": "The Spartan Laboratories website: a Kotlin multi-module build whose shared models and copy feed a Compose HTML frontend and a Ktor server, and the deployment system that moves it to the live host.",
+     "function": "The Spartan Laboratories website: a Kotlin multi-module build whose shared models and copy feed a Compose HTML frontend and a Ktor server, the deployment system that moves it to the live host, and the boards publish, which puts every listed repository's boards on it.",
      "paths": ["."], "version": null,
-     "asIs": {"ref": "docs/issue-34-import-grouping", "sha": "07b1ae8", "date": "2026-12-25T23:34:06Z"},
-     "lastAmended": {"issue": 34, "sha": "07b1ae8"},
+     "asIs": {"ref": "feat/issue-130-publish-repository-boards", "sha": "383a08d", "date": "2026-12-29T12:20:08Z"},
+     "lastAmended": {"issue": 130, "sha": "383a08d"},
      "board": "index.html", "dsl": "workspace.dsl",
      "partPaths": {"repo.web.lockRule": ["kotlin-js-store/yarn.lock"], "repo.deploy.gradleJob": [".github/actions/gradle-job/"], "repo.deploy.storeDefinition": [".github/actions/dependency-store/"], "repo.deploy.dependenciesWorkflow": [".github/workflows/dependencies.yml"]}},
 
@@ -29,9 +29,16 @@
      "lastAmended": {"issue": 34, "sha": "07b1ae8"}},
 
     {"slug": "deployment", "name": "deployment", "kind": "system", "parent": null, "status": "built",
-     "function": "Moves repository content to the live host on two paths: the site through staging and a person's approval to production, and docs/ straight to the documents folder; the test-only workflow-checks module holds its workflows' regression tests.",
+     "function": "Moves repository content to the live host on two paths: the site through staging and a person's approval to production, and docs/ straight to the documents folder; the test-only workflow-checks module holds the regression tests of its workflows and of the boards publish.",
      "paths": [".github/", "Dockerfile", "workflow-checks/"], "version": null,
-     "asIs": {"ref": "docs/issue-34-import-grouping", "sha": "07b1ae8", "date": "2026-12-25T23:34:06Z"},
-     "lastAmended": {"issue": 34, "sha": "07b1ae8"}}
+     "asIs": {"ref": "feat/issue-130-publish-repository-boards", "sha": "383a08d", "date": "2026-12-29T12:20:08Z"},
+     "lastAmended": {"issue": 130, "sha": "383a08d"}},
+
+    {"slug": "boards-publish", "name": "boards publish", "kind": "system", "parent": null, "status": "built",
+     "function": "Puts the boards and plan documents that each repository on the org work board commits on the live site under /boards/, one folder for each repository with an index of them all, and makes web pages of the documents.",
+     "paths": ["board-pages/", ".github/workflows/publish-boards.yml", ".github/scripts/boards/"], "version": null,
+     "asIs": {"ref": "feat/issue-130-publish-repository-boards", "sha": "383a08d", "date": "2026-12-29T12:20:08Z"},
+     "lastAmended": {"issue": 130, "sha": "383a08d"},
+     "board": "boards-publish/index.html", "dsl": "boards-publish/workspace.dsl"}
   ]
 }

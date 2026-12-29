@@ -1,0 +1,34 @@
+# Folders are paths as the FTP login sees them: it starts in the hosting account's home folder.
+name: Site folders
+description: >-
+  The two folders on the hosting account that hold the live site and the staging site, from the
+  repository variables or, where one is not set, from the defaults written here and nowhere else.
+
+inputs:
+  production:
+    description: The repository variable SPACESHIP_REMOTE_DIR. Empty means the default.
+    default: ""
+  staging:
+    description: The repository variable SPACESHIP_STAGING_REMOTE_DIR. Empty means the default.
+    default: ""
+
+outputs:
+  production:
+    description: The production folder as configured, not resolved.
+    value: ${{ steps.folders.outputs.production }}
+  staging:
+    description: The staging folder as configured, not resolved.
+    value: ${{ steps.folders.outputs.staging }}
+
+runs:
+  using: composite
+  steps:
+    - name: Settle the site folders
+      id: folders
+      shell: bash
+      env:
+        PRODUCTION: ${{ inputs.production || '/spartanlaboratories.org' }}
+        STAGING: ${{ inputs.staging || '/spartanlaboratories.org/staging' }}
+      run: |
+        set -euo pipefail
+        printf 'production=%s\nstaging=%s\n' "$PRODUCTION" "$STAGING" >> "$GITHUB_OUTPUT"

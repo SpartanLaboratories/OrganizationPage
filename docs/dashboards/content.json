@@ -5,7 +5,7 @@
   "header": {
     "trail": "OrganizationPage",
     "name": "OrganizationPage",
-    "function": "The Spartan Laboratories website: a Kotlin multi-module build whose `shared` models and copy feed a Compose HTML frontend and a Ktor server, and the deployment system that moves the site through staging and approval to the live host and publishes `docs/` straight to it. The site carries the modules' generated API reference at `docs/api/`.",
+    "function": "The Spartan Laboratories website: a Kotlin multi-module build whose `shared` models and copy feed a Compose HTML frontend and a Ktor server, the deployment system that moves the site through staging and approval to the live host and publishes `docs/` straight to it, and the boards publish, which copies every listed repository's boards to it. The site carries the modules' generated API reference at `docs/api/`.",
     "chips": [{"from": "systems"}, {"from": "asis"}, {"from": "written"}, {"from": "model"}]
   },
   "sides": {"consumer": "the maintainer", "external": "outside the repository"},
@@ -23,34 +23,47 @@
       "lede": "Click a system for its role, its dependencies both ways and its place in the C4 model.",
       "alt": "How the systems compose and depend on each other",
       "map": {
-        "height": 390,
+        "height": 510,
         "lanes": [],
         "notes": [
           {
             "id": "each-box-is-system-in",
-            "at": {"x": 30, "y": 374},
+            "at": {"x": 30, "y": 494},
             "lines": ["Each box is a system in its colour. Arrows point at what a system depends on, labelled with how."]
           }
         ],
         "nodes": [
           {
-            "id": "deployment",
-            "sys": "deployment",
+            "id": "boards-publish",
+            "sys": "boards-publish",
             "x": 370,
             "y": 30,
             "w": 260,
             "h": 60,
-            "t": "deployment",
-            "s": "workflows, FTPS action, its tests",
+            "t": "boards publish",
+            "s": "workflow, scripts, board-pages",
             "d": {
-              "role": "Three workflows and one composite action: CI on branches and pull requests, the site path through staging and approval to production, and the docs/ path straight to the documents folder. The test-only workflow-checks Gradle module, which ships nothing, runs deploy-spaceship.yml's staging marking step over a fixture of the site and its staging target check over pairs of folders, and asserts its push filter."
+              "role": "Copies the boards and plan documents that each repository on the org work board commits to the live site under /boards/, one folder for each repository, and makes web pages of the documents with the module board-pages. It runs by itself twice an hour and on a push that changes them, with no staging and no approval. Nothing is live there until the owner sets the size limit and starts the first publish by hand."
+            }
+          },
+          {
+            "id": "deployment",
+            "sys": "deployment",
+            "x": 370,
+            "y": 150,
+            "w": 260,
+            "h": 60,
+            "t": "deployment",
+            "s": "workflows, two actions, their tests",
+            "d": {
+              "role": "Three workflows and two composite actions: CI on branches and pull requests, the site path through staging and approval to production, and the docs/ path straight to the documents folder. The actions are the shared FTPS upload and site-folders, the one place that holds the defaults of the production and the staging folder. The test-only workflow-checks Gradle module, which ships nothing, runs the staging marking step over a fixture of the site and the staging target check over pairs of folders, asserts the deploy's push filter, and holds the tests of the boards publish's workflow and scripts."
             }
           },
           {
             "id": "web",
             "sys": "web",
             "x": 40,
-            "y": 150,
+            "y": 270,
             "w": 260,
             "h": 60,
             "t": "web",
@@ -63,7 +76,7 @@
             "id": "server",
             "sys": "server",
             "x": 700,
-            "y": 150,
+            "y": 270,
             "w": 260,
             "h": 60,
             "t": "server",
@@ -76,7 +89,7 @@
             "id": "shared",
             "sys": "shared",
             "x": 370,
-            "y": 290,
+            "y": 410,
             "w": 260,
             "h": 60,
             "t": "shared",
@@ -90,7 +103,8 @@
           ["server", "web", "embeds its bundle · web fetches /api"],
           ["deployment", "web", "builds, uploads its bundle"],
           ["deployment", "server", "runs its tests, builds its jar"],
-          ["deployment", "shared", "runs its tests"]
+          ["deployment", "shared", "runs its tests"],
+          ["boards-publish", "deployment", "reads its folder defaults"]
         ]
       }
     },
@@ -98,7 +112,7 @@
       "id": "c4",
       "label": "C4 model",
       "lede": "The context the repository sits in, the systems as containers, and any flow that crosses them.",
-      "elements": {"shared": "repo.shared", "server": "repo.server", "web": "repo.web", "deployment": "repo.deploy"}
+      "elements": {"shared": "repo.shared", "server": "repo.server", "web": "repo.web", "deployment": "repo.deploy", "boards-publish": "repo.boards"}
     },
     {
       "id": "threads",
@@ -113,7 +127,8 @@
           "title": "deployment",
           "system": "deployment",
           "threads": ["CI build", "CI API docs", "Deploy build", "Deploy staging", "Deploy production", "Docs publish", "Deploy front job", "Dependencies fill"]
-        }
+        },
+        {"id": "boards-publish", "title": "boards publish", "system": "boards-publish", "threads": ["Boards compare", "Boards upload"]}
       ],
       "threads": [
         {
@@ -163,7 +178,7 @@
           "kind": "process",
           "created": "on a pull request or a push to any branch but main, on ubuntu-24.04",
           "runs": "./gradlew build :server:buildFatJar, and uploads the server jar as a 7-day artifact.",
-          "note": "Its check also runs build-logic's tests and the Java-floor guard of shared, server and workflow-checks. Concurrency group ci-<ref>: a newer run cancels the one in progress. It never deploys.",
+          "note": "Its check also runs build-logic's tests and the Java-floor guard of the four JVM modules, board-pages among them, and the tests of the boards publish. Concurrency group ci-<ref>: a newer run cancels the one in progress. It never deploys.",
           "start": {"kind": "cond", "word": "if pull request or branch"},
           "short": "build, tests and the server jar",
           "shown": "CI build {kind|process}"
@@ -207,7 +222,7 @@
           "kind": "process",
           "created": "after Deploy staging, on main only, once a person approves the production environment",
           "runs": "Checks the target, requires the environment's required reviewers, then uploads the same artifact.",
-          "note": "Concurrency group deploy-production, not cancelled in progress. It never cleans the remote folder.",
+          "note": "Concurrency group deploy-production, not cancelled in progress. It never cleans the remote folder, which also holds staging, the documents and the boards.",
           "start": {"kind": "cond", "word": "if main, approved"},
           "short": "uploads the same artifact",
           "shown": "Deploy production {kind|process}"
@@ -246,6 +261,28 @@
           "start": {"kind": "cond", "word": "if a part is absent"},
           "short": "fills, checks with every host cut off, saves",
           "shown": "Dependencies fill {kind|process}"
+        },
+        {
+          "name": "Boards compare",
+          "sys": "boards-publish",
+          "kind": "process",
+          "created": "twice an hour, on a push to main that changes docs/plans/, docs/dashboards/ or board-pages/, through GitHub's API, or Run workflow, on ubuntu-24.04",
+          "runs": "The job Compare and prepare: compares every listed repository with its copy on the site, fetches what changed and makes the pages.",
+          "note": "Concurrency group publish-boards: up to 100 runs wait and none is replaced. It is given no FTP login. Until the first publish it ends with a notice.",
+          "start": {"kind": "cond", "word": "timer or push"},
+          "short": "compares, fetches and makes the pages",
+          "shown": "Boards compare {kind|process}"
+        },
+        {
+          "name": "Boards upload",
+          "sys": "boards-publish",
+          "kind": "process",
+          "created": "after Boards compare, only when there is something to send or to delete",
+          "runs": "The job Upload and report: removals, then the copies one after another, then the index, each confirmed by what the site serves.",
+          "note": "No GitHub environment: the production reviewer does not apply.",
+          "start": {"kind": "cond", "word": "if there is work"},
+          "short": "uploads the copies and the index",
+          "shown": "Boards upload {kind|process}"
         }
       ]
     },
@@ -261,7 +298,7 @@
           "label": "a push",
           "kicker": "DECISION PATH",
           "runsOn": "",
-          "foot": "on push: deploy-spaceship.yml skips docs/ except docs/brand/ and docs/dokka/, publish-docs.yml watches docs/**, ci.yml ignores main",
+          "foot": "on push: deploy-spaceship.yml skips docs/ except docs/brand/ and docs/dokka/, publish-docs.yml watches docs/**, publish-boards.yml watches docs/plans/, docs/dashboards/ and board-pages/, ci.yml ignores main",
           "controls": [
             {"id": "ref", "label": "Branch", "def": "main", "options": [["main", "main"], ["other", "another branch"]]},
             {
@@ -301,7 +338,7 @@
               "id": "main-docs",
               "when": {"ref": "main", "what": "docs"},
               "path": ["IN", "BR", "WHAT", "DOCS"],
-              "outcome": "OrganizationPage Docs Publish uploads docs/ to the documents folder with no staging and no approval; OrganizationPage Deploy does not start.",
+              "outcome": "OrganizationPage Docs Publish uploads docs/ to the documents folder with no staging and no approval; OrganizationPage Deploy does not start. When the push changes docs/plans/ or docs/dashboards/, OrganizationPage Boards Publish starts beside it.",
               "irrelevant": []
             },
             {
@@ -315,14 +352,14 @@
               "id": "main-site",
               "when": {"ref": "main", "what": "site"},
               "path": ["IN", "BR", "WHAT", "SITE"],
-              "outcome": "OrganizationPage Deploy builds, deploys to staging automatically and waits for a person to approve production; OrganizationPage Docs Publish does not start.",
+              "outcome": "OrganizationPage Deploy builds, deploys to staging automatically and waits for a person to approve production; OrganizationPage Docs Publish does not start. A change to board-pages/ also starts OrganizationPage Boards Publish.",
               "irrelevant": []
             },
             {
               "id": "main-both",
               "when": {"ref": "main", "what": "both"},
               "path": ["IN", "BR", "WHAT", "BOTH"],
-              "outcome": "Both workflows run: docs/ goes live at once, and the rest waits for staging and a person's approval.",
+              "outcome": "Both workflows run: docs/ goes live at once, and the rest waits for staging and a person's approval. A change to docs/plans/, docs/dashboards/ or board-pages/ also starts OrganizationPage Boards Publish.",
               "irrelevant": []
             },
             {
@@ -339,12 +376,17 @@
           "label": "Run workflow",
           "kicker": "DECISION PATH",
           "runsOn": "",
-          "foot": "workflow_dispatch: only main can reach production or publish docs/",
+          "foot": "workflow_dispatch: only main can reach production, publish docs/ or publish the boards",
           "controls": [
-            {"id": "wf", "label": "Workflow", "def": "deploy", "options": [["deploy", "OrganizationPage Deploy"], ["docs", "OrganizationPage Docs Publish"]]},
+            {
+              "id": "wf",
+              "label": "Workflow",
+              "def": "deploy",
+              "options": [["deploy", "OrganizationPage Deploy"], ["docs", "OrganizationPage Docs Publish"], ["boards", "OrganizationPage Boards Publish"]]
+            },
             {"id": "ref", "label": "Branch", "def": "main", "options": [["main", "main"], ["other", "another branch"]]}
           ],
-          "names": {"deploy": "OrganizationPage Deploy", "docs": "OrganizationPage Docs Publish"},
+          "names": {"deploy": "OrganizationPage Deploy", "docs": "OrganizationPage Docs Publish", "boards": "OrganizationPage Boards Publish"},
           "nodes": {
             "IN": {"c": 0, "r": 0, "k": "p", "t": ["Run workflow"]},
             "WF": {"c": 1, "r": 0, "k": "d", "t": ["which", "workflow?"]},
@@ -353,7 +395,9 @@
             "STG": {"c": 3, "r": 1, "k": "t", "sys": "web", "t": ["staging only"]},
             "R2": {"c": 2, "r": 2, "k": "d", "t": ["on main?"]},
             "PUB": {"c": 3, "r": 2, "k": "t", "sys": "deployment", "t": ["docs/ published"]},
-            "SKIP": {"c": 3, "r": 3, "k": "t", "lvl": "NONE", "t": ["nothing:", "job skipped"]}
+            "SKIP": {"c": 3, "r": 3, "k": "t", "lvl": "NONE", "t": ["nothing:", "job skipped"]},
+            "R3": {"c": 2, "r": 4, "k": "d", "t": ["on main?"]},
+            "BRD": {"c": 3, "r": 4, "k": "t", "sys": "boards-publish", "t": ["boards compared,", "changes sent"]}
           },
           "edges": [
             ["IN", "WF"],
@@ -362,7 +406,10 @@
             ["R1", "STG", "no"],
             ["WF", "R2", "Docs Publish"],
             ["R2", "PUB", "yes"],
-            ["R2", "SKIP", "no"]
+            ["R2", "SKIP", "no"],
+            ["WF", "R3", "Boards Publish"],
+            ["R3", "BRD", "yes"],
+            ["R3", "SKIP", "no"]
           ],
           "paths": [
             {
@@ -391,6 +438,20 @@
               "when": {"wf": "docs", "ref": "other"},
               "path": ["IN", "WF", "R2", "SKIP"],
               "outcome": "The publish job's condition is main only, so a run on any other branch does nothing.",
+              "irrelevant": []
+            },
+            {
+              "id": "boards-main",
+              "when": {"wf": "boards", "ref": "main"},
+              "path": ["IN", "WF", "R3", "BRD"],
+              "outcome": "Compares every listed repository with its copy under /boards/ and sends what changed. While nothing is live, only a start with first-publish and a size limit sends anything.",
+              "irrelevant": []
+            },
+            {
+              "id": "boards-other",
+              "when": {"wf": "boards", "ref": "other"},
+              "path": ["IN", "WF", "R3", "SKIP"],
+              "outcome": "Its first job's condition is main only, so a run on any other branch does nothing.",
               "irrelevant": []
             }
           ]
@@ -467,7 +528,7 @@
             "from": "deployment",
             "to": "server",
             "label": "./gradlew check",
-            "n": "The build job runs every module's tests: shared's, server's and the deploy workflow's own in workflow-checks. web has none. It also runs build-logic's tests and checks the Java floor of shared, server and workflow-checks."
+            "n": "The build job runs every module's tests: shared's, server's, board-pages' and those of the workflows in workflow-checks. web has none. It also runs build-logic's tests and checks the Java floor of shared, server, workflow-checks and board-pages."
           },
           {
             "id": "jsbrowserdistribution",
@@ -548,7 +609,7 @@
       "id": "lifecycles",
       "label": "Lifecycles",
       "title": "Lifecycles across systems",
-      "lede": "The two paths to the live host, the server process, and each system's version line.",
+      "lede": "The three paths to the live host, the server process, and each system's version line.",
       "cards": [
         {
           "id": "site-source-to-production",
@@ -597,7 +658,33 @@
             {
               "id": "one-path-with-no-staging",
               "kind": "note",
-              "text": "**The one path with no staging and no approval**, for `docs/` only. A refused name stops the whole publish; the check after the upload only reports.",
+              "text": "**No staging and no approval**, for `docs/` only. A refused name stops the whole publish; the check after the upload only reports.",
+              "phase": "stop"
+            }
+          ]
+        },
+        {
+          "id": "boards-repository-to-live",
+          "title": "The boards, repository to live",
+          "sub": "publish-boards.yml",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "compare", "text": "compare with what is live", "phase": "start"},
+                {"id": "fetch", "text": "fetch what changed", "phase": "start"},
+                {"id": "make-pages", "text": "make the pages", "phase": "start"},
+                {"id": "size-limit", "text": "size limit", "phase": "run"},
+                {"id": "upload", "text": "upload each copy", "phase": "run"},
+                {"id": "confirm", "text": "confirm each file served", "phase": "run"},
+                {"id": "index", "text": "index", "phase": "stop"}
+              ]
+            },
+            {
+              "id": "nothing-live",
+              "kind": "note",
+              "text": "**Nothing is live at `/boards/` yet**: the owner first sets the size limit and starts the first publish by hand. No staging and no approval from then on, for `/boards/` only.",
               "phase": "stop"
             }
           ]
@@ -646,7 +733,11 @@
                 },
                 {"id": "server", "cells": ["{swatch system=server|}server", "`0.1.0`"]},
                 {"id": "web", "cells": ["{swatch system=web|}web", "`0.1.0`"]},
-                {"id": "deployment", "cells": ["{swatch system=deployment|}deployment", "none", "has no version of its own"]}
+                {"id": "deployment", "cells": ["{swatch system=deployment|}deployment", "none", "has no version of its own"]},
+                {
+                  "id": "boards-publish",
+                  "cells": ["{swatch system=boards-publish|}boards publish", "none", "has no version of its own; each copy records the page maker that made it"]
+                }
               ]
             }
           ]
@@ -724,6 +815,14 @@
                 {"text": "deployment", "head": true},
                 "a fill or a check that fails saves nothing, and the run is red; only an entry that passed the three Gradle commands with every host cut off is saved"
               ]
+            },
+            {
+              "id": "boards-publish",
+              "system": "boards-publish",
+              "cells": [
+                {"text": "boards publish", "head": true},
+                "a repository whose files are refused or cannot be fetched keeps its last copy and the others go on; every trouble that lasts fails every run until it is put right; an upload is tried up to three times and confirmed by what the site serves"
+              ]
             }
           ]
         }
@@ -753,6 +852,14 @@
               "id": "deployment",
               "system": "deployment",
               "cells": [{"text": "deployment", "head": true}, "the `SPACESHIP_*` repository variables and secrets; the `spaceship-deploy` action's inputs"]
+            },
+            {
+              "id": "boards-publish",
+              "system": "boards-publish",
+              "cells": [
+                {"text": "boards publish", "head": true},
+                "the org work board's list of repositories; `SPACESHIP_BOARDS_MAX_MB`, without which no copy is sent; the inputs `first-publish` and `resend`"
+              ]
             }
           ]
         }
@@ -761,7 +868,7 @@
     {
       "id": "test-sets",
       "title": "Test sets",
-      "sub": "11 classes, and 5 of the build's own",
+      "sub": "37 classes, and 5 of the build's own",
       "body": [
         {
           "id": "table",
@@ -830,12 +937,27 @@
               "system": "deployment",
               "cells": [
                 {"text": "deployment", "head": true},
+                {"text": "6", "number": true},
+                {"text": "0", "number": true},
+                {"text": "10", "number": true},
+                {"text": "0", "number": true},
+                {"text": "1", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true},
+                {"text": "0", "number": true}
+              ]
+            },
+            {
+              "id": "boards-publish",
+              "system": "boards-publish",
+              "cells": [
+                {"text": "boards publish", "head": true},
                 {"text": "2", "number": true},
-                {"text": "0", "number": true},
                 {"text": "2", "number": true},
+                {"text": "4", "number": true},
+                {"text": "4", "number": true},
                 {"text": "0", "number": true},
-                {"text": "0", "number": true},
-                {"text": "0", "number": true},
+                {"text": "1", "number": true},
                 {"text": "0", "number": true},
                 {"text": "0", "number": true}
               ]
@@ -845,7 +967,7 @@
         {
           "id": "deployment-s-four-classes-are",
           "kind": "text",
-          "text": "deployment's four classes are the test-only `workflow-checks` module's, which ships nothing: the push filter and the staging target check in gating, the staging marking step and the staging target check in integration. shared's `gatingTest` and `componentTest` tasks run its two sets on the JVM; `check` runs every test on the JVM and on Node. server's `gatingTest` and `integrationTest` tasks run its two sets, and `test` runs every test. Its gating test and one integration test check the 500 answer to an uncaught exception and the record it leaves in the log; the other integration test checks the API reference and that the served `web.js` carries the footer's boards address, the default `publish-docs.yml` gives `DOCS_URL`, and that workflow is an input of server's test tasks. The test report is `build/reports/tests/index.html`, a build output."
+          "text": "deployment's 17 classes are the test-only `workflow-checks` module's, which ships nothing. Six test its own workflows: the push filter, the staging target check and the site folders in gating, the staging marking step, the staging target check and the site folders in integration. The other eleven test the boards publish's workflow and scripts, whole runs of it in e2e. boards publish's 13 are `board-pages`' own, with a task for each of its five sets. shared's `gatingTest` and `componentTest` tasks run its two sets on the JVM; `check` runs every test on the JVM and on Node. server's `gatingTest` and `integrationTest` tasks run its two sets, and `test` runs every test. Its gating test and one integration test check the 500 answer to an uncaught exception and the record it leaves in the log; the other integration test checks the API reference and that the served `web.js` carries the footer's boards address, the default `publish-docs.yml` gives `DOCS_URL`, and that workflow is an input of server's test tasks. The test report is `build/reports/tests/index.html`, a build output."
         },
         {
           "id": "build-logic-s-five-classes-belong",
@@ -892,6 +1014,14 @@
                 {"text": "deployment", "head": true},
                 "no version · its `workflow-checks` module is held to the same Java floor, 21 · the `deploy-spaceship.yml` file name is kept so GitHub's Run workflow button stays"
               ]
+            },
+            {
+              "id": "boards-publish",
+              "system": "boards-publish",
+              "cells": [
+                {"text": "boards publish", "head": true},
+                "no version and no published artifact · `board-pages` is held to the Java floor, 21 · a changed page maker makes every copy again · the list is read only in the format `org-work-board/2`"
+              ]
             }
           ]
         }
@@ -933,6 +1063,11 @@
                 {"text": "deployment", "head": true},
                 "runs of the dependencies workflow for one ref wait for one another, none cancelled; it alone saves, and a stored entry is never changed: a newer one is read in its place"
               ]
+            },
+            {
+              "id": "boards-publish",
+              "system": "boards-publish",
+              "cells": [{"text": "boards publish", "head": true}, "one run at a time, `publish-boards`: the others wait, up to 100, and none is cancelled or replaced"]
             }
           ]
         }
@@ -970,6 +1105,14 @@
                 {"text": "deployment", "head": true},
                 "kept: the dependency store's entries in GitHub's cache, each gone 7 days after its last read; `main`'s read once a day"
               ]
+            },
+            {
+              "id": "boards-publish",
+              "system": "boards-publish",
+              "cells": [
+                {"text": "boards publish", "head": true},
+                "none open; kept: what the first job hands on, 1 day; on the host the copies, up to the size limit, each with a `record.json`"
+              ]
             }
           ]
         }
@@ -991,6 +1134,14 @@
               "id": "deployment",
               "system": "deployment",
               "cells": [{"text": "deployment", "head": true}, "not a classpath: its workflows run `SamKirkland/FTP-Deploy-Action@v4.4.0` and GitHub's own actions"]
+            },
+            {
+              "id": "boards-publish",
+              "system": "boards-publish",
+              "cells": [
+                {"text": "boards publish", "head": true},
+                "nothing exposed: `board-pages` is a program and every dependency is `implementation`; basic-ftp 6.2.8 and Mermaid 11.17.2 are committed"
+              ]
             }
           ]
         }
@@ -1020,7 +1171,7 @@
               "system": "deployment",
               "cells": [
                 {"text": "deployment", "head": true},
-                "`docs/` alone goes straight live; symbolic links and names the server would execute are refused, and nothing is published then"
+                "`docs/` goes straight live; symbolic links and names the server would execute are refused, and nothing is published then"
               ]
             },
             {
@@ -1030,6 +1181,14 @@
               "cells": [
                 {"text": "deployment", "head": true},
                 "a deployment's build waits for the front job's fill; when the fill fails, nothing is staged and production keeps the last approved site"
+              ]
+            },
+            {
+              "id": "boards-publish",
+              "system": "boards-publish",
+              "cells": [
+                {"text": "boards publish", "head": true},
+                "straight to `/boards/`, with no staging and no approval; nothing is live there until the owner sets the size limit and starts the first publish by hand"
               ]
             }
           ]
@@ -1041,7 +1200,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "1 item · 2026-12-25",
+      "sub": "1 item · 2026-12-29",
       "body": [
         {
           "id": "roadmap",
@@ -1106,12 +1265,63 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "19 open besides [#34](issue:34) · 2026-12-25",
+      "sub": "25 open besides [#130](issue:130) · 2026-12-29",
       "body": [
         {
           "id": "issues",
           "kind": "issues",
           "rows": [
+            {
+              "id": "organizationpage-139",
+              "issue": 139,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "The server's log lines carry the wrong year in the last days of some Decembers",
+              "board": true,
+              "badges": [{"id": "server", "text": "server", "system": "server"}]
+            },
+            {
+              "id": "organizationpage-137",
+              "issue": 137,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "Uploads accept any certificate the FTP server shows",
+              "board": true,
+              "badges": [
+                {"id": "deployment", "text": "deployment", "system": "deployment"},
+                {"id": "boards-publish", "text": "boards publish", "system": "boards-publish"}
+              ]
+            },
+            {
+              "id": "organizationpage-135",
+              "issue": 135,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "Nothing checks where a staging or production upload landed",
+              "board": true,
+              "badges": [{"id": "deployment", "text": "deployment", "system": "deployment"}, {"id": "bug", "text": "bug", "kind": "bug"}]
+            },
+            {
+              "id": "organizationpage-134",
+              "issue": 134,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "An upload fails or loses a file when a path changes between a file and a folder",
+              "board": true,
+              "badges": [{"id": "deployment", "text": "deployment", "system": "deployment"}, {"id": "bug", "text": "bug", "kind": "bug"}]
+            },
+            {
+              "id": "organizationpage-132",
+              "issue": 132,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "Uploads can leave deleted files on the site when a folder with a matching name is deleted too",
+              "board": true,
+              "badges": [{"id": "deployment", "text": "deployment", "system": "deployment"}, {"id": "bug", "text": "bug", "kind": "bug"}]
+            },
+            {
+              "id": "organizationpage-131",
+              "issue": 131,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "Roadmap for live boards on the website",
+              "board": true,
+              "badges": [{"id": "boards-publish", "text": "boards publish", "system": "boards-publish"}]
+            },
             {
               "id": "organizationpage-124",
               "issue": 124,
@@ -1292,7 +1502,7 @@
             },
             {
               "id": "issue-boards-7-8-9",
-              "text": "Issue boards: [#7](issue:7), [#8](issue:8), [#9](issue:9), [#12](issue:12), [#13](issue:13), [#14](issue:14), [#32](issue:32), [#33](issue:33)"
+              "text": "Issue boards: [#7](issue:7), [#8](issue:8), [#9](issue:9), [#12](issue:12), [#13](issue:13), [#14](issue:14), [#32](issue:32), [#33](issue:33), [#130](issue:130)"
             },
             {"id": "repository-work-board-every-planning", "text": "[Repository work board](work-board:): every planning and development run in the repository"}
           ]
@@ -1311,7 +1521,8 @@
       "13": "at:docs/plans/13-project-api-docs-links",
       "14": "at:docs/plans/14-link-boards-from-footer",
       "32": "at:docs/plans/32-log-unhandled-errors",
-      "33": "at:docs/plans/33-java-floor"
+      "33": "at:docs/plans/33-java-floor",
+      "130": "at:docs/plans/130-publish-repository-boards"
     }
   }
 }
