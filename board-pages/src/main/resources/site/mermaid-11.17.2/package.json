@@ -1,0 +1,4 @@
+{
+  "name": "boards-diagrams",
+  "dependencies": { "mermaid": "11.17.2" }
+}

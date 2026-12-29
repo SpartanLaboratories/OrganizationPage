@@ -71,7 +71,7 @@ None: this is the only unit of the work.
 
 ## Follow-ups
 
-Each of these is still open. They come from the plan's
+Each of these is still open, unless it says that it is closed. They come from the plan's
 [follow-ups](plan.md#13-sequencing--follow-ups).
 
 - **A dedicated FTP account confined to `/OrganizationPage/docs/`.** The publish reuses the
@@ -83,11 +83,15 @@ Each of these is still open. They come from the plan's
 - **Pointing the organization work board's links at the served URLs.** They stay GitHub URLs until
   the board's template changes, which is outside this repository.
 - **Sharing the production and staging folder defaults** between the two workflow files, if a third
-  workflow needs them. Today both files repeat them.
+  workflow needs them. Today both files repeat them. Closed: with the [boards
+  publish](../130-publish-repository-boards/final-implementation.md#what-was-built) as the third, all
+  three workflows read them from `.github/actions/site-folders`.
 - **A regression check for the guards.** The target check, the refusal list and the workflow's
   declarative guards are tested once, by checks that are not committed, so a later edit to the
   refusal list has nothing to catch a mistake. Committing those checks needs a CI job, which this
-  change leaves out because `ci.yml` does not change.
+  change leaves out because `ci.yml` does not change. Closed for the refusal list: the committed
+  tests of the [boards publish](../130-publish-repository-boards/final-implementation.md#what-was-built)
+  hold it equal to that workflow's own list and try that one on files. The other guards stay open.
 - **The boards-only merge rule's exact coverage.** `docs/DEPLOYMENT.md` states the rule without
   saying which paths count as boards or whether other pull requests gain a gate. Both are open with
   the owner.

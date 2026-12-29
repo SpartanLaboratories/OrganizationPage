@@ -12,7 +12,8 @@ frontend, deployed to Spaceship hosting.
 | `shared`  | Kotlin Multiplatform (JVM + JS)     | Data models, API routes, JSON config and the site copy (`OrganizationContent`). The single contract between backend and frontend. |
 | `server`  | Kotlin/JVM, Ktor (Netty)            | JSON API under `/api` and serving of the compiled frontend. Packaged as one runnable jar. |
 | `web`     | Kotlin/JS, Compose HTML             | The browser UI. Builds to a static site (`index.html`, `web.js`, the logo) that also carries the generated API reference under `docs/api/`. |
-| `workflow-checks` | Kotlin/JVM, tests only      | Regression tests of the deployment workflows: the staging marking step, the staging target check and the push filter. Holds no site code. |
+| `workflow-checks` | Kotlin/JVM, tests only      | Regression tests of the deployment workflows: the staging marking step, the staging target check and the push filter; and of the boards workflow: its scripts, its uploader and whole runs of it. Holds no site code. |
+| `board-pages` | Kotlin/JVM application          | Makes the pages of the boards publish, with their scripts and styles. The site's build output holds nothing of it. |
 
 ```
 shared  <──  server
@@ -21,7 +22,7 @@ shared  <──  server
 ```
 
 `build-logic/` is not a module: it is an included build with one convention plugin,
-`organizationpage.java-floor`, which sets the Java releases of the three modules that
+`organizationpage.java-floor`, which sets the Java releases of the four modules that
 build for the JVM and guards their Java floor. A new JVM module takes it with
 `id("organizationpage.java-floor")` in its `plugins` block and has its `verifyJavaFloor`
 added to the root's `check` in `build.gradle.kts`, which fails the build when a module
@@ -54,9 +55,10 @@ newer Java than the floor, or when a module's JVM variants do not declare it.
                                          # (proxies /api to :8080, so run the server too)
 ./gradlew :web:jsBrowserDistribution     # static site, API reference included at docs/api/ -> web/build/dist/js/productionExecutable
 ./gradlew :server:buildFatJar            # server/build/libs/organization-page-server.jar (includes the site)
-./gradlew dokkaGeneratePublicationHtml   # API reference of all three modules -> build/dokka/html
-./gradlew :workflow-checks:test          # regression tests of the deployment workflows
-./gradlew verifyJavaFloor                # the Java floor of the three JVM modules
+./gradlew dokkaGeneratePublicationHtml   # API reference of shared, server and web -> build/dokka/html
+./gradlew :workflow-checks:test          # regression tests of the deployment and boards workflows
+./gradlew :board-pages:test              # tests of the boards' pages, some of them in Chrome
+./gradlew verifyJavaFloor                # the Java floor of the four JVM modules
 ./gradlew :build-logic:check             # tests of the shared build (build-logic)
 ```
 
@@ -96,10 +98,11 @@ Two deployment shapes are supported:
 ## Deployment: staging, then production
 
 Every change outside `docs/` goes to a pre-production **staging** site first. Production
-only changes after someone has looked at staging and approved it. Files under `docs/` are
-the one exemption: a push to `main` that changes them publishes them straight to the live
-site, with no staging and no approval. The deployment policy and the full reference for
-how it is implemented are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+only changes after someone has looked at staging and approved it. Two things are exempt and
+go straight to the live site, with no staging and no approval: files under `docs/`, by a
+push to `main` that changes them, and everything under `/boards/` on the site, which the
+boards workflow writes there. The deployment policy and the full reference for how it is
+implemented are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ```
 push to main ──> build + tests ──> staging (automatic) ──> production (waits for approval)
@@ -127,6 +130,16 @@ https://spartanlaboratories.org/OrganizationPage/docs/ on every push to `main` t
 changes a file under `docs/`, with no staging and no approval; a push that changes both
 runs both. `/OrganizationPage/docs/publish-info.json` names the commit last published.
 
+`.github/workflows/publish-boards.yml` ("OrganizationPage Boards Publish") puts the boards
+and documents that each repository on the
+[org work board](docs/plans/org-work-board/board.json) commits under `docs/plans/` and
+`docs/dashboards/` at `/boards/<repository>/` on the live site, with an index at `/boards/`,
+with no staging and no approval. It starts twice an hour and on a push to `main` that
+changes `docs/plans/`, `docs/dashboards/` or `board-pages/`, and can be started through the
+API and by hand. `/boards/record.json` names the commit of each copy. Nothing is published
+there until `SPACESHIP_BOARDS_MAX_MB` is set and the
+[first publish is started by hand](docs/DEPLOYMENT.md#operating-the-boards).
+
 **Staging a branch before merging:** Actions → **OrganizationPage Deploy** → **Run workflow**, pick the
 branch. It deploys to staging only; production jobs only run for `main`.
 
@@ -153,10 +166,10 @@ To confirm what is live, open `/build-info.json` on either site.
    - `staging`: no protection needed. Leave branches unrestricted so any branch can be
      staged.
 3. **Secrets** (Settings → Secrets and variables → Actions):
-   `SPACESHIP_FTP_SERVER`, `SPACESHIP_FTP_USERNAME`, `SPACESHIP_FTP_PASSWORD`. Both sites
-   and the documents publish use these. To give staging its own FTP account, add the
-   same secret names to the `staging` environment; environment secrets override
-   repository ones.
+   `SPACESHIP_FTP_SERVER`, `SPACESHIP_FTP_USERNAME`, `SPACESHIP_FTP_PASSWORD`. Both sites,
+   the documents publish and the boards publish use these. To give staging its own FTP
+   account, add the same secret names to the `staging` environment; environment secrets
+   override repository ones.
 4. **Variables** (optional), same page. Folders are paths as the FTP login sees them.
 
 | Variable                       | Default                                   | Purpose |
@@ -170,6 +183,7 @@ To confirm what is live, open `/build-info.json` on either site.
 | `SPACESHIP_FTP_PROTOCOL`       | no       | `ftps` (default) or `ftps-legacy`. `ftp` is upgraded to `ftps` because Spaceship commonly times out on plain FTP |
 | `SPACESHIP_FTP_PORT`           | no       | Defaults to `21`, or `990` for `ftps-legacy`. `443` (control-connection FIN disconnects) and `22` (SFTP, unsupported) are rejected |
 | `SPACESHIP_FTP_TIMEOUT`        | no       | FTP operation timeout in milliseconds, default `90000` |
+| `SPACESHIP_BOARDS_MAX_MB`      | none     | The most that all copies of the boards may take together, a whole number of megabytes. Without it no copy is sent |
 
 Both environments upload through the same local action,
 `.github/actions/spaceship-deploy`, so staging exercises the exact deploy path
@@ -188,4 +202,5 @@ KDoc link included.
 
 - State boards: [`docs/dashboards/`](docs/dashboards/index.html) shows the repository's systems as built at a named commit.
 - Work boards: [`docs/plans/`](docs/plans/index.html) holds the plans, one folder per issue, and the boards that show how each issue's planning and development is going.
+- Published boards: https://spartanlaboratories.org/boards/ holds the boards and documents of the repositories on the org work board. It answers from the first publish on.
 - API reference: https://spartanlaboratories.org/docs/api/ is generated by Dokka from the KDoc of `shared`, `server` and `web` and ships inside the site (staging: https://spartanlaboratories.org/staging/docs/api/). The logo is in [`docs/brand/`](docs/brand) and the Dokka theme in [`docs/dokka/styles/`](docs/dokka/styles).

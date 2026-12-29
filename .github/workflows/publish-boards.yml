@@ -1,0 +1,210 @@
+name: OrganizationPage Boards Publish
+run-name: OrganizationPage boards publish (${{ github.event_name }})
+
+# Puts the boards and documents that every repository on the org work board commits under docs/plans/ and
+# docs/dashboards/ on the live site, under <site>/boards/<repository>/. Everything under /boards/ goes live
+# directly, with no staging and no approval, as docs/ does (docs/DEPLOYMENT.md, rule 10).
+
+on:
+  # The fallback. GitHub starts timed runs late, and some not at all, so a listed repository can also start
+  # this workflow through the API after a landing.
+  schedule:
+    - cron: '23,53 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/plans/**'
+      - 'docs/dashboards/**'
+      - 'board-pages/**'
+  workflow_dispatch:
+    inputs:
+      first-publish:
+        description: Publish although nothing is live yet. Without a size limit, count everything and send no copy.
+        type: boolean
+        default: false
+      resend:
+        description: A listed repository whose copy is sent again whole, or "all".
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+# Every run reads the present state, so the runs that waited behind one find nothing left to do.
+# They queue instead of replacing each other, so that a start by hand keeps its inputs.
+concurrency:
+  group: publish-boards
+  cancel-in-progress: false
+  queue: max
+
+env:
+  SITE_URL: ${{ vars.SPACESHIP_PRODUCTION_URL || 'https://spartanlaboratories.org' }}
+
+jobs:
+  prepare:
+    name: Compare and prepare
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      commit: ${{ steps.compare.outputs.commit }}
+      work: ${{ steps.limit.outputs.work }}
+    steps:
+      # The branch and not this run's own commit: a run that waited would bring an old list of repositories.
+      - name: Checkout main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Read the site folders
+        id: folders
+        uses: ./.github/actions/site-folders
+        with:
+          production: ${{ vars.SPACESHIP_REMOTE_DIR }}
+          staging: ${{ vars.SPACESHIP_STAGING_REMOTE_DIR }}
+
+      - name: Check the boards folder
+        id: target
+        env:
+          PRODUCTION_REMOTE_DIR: ${{ steps.folders.outputs.production }}
+          STAGING_REMOTE_DIR: ${{ steps.folders.outputs.staging }}
+          DOCS_REMOTE_DIR: ${{ vars.SPACESHIP_DOCS_REMOTE_DIR }}
+        run: bash .github/scripts/boards/check-target.sh
+
+      - name: Compare with what is live
+        id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BOARDS_DIR: ${{ steps.target.outputs.boards_dir }}
+          MAX_MB: ${{ vars.SPACESHIP_BOARDS_MAX_MB }}
+          FIRST_PUBLISH: ${{ inputs.first-publish }}
+          RESEND: ${{ inputs.resend }}
+        run: bash .github/scripts/boards/compare.sh
+
+      - name: Fetch what changed
+        id: fetch
+        if: ${{ steps.compare.outputs.work == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/boards/fetch.sh
+
+      - name: Set up JDK 21
+        if: ${{ steps.fetch.outputs.work == 'true' }}
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        if: ${{ steps.fetch.outputs.work == 'true' }}
+        uses: gradle/actions/setup-gradle@v5
+
+      - name: Build the page maker
+        if: ${{ steps.fetch.outputs.work == 'true' }}
+        run: ./gradlew :board-pages:installDist
+
+      - name: Make the pages
+        if: ${{ steps.fetch.outputs.work == 'true' }}
+        run: >-
+          board-pages/build/install/board-pages/bin/board-pages pages
+          --plan build/boards/plan.json --source build/boards/source
+          --out build/boards/copies --report build/boards/pages.json
+
+      - name: Check the size and settle what is sent
+        id: limit
+        if: ${{ steps.fetch.outputs.work == 'true' }}
+        env:
+          MAX_MB: ${{ vars.SPACESHIP_BOARDS_MAX_MB }}
+        run: bash .github/scripts/boards/limit.sh
+
+      # One tar file: the artifact action leaves out names that start with a dot and refuses some
+      # characters, and one file is quicker than 1,400.
+      - name: Pack the work
+        if: ${{ steps.limit.outputs.work == 'true' }}
+        run: |
+          tar -cf build/boards.tar -C build/boards plan.json copies \
+            -C "$PWD/board-pages/build/install" board-pages
+
+      - name: Hand the work on
+        if: ${{ steps.limit.outputs.work == 'true' }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: boards-work
+          path: build/boards.tar
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+      - name: Summary
+        if: ${{ !cancelled() && steps.compare.outcome == 'success' && steps.limit.outputs.work != 'true' }}
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: bash .github/scripts/boards/report.sh
+
+  publish:
+    name: Upload and report
+    needs: prepare
+    if: ${{ needs.prepare.outputs.work == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout the scripts
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.prepare.outputs.commit }}
+          sparse-checkout: .github
+          persist-credentials: false
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Fetch the work
+        uses: actions/download-artifact@v5
+        with:
+          name: boards-work
+          path: build
+
+      - name: Unpack the work
+        id: work
+        run: mkdir -p build/boards/results && tar -xf build/boards.tar -C build/boards
+
+      # No copy is started after 55 minutes and each may take 30, so this step ends by itself before its limit. At
+      # the limit GitHub would end its shell alone, and the uploads would go on beside the steps that follow.
+      - name: Upload the copies
+        timeout-minutes: 90
+        env: &login
+          GH_TOKEN: ${{ github.token }}
+          FTP_SERVER: ${{ secrets.SPACESHIP_FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.SPACESHIP_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.SPACESHIP_FTP_PASSWORD }}
+          FTP_PROTOCOL: ${{ vars.SPACESHIP_FTP_PROTOCOL }}
+          FTP_PORT: ${{ vars.SPACESHIP_FTP_PORT }}
+          FTP_TIMEOUT: ${{ vars.SPACESHIP_FTP_TIMEOUT }}
+        run: bash .github/scripts/boards/publish-copies.sh 55
+
+      # Also when the step above failed: the index then names what was finished.
+      - name: Write the index and the shared files
+        id: pages
+        if: ${{ !cancelled() && steps.work.outcome == 'success' }}
+        run: >-
+          build/boards/board-pages/bin/board-pages site
+          --plan build/boards/plan.json --results build/boards/results
+          --out build/boards/index --copies build/boards/copies.json
+
+      - name: Upload the index
+        id: index
+        if: ${{ !cancelled() && steps.pages.outcome == 'success' }}
+        timeout-minutes: 15
+        env: *login
+        run: node .github/scripts/boards/upload-folder.mjs
+
+      - name: Summary
+        if: ${{ !cancelled() }}
+        env:
+          JOB_STATUS: ${{ job.status }}
+          INDEX: ${{ steps.index.outcome }}
+        run: bash .github/scripts/boards/report.sh
