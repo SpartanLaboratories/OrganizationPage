@@ -1,0 +1,5 @@
+{
+  "name": "boards-upload",
+  "private": true,
+  "dependencies": { "basic-ftp": "6.2.8" }
+}

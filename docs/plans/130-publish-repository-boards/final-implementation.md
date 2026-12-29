@@ -10,3 +10,14 @@ What was built differently from [the plan](plan.md), and why.
   on size and the host's space", which counts "the recorded sizes of the others"). The total is the prepared copies
   plus the recorded sizes of the copies that stay. Removals go before uploads in a run, so the space of a removed
   copy is free by the time a new one is sent.
+- **`limit.sh` also ends the run over a prepared copy it cannot vouch for** (`limit.sh`; plan section 7.5, which names
+  a bad limit and a missing report as its failures). Nothing is sent when its second check finds a file that must not
+  be published, when a prepared copy cannot be read, or when the page maker's report does not name a copy. A
+  repository's own refused files are found before, by `fetch.sh`, and hold back that repository alone. What this
+  check finds was therefore made by the preparation itself, and then no copy of that run is to be trusted.
+- **A repository's message names up to five refused files and says how many there are** (`refuse` in `fetch.sh`; plan
+  section 6, "Refused files", where the run names the file). One run then shows most or all of what has to be
+  mended, and a folder full of such files does not fill the summary.
+- **Two cases stand in another test class** (plan section 9, "Integration"). "An empty one" and "equal trees under a
+  new head", listed under `FetchScriptTest`, are in `CompareScriptTest`, because `compare.sh` decides both: neither
+  repository reaches `fetch.sh`.
