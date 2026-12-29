@@ -273,13 +273,15 @@ The options worth comparing:
 - one upload of the whole `/boards/` folder, with one sync record;
 - one upload per repository, each into its own `/boards/<repository>/` folder with its own record,
   and one more for the index;
-- another uploader, such as `lftp`, in place of the action.
+- another uploader in place of the action: `lftp`, `curl`, or a small one of our own on an FTP library.
 
 An answer has to establish:
 
 - how a whole copy is removed when its repository is private, gone or off the list: files, folders and
   the sync record, and whether an empty folder is left behind;
 - how the last copy of one repository stays untouched while the others are updated;
+- what an upload does when the server refuses a step or the connection breaks, and whether what
+  follows can then land outside its folder, on the site itself or on staging;
 - how one job uploads to a list of folders known only when it runs, and what a matrix of jobs costs
   against a loop in one job;
 - how long a first upload of about 1,200 files in 283 folders takes, or about 900 folders when each
@@ -289,7 +291,7 @@ An answer has to establish:
 - what Spaceship publishes about disk space, number of files and FTP connections on its shared plans.
 
 The action's source at `v4.4.0`, the library it bundles, cPanel's and Pure-FTPd's documentation, and
-Spaceship's own pages settle most of this.
+Spaceship's own pages settle most of this, and trials against FTP servers the rest.
 
 Findings: [`uploading-many-sets.md`](uploading-many-sets.md)
 
@@ -305,7 +307,7 @@ this repository were checked against its files, its run history and the live sit
 | Claim | What fell, or stayed unclear | What is true, and what the design rests on |
 |---|---|---|
 | [reading](reading-other-repositories.md#load-bearing-claims), 7 | that only the API shows a move | The repository's web page answers with a redirect too. Git says nothing of a move, so the API is asked. |
-| [uploading](uploading-many-sets.md#load-bearing-claims), 13 | that cPanel limits connections for the whole server only | The same page has a limit per address as well, and gives a default for neither. Two uploads at a time stay below any limit found. |
+| [uploading](uploading-many-sets.md#load-bearing-claims), 13 | that cPanel limits connections for the whole server only | The same page has a limit per address as well, and gives a default for neither. One login at a time stays below any limit found. |
 | [converter](markdown-to-html.md#load-bearing-claims), 6 | that commonmark-java numbers repeated headings differently from GitHub | Plain repeats are numbered alike. Where a repeat's number meets another heading's text, it gives one anchor twice, so the anchors are made here. |
 | [converter](markdown-to-html.md#load-bearing-claims), 9 | that jsoup's latest security notice was the one mended in 1.23.1 | A later one, of 20 August 2026, concerns its XML parser and is mended in 1.23.2. None touches 1.24.1. |
 | [diagrams](diagrams-in-documents.md#load-bearing-claims), 16 | that Mermaid 13 lays diagrams out with ELK by default, as 12 does | 13.0.0 took ELK out of its core again. 11.17.2, which is used, does not have it as its default either. |
@@ -328,7 +330,8 @@ Points of precision that bear on how the claims are used:
   with the copy in another folder. Trials with the action's released file showed it in one of the
   copy's own subfolders, in `/boards/` and in the site's root.
 - **`basic-ftp` 5.0.5, inside the upload action, has later notices** than the line break in a name,
-  mended between 5.2.0 and 6.2.4. They need a hostile server.
+  mended between 5.2.0 and 6.2.8. They need a hostile server, or a text encoding that the action
+  does not set.
 - **The redirect from a folder's name to its slash is read in OpenLiteSpeed's source.** This host
   runs LiteSpeed Web Server, which is closed. The first upload shows whether a folder named
   `plan.md` is treated like any other.
@@ -337,8 +340,9 @@ Points of precision that bear on how the claims are used:
 - **That an input's `default` is not applied in a timed or pushed run** follows from two sentences
   of GitHub's and is not said outright. The design tests for `true` only.
 
-Claims 22 and 23 in `starting-the-workflow.md`, 20 to 24 in `reading-other-repositories.md`, and 18
-and 19 in `diagrams-in-documents.md` were added after that and read at their sources the same day.
+Claims 22 and 23 in `starting-the-workflow.md`, 20 to 24 in `reading-other-repositories.md`, 18 and
+19 in `diagrams-in-documents.md` and 20 to 29 in `uploading-many-sets.md` were added after that and
+read at their sources the same day.
 
 ## Summary of findings
 
@@ -367,10 +371,9 @@ cancelled entry that reads like trouble.
 Upload steps have a time limit of their own below the job's. A step that runs out of time fails and
 is reported. A job that does is cancelled, which is not a failed run (F5, F6).
 
-*Where the design differs from the finding.* The finding puts the comparison in one job and all the
-uploading in a second one, with the group on that second job. The design uploads each copy in a job
-of its own, for the reasons under "Uploading" below. A group on a job covers that job alone, so it
-moves to the workflow.
+*Where the design differs from the finding.* Both have two jobs, one that compares and prepares and one
+that publishes. The finding puts the concurrency group on the second. The design puts it on the whole
+workflow, so that a run compares only when its turn has come, with what the run before it left.
 
 *What does not fit.* A workflow in each listed repository would need a file and a token in 13 other
 repositories. An organization webhook or a GitHub App needs something that runs to receive it. An
@@ -418,11 +421,13 @@ can be refused for a public repository, and git alone would follow a moved one w
 
 The refusal list of the documents publish applies to every copy as it stands ([earlier
 finding](../../8-docs-only-deploy-skip/research/host-executable-files.md)). Four more things are
-refused because these files come from other repositories: symbolic links and submodules, a file that
-Git LFS keeps elsewhere, and a name outside printable ASCII, or with a backslash or `##[` in it. The
-last one matters most: the upload library sends names to the server unchecked, so a line break in one
-runs as an FTP command under the site's login, and the runner obeys a `##[command]` in any line that
-the upload prints ([trial and source](uploading-many-sets.md#pitfalls--regrets)).
+refused because these files come from other repositories: symbolic links, submodules, a file that Git
+LFS keeps elsewhere, and a name outside printable ASCII, with a backslash or `##[` in it, or with a
+part that ends in a space. The last one matters most, because names become arguments of FTP commands
+and lines of the run's log. The client inside the present upload action sends them unchecked, so a
+line break in one runs as an FTP command under the site's login. The runner obeys a `##[command]` in
+any line that is printed. And one of the two servers that the host may run stores a name ending in a
+space under another name ([trials and source](uploading-many-sets.md#pitfalls--regrets)).
 
 One refused file holds back its whole repository. The last good copy stays, the run names the file
 and fails, and the other repositories are updated. None of the 1,152 files is refused today. A
@@ -432,11 +437,11 @@ The list of repositories is checked as well. It stands in two places of the org 
 `repositories` and `organizations[].repositories`; what stands under `notShown` is not part of it.
 Data in any format but today's, `org-work-board/2`, counts as unreadable and changes nothing, because a
 repository missed in a new format would lose its copy. A name or owner with characters GitHub does not
-use, two names that are equal ignoring case, and a name that the site's own files need or the host
-refuses (`_site`, `index.html`, `.git`) are refused and named. What such an entry already has on the site
-stays as it is. The upload finding also refuses every name that begins with `.git`, because the
-upload action leaves such names out of a folder it sends. In this design no upload holds a
-repository's name, so `.github` would be published like any other.
+use, two names that are equal ignoring case, and a name that the site's own files need (`_site`,
+`index.html`, `record.json`, `record.json.new`) are refused and named. What such an entry already has
+on the site stays as it is. Names that begin with `.git` need no rule: the present upload action
+leaves them out of a folder it sends, but the uploader used here sends what it is given, so a
+repository named `.github` is published like any other.
 
 ### Addresses and links
 
@@ -519,75 +524,69 @@ another look later. Mermaid 12 changes the look as well and weighs 2.2 MB more.
 
 ### Uploading, confirming and removing
 
-**One upload per repository, each with its own sync record**, through this repository's upload
-action, two at a time, and one last upload for the index page and the shared files
-([`uploading-many-sets.md`](uploading-many-sets.md#uploading-to-a-list-of-folders-known-only-at-run-time)).
-A copy that is not uploaded is not touched. One that fails leaves the others alone, and a finished
-one is not sent again. Each upload has three attempts, 30 and 120 seconds apart, since three of 92
-publishes failed while connecting.
+**The copies go up through a small uploader of our own, not through this repository's upload action**
+([`uploading-many-sets.md`](uploading-many-sets.md#an-uploader-of-our-own)). It runs on the Node.js
+that the runner carries, with the FTP client `basic-ftp` 6.2.8, and needs no new secret. It names every
+target by an absolute path under `/boards/` and never changes the server's current folder. When the
+server refuses a step, or the connection breaks, something is left undone in the right place, and
+nothing that follows can land anywhere else.
 
-**A green upload is not proof** ([refused
-steps](uploading-many-sets.md#when-the-server-refuses-a-step)). When the server refuses to make,
-enter or empty a folder, the library carries on from wherever it stands and ends as successful. So
-the workflow asks the site after every upload:
+The action cannot give that
+([refused steps](uploading-many-sets.md#when-the-server-refuses-a-step)). When the server refuses to
+make, enter or empty a folder, its library carries on from wherever it stands and ends as successful.
+In trials a copy landed in the site's root that way, over the front page. A check before the upload
+does not close the gap, because the refusal can come after it. An upload that runs unattended, twice
+an hour and at every landing, must not depend on somebody noticing.
 
-1. The sync record served at the copy's address is byte for byte the one the action has just
-   written. It is sent last, so it is there only when everything before it was.
-2. Every file that has left the copy answers `404`.
+The uploader was tried on Pure-FTPd, on ProFTPD and on a server made to refuse or cut single requests:
+seven ordinary changes on each, 37 kinds of refusal, and 50 wrong records, folders and names. Nothing
+outside the folder it was given changed in any of them, and the first run without the trouble brought
+the exact copy.
 
-If either fails, the copy is emptied and sent again, and checked again. The index page and the
-shared files are only sent again, because emptying `/boards/` would remove every copy. If it still
-fails, the run looks for the record in `/boards/` and in the site's root, names the folder it stands
-in, and fails. Before a copy's first upload a dry run makes its folder, and nothing is sent until
-that address stops answering `404`. That prevents the worst case seen in the trials, a copy landing
-on the site's front page.
+- **One copy at a time, and the index last.** A copy that is not uploaded is not touched. One that
+  fails leaves the others alone, and a finished one is not sent again. Each has up to three attempts,
+  30 and 120 seconds apart, since three of 92 publishes failed while connecting.
+- **Each folder has a record**, `record.json`, that lists its files with size and SHA-256. It is
+  written before the first file goes, as not complete and without a hash for whatever is about to
+  change, and again at the end. A run that breaks off leaves the next one all it needs, and a removal
+  knows what to delete.
+- **An accepted upload is not proof.** Before anything else is sent, the site has to serve the first
+  record, which shows that the folder on the server is the one behind the address. At the end every
+  file has to answer `200` with its size, and every file and folder that left `404`.
+- **Every kind of change is an ordinary one.** What the library gets wrong, names that [begin
+  alike](uploading-many-sets.md#the-prefix-bug) and a path that [turns from a file into a
+  folder](uploading-many-sets.md#a-path-that-turns-from-a-file-into-a-folder-or-back) or back, is
+  worked out here from whole paths. Nothing is emptied first, so the pages that stay in a copy stay
+  up.
+- **A removal** deletes what the record lists, then the folder, and the copy's address has to answer
+  `404`. No page takes its place.
 
-Once a copy is confirmed, the run asks for the headers of every file it holds, and names those that
-are missing or of another size.
+**The first upload** is 1,393 files in 929 folders besides the shared ones: 10 to 20 minutes, and 3 to
+5 for the largest copy. These are estimates from this repository's other uploads.
 
-**The library gets some changes wrong**, and a copy with one of them is emptied first and sent whole:
+**The site, staging and the documents keep the present action**, and with it the flaws found in it
+(#132, #134, #135).
 
-- When a folder goes, anything else whose path begins with the same letters stays on the server for
-  good ([the prefix bug](uploading-many-sets.md#the-prefix-bug)).
-- A path that turns from a file into a folder, or back, is not touched at all
-  ([trials](uploading-many-sets.md#a-path-that-turns-from-a-file-into-a-folder-or-back)).
-- What an upload that broke off had already replaced passes as unchanged when the source is back at
-  the version published before.
-
-After any other upload that broke off, the next run sends the copy again over what is there, so its
-pages stay up.
-
-**A copy is removed by an upload of its own**, emptied first, with one plain page in its place that
-names no repository. Every former page then has to answer `404`.
-
-*Where the design differs from the finding.* The finding removes a copy by leaving its marker file
-out of the upload of `/boards/`, which therefore has to come before the copies. Using the copy's own
-upload instead makes a removal the same step as any other. It can simply be repeated, it does not
-depend on the record of `/boards/` being readable, and the index can come last and say only what is
-true. The cost is a folder that stays, holding that one page.
-
-**The first upload** is 1,393 files in 929 folders besides the shared ones: 14 to 32 minutes one
-after another, about half that two at a time, and 4 to 9 minutes for the largest copy. These are
-estimates from this repository's other uploads.
-
-*What does not fit.* One upload for all of `/boards/` would need every kept copy rebuilt exactly,
-and one failure would repeat the whole first upload. `lftp` keeps no record and is not on the
-runner. A loop over the library's own command would be a second way of deploying.
+*What does not fit.* The runner's `curl` signs in again for every file. `lftp` is not on the runner.
+Commons Net and Python's `ftplib` do not take up the TLS session by themselves, which ProFTPD demands.
+One upload for all of `/boards/` would need every kept copy rebuilt exactly, and one failure would
+repeat the whole first upload. An FTP account that the host confines to `/boards/` would close the
+same gap, but it has to be made on the host and brings new secrets.
 
 ### What is live, and the limit on size
 
-A small file on the site, `copies.json`, records what is live: for each copy its repository, branch
+The index's record, `/boards/record.json`, says which copies are live: for each its repository, branch
 and commit, the ids of its two folders, the version of the page maker, its files and bytes, and when
-it was made. Every run compares against it. It is written with the index, last of all, and gives a
-copy's commit only after that copy's upload was confirmed. A copy whose upload failed is marked, so
-that the next run sends it again. A first upload that failed is marked too, without a commit: what
-had arrived may stand there, and it has to go if the repository is closed by the next run. The record
-counts only when the sync record beside it lists it with the same SHA-256.
+it was made. A copy's own record says the same of that copy. Every run reads both and compares against
+them. A copy's own record counts when it is complete, else the index's entry does. Where a copy has a
+record and no entry, only part of it may stand, and the next run finishes or removes it. So a run that
+breaks off between a copy and the index is caught up by the next one.
 
 - **Nothing live yet**, which the site answers with `404`: only a first publish started by hand
   uploads.
-- **A record that cannot be read for another reason** stops the run. The reading finding would treat
-  every repository as changed; that would send everything again over a passing fault.
+- **A record that cannot be read for another reason** changes nothing: the index's stops the run, a
+  copy's leaves that copy alone. The reading finding would treat every repository as changed; that
+  would send everything again over a passing fault.
 - **The total size has a limit**, a repository variable. While it is not set, no copy is sent. The
   total is the copies about to be sent plus the recorded sizes of the others. Past the limit no copy
   is sent, removals still go ahead, and the run fails with both figures.
@@ -600,6 +599,7 @@ allows 300,000.
 - That this host serves a folder named `plan.md` like any other, and pages under
   `/boards/.dashboards/`. One request for each settles it.
 - How long the first upload takes, and with it whether the time limits fit.
-- How this host's FTP server behaves when a folder is emptied. The action has removed files here,
-  but never a folder.
+- That this host's FTP server lets a file be renamed over one that stands there. Both servers it may
+  run do so in their ordinary setup. The first copy shows it.
+- What the server's certificate says. No upload checks it today.
 - How late this repository's timed runs are. Only the fallback depends on it.
