@@ -7,7 +7,7 @@
     "name": "boards publish",
     "function": "Puts the boards and plan documents that each repository on the org work board commits on the live site under `/boards/`, one folder for each repository with an index of them all, and makes web pages of the documents.",
     "chips": [
-      {"id": "live", "label": "live", "value": "**nothing yet**"},
+      {"id": "live", "label": "live", "value": "**since 29 December 2026**"},
       {"id": "platform", "label": "platform", "value": "**GitHub Actions · bash · Node.js · Kotlin/JVM**"},
       {"from": "asis"},
       {"from": "written"},
@@ -15,7 +15,7 @@
     ]
   },
   "figures": [
-    {"id": "scripts", "label": "Scripts", "value": "9 files", "note": "8 bash, 835 lines · the Node.js uploader, 384"},
+    {"id": "scripts", "label": "Scripts", "value": "9 files", "note": "8 bash, 857 lines · the Node.js uploader, 427"},
     {"id": "jobs", "label": "Jobs", "value": "2", "note": "only the second one's two uploads see the login"},
     {"id": "script-tests", "label": "Script tests", "value": "11 classes", "note": "156 tests · in deployment's workflow-checks"},
     {"id": "open-issues", "label": "Open issues", "value": "3", "note": "none a bug · 2026-12-29"}
@@ -35,7 +35,7 @@
       "lede": "Nesting is ownership. Click a box for its role and files, and its place in the C4 model.",
       "alt": "Component map of the boards publish",
       "map": {
-        "h": 730,
+        "h": 788,
         "lanes": [
           {"id": "workflow", "text": "WORKFLOW", "at": {"x": 40, "y": 44}, "align": "start"},
           {"id": "first-job", "text": "FIRST JOB", "at": {"x": 40, "y": 130}, "align": "start"},
@@ -291,7 +291,7 @@
             "x": 40,
             "y": 470,
             "w": 920,
-            "h": 236,
+            "h": 294,
             "t": "board-pages",
             "s": "the page maker · a Kotlin/JVM program started for one command, pages or site · touches neither the site nor GitHub",
             "d": {
@@ -496,6 +496,22 @@
               ],
               "threads": []
             }
+          },
+          {
+            "id": "boardLink",
+            "side": "wire",
+            "vis": "int",
+            "part": "repo.boards.boardLink",
+            "x": 508,
+            "y": 700,
+            "w": 436,
+            "h": 46,
+            "t": "The link to a board with no copy",
+            "s": "links.js, to the board's address at /view/",
+            "d": {
+              "role": "Planned. links.js, which today leads a link to a copy or to GitHub, also leads a link to a board that no copy holds to that board's address at /view/. Whether that board is live is the board view's to say.",
+              "vis": "internal"
+            }
           }
         ]
       },
@@ -503,7 +519,8 @@
         {"id": "public-shared", "mark": {"side": "wire", "visibility": "public"}, "text": "started from outside"},
         {"id": "internal-prepare", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · Compare and prepare"},
         {"id": "internal-upload", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · Upload and report"},
-        {"id": "internal-shared", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · used by both jobs"}
+        {"id": "internal-shared", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · used by both jobs"},
+        {"id": "planned", "mark": {"state": "planned"}, "text": "planned, not built"}
       ]
     },
     {
@@ -536,7 +553,8 @@
         "anchors": "repo.boards.converter",
         "docLinks": "repo.boards.docLinks",
         "layout": "repo.boards.layout",
-        "res": "repo.boards.shared"
+        "res": "repo.boards.shared",
+        "boardLink": "repo.boards.boardLink"
       }
     },
     {
@@ -1114,7 +1132,7 @@
         {
           "id": "first-publish",
           "title": "The first publish",
-          "sub": "nothing is live before it",
+          "sub": "29 December 2026",
           "phase": "start",
           "body": [
             {
@@ -1129,9 +1147,9 @@
               ]
             },
             {
-              "id": "nothing-live",
+              "id": "live-since",
               "kind": "note",
-              "text": "**Nothing is live yet.** Until the repository's owner sets the size limit and starts the first publish by hand, `/boards/` answers 404, and each run on `main` passes with a notice and sends nothing."
+              "text": "**The boards are live since 29 December 2026**: the first publish, started by hand with a limit of 1,000 MB, put up the copies of 11 repositories, 1,463 files. Before it `/boards/` answered 404, and each run passed with a notice and sent nothing."
             }
           ]
         },
@@ -1452,13 +1470,90 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "no item · 2026-12-29",
-      "body": [{"id": "none", "kind": "text", "text": "No roadmap item of the repository holds work on this system. [#131](issue:131) asks for one."}]
+      "sub": "1 item · 2026-12-29",
+      "body": [
+        {
+          "id": "roadmap",
+          "kind": "roadmap",
+          "rows": [
+            {
+              "id": "organizationpage-131",
+              "issue": 131,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "[Roadmap for live boards on the website](board:131) {small|tracking issue · its units in landing order, over three repositories; the new ones are filed once its plan lands}",
+              "chain": {
+                "landed": 0,
+                "total": 45,
+                "units": [
+                  {"name": "The JavaScript library's first release", "state": "todo"},
+                  {"name": "Trials on the hosting account", "state": "todo"},
+                  {"name": "The contract of a store at a web address", "state": "todo"},
+                  {"name": "The live service", "state": "todo"},
+                  {"name": "Live boards at one address, in today's pages", "state": "todo"},
+                  {"name": "The library's file for a browser", "state": "todo"},
+                  {"name": "The page that tries the plain drawing", "state": "todo"},
+                  {"name": "The revision of the library's design", "state": "todo"},
+                  {"name": "The contract of a drawing", "state": "todo"},
+                  {"name": "The look of a board's upper part", "state": "todo"},
+                  {"name": "Boards that say what is held back", "state": "todo"},
+                  {"name": "The look as a drawing the website can take", "state": "todo"},
+                  {"name": "The setting, and the look on the live boards", "state": "todo"},
+                  {"name": "The rest of the look", "state": "todo"},
+                  {"name": "Today's pages thrown away", "state": "todo"},
+                  {"name": "The library's kind for state boards", "state": "todo"},
+                  {"name": "The state boards' look", "state": "todo"},
+                  {"name": "State boards drawn on the website", "state": "todo"},
+                  {"name": "The boards' data rules in the JavaScript library", "state": "todo"},
+                  {"name": "Staging on a name of its own", "state": "todo"},
+                  {"name": "The framework's plugin for a library of several targets", "state": "todo"},
+                  {"name": "A convention for a program in a browser", "state": "todo"},
+                  {"name": "The library's Gradle build", "state": "todo"},
+                  {"name": "The element model and the palette in Kotlin", "state": "todo"},
+                  {"name": "View state and browsing", "state": "todo"},
+                  {"name": "Where the Kotlin library gets its boards", "state": "todo"},
+                  {"name": "The repository work board in Kotlin", "state": "todo"},
+                  {"name": "The organization's work board in Kotlin", "state": "todo"},
+                  {"name": "The issue and tracking boards in Kotlin, the board itself", "state": "todo"},
+                  {"name": "The issue and tracking boards in Kotlin, the remaining Tabs", "state": "todo"},
+                  {"name": "The drawing that makes web pages in Kotlin", "state": "todo"},
+                  {"name": "The website draws its boards in Kotlin", "state": "todo"},
+                  {"name": "State boards in Kotlin", "state": "todo"},
+                  {"name": "The boards' data rules in Kotlin", "state": "todo"},
+                  {"name": "A convention for Compose Multiplatform", "state": "todo"},
+                  {"name": "The library's project site", "state": "todo"},
+                  {"name": "The Compose modules and the Theme", "state": "todo"},
+                  {"name": "The Compose renderer: containers, labels and controls", "state": "todo"},
+                  {"name": "The Compose renderer: bars and marks", "state": "todo"},
+                  {"name": "The Compose view of a workspace", "state": "todo"},
+                  {"name": "The Compose web application as a drawing", "state": "todo"},
+                  {"name": "The website can draw with Compose", "state": "todo"},
+                  {"name": "A server of its own", "state": "todo"},
+                  {"name": "Accounts", "state": "todo"},
+                  {"name": "The website can draw with SpartanUI", "state": "todo"}
+                ]
+              },
+              "badges": [{"id": "open", "text": "open"}],
+              "holds": [
+                {
+                  "id": "units-here",
+                  "kind": "issues",
+                  "rows": [{"id": "unit-5", "text": "Live boards at one address, in today's pages {small|unit 5 · changes links.js}"}]
+                },
+                {
+                  "id": "units-elsewhere",
+                  "kind": "text",
+                  "text": "The other 44 units touch other systems. [The design](file:docs/plans/131-roadmap-live-boards/architecture.md) lists every unit with what it needs."
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "3 open besides [#130](issue:130) · 2026-12-29",
+      "sub": "2 open besides [#130](issue:130) · 2026-12-29",
       "body": [
         {
           "id": "issues",
@@ -1469,13 +1564,6 @@
               "issue": 137,
               "repo": "SpartanLaboratories/OrganizationPage",
               "title": "Uploads accept any certificate the FTP server shows",
-              "board": true
-            },
-            {
-              "id": "organizationpage-131",
-              "issue": 131,
-              "repo": "SpartanLaboratories/OrganizationPage",
-              "title": "Roadmap for live boards on the website",
               "board": true
             },
             {
@@ -1505,8 +1593,12 @@
               "id": "plan",
               "text": "[Plan](file:docs/plans/130-publish-repository-boards/plan.md) and [as-built record](file:docs/plans/130-publish-repository-boards/final-implementation.md) of the boards publish"
             },
+            {
+              "id": "systems-design-live-boards",
+              "text": "[Systems design](file:docs/plans/131-roadmap-live-boards/architecture.md) of live boards on the website: the part drawn dashed"
+            },
             {"id": "workspace-dsl", "text": "`workspace.dsl`: the C4 model beside this board; the C4 tab is rendered from it"},
-            {"id": "issue-boards", "text": "Issue board: [#130](issue:130)"},
+            {"id": "issue-boards", "text": "Issue boards: [#130](issue:130), [#131](issue:131)"},
             {"id": "repository-work-board", "text": "[Repository work board](work-board:): every planning and development run in the repository"}
           ]
         }
@@ -1523,6 +1615,6 @@
     "repository": "https://github.com/SpartanLaboratories/OrganizationPage",
     "source": "https://github.com/SpartanLaboratories/OrganizationPage/blob/main/",
     "workBoard": "at:docs/plans",
-    "boards": {"130": "at:docs/plans/130-publish-repository-boards"}
+    "boards": {"130": "at:docs/plans/130-publish-repository-boards", "131": "at:docs/plans/131-roadmap-live-boards"}
   }
 }

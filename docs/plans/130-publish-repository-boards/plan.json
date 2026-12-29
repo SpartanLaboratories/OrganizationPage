@@ -8,7 +8,7 @@
   "title": "Publish repository boards",
   "issueTitle": "Publish every repository's committed dashboards on the website",
   "function": "The boards each repository commits under `docs/plans/` and `docs/dashboards/` can be opened only from a checkout: the live site serves this repository's own, and the organization work board there links to the others on GitHub, which shows an HTML page as source. This work serves the committed boards of every repository the organization work board shows on the website under `/boards/`, this repository's included, each at a fixed address, as copies of what its default branch holds, with an index page that leads to them. A plan or research document a board links to opens as a web page made from it. Whoever lands a change to a listed repository's boards starts the publish, and the change shows once that run ends; this repository's own landings start it by themselves. A check asked for twice an hour, which can come late or not at all, catches anything missed. Everything under `/boards/` goes straight to production, so the exemption from staging and approval widens to exactly that; a private repository, and any file the server would execute, is refused at every run, and a repository holding such a file keeps its last good copy until the file is gone.",
-  "status": "building",
+  "status": "built",
   "sized": "2026-12-29T02:15:33Z",
   "parent": null,
   "fixOf": null,
@@ -18,7 +18,91 @@
     "sha": "c0cc5dc1b9c6ffa0b80e642e4beccc5c62a87f3b",
     "date": "2026-12-26"
   },
-  "asBuilt": null,
+  "asBuilt": {
+    "sha": "02b6a7ff0f62129f2ac7bcb5c529919260566e44",
+    "merge": "02b6a7ff0f62129f2ac7bcb5c529919260566e44",
+    "pr": 144,
+    "date": "2026-12-29",
+    "at": "2026-12-29T17:21:46Z",
+    "commits": [
+      {
+        "sha": "afa515b",
+        "at": "2026-12-29T03:09:01Z",
+        "step": "research"
+      },
+      {
+        "sha": "2f1a720",
+        "at": "2026-12-29T03:27:56Z",
+        "step": "research"
+      },
+      {
+        "sha": "e7402bd",
+        "at": "2026-12-29T04:09:01Z",
+        "step": "research"
+      },
+      {
+        "sha": "5289d2d",
+        "at": "2026-12-29T06:38:10Z",
+        "step": "research"
+      },
+      {
+        "sha": "799e78f",
+        "at": "2026-12-29T13:32:02Z",
+        "step": "plan"
+      },
+      {
+        "sha": "c9e357b",
+        "at": "2026-12-29T13:44:47Z",
+        "step": "plan"
+      }
+    ],
+    "footprint": {
+      "computed": {
+        "base": "8f93671",
+        "merge": "02b6a7f",
+        "from": "git diff --numstat --no-renames"
+      },
+      "totals": {
+        "files": 1,
+        "add": 1,
+        "del": 0,
+        "byKind": {
+          "documents": {
+            "files": 1,
+            "add": 1,
+            "del": 0
+          }
+        }
+      },
+      "tree": [
+        {
+          "path": "docs/",
+          "files": 1,
+          "add": 1,
+          "del": 0,
+          "kinds": {
+            "documents": 1
+          },
+          "system": null
+        }
+      ],
+      "largest": [
+        {
+          "path": "docs/index.html",
+          "add": 1,
+          "del": 0,
+          "bin": false,
+          "kind": "documents",
+          "system": null
+        }
+      ],
+      "rest": {
+        "files": 0,
+        "add": 0,
+        "del": 0
+      }
+    }
+  },
   "systems": [
     {
       "slug": "boards-publish",
@@ -38,10 +122,10 @@
     }
   ],
   "wip": {
-    "step": "document",
-    "since": "2026-12-29T12:31:59Z",
-    "updated": "2026-12-29T13:49:01Z",
-    "detail": "Document: 7 of 7 stages done; every stage done.",
+    "step": "landed",
+    "since": "2026-12-29T15:09:13Z",
+    "updated": "2026-12-29T17:23:16Z",
+    "detail": "Landed in PR #141. Nothing is live under `/boards/` yet: the owner sets `SPACESHIP_BOARDS_MAX_MB` and starts the first publish by hand. #130 stays open until that publish is seen working on the live site.",
     "steps": [
       "sizing",
       "interview",
@@ -56,9 +140,7 @@
       "merge",
       "landed"
     ],
-    "current": [
-      "built"
-    ],
+    "current": [],
     "questions": [],
     "research": null,
     "interview": [
@@ -488,9 +570,8 @@
       }
     ],
     "event": {
-      "name": "document",
-      "at": "2026-12-29T13:49:01Z",
-      "note": "7 of 7 stages done"
+      "name": "landed",
+      "at": "2026-12-29T17:23:16Z"
     },
     "history": {
       "sizing": [
@@ -1367,6 +1448,119 @@
             }
           ]
         }
+      ],
+      "document": [
+        {
+          "since": "2026-12-29T12:31:59Z",
+          "ended": "2026-12-29T13:55:34Z",
+          "endedBy": "halted",
+          "to": "document",
+          "event": {
+            "name": "document",
+            "at": "2026-12-29T13:49:01Z",
+            "note": "7 of 7 stages done"
+          },
+          "detail": "Document: 7 of 7 stages done; every stage done.",
+          "document": {
+            "tasks": [
+              {
+                "id": "documentation-review",
+                "name": "Review the documentation",
+                "state": "done",
+                "started": "2026-12-29T12:31:59Z",
+                "finished": "2026-12-29T12:38:56Z"
+              },
+              {
+                "id": "reconcile-documentation",
+                "name": "Reconcile the documentation",
+                "state": "done",
+                "started": "2026-12-29T12:38:56Z",
+                "finished": "2026-12-29T13:01:30Z"
+              },
+              {
+                "id": "dokka-check",
+                "name": "Check the API reference",
+                "state": "done",
+                "finished": "2026-12-29T13:01:30Z"
+              },
+              {
+                "id": "reconcile-plan",
+                "name": "Reconcile the plan",
+                "state": "done",
+                "started": "2026-12-29T13:01:30Z",
+                "finished": "2026-12-29T13:23:17Z"
+              },
+              {
+                "id": "readme-changelog",
+                "name": "README and CHANGELOG",
+                "state": "done",
+                "started": "2026-12-29T13:23:17Z",
+                "finished": "2026-12-29T13:27:59Z",
+                "report": "The README names both exemptions from staging, the boards workflow with its ways of starting, the new module and the size limit among the variables. The CHANGELOG has the boards publish, its page module and the shared folder defaults. The deployment guide's troubles table has the two endings of a record that could not be checked, and its text on what starts the workflow no longer says that other repositories call it already."
+              },
+              {
+                "id": "state-boards",
+                "name": "State boards",
+                "state": "done",
+                "started": "2026-12-29T13:27:59Z",
+                "finished": "2026-12-29T13:43:10Z"
+              },
+              {
+                "id": "document-landing",
+                "name": "Document commit",
+                "state": "done",
+                "started": "2026-12-29T13:43:10Z",
+                "finished": "2026-12-29T13:49:01Z"
+              }
+            ]
+          },
+          "held": true,
+          "asked": [
+            {
+              "text": "May this land? The merge publishes docs/ to the live site and deploys the site to staging; no copy of the boards goes out.",
+              "answer": null,
+              "asked": "2026-12-29T13:55:34Z",
+              "answered": "2026-12-29T14:47:59Z"
+            },
+            {
+              "text": "When does the issue close?",
+              "options": [
+                "After the first publish is seen working on the live site",
+                "At the landing"
+              ],
+              "answer": null,
+              "asked": "2026-12-29T13:55:34Z",
+              "answered": "2026-12-29T14:47:59Z"
+            }
+          ]
+        }
+      ],
+      "landing": [
+        {
+          "since": "2026-12-29T14:47:59Z",
+          "ended": "2026-12-29T14:48:33Z",
+          "endedBy": "merge",
+          "to": "merge",
+          "event": {
+            "name": "landing",
+            "at": "2026-12-29T14:47:59Z",
+            "note": "land accepted"
+          },
+          "detail": "Landing: the land accepted; the branch carries the code, the version bump, the reconciled documents and the state boards."
+        }
+      ],
+      "merge": [
+        {
+          "since": "2026-12-29T14:48:33Z",
+          "ended": "2026-12-29T15:09:13Z",
+          "endedBy": "landed",
+          "to": "landed",
+          "event": {
+            "name": "landed",
+            "at": "2026-12-29T15:05:29Z"
+          },
+          "detail": "Landed in PR #141. Nothing is live under `/boards/` yet: the owner sets `SPACESHIP_BOARDS_MAX_MB` and starts the first publish by hand. #130 stays open until that publish is seen working on the live site."
+        }
       ]
     },
     "next": null,
@@ -1435,6 +1629,12 @@
         "since": "2026-12-29T02:33:17Z",
         "ended": "2026-12-29T02:47:58Z",
         "by": "halted"
+      },
+      {
+        "step": "document",
+        "since": "2026-12-29T13:55:34Z",
+        "ended": "2026-12-29T14:47:59Z",
+        "by": "halted"
       }
     ],
     "document": {
@@ -1489,7 +1689,27 @@
           "finished": "2026-12-29T13:49:01Z"
         }
       ]
-    }
+    },
+    "asked": [
+      {
+        "step": "document",
+        "text": "May this land? The merge publishes docs/ to the live site and deploys the site to staging; no copy of the boards goes out.",
+        "answer": null,
+        "asked": "2026-12-29T13:55:34Z",
+        "answered": "2026-12-29T14:47:59Z"
+      },
+      {
+        "step": "document",
+        "text": "When does the issue close?",
+        "options": [
+          "After the first publish is seen working on the live site",
+          "At the landing"
+        ],
+        "answer": null,
+        "asked": "2026-12-29T13:55:34Z",
+        "answered": "2026-12-29T14:47:59Z"
+      }
+    ]
   },
   "milestones": [
     {
@@ -1512,6 +1732,13 @@
       "date": "2026-12-29",
       "ref": "plan.md",
       "note": "One workflow with two jobs, a module that makes the web pages, an uploader that writes only under `/boards/`, and the widened rule, in eight stages."
+    },
+    {
+      "column": "built",
+      "label": "Merged",
+      "date": "2026-12-29",
+      "ref": "PR #141",
+      "note": "merged as 1a208f6"
     }
   ],
   "trail": [
@@ -1755,6 +1982,33 @@
       "date": "2026-12-29",
       "column": "built",
       "label": "Document: every stage done"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "Halted at the Document step: waiting on you (The owner's go-ahead for the landing, and the answer on when the issue closes.)"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "Landing: the land accepted"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "Merge: merging it"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "Landed in PR #141, merge 1a208f6",
+      "ref": "PR #141"
+    },
+    {
+      "date": "2026-12-29",
+      "column": "built",
+      "label": "Landed in PR #144, merge 02b6a7f",
+      "ref": "PR #144"
     }
   ],
   "rows": [
@@ -1787,7 +2041,7 @@
         ],
         "statements": [
           {
-            "text": "`fetch.sh` was built to write the two folders of each changed repository from the commit the run compared, byte for byte, and `board-pages` to make the repository's folder for `/boards/` from them, with its own paths. A board gets one line added, and a document becomes a page. Nothing is at `/boards/` yet: the workflow has not run, and the first publish follows the landing.",
+            "text": "`fetch.sh` was built to write the two folders of each changed repository from the commit the run compared, byte for byte, and `board-pages` to make the repository's folder for `/boards/` from them, with its own paths. A board gets one line added, and a document becomes a page. Nothing is at `/boards/` yet: the landing started the workflow for the first time, and that run passed and sent nothing. The first publish is still to come and is started by hand.",
             "state": "as-planned"
           },
           {
@@ -1974,7 +2228,7 @@
         ],
         "statements": [
           {
-            "text": "`compare.sh` was built to read the list from the organization work board's data each time it starts, and the workflow starts it in every run. No run has read the list yet: the tests start the script over lists of their own.",
+            "text": "`compare.sh` was built to read the list from the organization work board's data each time it starts, and the workflow starts it in every run. The run the landing started read the list and ended there, as no boards are live yet, so no run has compared the listed repositories with GitHub. The tests start the script over lists of their own.",
             "state": "as-planned"
           },
           {
@@ -2226,7 +2480,7 @@
             "state": "amended"
           },
           {
-            "text": "The run's error line and its summary name up to five refused files of a repository and say how many there are, and `report.sh` ends the run as failed. The tests hold this; the workflow itself has not run yet.",
+            "text": "The run's error line and its summary name up to five refused files of a repository and say how many there are, and `report.sh` ends the run as failed. The tests hold this; no run on GitHub has fetched a repository's files yet.",
             "state": "amended"
           }
         ],
@@ -2651,7 +2905,7 @@
         ],
         "statements": [
           {
-            "text": "The index was built to list every copy that stands, in alphabetical order, with links to its plans and its state boards, the commit it came from and the time. It leaves out a copy of which only a part may stand, and one that was to be removed and is not confirmed gone. A start with `first-publish` begins the index's record anew only when its content is wrong. When the record could not be checked, the run ends before anything is changed. Nothing is at `/boards/` yet: the first publish follows the landing.",
+            "text": "The index was built to list every copy that stands, in alphabetical order, with links to its plans and its state boards, the commit it came from and the time. It leaves out a copy of which only a part may stand, and one that was to be removed and is not confirmed gone. A start with `first-publish` begins the index's record anew only when its content is wrong. When the record could not be checked, the run ends before anything is changed. Nothing is at `/boards/` yet: the first publish is still to come.",
             "state": "as-planned"
           },
           {
@@ -3178,11 +3432,11 @@
             "state": "as-planned"
           },
           {
-            "text": "A push to `main` that changes `docs/plans/`, `docs/dashboards/` or `board-pages/` was made to start it.",
+            "text": "A push to `main` that changes `docs/plans/`, `docs/dashboards/` or `board-pages/` was made to start it, and the landing's own push did: that run passed in its first job and sent nothing.",
             "state": "as-planned"
           },
           {
-            "text": "The timer asks for a run at minutes 23 and 53 of every hour. Such a run also takes up the copies an earlier one did not start. None has started yet: GitHub takes the timer from the default branch, which the workflow reaches with the landing.",
+            "text": "The timer asks for a run at minutes 23 and 53 of every hour. Such a run also takes up the copies an earlier one did not start. GitHub takes the timer from the default branch, where the workflow stands since the landing.",
             "state": "as-planned"
           },
           {
@@ -3720,7 +3974,7 @@
             "state": "amended"
           },
           {
-            "text": "The first publish needs the input `first-publish`, which only a start by hand or through the API can set. Its description on GitHub says that without a size limit everything is counted and no copy is sent. Until then a timed run or a push sends nothing: it passes with a notice while no limit is set, and fails once one is. The first publish has not been made; it follows the landing.",
+            "text": "The first publish needs the input `first-publish`, which only a start by hand or through the API can set. Its description on GitHub says that without a size limit everything is counted and no copy is sent. Until then a timed run or a push sends nothing: it passes with a notice while no limit is set, and fails once one is. The run the landing started passed with that notice. The first publish has not been made.",
             "state": "as-planned"
           }
         ]
@@ -3930,8 +4184,8 @@
     }
   ],
   "impact": {
-    "basis": "plan",
-    "summary": "The live site gains one public folder, `/boards/`, with a copy of every listed repository's committed boards and documents. From then on a change to those folders in any listed repository goes live on the organization's domain with no staging and no approval. No library artifact or version changes. Landing the change publishes nothing: the size limit and the first publish follow by hand.",
+    "basis": "as-built",
+    "summary": "The live site gains one public folder, `/boards/`, with a copy of every listed repository's committed boards and documents. From the first publish on, a change to those folders in any listed repository goes live on the organization's domain with no staging and no approval. No library artifact or version changed. The landing published nothing: the size limit and the first publish are still to come, by hand, and #130 stays open until that publish is seen working.",
     "release": {
       "bump": "none",
       "version": null,
@@ -4027,7 +4281,7 @@
     ],
     "api": [],
     "conversion": [],
-    "source": "consequences.md; plan.md §8, §9 and §12",
+    "source": "consequences.md; final-implementation.md; plan.md §8, §9 and §12",
     "link": "consequences.md#blast-radius",
     "changes": [
       {
@@ -4061,8 +4315,23 @@
         "when": "Document",
         "ref": "98a6f1a",
         "system": "boards-publish"
+      },
+      {
+        "what": "The state boards gained the boards publish in the same landing, in place of with their next update, apart from this change.",
+        "why": "They were written on the work's own branch before the landing and merged with it.",
+        "when": "Document",
+        "ref": "6305859",
+        "system": "boards-publish"
       }
-    ]
+    ],
+    "dump": {
+      "computed": {
+        "base": "8f93671",
+        "merge": "02b6a7f",
+        "from": "git"
+      },
+      "dumps": []
+    }
   },
   "tests": {
     "updated": "2026-12-29T12:31:59Z",
@@ -4703,11 +4972,11 @@
   "followUps": [
     {
       "name": "The first publish",
-      "note": "By the owner, after the landing: `SPACESHIP_BOARDS_MAX_MB` is set, and right after that the workflow is started by hand with `first-publish`. Until then nothing is at `/boards/`."
+      "note": "Still to come, by the owner: `SPACESHIP_BOARDS_MAX_MB` is set, and right after that the workflow is started by hand with `first-publish`. Until then nothing is at `/boards/`. #130 stays open until the first publish is seen working on the live site."
     },
     {
       "name": "The call at each landing",
-      "note": "It waits for the owner. Whoever lands a change to a listed repository's boards is to start the workflow. The rule belongs outside this repository and can be made once the workflow is on the default branch."
+      "note": "It waits for the owner. Whoever lands a change to a listed repository's boards is to start the workflow. The rule belongs outside this repository. It can be made now that the workflow is on the default branch."
     },
     {
       "name": "The link on the documents landing page",
@@ -4818,5 +5087,8 @@
     "boards": {
       "boards-publish": "../../dashboards/boards-publish/index.html"
     }
+  },
+  "issueBoards": {
+    "131": "../131-roadmap-live-boards/dashboard.html"
   }
 }

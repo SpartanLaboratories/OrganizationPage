@@ -23,12 +23,12 @@
       "lede": "Click a system for its role, its dependencies both ways and its place in the C4 model.",
       "alt": "How the systems compose and depend on each other",
       "map": {
-        "height": 510,
+        "height": 524,
         "lanes": [],
         "notes": [
           {
             "id": "each-box-is-system-in",
-            "at": {"x": 30, "y": 494},
+            "at": {"x": 30, "y": 510},
             "lines": ["Each box is a system in its colour. Arrows point at what a system depends on, labelled with how."]
           }
         ],
@@ -36,35 +36,35 @@
           {
             "id": "boards-publish",
             "sys": "boards-publish",
-            "x": 370,
-            "y": 30,
-            "w": 260,
+            "x": 120,
+            "y": 420,
+            "w": 250,
             "h": 60,
             "t": "boards publish",
             "s": "workflow, scripts, board-pages",
             "d": {
-              "role": "Copies the boards and plan documents that each repository on the org work board commits to the live site under /boards/, one folder for each repository, and makes web pages of the documents with the module board-pages. It runs by itself twice an hour and on a push that changes them, with no staging and no approval. Nothing is live there until the owner sets the size limit and starts the first publish by hand."
+              "role": "Copies the boards and plan documents that each repository on the org work board commits to the live site under /boards/, one folder for each repository, and makes web pages of the documents with the module board-pages. It runs by itself twice an hour and on a push that changes them, with no staging and no approval. Its copies are live since 29 December 2026. Planned: its links.js leads a link to a board that no copy holds to that board's address at /view/."
             }
           },
           {
             "id": "deployment",
             "sys": "deployment",
-            "x": 370,
-            "y": 150,
-            "w": 260,
+            "x": 20,
+            "y": 240,
+            "w": 250,
             "h": 60,
             "t": "deployment",
             "s": "workflows, two actions, their tests",
             "d": {
-              "role": "Three workflows and two composite actions: CI on branches and pull requests, the site path through staging and approval to production, and the docs/ path straight to the documents folder. The actions are the shared FTPS upload and site-folders, the one place that holds the defaults of the production and the staging folder. The test-only workflow-checks Gradle module, which ships nothing, runs the staging marking step over a fixture of the site and the staging target check over pairs of folders, asserts the deploy's push filter, and holds the tests of the boards publish's workflow and scripts."
+              "role": "Three workflows and two composite actions: CI on branches and pull requests, the site path through staging and approval to production, and the docs/ path straight to the documents folder. The actions are the shared FTPS upload and site-folders, the one place that holds the defaults of the production and the staging folder. The test-only workflow-checks Gradle module, which ships nothing, runs the staging marking step over a fixture of the site and the staging target check over pairs of folders, asserts the deploy's push filter, and holds the tests of the boards publish's workflow and scripts. Planned: the live service as an artifact of its own, beside the site's."
             }
           },
           {
             "id": "web",
             "sys": "web",
-            "x": 40,
-            "y": 270,
-            "w": 260,
+            "x": 680,
+            "y": 120,
+            "w": 250,
             "h": 60,
             "t": "web",
             "s": "Compose HTML, Kotlin/JS · 0.1.0",
@@ -75,9 +75,9 @@
           {
             "id": "server",
             "sys": "server",
-            "x": 700,
-            "y": 270,
-            "w": 260,
+            "x": 20,
+            "y": 30,
+            "w": 250,
             "h": 60,
             "t": "server",
             "s": "Ktor on Netty, Kotlin/JVM · 0.1.0",
@@ -88,13 +88,54 @@
           {
             "id": "shared",
             "sys": "shared",
-            "x": 370,
-            "y": 410,
-            "w": 260,
+            "x": 240,
+            "y": 120,
+            "w": 250,
             "h": 60,
             "t": "shared",
             "s": "Kotlin Multiplatform · 0.1.0",
-            "d": {"role": "Data models, API routes, ApiJson and the site copy in OrganizationContent: the one place the backend and the frontend agree on."}
+            "d": {
+              "role": "Data models, API routes, ApiJson and the site copy in OrganizationContent: the one place the backend and the frontend agree on. Planned beside them: the wire forms of the write interface that the live service answers."
+            }
+          },
+          {
+            "id": "live-service",
+            "sys": "live-service",
+            "x": 300,
+            "y": 330,
+            "w": 250,
+            "h": 60,
+            "t": "live service",
+            "s": "Kotlin for Node.js, the live store",
+            "d": {
+              "role": "Planned. Takes a whole public document with its counter from the sender of board updates and applies it only if the counter is newer than the stored one, then writes the index. It checks the sender's token, never what a board says, and answers no reader: the live store's files under live.spartanlaboratories.org/data/ do. The interface it is written against stands in shared, and its code reaches the host as an artifact of its own, through staging and approval."
+            }
+          },
+          {
+            "id": "board-view",
+            "sys": "board-view",
+            "x": 730,
+            "y": 330,
+            "w": 250,
+            "h": 60,
+            "t": "board view",
+            "s": "Kotlin/JS: /view/, /try/, the Chooser",
+            "d": {
+              "role": "Planned. A board's page at one address for its whole life. It reads the address, asks the live store every few seconds while it is seen, says whether the board is live, and hands over to the committed copy once that is there. It also holds the trial pages at /try/, the Chooser, which picks and starts a drawing, and at first today's board pages with one script that feeds them, which are thrown away later."
+            }
+          },
+          {
+            "id": "drawings",
+            "sys": "drawings",
+            "x": 500,
+            "y": 240,
+            "w": 250,
+            "h": 60,
+            "t": "drawings",
+            "s": "released drawings, their setting",
+            "d": {
+              "role": "Planned. The folder drawings/: every released drawing the site has taken, each in a folder for its version, and the setting, drawings.json, which says in which order they are tried. A change of the setting goes through staging and a person's approval. The drawings themselves are built in the library's repository."
+            }
           }
         ],
         "deps": [
@@ -104,7 +145,14 @@
           ["deployment", "web", "builds, uploads its bundle"],
           ["deployment", "server", "runs its tests, builds its jar"],
           ["deployment", "shared", "runs its tests"],
-          ["boards-publish", "deployment", "reads its folder defaults"]
+          ["boards-publish", "deployment", "reads its folder defaults"],
+          ["deployment", "live-service", "uploads it, an artifact of its own"],
+          ["live-service", "shared", "the write interface's forms"],
+          ["web", "board-view", "carries it: view/, try/"],
+          ["web", "drawings", "carries them: drawings/"],
+          ["board-view", "drawings", "starts the one the setting names"],
+          ["board-view", "live-service", "asks its live store"],
+          ["board-view", "boards-publish", "reads its records · its links lead here"]
         ]
       }
     },
@@ -112,13 +160,22 @@
       "id": "c4",
       "label": "C4 model",
       "lede": "The context the repository sits in, the systems as containers, and any flow that crosses them.",
-      "elements": {"shared": "repo.shared", "server": "repo.server", "web": "repo.web", "deployment": "repo.deploy", "boards-publish": "repo.boards"}
+      "elements": {
+        "shared": "repo.shared",
+        "server": "repo.server",
+        "web": "repo.web",
+        "deployment": "repo.deploy",
+        "boards-publish": "repo.boards",
+        "live-service": "repo.liveService",
+        "board-view": "repo.boardView",
+        "drawings": "repo.drawings"
+      }
     },
     {
       "id": "threads",
       "label": "Threads",
       "title": "Threads and processes across systems",
-      "lede": "One column per system that starts a thread or a process; shared starts none. Click one for details.",
+      "lede": "One column per system that starts a thread or a process; a system that starts none has no column. Click one for details.",
       "groups": [
         {"id": "server", "title": "server", "system": "server", "threads": ["server JVM", "Netty engine threads"]},
         {"id": "web", "title": "web", "system": "web", "threads": ["browser main thread", "refresh coroutine"]},
@@ -128,7 +185,9 @@
           "system": "deployment",
           "threads": ["CI build", "CI API docs", "Deploy build", "Deploy staging", "Deploy production", "Docs publish", "Deploy front job", "Dependencies fill"]
         },
-        {"id": "boards-publish", "title": "boards publish", "system": "boards-publish", "threads": ["Boards compare", "Boards upload"]}
+        {"id": "boards-publish", "title": "boards publish", "system": "boards-publish", "threads": ["Boards compare", "Boards upload"]},
+        {"id": "live-service", "title": "live service", "system": "live-service", "threads": ["live service process"]},
+        {"id": "board-view", "title": "board view", "system": "board-view", "threads": ["board page"]}
       ],
       "threads": [
         {
@@ -268,7 +327,7 @@
           "kind": "process",
           "created": "twice an hour, on a push to main that changes docs/plans/, docs/dashboards/ or board-pages/, through GitHub's API, or Run workflow, on ubuntu-24.04",
           "runs": "The job Compare and prepare: compares every listed repository with its copy on the site, fetches what changed and makes the pages.",
-          "note": "Concurrency group publish-boards: up to 100 runs wait and none is replaced. It is given no FTP login. Until the first publish it ends with a notice.",
+          "note": "Concurrency group publish-boards: up to 100 runs wait and none is replaced. It is given no FTP login.",
           "start": {"kind": "cond", "word": "timer or push"},
           "short": "compares, fetches and makes the pages",
           "shown": "Boards compare {kind|process}"
@@ -283,6 +342,27 @@
           "start": {"kind": "cond", "word": "if there is work"},
           "short": "uploads the copies and the index",
           "shown": "Boards upload {kind|process}"
+        },
+        {
+          "name": "live service process",
+          "sys": "live-service",
+          "kind": "process",
+          "created": "by the hosting account, as a Node.js application on the host name live.spartanlaboratories.org",
+          "runs": "Takes one write after another: checks the token and the counter, renames the document into the live store, then writes the index, at most once a second.",
+          "note": "The host may stop it, and may run several copies of it. A server of its own takes its place later, behind the same addresses.",
+          "start": {"kind": "cond", "word": "by the host"},
+          "short": "checks and stores each document",
+          "shown": "live service process {kind|process}"
+        },
+        {
+          "name": "board page",
+          "sys": "board-view",
+          "kind": "thread",
+          "created": "by the browser when a board's address at /view/ is opened",
+          "runs": "Asks for the live store's index at the interval the index states, while the page is seen, and fetches each document whose revision changed.",
+          "note": "A page asks; nothing is pushed to it.",
+          "start": {"kind": "eager", "word": "eager"},
+          "short": "asks every few seconds, draws what changed"
         }
       ]
     },
@@ -488,6 +568,99 @@
               "irrelevant": []
             }
           ]
+        },
+        {
+          "id": "board-address",
+          "label": "a board's address (planned)",
+          "kicker": "DECISION PATH · PLANNED",
+          "runsOn": "",
+          "foot": "planned, not built: what a board's address at /view/ does in each state of the board",
+          "controls": [
+            {
+              "id": "state",
+              "label": "The board",
+              "def": "running",
+              "options": [
+                ["running", "its work runs"],
+                ["silent", "nothing heard for 15 minutes"],
+                ["given", "its work was given up"],
+                ["landed", "landed, no current copy yet"],
+                ["copy", "landed, its copy is current"],
+                ["unknown", "never heard of"]
+              ]
+            }
+          ],
+          "names": {
+            "running": "its work runs",
+            "silent": "nothing heard for 15 minutes",
+            "given": "its work was given up",
+            "landed": "landed, no current copy yet",
+            "copy": "landed, its copy is current",
+            "unknown": "never heard of"
+          },
+          "nodes": {
+            "IN": {"c": 0, "r": 0, "k": "p", "planned": true, "t": ["a board's", "address opens"]},
+            "IX": {"c": 1, "r": 0, "k": "d", "planned": true, "t": ["in the live", "store's index?"]},
+            "ST": {"c": 2, "r": 0, "k": "d", "planned": true, "t": ["what became", "of its work?"]},
+            "LIVE": {"c": 3, "r": 0, "k": "t", "sys": "board-view", "t": ["trimmed board,", "live"]},
+            "GIV": {"c": 3, "r": 1, "k": "t", "sys": "board-view", "t": ["trimmed board,", "marked given up"]},
+            "LAND": {"c": 3, "r": 2, "k": "t", "sys": "board-view", "t": ["landed board", "with its design"]},
+            "COPY": {"c": 3, "r": 3, "k": "t", "sys": "boards-publish", "planned": true, "t": ["leads to the", "committed copy"]},
+            "NONE": {"c": 1, "r": 1, "k": "t", "sys": "board-view", "t": ["says so,", "keeps asking"]}
+          },
+          "edges": [
+            ["IN", "IX"],
+            ["IX", "ST", "yes"],
+            ["IX", "NONE", "no"],
+            ["ST", "LIVE", "it runs"],
+            ["ST", "GIV", "given up"],
+            ["ST", "LAND", "landed"],
+            ["ST", "COPY", "copy current"]
+          ],
+          "paths": [
+            {
+              "id": "running",
+              "when": {"state": "running"},
+              "path": ["IN", "IX", "ST", "LIVE"],
+              "outcome": "The board is drawn from its public documents and follows the work within seconds. It shows what a public board may show before its work lands.",
+              "irrelevant": []
+            },
+            {
+              "id": "silent",
+              "when": {"state": "silent"},
+              "path": ["IN", "IX", "ST", "LIVE"],
+              "outcome": "The board stays drawn, and its live mark says since when nothing was heard. After seven days without a word its document is taken away.",
+              "irrelevant": []
+            },
+            {
+              "id": "given",
+              "when": {"state": "given"},
+              "path": ["IN", "IX", "ST", "GIV"],
+              "outcome": "The trimmed board stays at its address, marked as given up.",
+              "irrelevant": []
+            },
+            {
+              "id": "landed",
+              "when": {"state": "landed"},
+              "path": ["IN", "IX", "ST", "LAND"],
+              "outcome": "The service holds the full document, so the address shows the landed board, design included, until the committed copy is there.",
+              "irrelevant": []
+            },
+            {
+              "id": "copy",
+              "when": {"state": "copy"},
+              "path": ["IN", "IX", "ST", "COPY"],
+              "outcome": "A board with no drawing of its own is led to its committed page under /boards/. One that a drawing drew when it closed is drawn at its address, from the copy's data.",
+              "irrelevant": []
+            },
+            {
+              "id": "unknown",
+              "when": {"state": "unknown"},
+              "path": ["IN", "IX", "NONE"],
+              "outcome": "The page says that nothing is known of this board yet, links the issue on GitHub and keeps asking.",
+              "irrelevant": []
+            }
+          ]
         }
       ]
     },
@@ -609,7 +782,7 @@
       "id": "lifecycles",
       "label": "Lifecycles",
       "title": "Lifecycles across systems",
-      "lede": "The three paths to the live host, the server process, and each system's version line.",
+      "lede": "The three paths to the live host, the planned path of a running board, the server process, and each system's version line.",
       "cards": [
         {
           "id": "site-source-to-production",
@@ -682,9 +855,34 @@
               ]
             },
             {
-              "id": "nothing-live",
+              "id": "live-since",
               "kind": "note",
-              "text": "**Nothing is live at `/boards/` yet**: the owner first sets the size limit and starts the first publish by hand. No staging and no approval from then on, for `/boards/` only.",
+              "text": "**Live since 29 December 2026**: the first publish, started by hand, put up the copies of 11 repositories. No staging and no approval, for `/boards/` only.",
+              "phase": "stop"
+            }
+          ]
+        },
+        {
+          "id": "running-board-change-to-page",
+          "title": "A running board, change to page",
+          "sub": "{planned|planned, not built}",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "sent", "text": "sent with a counter", "planned": true, "phase": "start"},
+                {"id": "token-counter", "text": "token and counter checked", "planned": true, "phase": "run"},
+                {"id": "stored", "text": "renamed into the live store", "planned": true, "phase": "run"},
+                {"id": "index", "text": "index written", "planned": true, "phase": "run"},
+                {"id": "page-asks", "text": "the page asks", "planned": true, "phase": "stop"},
+                {"id": "drawn", "text": "drawn at /view/", "planned": true, "phase": "stop"}
+              ]
+            },
+            {
+              "id": "board-data-not-staged",
+              "kind": "note",
+              "text": "**The code is staged, the board data is not**: the service, its pages, the drawings and the setting are to go through staging and a person's approval, the documents sent to the service straight to its store.",
               "phase": "stop"
             }
           ]
@@ -737,6 +935,13 @@
                 {
                   "id": "boards-publish",
                   "cells": ["{swatch system=boards-publish|}boards publish", "none", "has no version of its own; each copy records the page maker that made it"]
+                },
+                {"id": "live-service", "part": "sys:live-service", "cells": ["{swatch system=live-service|}live service", "none yet", "nothing is built"]},
+                {"id": "board-view", "part": "sys:board-view", "cells": ["{swatch system=board-view|}board view", "none yet", "nothing is built"]},
+                {
+                  "id": "drawings",
+                  "part": "sys:drawings",
+                  "cells": ["{swatch system=drawings|}drawings", "none yet", "nothing is built; each drawing is to keep its own version, one folder a version"]
                 }
               ]
             }
@@ -823,7 +1028,15 @@
                 {"text": "boards publish", "head": true},
                 "a repository whose files are refused or cannot be fetched keeps its last copy and the others go on; every trouble that lasts fails every run until it is put right; an upload is tried up to three times and confirmed by what the site serves"
               ]
-            }
+            },
+            {
+              "id": "live-service",
+              "system": "live-service",
+              "part": "sys:live-service",
+              "cells": [{"text": "live service", "head": true}, "nothing is built yet"]
+            },
+            {"id": "board-view", "system": "board-view", "part": "sys:board-view", "cells": [{"text": "board view", "head": true}, "nothing is built yet"]},
+            {"id": "drawings", "system": "drawings", "part": "sys:drawings", "cells": [{"text": "drawings", "head": true}, "nothing is built yet"]}
           ]
         }
       ]
@@ -843,6 +1056,12 @@
               "cells": [{"text": "shared", "head": true}, "`Organization`, `ApiRoutes`, `ApiJson` are public; {gap|no stability tier or opt-in marker declared}"]
             },
             {
+              "id": "shared-2",
+              "system": "shared",
+              "part": "repo.shared.writeInterface",
+              "cells": [{"text": "shared", "head": true}, "the write interface is closed: one sender and one service, both held to one table of cases"]
+            },
+            {
               "id": "server",
               "system": "server",
               "cells": [{"text": "server", "head": true}, "`PORT`, `HOST`, `CORS_ORIGINS` environment variables; {gap|no tier declared}"]
@@ -860,7 +1079,15 @@
                 {"text": "boards publish", "head": true},
                 "the org work board's list of repositories; `SPACESHIP_BOARDS_MAX_MB`, without which no copy is sent; the inputs `first-publish` and `resend`"
               ]
-            }
+            },
+            {
+              "id": "live-service",
+              "system": "live-service",
+              "part": "sys:live-service",
+              "cells": [{"text": "live service", "head": true}, "nothing is built yet"]
+            },
+            {"id": "board-view", "system": "board-view", "part": "sys:board-view", "cells": [{"text": "board view", "head": true}, "nothing is built yet"]},
+            {"id": "drawings", "system": "drawings", "part": "sys:drawings", "cells": [{"text": "drawings", "head": true}, "nothing is built yet"]}
           ]
         }
       ]
@@ -961,6 +1188,24 @@
                 {"text": "0", "number": true},
                 {"text": "0", "number": true}
               ]
+            },
+            {
+              "id": "live-service",
+              "system": "live-service",
+              "part": "sys:live-service",
+              "cells": [{"text": "live service", "head": true}, {"text": "nothing is built yet", "span": 8}]
+            },
+            {
+              "id": "board-view",
+              "system": "board-view",
+              "part": "sys:board-view",
+              "cells": [{"text": "board view", "head": true}, {"text": "nothing is built yet", "span": 8}]
+            },
+            {
+              "id": "drawings",
+              "system": "drawings",
+              "part": "sys:drawings",
+              "cells": [{"text": "drawings", "head": true}, {"text": "nothing is built yet", "span": 8}]
             }
           ]
         },
@@ -1022,7 +1267,15 @@
                 {"text": "boards publish", "head": true},
                 "no version and no published artifact · `board-pages` is held to the Java floor, 21 · a changed page maker makes every copy again · the list is read only in the format `org-work-board/2`"
               ]
-            }
+            },
+            {
+              "id": "live-service",
+              "system": "live-service",
+              "part": "sys:live-service",
+              "cells": [{"text": "live service", "head": true}, "nothing is built yet"]
+            },
+            {"id": "board-view", "system": "board-view", "part": "sys:board-view", "cells": [{"text": "board view", "head": true}, "nothing is built yet"]},
+            {"id": "drawings", "system": "drawings", "part": "sys:drawings", "cells": [{"text": "drawings", "head": true}, "nothing is built yet"]}
           ]
         }
       ]
@@ -1068,7 +1321,15 @@
               "id": "boards-publish",
               "system": "boards-publish",
               "cells": [{"text": "boards publish", "head": true}, "one run at a time, `publish-boards`: the others wait, up to 100, and none is cancelled or replaced"]
-            }
+            },
+            {
+              "id": "live-service",
+              "system": "live-service",
+              "part": "sys:live-service",
+              "cells": [{"text": "live service", "head": true}, "nothing is built yet"]
+            },
+            {"id": "board-view", "system": "board-view", "part": "sys:board-view", "cells": [{"text": "board view", "head": true}, "nothing is built yet"]},
+            {"id": "drawings", "system": "drawings", "part": "sys:drawings", "cells": [{"text": "drawings", "head": true}, "nothing is built yet"]}
           ]
         }
       ]
@@ -1113,7 +1374,15 @@
                 {"text": "boards publish", "head": true},
                 "none open; kept: what the first job hands on, 1 day; on the host the copies, up to the size limit, each with a `record.json`"
               ]
-            }
+            },
+            {
+              "id": "live-service",
+              "system": "live-service",
+              "part": "sys:live-service",
+              "cells": [{"text": "live service", "head": true}, "nothing is built yet"]
+            },
+            {"id": "board-view", "system": "board-view", "part": "sys:board-view", "cells": [{"text": "board view", "head": true}, "nothing is built yet"]},
+            {"id": "drawings", "system": "drawings", "part": "sys:drawings", "cells": [{"text": "drawings", "head": true}, "nothing is built yet"]}
           ]
         }
       ]
@@ -1142,7 +1411,15 @@
                 {"text": "boards publish", "head": true},
                 "nothing exposed: `board-pages` is a program and every dependency is `implementation`; basic-ftp 6.2.8 and Mermaid 11.17.2 are committed"
               ]
-            }
+            },
+            {
+              "id": "live-service",
+              "system": "live-service",
+              "part": "sys:live-service",
+              "cells": [{"text": "live service", "head": true}, "nothing is built yet"]
+            },
+            {"id": "board-view", "system": "board-view", "part": "sys:board-view", "cells": [{"text": "board view", "head": true}, "nothing is built yet"]},
+            {"id": "drawings", "system": "drawings", "part": "sys:drawings", "cells": [{"text": "drawings", "head": true}, "nothing is built yet"]}
           ]
         }
       ]
@@ -1163,7 +1440,7 @@
               "system": "web",
               "cells": [
                 {"text": "web", "head": true},
-                "staged first; production only after a person approves, and only from `main`; the API reference ships inside the same artifact, at `docs/api/`; production holds the build of 2026-12-25 (`bc8cbb2`)"
+                "staged first; production only after a person approves, and only from `main`; the API reference ships inside the same artifact, at `docs/api/`; production holds the build of 2026-12-29 (`1a208f6`)"
               ]
             },
             {
@@ -1184,13 +1461,30 @@
               ]
             },
             {
+              "id": "deployment-3",
+              "system": "deployment",
+              "part": "repo.deploy.serviceArtifact",
+              "cells": [{"text": "deployment", "head": true}, "the live service's code goes as an artifact of its own, through staging and a person's approval"]
+            },
+            {
               "id": "boards-publish",
               "system": "boards-publish",
-              "cells": [
-                {"text": "boards publish", "head": true},
-                "straight to `/boards/`, with no staging and no approval; nothing is live there until the owner sets the size limit and starts the first publish by hand"
-              ]
-            }
+              "cells": [{"text": "boards publish", "head": true}, "straight to `/boards/`, with no staging and no approval; live since 29 December 2026"]
+            },
+            {
+              "id": "boards-publish-2",
+              "system": "boards-publish",
+              "part": "repo.boards.boardLink",
+              "cells": [{"text": "boards publish", "head": true}, "a link to a board that no copy holds leads to that board's address at `/view/`"]
+            },
+            {
+              "id": "live-service",
+              "system": "live-service",
+              "part": "sys:live-service",
+              "cells": [{"text": "live service", "head": true}, "nothing is built yet"]
+            },
+            {"id": "board-view", "system": "board-view", "part": "sys:board-view", "cells": [{"text": "board view", "head": true}, "nothing is built yet"]},
+            {"id": "drawings", "system": "drawings", "part": "sys:drawings", "cells": [{"text": "drawings", "head": true}, "nothing is built yet"]}
           ]
         }
       ]
@@ -1200,7 +1494,7 @@
     {
       "id": "roadmap",
       "title": "Roadmap",
-      "sub": "1 item · 2026-12-29",
+      "sub": "2 items · 2026-12-29",
       "body": [
         {
           "id": "roadmap",
@@ -1257,6 +1551,108 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "organizationpage-131",
+              "issue": 131,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "[Roadmap for live boards on the website](board:131) {small|tracking issue · its units in landing order, over three repositories; the new ones are filed once its plan lands}",
+              "chain": {
+                "landed": 0,
+                "total": 45,
+                "units": [
+                  {"name": "The JavaScript library's first release", "state": "todo"},
+                  {"name": "Trials on the hosting account", "state": "todo"},
+                  {"name": "The contract of a store at a web address", "state": "todo"},
+                  {"name": "The live service", "state": "todo"},
+                  {"name": "Live boards at one address, in today's pages", "state": "todo"},
+                  {"name": "The library's file for a browser", "state": "todo"},
+                  {"name": "The page that tries the plain drawing", "state": "todo"},
+                  {"name": "The revision of the library's design", "state": "todo"},
+                  {"name": "The contract of a drawing", "state": "todo"},
+                  {"name": "The look of a board's upper part", "state": "todo"},
+                  {"name": "Boards that say what is held back", "state": "todo"},
+                  {"name": "The look as a drawing the website can take", "state": "todo"},
+                  {"name": "The setting, and the look on the live boards", "state": "todo"},
+                  {"name": "The rest of the look", "state": "todo"},
+                  {"name": "Today's pages thrown away", "state": "todo"},
+                  {"name": "The library's kind for state boards", "state": "todo"},
+                  {"name": "The state boards' look", "state": "todo"},
+                  {"name": "State boards drawn on the website", "state": "todo"},
+                  {"name": "The boards' data rules in the JavaScript library", "state": "todo"},
+                  {"name": "Staging on a name of its own", "state": "todo"},
+                  {"name": "The framework's plugin for a library of several targets", "state": "todo"},
+                  {"name": "A convention for a program in a browser", "state": "todo"},
+                  {"name": "The library's Gradle build", "state": "todo"},
+                  {"name": "The element model and the palette in Kotlin", "state": "todo"},
+                  {"name": "View state and browsing", "state": "todo"},
+                  {"name": "Where the Kotlin library gets its boards", "state": "todo"},
+                  {"name": "The repository work board in Kotlin", "state": "todo"},
+                  {"name": "The organization's work board in Kotlin", "state": "todo"},
+                  {"name": "The issue and tracking boards in Kotlin, the board itself", "state": "todo"},
+                  {"name": "The issue and tracking boards in Kotlin, the remaining Tabs", "state": "todo"},
+                  {"name": "The drawing that makes web pages in Kotlin", "state": "todo"},
+                  {"name": "The website draws its boards in Kotlin", "state": "todo"},
+                  {"name": "State boards in Kotlin", "state": "todo"},
+                  {"name": "The boards' data rules in Kotlin", "state": "todo"},
+                  {"name": "A convention for Compose Multiplatform", "state": "todo"},
+                  {"name": "The library's project site", "state": "todo"},
+                  {"name": "The Compose modules and the Theme", "state": "todo"},
+                  {"name": "The Compose renderer: containers, labels and controls", "state": "todo"},
+                  {"name": "The Compose renderer: bars and marks", "state": "todo"},
+                  {"name": "The Compose view of a workspace", "state": "todo"},
+                  {"name": "The Compose web application as a drawing", "state": "todo"},
+                  {"name": "The website can draw with Compose", "state": "todo"},
+                  {"name": "A server of its own", "state": "todo"},
+                  {"name": "Accounts", "state": "todo"},
+                  {"name": "The website can draw with SpartanUI", "state": "todo"}
+                ]
+              },
+              "badges": [
+                {"id": "live-service", "text": "live service", "system": "live-service"},
+                {"id": "board-view", "text": "board view", "system": "board-view"},
+                {"id": "drawings", "text": "drawings", "system": "drawings"},
+                {"id": "shared", "text": "shared", "system": "shared"},
+                {"id": "web", "text": "web", "system": "web"},
+                {"id": "server", "text": "server", "system": "server"},
+                {"id": "deployment", "text": "deployment", "system": "deployment"},
+                {"id": "boards-publish", "text": "boards publish", "system": "boards-publish"},
+                {"id": "open", "text": "open"}
+              ],
+              "holds": [
+                {
+                  "id": "units-here",
+                  "kind": "issues",
+                  "rows": [
+                    {"id": "unit-2", "text": "Trials on the hosting account {small|unit 2 · deployment}"},
+                    {"id": "unit-4", "text": "The live service {small|unit 4 · live service, shared, deployment}"},
+                    {"id": "unit-5", "text": "Live boards at one address, in today's pages {small|unit 5 · board view, web, boards publish, deployment}"},
+                    {"id": "unit-7", "text": "The page that tries the plain drawing {small|unit 7 · board view, drawings, web}"},
+                    {"id": "unit-13", "text": "The setting, and the look on the live boards {small|unit 13 · board view, drawings, web, deployment}"},
+                    {"id": "unit-15", "text": "Today's pages thrown away {small|unit 15 · board view}"},
+                    {"id": "unit-18", "text": "State boards drawn on the website {small|unit 18 · board view}"},
+                    {
+                      "id": "organizationpage-75",
+                      "issue": 75,
+                      "repo": "SpartanLaboratories/OrganizationPage",
+                      "title": "staging.spartanlaboratories.org does not lead to the staging site",
+                      "board": true,
+                      "note": "unit 20, Staging on a name of its own",
+                      "badges": [{"id": "deployment", "text": "deployment", "system": "deployment"}, {"id": "board-view", "text": "board view", "system": "board-view"}]
+                    },
+                    {"id": "unit-32", "text": "The website draws its boards in Kotlin {small|unit 32 · drawings}"},
+                    {"id": "unit-42", "text": "The website can draw with Compose {small|unit 42 · board view, drawings, web, deployment}"},
+                    {"id": "unit-43", "text": "A server of its own {small|unit 43 · server, shared, live service}"},
+                    {"id": "unit-44", "text": "Accounts {small|unit 44 · server, shared, board view}"},
+                    {"id": "unit-45", "text": "The website can draw with SpartanUI {small|unit 45 · drawings}"}
+                  ]
+                },
+                {
+                  "id": "units-elsewhere",
+                  "kind": "text",
+                  "text": "The other 32 units land in other repositories: 29 in .dashboards and 3 in SpartanLabsBuildFramework. [The design](file:docs/plans/131-roadmap-live-boards/architecture.md) lists every unit with what it needs."
+                }
+              ]
             }
           ]
         }
@@ -1265,12 +1661,19 @@
     {
       "id": "unscheduled-issues",
       "title": "Unscheduled issues",
-      "sub": "25 open besides [#130](issue:130) · 2026-12-29",
+      "sub": "24 open besides [#130](issue:130) · 2026-12-29",
       "body": [
         {
           "id": "issues",
           "kind": "issues",
           "rows": [
+            {
+              "id": "organizationpage-142",
+              "issue": 142,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "Nine relative links in the plan documents of #7 and #8 lead nowhere",
+              "board": true
+            },
             {
               "id": "organizationpage-139",
               "issue": 139,
@@ -1313,14 +1716,6 @@
               "title": "Uploads can leave deleted files on the site when a folder with a matching name is deleted too",
               "board": true,
               "badges": [{"id": "deployment", "text": "deployment", "system": "deployment"}, {"id": "bug", "text": "bug", "kind": "bug"}]
-            },
-            {
-              "id": "organizationpage-131",
-              "issue": 131,
-              "repo": "SpartanLaboratories/OrganizationPage",
-              "title": "Roadmap for live boards on the website",
-              "board": true,
-              "badges": [{"id": "boards-publish", "text": "boards publish", "system": "boards-publish"}]
             },
             {
               "id": "organizationpage-124",
@@ -1369,14 +1764,6 @@
               "title": "The web module has no test source set",
               "board": true,
               "badges": [{"id": "web", "text": "web", "system": "web"}]
-            },
-            {
-              "id": "organizationpage-75",
-              "issue": 75,
-              "repo": "SpartanLaboratories/OrganizationPage",
-              "title": "staging.spartanlaboratories.org does not lead to the staging site",
-              "board": true,
-              "badges": [{"id": "deployment", "text": "deployment", "system": "deployment"}]
             },
             {
               "id": "organizationpage-68",
@@ -1498,11 +1885,15 @@
             {"id": "systems-json-registry-this-board", "text": "`systems.json`: the registry this board is built from"},
             {
               "id": "systems-design-locked-npm-packages",
-              "text": "[Systems design](file:docs/plans/12-untracked-yarn-lock/architecture.md) of the locked npm packages and the Gradle jobs that outlast a download outage: the parts drawn dashed"
+              "text": "[Systems design](file:docs/plans/12-untracked-yarn-lock/architecture.md) of the locked npm packages and the Gradle jobs that outlast a download outage: parts drawn dashed"
+            },
+            {
+              "id": "systems-design-live-boards",
+              "text": "[Systems design](file:docs/plans/131-roadmap-live-boards/architecture.md) of live boards on the website, with its [consequences](file:docs/plans/131-roadmap-live-boards/consequences.md): the other parts drawn dashed, the live service, the board view and the drawings among them"
             },
             {
               "id": "issue-boards-7-8-9",
-              "text": "Issue boards: [#7](issue:7), [#8](issue:8), [#9](issue:9), [#12](issue:12), [#13](issue:13), [#14](issue:14), [#32](issue:32), [#33](issue:33), [#130](issue:130)"
+              "text": "Issue boards: [#7](issue:7), [#8](issue:8), [#9](issue:9), [#12](issue:12), [#13](issue:13), [#14](issue:14), [#32](issue:32), [#33](issue:33), [#130](issue:130), [#131](issue:131)"
             },
             {"id": "repository-work-board-every-planning", "text": "[Repository work board](work-board:): every planning and development run in the repository"}
           ]
@@ -1522,7 +1913,8 @@
       "14": "at:docs/plans/14-link-boards-from-footer",
       "32": "at:docs/plans/32-log-unhandled-errors",
       "33": "at:docs/plans/33-java-floor",
-      "130": "at:docs/plans/130-publish-repository-boards"
+      "130": "at:docs/plans/130-publish-repository-boards",
+      "131": "at:docs/plans/131-roadmap-live-boards"
     }
   }
 }

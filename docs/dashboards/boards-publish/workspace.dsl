@@ -1,6 +1,6 @@
 // boards publish — C4 model as code (Structurizr DSL).
 // Source of truth for the structure shown on docs/dashboards/boards-publish/. The board's C4 tab is rendered from this file.
-// As-is at OrganizationPage feat/issue-130-publish-repository-boards 383a08d (2026-12-29). Code is authoritative on any conflict.
+// As-is at OrganizationPage docs/issue-131-roadmap-live-boards cb61725 (2026-12-29). Code is authoritative on any conflict.
 workspace "OrganizationPage" "The Spartan Laboratories website and what puts it, the documents and the boards live." {
 
     !identifiers hierarchical
@@ -34,7 +34,13 @@ workspace "OrganizationPage" "The Spartan Laboratories website and what puts it,
                 layout        = component "PageLayout" "Puts the frame and the page policy around a page's content." "Kotlin" "Internal"
                 index         = component "SiteFiles" "Writes the index at /boards/ and the files every page shares under /boards/_site/." "Kotlin" "Internal"
                 shared        = component "The shared files" "links.js, theme.js, diagrams.js, pages.css and Mermaid 11.17.2, loaded by the pages in the reader's browser; a copied board loads links.js alone." "JavaScript and CSS" "Internal"
+
+                // ---- planned, not built (drawn dashed and faded; only Planned is dashed) ----
+                boardLink     = component "The link to a board with no copy" "Planned: links.js leads a link to a board that no copy holds to that board's address at /view/." "JavaScript, links.js" "Internal,Planned"
             }
+
+            // ---- planned, not built (drawn dashed and faded; only Planned is dashed) ----
+            boardView = container "board view" "Planned: a board's page at /view/, live while its work runs." "Kotlin/JS" "Planned"
         }
 
         // People and systems
@@ -73,6 +79,11 @@ workspace "OrganizationPage" "The Spartan Laboratories website and what puts it,
         repo.boards.index -> repo.boards.layout "Frames the index"
         repo.boards.converter -> repo.boards.docLinks "Settles each address"
         repo.boards.index -> repo.boards.shared "Writes them, links.js with the list of copies"
+
+        // ---- planned (dashed: one end is Planned) ----
+        repo.boards.shared -> repo.boards.boardLink "links.js gains it"
+        repo.boards.boardLink -> repo.boardView "Leads to a board's address"
+        repo.boardView -> repo.boards "Reads a copy's record and data; leads to its committed page"
     }
 
     views {
@@ -86,7 +97,7 @@ workspace "OrganizationPage" "The Spartan Laboratories website and what puts it,
             autoLayout lr
         }
 
-        component repo.boards "Components" "The boards publish as built at feat/issue-130-publish-repository-boards 383a08d." {
+        component repo.boards "Components" "The boards publish as built at docs/issue-131-roadmap-live-boards cb61725." {
             include *
             autoLayout tb
         }
