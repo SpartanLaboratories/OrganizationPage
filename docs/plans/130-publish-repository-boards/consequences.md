@@ -152,7 +152,7 @@ None: this is the only unit of the work.
    flaws together (#132, #134, #135). It needs a rule for each upload's own places, because the
    site's root also holds staging, the documents and the boards, and a first run that takes over
    what the present action has recorded.
-3. **The server's certificate.** No upload of this repository checks it, the new one included, so
+3. **The server's certificate** (#137). No upload of this repository checks it, the new one included, so
    somebody who can redirect the runner's connection could read the FTP login. The first publish
    logs whether the host's certificate would pass. If it does, checking is switched on for all
    uploads together. If not, the host's certificate has to be put right first.
