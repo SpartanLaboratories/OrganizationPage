@@ -34,7 +34,7 @@ internal enum class Outcome {
     @SerialName("removed")
     REMOVED,
 
-    /** Nothing was sent, because GitHub no longer showed the repository as public. */
+    /** Nothing was sent or deleted: the copy was not started. */
     @SerialName("withheld")
     WITHHELD,
 

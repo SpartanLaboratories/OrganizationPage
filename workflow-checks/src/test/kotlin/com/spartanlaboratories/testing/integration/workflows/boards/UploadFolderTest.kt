@@ -422,7 +422,7 @@ class UploadFolderTest {
         boards.resolve("One/by-hand.txt").writeText("mine")
         val run = remove()
         assertEquals(1, run.exitCode)
-        assertContains(trouble(), "has to be deleted on the host")
+        assertContains(trouble(), "What stands in /site/boards/One/ without being in its record has to be deleted on the host.")
         assertEquals(setOf("by-hand.txt"), standing(boards.resolve("One")).keys)
     }
 
@@ -588,9 +588,15 @@ class UploadFolderTest {
             assertWhole(first, publish(first))
             assertEquals(first.size + 2, stored().size, text)
             boards.resolve("One/record.json").writeText(text)
-            remove()
-            assertFalse(server.commands.any { it.startsWith("DELE") && "record.json" !in it }, text)
+            val before = standing(boards.resolve("One"))
+            assertEquals(1, remove().exitCode, text)
+            assertEquals("failed upload", result(), text)
+            assertContains(trouble(), "until /site/boards/One/ is deleted on the host")
+            assertEquals(emptyList<String>(), server.commands, text)
+            assertEquals(before, standing(boards.resolve("One")), text)
             boards.resolve("One").deleteRecursively()
+            assertEquals(0, remove().exitCode, text)
+            assertEquals("removed null", result(), text)
         }
     }
 

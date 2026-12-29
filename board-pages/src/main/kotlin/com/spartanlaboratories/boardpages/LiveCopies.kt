@@ -14,8 +14,9 @@ import kotlinx.serialization.Serializable
 /**
  * One copy that stands on the site, as the index's record lists it. Immutable.
  *
- * An entry whose [commit] is null says that part of a copy may stand at that address, because an upload or a removal
- * broke off. Its [branch], [plans], [dashboards] and [made] are null too, and no page names it.
+ * An entry whose [commit] is null says that a copy, or part of one, may stand at that address, because an upload or a
+ * removal broke off or a removal was not started. Its [branch], [plans], [dashboards] and [made] are null too, and no
+ * page names it.
  *
  * @property owner the GitHub account the repository belongs to.
  * @property name the repository's name, which is also the name of the copy's folder.
@@ -74,8 +75,8 @@ private fun entryAfter(plan: Plan, copy: PlannedCopy, result: CopyResult?, forme
     }
     Action.REMOVE -> when (result?.result) {
         Outcome.REMOVED -> null
-        Outcome.FAILED, null -> checkNotNull(former) { "${copy.name} is to be removed, and no copy of it stands." }.uncertain()
-        Outcome.PUBLISHED, Outcome.WITHHELD -> error("${copy.name} was planned to be removed, and its result says otherwise.")
+        Outcome.FAILED, Outcome.WITHHELD, null -> checkNotNull(former) { "${copy.name} is to be removed, and no copy of it stands." }.uncertain()
+        Outcome.PUBLISHED -> error("${copy.name} was planned to be removed, and its result says it was published.")
     }
 }
 

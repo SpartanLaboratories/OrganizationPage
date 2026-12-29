@@ -1,5 +1,6 @@
 // Tests of the GitHub Actions workflows. This module holds only tests: they need none of the
-// site's build, and they are the deployment workflows' regression guard.
+// site's build, and they are the deployment workflows' regression guard. The e2e tests start
+// the page maker of board-pages, which is built first.
 plugins {
     id("organizationpage.java-floor")
     alias(libs.plugins.kotlin.jvm)
@@ -34,3 +35,14 @@ fun registerLevelTest(name: String, level: String) = tasks.register<Test>(name) 
 
 registerLevelTest("gatingTest", "gating")
 registerLevelTest("integrationTest", "integration")
+registerLevelTest("e2eTest", "e2e")
+
+// The e2e tests start the page maker as a run does, so it is built first and is one of their inputs.
+listOf("test", "e2eTest").forEach { name ->
+    tasks.named<Test>(name) {
+        dependsOn(":board-pages:installDist")
+        inputs.dir(rootDir.resolve("board-pages/build/install/board-pages"))
+            .withPathSensitivity(PathSensitivity.RELATIVE)
+            .withPropertyName("pageMaker")
+    }
+}

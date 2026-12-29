@@ -27,12 +27,6 @@ What was built differently from [the plan](plan.md), and why.
   section 6, "One upload", where each file answers `HEAD` with `200` and its size). An answer to `HEAD` may leave the
   length out. The file is then asked for by `GET` and its bytes are counted, so one that was cut short is not taken for
   whole.
-- **A first publish without a limit, or past it, can still send the index in two cases** (`limit.sh`; plan section 6,
-  "The limit on size and the host's space", whose table says that such a start sends nothing). Both need copies that a
-  first publish left behind when it was cut off before the index. In the first, no copy is left to send, so the limit
-  stops nothing, and the index that names the finished copies goes up. In the second, a copy is also to be removed:
-  the removal goes ahead, and the job that does it always writes the index. In every other such start the index is
-  held back together with the copies.
 - **The action that gives the site's folders has tests of its own** (`SiteFoldersTest` in `gating` and in
   `integration`; plan section 9, "`workflow-checks`", which names none for it). Three workflows take their folders from
   it, and two folders exchanged there would send a deployment to the wrong place.

@@ -240,6 +240,10 @@ decide_public() {
     commits[i]="$(jq -r '.entry.commit' "$records/$i.read")"
   else
     actions[i]=publish
+    # Which files stand there is then not known, so those that have left the copy cannot be deleted.
+    if [[ "${statuses[i]}" == 200 ]] && ! jq -e '.usable' "$records/$i.read" > /dev/null; then
+      kinds[i]=site messages[i]="The record of this copy on the site cannot be used, so a file that has left the copy may still stand in $BOARDS_DIR${names[i]}/. To be sure, delete that folder on the host; the next run then sends the copy anew."
+    fi
   fi
 }
 

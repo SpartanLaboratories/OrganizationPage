@@ -1,4 +1,4 @@
-package com.spartanlaboratories.testing.integration.boardpages
+package com.spartanlaboratories.testing.nonfunctional.boardpages
 
 //region 1. Organization Internal
 // 1.1 Spartan Laboratories

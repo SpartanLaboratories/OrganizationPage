@@ -148,8 +148,6 @@ jobs:
     if: ${{ needs.prepare.outputs.work == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - name: Checkout the scripts
         uses: actions/checkout@v6
@@ -174,18 +172,21 @@ jobs:
         id: work
         run: mkdir -p build/boards/results && tar -xf build/boards.tar -C build/boards
 
+      # No copy is started after 55 minutes and each may take 30, so this step ends by itself before its limit. At
+      # the limit GitHub would end its shell alone, and the uploads would go on beside the steps that follow.
       - name: Upload the copies
         timeout-minutes: 90
         env: &login
+          GH_TOKEN: ${{ github.token }}
           FTP_SERVER: ${{ secrets.SPACESHIP_FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.SPACESHIP_FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.SPACESHIP_FTP_PASSWORD }}
           FTP_PROTOCOL: ${{ vars.SPACESHIP_FTP_PROTOCOL }}
           FTP_PORT: ${{ vars.SPACESHIP_FTP_PORT }}
           FTP_TIMEOUT: ${{ vars.SPACESHIP_FTP_TIMEOUT }}
-        run: bash .github/scripts/boards/publish-copies.sh
+        run: bash .github/scripts/boards/publish-copies.sh 55
 
-      # Also when the step above ran out of time: the index then names what was finished.
+      # Also when the step above failed: the index then names what was finished.
       - name: Write the index and the shared files
         id: pages
         if: ${{ !cancelled() && steps.work.outcome == 'success' }}

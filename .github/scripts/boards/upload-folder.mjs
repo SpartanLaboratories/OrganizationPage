@@ -315,7 +315,7 @@ async function remove({ settings, boards, folder, site, former }) {
     });
     const still = await site.stillThere(all);
     if (still.length > 0) {
-      throw new Error(`The site still answers for ${some(still)}. What this workflow did not put into ${folder} has to be deleted on the host.`);
+      throw new Error(`The site still answers for ${some(still)}. What stands in ${folder} without being in its record has to be deleted on the host.`);
     }
   });
 }
@@ -343,6 +343,10 @@ async function main() {
   const former = standing === null ? null : readRecord(answer.body);
 
   if (planned?.action === 'remove') {
+    // The record stays as well: it may only be served wrongly, and without it a later run knows no more.
+    if (standing !== null && former === null) {
+      throw new Stop(`The record of this copy cannot be used, so which files belong to it is not known, and nothing was deleted. The copy stays public until ${folder} is deleted on the host.`);
+    }
     await remove({ settings, boards, folder, site, former });
     return { result: 'removed', trouble: null };
   }

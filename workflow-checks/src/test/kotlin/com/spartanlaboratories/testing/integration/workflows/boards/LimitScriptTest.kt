@@ -110,25 +110,19 @@ class LimitScriptTest {
     }
 
     @Test
-    fun sendsTheIndexOfAFirstPublishOnlyWithItsCopies() {
+    fun holdsBackCopiesAndNothingElse() {
         listOf("" to "is not set", "1" to "allows 1 MB").forEach { (megabytes, reason) ->
-            val left = mapOf("One" to "none", "Two" to "publish")
-            prepare(left, standing = mapOf("One" to 900_000), stale = true, index = null)
-            val run = limit(megabytes)
-            assertEquals("none none", actions())
-            assertContains(runner.json(".troubles[].message"), reason)
-            assertEquals("false", run.outputs["work"], "nothing is live, and yet something is sent")
-
-            prepare(left, standing = mapOf("One" to 900_000), stale = true)
-            assertEquals("true", limit(megabytes).outputs["work"], "an index that is live is brought up to date")
-
-            prepare(left + ("Three" to "remove"), standing = mapOf("One" to 900_000, "Three" to 1), stale = true, index = null)
-            assertEquals("true", limit(megabytes).outputs["work"], "a removal goes ahead")
-            assertEquals("none none remove", actions())
+            listOf("a hash", null).forEach { index ->
+                prepare(mapOf("One" to "none", "Two" to "publish"), standing = mapOf("One" to 900_000), stale = true, index = index)
+                val run = limit(megabytes)
+                assertEquals("none none", actions())
+                assertContains(runner.json(".troubles[].message"), reason)
+                assertEquals("true", run.outputs["work"], "the index names the copy that was finished, index $index")
+                assertEquals("true", runner.json(".indexStale"))
+            }
         }
-        prepare(mapOf("One" to "none", "Two" to "publish"), standing = mapOf("One" to 300_000), stale = true, index = null)
-        assertEquals("true", limit("1").outputs["work"])
-        assertEquals("true", runner.json(".indexStale"))
+        prepare(mapOf("One" to "publish", "Two" to "publish"), index = null)
+        assertEquals("false", limit("").outputs["work"], "a site without a copy gets nothing")
     }
 
     @Test

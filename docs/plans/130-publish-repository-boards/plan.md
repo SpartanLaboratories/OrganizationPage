@@ -1627,7 +1627,7 @@ In the table of what the summary can name:
 > |---|---|
 > | The limit is not set, or passed | Set or raise `SPACESHIP_BOARDS_MAX_MB`, with the host's space in mind. Until then no copy is sent; removals and the index go ahead. |
 > | A copy was withheld: it was not started | Nothing: the next run takes it up, or decides what becomes of it. |
-> | The record of a copy cannot be used | The copy was sent again whole, but a file that had left it may still stand in its folder. To be sure, delete the folder on the host; the next run sends the copy anew. A copy that was to be removed still stands, and is public, until its folder is deleted on the host. |
+> | The record of a copy cannot be used | A copy that stays is sent again whole, but a file that had left it may still stand in its folder. To be sure, delete the folder on the host; the next run sends the copy anew. A copy that was to be removed still stands, and is public, until its folder is deleted on the host. |
 > | A copy's folder cannot be removed | Something stands in it that its record does not name, such as a file put there by hand. Delete it on the host. |
 > | An upload failed | The next run finishes it. If it fails again, the message names the step and the server's answer. One that is stopped after 30 minutes each time needs a higher limit, in `publish-copies.sh` and in the workflow. |
 

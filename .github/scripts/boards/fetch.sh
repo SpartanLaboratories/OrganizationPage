@@ -37,7 +37,7 @@ have_contents() {
 # called as a condition, where a command that fails ends nothing by itself, so each one's failure is asked for.
 take() {
   local bare="$work/git/$2" target="$work/source/$2" time taken=no meta path id found
-  kind=fetch message="The files of $1/$2 could not be fetched from GitHub."
+  kind=fetch message="The files of $1/$2 could not be fetched from GitHub or checked."
   have_commit "$1" "$2" "$3" || return 1
   GIT_NO_LAZY_FETCH=1 git -C "$bare" ls-tree -r -z --full-tree "$3" docs/plans docs/dashboards > "$work/listing" || return 1
   found="$(jq -Rsa "$refused_entries" "$work/listing")" || return 1

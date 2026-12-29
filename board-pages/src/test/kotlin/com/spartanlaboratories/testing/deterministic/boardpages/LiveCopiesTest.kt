@@ -63,7 +63,7 @@ class LiveCopiesTest {
 
     @Test
     fun unfinishedRemovalLeavesAnEntryWithoutACommit() {
-        listOf(Outcome.FAILED, null).forEach { assertEquals(listOf(uncertainFormer), after(Action.REMOVE, it, former), "$it") }
+        listOf(Outcome.FAILED, Outcome.WITHHELD, null).forEach { assertEquals(listOf(uncertainFormer), after(Action.REMOVE, it, former), "$it") }
     }
 
     @Test

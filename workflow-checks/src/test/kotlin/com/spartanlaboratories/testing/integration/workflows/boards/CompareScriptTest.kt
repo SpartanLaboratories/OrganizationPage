@@ -330,7 +330,8 @@ class CompareScriptTest {
         ).forEach { text ->
             val hash = serve("One/record.json", text)
             plan()
-            assertEquals("public publish null", decided(), text)
+            assertEquals("public publish site", decided(), text)
+            assertContains(runner.json(".repositories[0].trouble.message"), "may still stand in /site/boards/One/.")
             assertEquals(hash, runner.json(".repositories[0].record"))
             assertEquals("null 0 0", live(".[0] | \"\\(.commit) \\(.files) \\(.bytes)\""), text)
             assertEquals("true", stale)

@@ -15,6 +15,7 @@ import kotlin.test.Test
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
 //endregion
 
 /**
@@ -27,10 +28,12 @@ class PublishCopiesScriptTest {
 
     init {
         // ends/<name> holds the exit code of the upload; 124 is what `timeout` gives for one it stopped.
+        // takes/<name> holds the seconds it takes; `sleep` itself is a stand-in that returns at once.
         runner.standIn(
             "node",
             """
             log "${'$'}COPY"
+            PATH="${'$'}{PATH#*:}" sleep "${'$'}(cat "${'$'}home/takes/${'$'}COPY" 2> /dev/null || echo 0)"
             exit "${'$'}(cat "${'$'}home/ends/${'$'}COPY" 2> /dev/null || echo 0)"
             """,
         )
@@ -45,13 +48,20 @@ class PublishCopiesScriptTest {
     private fun isPublic(vararg names: String) = names.forEach { github.api("Org/$it", github.publicAnswer("Org/$it")) }
 
     /** Runs the script over a plan with these actions, in this order. */
-    private fun run(vararg actions: Pair<String, String>): ScriptRun {
+    private fun run(vararg actions: Pair<String, String>, variables: Map<String, String> = emptyMap()): ScriptRun {
+        plan(*actions)
+        return start(variables).also { assertEquals(0, it.exitCode, it.output) }
+    }
+
+    private fun plan(vararg actions: Pair<String, String>) {
         runner.work.mkdirs()
         runner.work.resolve("plan.json").writeText(
             """{"repositories": [${actions.joinToString { (name, action) -> """{"owner": "Org", "name": "$name", "action": "$action"}""" }}]}""",
         )
-        return runner.run("publish-copies.sh", mapOf("GH_TOKEN" to "a-token")).also { assertEquals(0, it.exitCode, it.output) }
     }
+
+    private fun start(variables: Map<String, String> = emptyMap()): ScriptRun =
+        runner.run("publish-copies.sh", mapOf("GH_TOKEN" to "a-token") + variables, listOf("55"))
 
     private val started: List<String> get() = runner.calls.filter { it.startsWith("node ") }.map { it.removePrefix("node ") }
 
@@ -80,16 +90,32 @@ class PublishCopiesScriptTest {
         ends("One", 124)
         val run = run("One" to "publish", "Two" to "publish")
         assertEquals(listOf("One", "Two"), started)
-        assertContains(run.output, "The upload of One took longer than 30 minutes")
-        assertFalse(runner.work.resolve("results/copy-One.json").exists(), "an upload that was stopped has no result")
+        assertEquals("One failed upload", result("One"))
+        assertContains(run.output, "::error::One: It was stopped after 30 minutes.")
     }
 
     @Test
     fun triesNoOtherCopyWithoutALogin() {
         isPublic("One", "Two", "Three")
         ends("One", 2)
-        run("One" to "publish", "Two" to "publish", "Three" to "publish")
-        assertEquals(listOf("One"), started)
+        val run = run("One" to "publish", "Two" to "publish", "Three" to "remove")
+        assertEquals(listOf("Three", "One"), started)
+        assertEquals("Two withheld withheld", result("Two"))
+        assertContains(run.output, "::error::Two: It was not started, because the FTP server gave no login.")
+    }
+
+    @Test
+    fun startsNoCopyOnceItsTimeIsOver() {
+        isPublic("One", "Two")
+        runner.standInFile("takes/Three").writeText("4")
+        // bash counts SECONDS on from the value it is given: three seconds are left of the 55 minutes.
+        val run = run("One" to "publish", "Two" to "publish", "Three" to "remove", variables = mapOf("SECONDS" to "3297"))
+        assertEquals(listOf("Three"), started)
+        listOf("One", "Two").forEach {
+            assertEquals("$it withheld withheld", result(it))
+            assertContains(run.output, "::error::$it: It was not started, because no copy is started after 55 minutes.")
+        }
+        assertFalse(runner.calls.any { it.startsWith("curl") }, "GitHub is asked only about a copy that is started")
     }
 
     @Test
@@ -116,6 +142,17 @@ class PublishCopiesScriptTest {
         run("One" to "remove")
         assertEquals(listOf("One"), started)
         assertFalse(runner.calls.any { it.startsWith("curl") })
+    }
+
+    /** A plan that cannot be read must not pass for one with nothing to do. */
+    @Test
+    fun endsTheStepWhenItCannotReadTheList() {
+        isPublic("One")
+        plan("One" to "publish")
+        runner.failsAt("jq", "sort_by", 5)
+        val run = start()
+        assertNotEquals(0, run.exitCode, run.output)
+        assertEquals(emptyList(), started)
     }
 
     @Test

@@ -1,5 +1,10 @@
 package com.spartanlaboratories.testing.gating.workflows
 
+//region 1. Organization Internal
+// 1.1 Spartan Laboratories
+import com.spartanlaboratories.testing.support.workflows.BoardsWorkflow
+//endregion
+
 //region 3. Utility / Catch-all
 // 3.1 Java Standard library
 import java.io.File
@@ -16,45 +21,19 @@ import kotlin.test.assertTrue
 
 /**
  * Holds what only the boards workflow's file says: when it starts, that it works from `main` alone, that its runs queue,
- * who may see the FTP login, and that no text from outside becomes part of a command. The file is read as text, by its
- * own layout, because no YAML parser is on the test classpath.
+ * who may see the FTP login, and that no text from outside becomes part of a command.
  */
 class BoardsWorkflowTest {
-    private val text = File("../.github/workflows/publish-boards.yml").readText().replace("\r\n", "\n")
-    private val lines = text.lines().filterNot { it.trimStart().startsWith("#") }
-
-    /** One step of a job, as its lines without the indentation of the list. */
-    private data class Step(val job: String, val name: String, val lines: List<String>) {
-        /** The lines under a key of the step, or its own value when it is written on one line. */
-        fun block(key: String): List<String>? {
-            val start = lines.indexOfFirst { it.startsWith("  $key:") }
-            if (start < 0) return null
-            val value = lines[start].substringAfter("$key:").trim()
-            return listOf(value) + lines.drop(start + 1).takeWhile { it.isBlank() || it.startsWith("    ") }
-        }
-    }
-
-    /** The lines of a top-level block, or of one nested in [within], without the line that opens it. */
-    private fun block(opening: String, within: List<String> = lines): List<String> {
-        val start = within.indexOf(opening)
-        assertTrue(start >= 0, "there is no line '$opening'")
-        val indent = opening.takeWhile { it == ' ' }.length
-        return within.drop(start + 1).takeWhile { it.isBlank() || it.takeWhile { c -> c == ' ' }.length > indent }.filter { it.isNotBlank() }
-    }
-
-    private val jobs = listOf("prepare", "publish").associateWith { block("  $it:", block("jobs:")) }
-
-    private val steps = jobs.flatMap { (job, content) ->
-        val list = block("    steps:", content).map { it.drop(6) }
-        list.indices.filter { list[it].startsWith("- ") }.map { start ->
-            val own = list.drop(start + 1).takeWhile { !it.startsWith("- ") }
-            Step(job, list[start].removePrefix("- name: "), listOf("  " + list[start].drop(2)) + own)
-        }
-    }
+    private val text = BoardsWorkflow.text
+    private val lines = BoardsWorkflow.lines
+    private val jobs = BoardsWorkflow.jobs
+    private val steps = BoardsWorkflow.steps
 
     private val uploads = listOf("Upload the copies", "Upload the index")
 
-    private fun step(name: String) = steps.single { it.name == name }
+    private fun step(name: String) = BoardsWorkflow.step(name)
+
+    private fun block(opening: String, within: List<String> = lines) = BoardsWorkflow.block(opening, within)
 
     @Test
     fun startsOnTheTimerOnMainsBoardsAndByHand() {
@@ -129,6 +108,29 @@ class BoardsWorkflowTest {
         assertEquals(1, text.split("*login").size - 1)
     }
 
+    /** `compare.sh`, `fetch.sh` and the upload of the copies ask GitHub; no other step has a use for the token. */
+    @Test
+    fun onlyTheStepsThatNeedItSeeTheToken() {
+        val token = "    GH_TOKEN: \${{ github.token }}"
+        assertContains(step("Upload the copies").block("env").orEmpty(), token)
+        assertContains(step("Compare with what is live").block("env").orEmpty(), token)
+        assertContains(step("Fetch what changed").block("env").orEmpty(), token)
+        assertEquals(3, Regex("""\bgithub\.token\b""").findAll(lines.joinToString("\n")).count(), "the token is read elsewhere")
+        jobs.forEach { (job, content) -> assertFalse("    env:" in content, "every step of $job is given variables") }
+    }
+
+    /** At the limit of a step GitHub ends its shell alone, and what that shell started goes on beside the next steps. */
+    @Test
+    fun theUploadsEndByThemselvesBeforeTheirLimits() {
+        val limits = uploads.map { step(it).value("timeout-minutes")!!.toInt() }
+        val lastStart = step("Upload the copies").value("run")!!.substringAfterLast(' ').toInt()
+        val script = File("../.github/scripts/boards/publish-copies.sh").readText()
+        val each = Regex("""\btimeout (\d+)m\b""").findAll(script).single().groupValues[1].toInt()
+        assertTrue(lastStart + each + 4 <= limits.first(), "a copy may be started after $lastStart minutes and take $each")
+        val job = jobs.getValue("publish").single { it.startsWith("    timeout-minutes: ") }.substringAfter(": ").toInt()
+        assertTrue(limits.sum() < job, "the uploads may take ${limits.sum()} of the $job minutes of their job")
+    }
+
     @Test
     fun checksTheBoardsFolderAgainstAllThreeOthers() {
         assertEquals(
@@ -164,7 +166,7 @@ class BoardsWorkflowTest {
         val actions = lines.filter { "uses:" in it }.map { it.substringAfter("uses:").trim() }
         assertTrue(actions.size > 5, "$actions")
         assertFalse(actions.any { "spaceship-deploy" in it || "FTP-Deploy-Action" in it }, "the deploy action changes folders on the server")
-        assertEquals(listOf("bash .github/scripts/boards/publish-copies.sh"), step("Upload the copies").block("run"))
+        assertEquals(listOf("bash .github/scripts/boards/publish-copies.sh 55"), step("Upload the copies").block("run"))
         assertEquals(listOf("node .github/scripts/boards/upload-folder.mjs"), step("Upload the index").block("run"))
     }
 

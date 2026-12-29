@@ -145,7 +145,8 @@ to 100 of them. A run with nothing to do ends in the first job.
 - **Upload and report** runs only when there is something to send or to delete. Removals
   go first, then the copies one after another, then the index. Before each copy it asks
   GitHub once more, and sends nothing of a repository that is no longer plainly public.
-  Only changed files are sent.
+  Only changed files are sent. No copy is started once the uploads have run for 55
+  minutes, or after the server gave no login: the next run takes up those that are left.
 
 **What is refused.** A repository is held back whole when either folder holds a symbolic
 link, a submodule, a Git LFS stand-in, a file the server would execute or interpret (the
@@ -267,9 +268,10 @@ over three folder pairs before each commit, and the integration one runs it over
 list. `./gradlew build` and `check` run them, so the deploy build stops on any of them.
 
 For the boards the same module runs each script, as committed, against stand-ins for
-GitHub, the site and the FTP server, and holds the workflow's file to what only it says:
-its triggers, its queue, and that only the two upload steps see the login. The module
-`board-pages` holds the tests of the pages, some of them in Chrome.
+GitHub, the site and the FTP server, and carries out whole runs of the workflow, the page
+maker included. It holds the workflow's file to what only it says: its triggers, its queue,
+and that only the two upload steps see the login. The module `board-pages` holds the tests
+of the pages, some of them in Chrome.
 
 ### Secrets and variables
 
@@ -315,7 +317,10 @@ whole number of megabytes (1 MB is 1,000,000 bytes). Without it no copy is sent.
   limit set, runs without `first-publish` fail and say so until the first one has
   finished. A first publish that was cut off is started again the same way.
 - **Seeing what would be published:** a start with `first-publish` while the limit is not
-  set reads, converts and counts everything, sends nothing, and fails with the figures.
+  set reads, converts and counts everything, sends no copy, and fails with the figures. On
+  a fresh site it sends nothing at all. After a first publish that was cut off, it still
+  removes the copies that have to go and sends the index that names the finished ones;
+  when no copy is left to send, it passes.
 - **Starting it after a landing in another repository:**
   `POST /repos/SpartanLaboratories/OrganizationPage/actions/workflows/publish-boards.yml/dispatches`
   with `{"ref":"main"}`, by a token that has **Actions: write** on this repository. Without
@@ -343,10 +348,11 @@ What the summary can name, and what puts it right:
 | The files could not be fetched | Nothing at first: the next run tries again. |
 | A name is refused, or two repositories share one | Correct the list. A name becomes a folder, and letter case does not tell two apart. |
 | The list cannot be read | Correct it. If its format is a new one, teach `compare.sh` to read it. |
-| The limit is not set, or passed | Set or raise `SPACESHIP_BOARDS_MAX_MB`, with the host's space in mind. |
-| A copy was withheld | Nothing: the next run decides what becomes of it. |
+| The limit is not set, or passed | Set or raise `SPACESHIP_BOARDS_MAX_MB`, with the host's space in mind. Until then no copy is sent; removals and the index go ahead. |
+| A copy was withheld: it was not started | Nothing: the next run takes it up, or decides what becomes of it. |
 | The record of the index is lost or cannot be used | Start with `first-publish`, which begins it anew. If a repository left the list in the meantime, delete its folder on the host by hand. |
+| The record of a copy cannot be used | A copy that stays is sent again whole, but a file that had left it may still stand in its folder. To be sure, delete the folder on the host; the next run sends the copy anew. A copy that was to be removed still stands, and is public, until its folder is deleted on the host. |
 | The site gives no usable answer for a record | See whether the site is up. The copy is left alone until it answers. |
 | The site does not serve files as sent | Nothing at first: each run sends them again. If that does not help, ask the host why. |
-| A copy's folder cannot be removed | Somebody put a file into it by hand. Delete that file on the host. |
-| An upload failed | The next run finishes it. If it fails again, the message names the step and the server's answer. |
+| A copy's folder cannot be removed | Something stands in it that its record does not name, such as a file put there by hand. Delete it on the host. |
+| An upload failed | The next run finishes it. If it fails again, the message names the step and the server's answer. One that is stopped after 30 minutes each time needs a higher limit, in `publish-copies.sh` and in the workflow. |

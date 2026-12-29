@@ -114,11 +114,29 @@ class ScriptRunner : Closeable {
      */
     fun run(script: String, variables: Map<String, String> = emptyMap(), arguments: List<String> = emptyList()): ScriptRun {
         val file = File("../.github/scripts/boards/$script").canonicalFile
+        val command = if (file.extension == "mjs") "node" else "bash"
+        return start(script, listOf(command, file.path) + arguments, root, variables)
+    }
+
+    /**
+     * Runs the body of a step as the runner does, with `bash -e <file>`, and waits for its end.
+     *
+     * @param body the text under `run:`.
+     * @param folder the job's folder, in which it is started.
+     * @param variables the variables it is given, besides `PATH`, `HOME` and the files of a step.
+     * @return what it left.
+     * @throws IllegalStateException when it has not ended after 60 seconds. It is stopped then.
+     */
+    fun runBody(body: String, folder: File, variables: Map<String, String>): ScriptRun {
+        val file = home.resolve("body.sh").apply { writeText(body + "\n") }
+        return start(body, listOf("bash", "-e", file.path), folder, variables)
+    }
+
+    private fun start(name: String, command: List<String>, folder: File, variables: Map<String, String>): ScriptRun {
         val outputs = home.resolve("output").apply { writeText("") }
         val summary = home.resolve("summary").apply { writeText("") }
         val log = home.resolve("log")
-        val command = if (file.extension == "mjs") "node" else "bash"
-        val builder = ProcessBuilder(listOf(command, file.path) + arguments).directory(root).redirectErrorStream(true).redirectOutput(log)
+        val builder = ProcessBuilder(command).directory(folder).redirectErrorStream(true).redirectOutput(log)
         builder.environment().apply {
             clear()
             put("PATH", stand.path + File.pathSeparator + System.getenv("PATH"))
@@ -131,7 +149,7 @@ class ScriptRunner : Closeable {
         if (!process.waitFor(60, TimeUnit.SECONDS)) {
             process.descendants().forEach { it.destroyForcibly() }
             process.destroyForcibly()
-            error("$script did not end within 60 seconds:\n${log.readText()}")
+            error("$name did not end within 60 seconds:\n${log.readText()}")
         }
         val handedOn = outputs.readLines().associate { it.substringBefore('=') to it.substringAfter('=') }
         return ScriptRun(process.exitValue(), log.readText(), handedOn, summary.readText())

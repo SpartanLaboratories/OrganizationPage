@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Counts the prepared copies and holds them to the size limit. Reads MAX_MB (may be empty), build/boards/plan.json,
 # pages.json and the folders in build/boards/copies/. Leaves the counts in the plan and the output work. Past the
-# limit, or without one, no copy is sent and the run fails. Removals go ahead, and so does an index that is live already.
+# limit, or without one, no copy is sent and the run fails; removals and the index go ahead.
 set -euo pipefail
 here="$(dirname "${BASH_SOURCE[0]}")"
 source "$here/common.sh"
@@ -46,7 +46,6 @@ fi
 if [[ -n "$message" && "$to_send" != false ]]; then
   change_plan '[.live[].name] as $standing
     | .troubles += [{kind: "limit", message: $message}]
-    | .indexStale = (.indexStale and .index != null)
     | (.repositories[] | select(.action == "publish")) |= (.name as $name
         | .action = (if any($standing[]; . == $name) then "keep" else "none" end))' \
     --arg message "$message"
