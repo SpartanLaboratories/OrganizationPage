@@ -54,8 +54,8 @@ approval although no byte of the site changes, and so does every later change to
 publication, everything under `/boards/`. `boards` joins `OrganizationPage` and `staging` among the
 names that the site's build output must never hold at its top level: a later build without it would
 make production's sync remove every copy. The other documents that change are listed in [the
-plan](plan.md#8-documentation-impact). The state boards gain this system with their next update,
-apart from this change.
+plan](plan.md#8-documentation-impact). The state boards gain this system in the
+same landing.
 
 **The hosting account** takes about 229 MB of its 20 GB and about 2,350 files and folders of its
 300,000, going by the copies [as prepared](final-implementation.md#measurements).
