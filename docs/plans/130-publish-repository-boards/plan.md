@@ -1049,7 +1049,7 @@ on:
   workflow_dispatch:
     inputs:
       first-publish:
-        description: Publish although nothing is live yet. Without a size limit, count everything and send nothing.
+        description: Publish although nothing is live yet. Without a size limit, count everything and send no copy.
         type: boolean
         default: false
       resend:
@@ -1279,7 +1279,8 @@ beside the action, at the end of `decide_public`:
 else
   actions[i]=publish
   # Which files stand there is then not known, so those that have left the copy cannot be deleted.
-  if [[ "${statuses[i]}" == 200 ]] && ! jq -e '.usable' "$records/$i.read" > /dev/null; then
+  usable="$(jq '.usable' "$records/$i.read")"
+  if [[ "${statuses[i]}" == 200 && "$usable" == false ]]; then
     kinds[i]=site messages[i]="The record of this copy on the site cannot be used, so a file that has left the copy may still stand in $BOARDS_DIR${names[i]}/. To be sure, delete that folder on the host; the next run then sends the copy anew."
   fi
 fi
@@ -1876,6 +1877,8 @@ login, the inputs of the start, `WAITS="0 0"`, and `JAVA_HOME` from the JVM the 
 | holding back a removal or the index together with the copies | `LimitScriptTest` |
 | deleting the record of a copy to be removed when that record cannot be used | `UploadFolderTest` |
 | sending a copy over such a record without saying what may be left | `CompareScriptTest` |
+| going on with half of the page maker's id | `CompareScriptTest` |
+| taking a check of a record that itself failed for a record that cannot be used | `CompareScriptTest` |
 | going on naming a copy whose removal was not started | `LiveCopiesTest` |
 | leaving a failed first upload out of the list of copies | `LiveCopiesTest` |
 | naming a copy without a commit in the index | `SiteFilesTest` |
@@ -1888,7 +1891,9 @@ login, the inputs of the start, `WAITS="0 0"`, and `JAVA_HOME` from the JVM the 
 | "Source on GitHub" without `?plain=1` | `RepositoryPagesTest` |
 | `links.js` rewriting only once, at load | `LinksScriptTest` |
 | writing `${{ … }}` into a `run:` body | `BoardsWorkflowTest` |
+| leaving an input or the limit out of what `compare.sh` is given | `BoardsWorkflowTest` |
 | renaming a key of `plan.json`, a file or an output of a step in one place only | `BoardsRunTest` |
+| renaming a key of a trouble where one script writes it: `compare.sh`, `fetch.sh` or `publish-copies.sh` | `BoardsRunTest` |
 
 ### What cannot be automated
 

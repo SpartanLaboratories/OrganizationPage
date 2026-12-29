@@ -144,6 +144,22 @@ class BoardsWorkflowTest {
         )
     }
 
+    /** An input or a limit that does not arrive is empty there, which has a meaning of its own. */
+    @Test
+    fun theComparisonGetsTheLimitAndBothInputs() {
+        assertEquals(
+            listOf(
+                "",
+                "    GH_TOKEN: \${{ github.token }}",
+                "    BOARDS_DIR: \${{ steps.target.outputs.boards_dir }}",
+                "    MAX_MB: \${{ vars.SPACESHIP_BOARDS_MAX_MB }}",
+                "    FIRST_PUBLISH: \${{ inputs.first-publish }}",
+                "    RESEND: \${{ inputs.resend }}",
+            ),
+            step("Compare with what is live").block("env"),
+        )
+    }
+
     /** Each job reports what it saw, the first one only where the second does not start. */
     @Test
     fun reportsAlsoAfterAFailure() {

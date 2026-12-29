@@ -720,6 +720,40 @@ class CompareScriptTest {
         assertFalse("work" in run.outputs, what)
     }
 
+    /** Half of the page maker's id would go into every record of the run, and the next run could use none of them. */
+    @Test
+    fun endsWithoutTheWholeIdOfThePageMaker() = listOf("HEAD:board-pages", "HEAD:gradle/libs.versions.toml").forEach { part ->
+        runner.failsAt("git", part, 128)
+        val run = compare("MAX_MB" to "")
+        assertNotEquals(0, run.exitCode, "$part:\n${run.output}")
+        assertFalse(runner.work.resolve("plan.json").exists(), part)
+    }
+
+    /** Taken for a broken record, a good one would be begun anew, and the copy that left the list be forgotten. */
+    @Test
+    fun endsWhenItCannotCheckTheIndexsRecord() {
+        github.publish(one, board)
+        serveIndex(Copy("Org/Left"))
+        listOf(2, 3, 127, 137).forEach { code ->
+            runner.failsAt("jq", ".copies | map(.name)", code)
+            assertEndsTheRun("The record of the boards index could not be checked.", "FIRST_PUBLISH" to "true")
+            assertEndsTheRun("The record of the boards index could not be checked.")
+        }
+    }
+
+    /** Taken for a broken record, a good one would have the run advise to delete the copy's folder. */
+    @Test
+    fun endsWhenItCannotCheckACopysRecord() {
+        upToDate()
+        listOf("usable: true, complete:" to 2, "usable: true, complete:" to 137, ".usable build" to 2).forEach { (question, code) ->
+            runner.failsAt("jq", question, code)
+            github.publish(one, mapOf("docs/plans/index.html" to Committed("a newer board")))
+            val run = compare()
+            assertNotEquals(0, run.exitCode, "$question $code:\n${run.output}")
+            assertFalse(runner.work.resolve("plan.json").exists(), question)
+        }
+    }
+
     @Test
     fun endsWhenItCannotReadItsOwnFiles() {
         upToDate()

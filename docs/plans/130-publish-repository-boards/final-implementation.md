@@ -30,3 +30,12 @@ What was built differently from [the plan](plan.md), and why.
 - **The action that gives the site's folders has tests of its own** (`SiteFoldersTest` in `gating` and in
   `integration`; plan section 9, "`workflow-checks`", which names none for it). Three workflows take their folders from
   it, and two folders exchanged there would send a deployment to the wrong place.
+- **A record that could not be checked ends the run** (`compare.sh`; plan section 6, "The records", and section 7.5,
+  whose failures of `compare.sh` do not name it). A record cannot be used when `jq` says so of its content. When `jq`
+  itself fails, the run ends before anything is changed, for the index's record, also with `first-publish`, and for a
+  copy's. Beginning a good index's record anew would forget a copy whose repository has left the list, and that copy
+  would stay public unnoticed. Over a good copy's record the run would advise to delete the copy's folder.
+- **`BoardsRunTest` has a second case, of two starts** (plan section 9, "Whole runs", which has four starts). After a
+  first publish of three repositories, one holds a refused file, one has become private, and one stops being public
+  between the comparison and its upload. The run fails with all three messages, the private copy is gone, the other two
+  stay as they were, and the index names those two. Without it no trouble is handed from one part of a run to the next.

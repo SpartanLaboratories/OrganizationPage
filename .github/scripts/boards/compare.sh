@@ -18,7 +18,9 @@ first="${FIRST_PUBLISH:-}"
   fail "SPACESHIP_BOARDS_MAX_MB must be a whole number of megabytes, and it is $(shown "$max_mb")."
 
 commit="$(git rev-parse HEAD)"
-page_maker="$(git rev-parse HEAD:board-pages)-$(git rev-parse HEAD:gradle/libs.versions.toml)"
+page_maker="$(git rev-parse HEAD:board-pages)"
+versions="$(git rev-parse HEAD:gradle/libs.versions.toml)"
+page_maker="$page_maker-$versions"
 made="$(date -u +%FT%TZ)"
 set_output commit "$commit"
 
@@ -84,9 +86,15 @@ case "$index_status" in
     ;;
   200)
     index="$(sha256sum < "$records/index" | cut -d' ' -f1)"
-    if jq -es "$shapes"' length == 1 and (.[0] | record("index\\.html|_site/.+") and (.copies | type) == "array"
+    checked=0
+    jq -es "$shapes"' length == 1 and (.[0] | record("index\\.html|_site/.+") and (.copies | type) == "array"
         and all(.copies[]; standing) and (.copies | map(.name) | length == (unique | length)))' \
-        "$records/index" > /dev/null 2>&1; then
+        "$records/index" > /dev/null 2>&1 || checked=$?
+    # jq ends with 1 when the shape is another and with 5 when it cannot read the content. Any other code says nothing
+    # about the record, and one begun anew would forget the copies that only it names.
+    if (( checked != 0 && checked != 1 && checked != 5 )); then
+      fail "The record of the boards index could not be checked."
+    elif (( checked == 0 )); then
       jq '.copies' "$records/index" > "$work/copies-before.json"
       jq -e --arg maker "$page_maker" '.complete and .pageMaker == $maker' "$records/index" > /dev/null || stale=true
       if [[ "$first" == true ]]; then
@@ -145,13 +153,18 @@ fi
 # Reads record number $1 into $records/$1.read: whether it is one (usable), whether it is of a finished copy
 # (complete), and the entry it makes in the list of what stands.
 read_record() {
+  local checked=0
   jq -s --arg name "${names[$1]}" "$shapes"'
     if length == 1 and (.[0] | record("index\\.html|docs/.+") and from and .name == $name) then .[0]
       | {usable: true, complete: (.complete and all(.files[]; .sha256 != null)),
          entry: {owner, name, branch, commit, plans, dashboards, pageMaker,
            files: (.files | length), bytes: ([.files[].size] | add // 0), made}}
-    else {usable: false, complete: false, entry: null} end' "$records/$1" 2> /dev/null > "$records/$1.read" ||
+    else {usable: false, complete: false, entry: null} end' "$records/$1" 2> /dev/null > "$records/$1.read" || checked=$?
+  if (( checked == 5 )); then
     echo '{"usable": false, "complete": false, "entry": null}' > "$records/$1.read"
+  elif (( checked != 0 )); then
+    fail "The record of the copy of ${names[$1]} could not be checked."
+  fi
 }
 
 # What stands at address number $1, as in the index's record: the copy's own record when it is complete, else its
@@ -229,7 +242,7 @@ trouble() {
 }
 
 decide_public() {
-  local i="$1"
+  local i="$1" usable
   branches[i]="$branch" commits[i]="$head" plan_trees[i]="$plans" dashboard_trees[i]="$dashboards"
   if [[ -z "$plans$dashboards" ]]; then
     if stands "$i"; then actions[i]=remove; fi
@@ -241,7 +254,8 @@ decide_public() {
   else
     actions[i]=publish
     # Which files stand there is then not known, so those that have left the copy cannot be deleted.
-    if [[ "${statuses[i]}" == 200 ]] && ! jq -e '.usable' "$records/$i.read" > /dev/null; then
+    usable="$(jq '.usable' "$records/$i.read")"
+    if [[ "${statuses[i]}" == 200 && "$usable" == false ]]; then
       kinds[i]=site messages[i]="The record of this copy on the site cannot be used, so a file that has left the copy may still stand in $BOARDS_DIR${names[i]}/. To be sure, delete that folder on the host; the next run then sends the copy anew."
     fi
   fi

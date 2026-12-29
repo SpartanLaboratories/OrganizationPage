@@ -6,6 +6,7 @@ import com.spartanlaboratories.testing.support.workflows.BoardsRun
 import com.spartanlaboratories.testing.support.workflows.BoardsSite
 import com.spartanlaboratories.testing.support.workflows.Committed
 import com.spartanlaboratories.testing.support.workflows.FtpsStandIn
+import com.spartanlaboratories.testing.support.workflows.GithubAnswer
 import com.spartanlaboratories.testing.support.workflows.GithubStandIn
 import com.spartanlaboratories.testing.support.workflows.JobRun
 import com.spartanlaboratories.testing.support.workflows.ScriptRunner
@@ -53,6 +54,7 @@ class BoardsRunTest {
     )
     private val one = "Org/One"
     private val two = "Games/Two"
+    private val three = "Games/Three"
 
     @AfterTest
     fun close() {
@@ -93,9 +95,10 @@ class BoardsRunTest {
         main.resolve("gradlew").setExecutable(true)
     }
 
-    /** Commits a list with [one] under `repositories` and, when asked, [two] under an organization. */
-    private fun commitTheList(withTwo: Boolean) {
-        val games = if (withTwo) """{"owner": "Games", "repositories": [{"owner": "Games", "name": "Two"}]}""" else ""
+    /** Commits a list with [one] under `repositories` and, when any is given, repositories of `Games` under an organization. */
+    private fun commitTheList(vararg ofGames: String) {
+        val entries = ofGames.joinToString { """{"owner": "Games", "name": "${it.substringAfter('/')}"}""" }
+        val games = if (ofGames.isEmpty()) "" else """{"owner": "Games", "repositories": [$entries]}"""
         write(
             "docs/plans/org-work-board/board.json",
             """{"schema": "org-work-board/2", "repositories": [{"owner": "Org", "name": "One"}], "organizations": [$games]}""",
@@ -109,13 +112,13 @@ class BoardsRunTest {
     private fun outside(): Map<String, String> = host.walkTopDown().filter { it.isFile && !it.startsWith(boards) }
         .associate { it.relativeTo(host).invariantSeparatorsPath to it.readText() }
 
-    /** Carries out one run, which must leave every file outside the boards folder as it was. */
-    private fun start(inputs: Map<String, String> = emptyMap()): Pair<JobRun, JobRun?> {
+    /** Carries out one run, which must leave every file outside the boards folder as it was and pass unless [fails]. */
+    private fun start(inputs: Map<String, String> = emptyMap(), fails: Boolean = false): Pair<JobRun, JobRun?> {
         val before = outside()
         server.commands.clear()
         val jobs = workflow.start(inputs)
         assertEquals(before, outside(), "something outside the boards folder changed")
-        jobs.toList().filterNotNull().forEach { assertFalse(it.failed, it.log + it.summary) }
+        if (!fails) jobs.toList().filterNotNull().forEach { assertFalse(it.failed, it.log + it.summary) }
         return jobs
     }
 
@@ -141,7 +144,7 @@ class BoardsRunTest {
     @Test
     fun publishesOnceAndThenOnlyWhatChanges() {
         makeTheRepository()
-        commitTheList(withTwo = true)
+        commitTheList(two)
         val document = "# A plan\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n```mermaid\nflowchart TD\n  a --> b\n```\n\n" +
             "[The other](https://github.com/$two/blob/main/docs/dashboards/index.html)\n"
         val board = "<html><body>a board</body></html>"
@@ -171,7 +174,7 @@ class BoardsRunTest {
 
         assertHasNothingToDo()
 
-        commitTheList(withTwo = false)
+        commitTheList()
         val changed = github.publish(one, mapOf("docs/plans/index.html" to Committed("<html><body>another board</body></html>")))
         assertSends()
         assertContains(page("One/docs/plans/index.html"), "another board")
@@ -180,5 +183,45 @@ class BoardsRunTest {
         assertEquals("true One $changed", record("\"\\(.complete) \\([.copies[] | .name, .commit] | join(\" \"))\""))
 
         assertHasNothingToDo()
+    }
+
+    /** One trouble of each part that finds any: the fetch, the comparison and the upload. */
+    @Test
+    fun namesEveryTroubleAndPublishesTheRest() {
+        fun page(text: String) = "docs/plans/index.html" to Committed("<html><body>$text</body></html>")
+        makeTheRepository()
+        commitTheList(two, three)
+        val before = listOf(one, two, three).associateWith { github.publish(it, mapOf(page("a board"))) }
+        assertSends(mapOf("first-publish" to "true"))
+
+        github.publish(one, mapOf(page("another board"), "docs/plans/run.php" to Committed("<?php")))
+        val private = GithubAnswer(200, """{"full_name": "$two", "private": true, "default_branch": "main"}""")
+        github.api(two, private)
+        github.publish(three, mapOf(page("another board")))
+        // Public when the run compares, and not any more when its copy is about to be sent.
+        github.api(three, github.publicAnswer(three), private.copy(body = private.body.replace(two, three)))
+
+        val (prepare, publish) = start(fails = true)
+        assertFalse(prepare.failed, prepare.log)
+        assertNotNull(publish, "nothing was sent:\n${prepare.log}")
+        assertTrue(publish.failed, "the run passed:\n${publish.log}")
+        val error = publish.log.substringAfterLast("::error::")
+        listOf(
+            "One: $one holds what must not be published (1 in all): \"docs/plans/run.php\"",
+            "Two: $two is private, so its copy is removed.",
+            "Three: GitHub does not show $three as public any more, so its copy is not sent.",
+        ).forEach {
+            assertContains(error, it)
+            assertContains(publish.summary, it.substringAfter(": "))
+        }
+        assertFalse(boards.resolve("Two").exists(), "the copy of a private repository still stands")
+        listOf("One", "Three").forEach { assertContains(this.page("$it/docs/plans/index.html"), "a board") }
+        assertFalse(boards.resolve("One/docs/plans/run.php").exists())
+        val index = this.page("index.html")
+        listOf("One" to true, "Two" to false, "Three" to true).forEach { (name, named) -> assertEquals(named, "/boards/$name/" in index, name) }
+        assertEquals(
+            "true One ${before[one]} Three ${before[three]}",
+            record("\"\\(.complete) \\([.copies[] | .name, .commit] | join(\" \"))\""),
+        )
     }
 }

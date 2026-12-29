@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       first-publish:
-        description: Publish although nothing is live yet. Without a size limit, count everything and send nothing.
+        description: Publish although nothing is live yet. Without a size limit, count everything and send no copy.
         type: boolean
         default: false
       resend:
