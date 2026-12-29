@@ -16,9 +16,10 @@ and screen readers get something usable.
 ## Bottom line
 
 - **"All diagrams drawn" cannot be met from the documents as committed: 34 of the 297 are invalid
-  Mermaid and draw in no version tried (11.16.1, 11.17.2, 12.4.1, 13.0.0).** 33 are sequence diagrams
-  with a `;` in message or note text, which ends the statement; 1 lacks its opening line. The other
-  263 draw. The fix is in the source documents (`#59;` for `;`), and it was tried: all 33 then draw.
+  Mermaid and draw in no version tried (11.16.1, 11.17.2, 12.4.1, 13.0.0).** 33 have a `;` in message
+  or note text, which ends the statement: 32 sequence diagrams and one state diagram. 1 lacks its
+  opening line. The other 263 draw. The fix is `#59;` for `;`, in the document or in the text handed
+  to Mermaid, and it was tried under 11.17.2: all 33 then draw, each with its semicolons showing.
 - **Draw in the reader's browser, with Mermaid 11.17.2's single file `mermaid.min.js`, committed to
   this repository with a checksum and served from the site.** GitHub was reported on 11.16.1 in
   August 2026, so this is the same engine, layout and themes. It weighs 3.57 MB, 745 kB as Brotli,
@@ -71,14 +72,15 @@ diagrams, Chrome 159, Node 22).
   the cause: a semicolon can stand for a line break, so text needs `#59;`
   ([sequence syntax](https://github.com/mermaid-js/mermaid/blob/mermaid%4011.17.2/packages/mermaid/src/docs/syntax/sequenceDiagram.md)).
 
-  | Repository | `;` in sequence text | No opening line |
+  | Repository | `;` in message or note text | No opening line |
   |---|---:|---:|
   | KotlinBottools | 15 | 0 |
   | WebTools | 11 | 0 |
   | MyGameTools | 6 | 1 |
   | SpartanLabsBuildFramework | 1 | 0 |
 
-  They stand in 25 documents.
+  They stand in 25 documents. One of KotlinBottools' 15 is a state diagram, with the `;` in the text of
+  its transitions; the rest are sequence diagrams.
 - **Placeholders such as `<name>` and `<app bytes>` in labels show as text** in 11.17.2, 12.4.1 and
   13.0.0 (the diagrams with them that fail above were tried with `#59;`). `<br/>` breaks lines and
   nested `subgraph`s draw in all three. Measured.

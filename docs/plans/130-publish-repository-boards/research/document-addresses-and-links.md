@@ -111,8 +111,9 @@ An answer has to meet these:
   ([`restricted-files.data`](https://github.com/coreruleset/coreruleset/blob/b8531dd5b73cff9adf30bc3f05cc393c25cbd3f2/rules/restricted-files.data))
   and AI-tool folders such as `.claude/`
   ([`ai-critical-artifacts.data`](https://github.com/coreruleset/coreruleset/blob/b8531dd5b73cff9adf30bc3f05cc393c25cbd3f2/rules/ai-critical-artifacts.data)),
-  not dot folders in general. None of the 1,153 paths to be published matches either list, and `.md`
-  is not among its restricted extensions (commit of 28 December 2026).
+  not dot folders in general. None of the 1,153 paths tried (the 1,152 of the copies and this folder's
+  `README.md`) matches either list, and `.md` is not among its restricted extensions (commit of
+  28 December 2026).
 - `.dashboards` is the only dot-named path segment among those paths today.
 - Fallback if the host refuses it: publish as `_.dashboards` (the form the org work board already
   uses for such a checkout), map the name in the link list, and fail the run if a listed repository
@@ -142,7 +143,7 @@ An answer has to meet these:
   boards, 58,402 links present afterwards, no page errors, and no link left unrewritten that should
   have been (the folder link and links to an unlisted repository stay on GitHub by design).
 - Cost: 373 ms of script time over all 155 pages at load, 28 ms on the largest; 97 ms on the worst
-  page across all of its clicks. The list of 1,153 copied files makes the script file 85 kB.
+  page across all of its clicks. A list of those 1,153 files makes the script file 85 kB.
 
 ### F7. Two addresses for one page
 

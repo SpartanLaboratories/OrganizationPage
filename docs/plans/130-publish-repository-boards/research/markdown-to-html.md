@@ -129,11 +129,20 @@ repository's `docs/`.
 | marked 18.4.4 | 3.3 to 4.1 s | 0.1 s | yes |
 | unified 11.0.5 with remark-gfm, rehype-raw, rehype-sanitize | 49 s | 1.1 s | yes |
 | pandoc 3.1.3, one process per file | 146 s | not taken | not checked |
+| commonmark-java 0.33.0 with its four extensions, then jsoup 1.24.1, over the 624 files of the two folders | 6.8 s | 0.3 s | yes |
 
 - **Trial.** marked turned a 21 kB wide table into 90 MB of output and 70 kB of reference links
   into 250 MB, and overflowed its stack on deeply nested quotes and lists. markdown-it finished all
   those inputs in under 0.2 s each.
-- **Practice.** commonmark-java was not run (see Gaps). Its
+- **Trial.** That last row ran on Java 21, the JVM's own start not counted. It found 3,807 tables in
+  566 documents and 15,730 headings, and lost no table in the cleaning. With the anchor rule of F2,
+  the boards' 7,624 links to a heading reach one in 7,619 cases, the same as by GitHub's rule. jsoup,
+  given a base address and told to preserve relative links, kept 25,104 of 25,112 links; the eight it
+  dropped are addresses such as `file:`, `ssh:` and `ftp:`.
+- **Trial.** Ten hostile inputs of up to 800 kB (50,000 nested brackets, 65,000 emphasis runs, 100,000
+  open tags, 200,000 lines in one paragraph and the like) each took about a second or less. A table of
+  more than 1,000,000 cells makes the parser throw an `IllegalArgumentException`.
+- **Practice.** commonmark-java's own
   [`PathologicalTest`](https://github.com/commonmark/commonmark-java/blob/commonmark-parent-0.33.0/commonmark/src/test/java/org/commonmark/test/PathologicalTest.java)
   runs hostile inputs, mostly 100,000 repeats and one of a million lines, under a 3-second limit.
   Releases `0.30.0` and `0.31.0` (August and October 2026) fixed several quadratic cases and added
@@ -153,7 +162,7 @@ repository's `docs/`.
 | 4 Every address | ✓ tree or HTML pass | ✓ tokens | ✓ tree | ✓ custom providers |
 | 5 Mermaid | ✓ | ✓ | ✓ | ✓ |
 | 6 Same bytes | ✓ by design (ordered attribute maps) | ✓ tried | ✓ tried | not checked |
-| 7 Under a minute | expected; not run | ✓ 3 s | narrowly, 49 s | not run |
+| 7 Under a minute | ✓ 7 s | ✓ 3 s | narrowly, 49 s | not run |
 | 8 Pinned, maintained, licence | ✓ 8 releases in 12 months; BSD-2-Clause | ✓ 18 releases in 12 months; MIT | stable, several parts unchanged since 2023; MIT | active; Apache-2.0 |
 | 9 Testable in this build | ✓ JUnit in process | through a Node process | through a Node process | ✓ |
 | 10 Download to publish | Gradle, plugins, jars | a few npm packages, or none if committed | about a hundred npm packages | as commonmark-java |
@@ -350,10 +359,11 @@ without touching the converter.
 
 ## Gaps
 
-- **commonmark-java and jsoup were not run.** Maven Central answered `429`, so speed, output and
-  the pathological limits on these documents rest on source, tests and release notes. The
-  time-limit test on a 700 kB document and a comparison of headings, tables and links against the
-  figures in F1 should be among the first things built.
+- **commonmark-java and jsoup ran in a short trial program**, with raw HTML escaped whole. The
+  pairing of raw tags, the replacement renderer and the address rewrite are still to be written.
+- **Maven Central refuses some downloads** (`429`, "Your ip has exceeded rate limits") from the
+  machine the trials ran on. Each of the seven jars came through within a few tries, and matched its
+  published checksum.
 - **GitHub's own anchor code is not public.** Its documentation does not say which Unicode classes
   survive; emulations disagree on numbers such as `²`. No current heading is affected.
 - **GitHub's Markdown API was not tried**: it could not be called from where this was researched.

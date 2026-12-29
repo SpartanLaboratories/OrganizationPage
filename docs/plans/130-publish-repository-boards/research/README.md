@@ -21,9 +21,9 @@ settle most of what the design needs. The six questions below need evidence from
   `SamKirkland/FTP-Deploy-Action@v4.4.0`.
 - **Files the server would execute or obey.** Which names are refused, and why:
   [`host-executable-files.md`](../../8-docs-only-deploy-skip/research/host-executable-files.md).
-  It is current. It chose a list of refused names because the folder took files from this repository
-  alone, and advises an allow list of file types on top once other sources write to it. That
-  condition is met here.
+  It is current. It prefers a list of refused names to an allow list of file types, and advises the
+  allow list once anyone but this organization's maintainer writes to the folder. All 14 repositories
+  are the organization's own, so the list of refused names still fits.
 - **Timed workflows.** When GitHub switches one off, who is told when one fails, and why nothing is
   added to keep one alive:
   [`keeping-packages-between-runs.md`](../../12-untracked-yarn-lock/research/keeping-packages-between-runs.md),
@@ -43,8 +43,24 @@ host, and in the logs of this repository's own uploads.
 
 **The copies.** 1,152 files in 283 folders, about 220 MB: 155 HTML boards (127 MB), 624 Markdown
 documents (42 MB), and 373 data files and scripts. The largest file is 3.8 MB. No file has a refused
-name, none is a symbolic link, and every file name is plain ASCII. Three of the 14 repositories have
-neither folder.
+name, none is a symbolic link, none stands in for a file kept in Git LFS, and every file name is
+plain ASCII. The count takes every file under `docs/plans/` and `docs/dashboards/` at these commits;
+a later commit changes it, this folder's own files among them:
+
+| Repository | Commit | Files |
+|---|---|---:|
+| `.dashboards` | `8e89d93` | 98 |
+| GeneralTools | `45bca42` | 7 |
+| KotlinBottools | `f60d01d` | 312 |
+| MyGameClient | `02974ac` | 3 |
+| MyGameServer | `ac3135e` | 3 |
+| MyGameTools | `85cdfcb` | 54 |
+| OrganizationPage | `c0cc5dc` | 82 |
+| SpartanGraphics | `e8b11c3` | 95 |
+| SpartanLabsBuildFramework | `52c27b7` | 262 |
+| SpartanUI | `a461d4e` | 1 |
+| WebTools | `8116494` | 235 |
+| MagicBot (`9cdcc59`), RivenFell (`b414068`), `.scripts` (no commits) | | 0 |
 
 **The boards' links.** The 155 boards make 21,437 links when opened, all of them by script:
 
@@ -69,11 +85,12 @@ neither folder.
 
 **The documents.** 566 of the 624 have tables, and 176 hold 297 Mermaid diagrams: 205 flowcharts, 84
 sequence diagrams, 4 state diagrams, 3 class diagrams, and one whose opening line is missing, so
-that no renderer can tell its type. The largest diagram is 2,671 characters long. Reference links
-appear in 99 documents and strikethrough in two. None has footnotes or formulas. Raw HTML is rare
-(`details` in three documents, `summary` in five, `a` in nine), while placeholders such as `<name>`
-and `<version>` stand in the text of many, and `<script` appears in text on 105 lines. The largest
-document is 713 kB.
+that no renderer can tell its type. 33 more do not draw as they are written, 32 sequence diagrams and
+one state diagram, because a semicolon in the text of a message ends the statement there. The largest
+diagram is 2,671 characters long. Reference links appear in 99 documents and strikethrough in two.
+None has footnotes or formulas. Raw HTML is rare (`details` in three documents, `summary` in five, `a`
+in nine), while placeholders such as `<name>` and `<version>` stand in the text of many, and `<script`
+appears in text on 105 lines. The largest document is 713 kB.
 
 **The live host.** It answers a request for a folder without its closing slash with a `301` to the
 address with the slash, keeping the query. It serves the `index.html` of a folder with dots in its
@@ -84,6 +101,15 @@ name (`com.spartanlaboratories.shared.content/`) as a page. It sends `.md` files
 limit. Connecting usually takes about a second, a file about 0.4 seconds, and a new folder between
 0.3 and 1 second. The largest upload so far, 206 files and 43 folders, took 85 seconds once and 147
 seconds another time. The action has removed a file on this host, but never a folder.
+
+**The hosting account.** Its control panel shows 29.24 MB used of 20 GB of disk space, and 1,135 of
+300,000 files, read on 29 December 2026. The copies fit many times over.
+
+**This repository's own landings.** Between 8 November and 26 December 2026, 91 landings on `main`
+changed files in the two folders, 81 of them on the org work board, which records what landed in the
+other repositories. A push trigger on the two folders starts the workflow at each of them. The org
+work board is not brought up to date at every landing: on 29 December, three of the 12 other
+repositories that hold commits had moved on from the commit it records.
 
 ## Questions
 
@@ -255,7 +281,6 @@ An answer has to establish:
 - how many FTP connections at once the host allows, and how the action behaves when it is refused one;
 - what retry suits a connection that times out, as three of 92 did;
 - what Spaceship publishes about disk space, number of files and FTP connections on its shared plans.
-  The limits of this account are read in its own control panel before the first upload.
 
 The action's source at `v4.4.0`, the library it bundles, cPanel's and Pure-FTPd's documentation, and
 Spaceship's own pages settle most of this.

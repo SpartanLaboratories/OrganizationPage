@@ -34,9 +34,9 @@ folders.
   expecting a `404` from each removed folder afterwards.
 - **Count before sending** from the prepared folders (repositories about to be uploaded) and the
   public sync records (repositories left as they are). Stop if a record cannot be read.
-- **Disk space and file count are far from any limit found** (about 1,500 to 2,100 inodes against a
-  published 300,000 on the smallest plan). The number of FTP connections Spaceship allows was not
-  found anywhere.
+- **Disk space and file count are far from the account's limits**: about 1,500 to 2,100 inodes and
+  220 MB for the copies, against 298,865 files and almost 20 GB still free. The number of FTP
+  connections Spaceship allows was not found anywhere.
 
 ## Findings
 
@@ -216,9 +216,10 @@ halves the wall time.
   300,000, 500,000 and 700,000 for Essential, Pro and Supreme, and 20 entry processes and 200
   processes. The page itself was not opened.
 - **Nothing was found on FTP connection limits.**
-- **What to read in the control panel before the first upload**, by this repository's owner: the
-  plan's name; files (inodes) used and allowed; disk used and allowed; and, if shown, the FTP server
-  type (Pure-FTPd or ProFTPD) and its connection and idle limits.
+- **This account**, as its control panel shows it on 29 December 2026: 29.24 MB used of 20 GB of disk
+  space, 1,135 of 300,000 files, bandwidth without a limit, 1 of 50 FTP accounts, 20 entry processes
+  and 2 GB of memory. Those are the figures published for the smallest plan. The panel's reading did
+  not cover the FTP server's type (Pure-FTPd or ProFTPD) or its connection and idle limits.
 
 ### Counting before sending
 
@@ -442,7 +443,8 @@ read" stay different. No uploader abstraction is needed: the YAML does the uploa
     > By default, hidden files are ignored by this action to avoid unintentionally uploading sensitive information.
 
     [upload-artifact README](https://github.com/actions/upload-artifact/blob/v5/README.md), v5 (the major version this repository uses).
-19. The smallest Spaceship plan's file limit (one third-party source).
+19. The account's file limit is 300,000, by its own control panel (29 December 2026) and as one
+    third-party source gives it for the smallest plan.
     > For example, their cheapest “Essential” plan offers store to a maximum of 300,000 files.
 
     [Hosting Engines](https://hostingengines.com/spaceship-review/), updated 5 November 2026.
@@ -454,7 +456,8 @@ read" stay different. No uploader abstraction is needed: the YAML does the uploa
   `//` paths and the 300-second transfer gap are untested; whether cPanel's ProFTPD configuration
   sets that limit was not established. The first removal on the live host should be watched.
 - **FTP connection limits of this account and plan:** not found.
-- **Spaceship's own pages** were not opened. Its limits rest on a review and a search excerpt.
+- **Spaceship's own pages** were not opened. This account's limits come from its control panel; those
+  of the other plans rest on a review and a search excerpt.
 - **Upload rate for large files** to this host was never measured, so the time estimates carry it as
   an assumption. They are estimates, not measurements.
 - **Folder depth of the 900-folder case** was not measured; deeper trees cost more per folder.
