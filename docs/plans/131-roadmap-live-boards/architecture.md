@@ -49,11 +49,13 @@ itself and one function, `start(element, given)`. One file of the site lists the
 To change the drawing is to change that file, through staging and a person's approval. Where a
 drawing cannot draw a board whole, or a browser cannot run it, the next one draws.
 
-**The order.** Three things start at once and wait for nothing: the trials on the hosting account,
-the additions to the library's contract, and the first part of the look. Today's pages go live as
-soon as the service stands. The seam arrives with the look, not before.
+**The order.** The library's first release is under way. Beside it, five things wait for nothing: the
+trials on the hosting account, the additions to the library's contract, the revision of its design, the
+first part of the look, and the build framework's plugin for a library of several targets. Today's pages
+go live as soon as the service stands. The seam arrives with the look, not before.
 
-**The work** is 26 new issues, 11 amended ones and 1 closed one, in four repositories
+**The work** is 45 units in three repositories: 27 new issues, and 18 that exist, six of them amended.
+Seven more issues of the library are amended and one is closed. Those eight are no units
 ([section 10](#10-decomposition)). [Section 3](#3-assumptions) lists what the design takes as given.
 [Section 12](#12-considerations) holds the two calls that are left for a person.
 
@@ -131,7 +133,7 @@ and the keyboard's focus did not leave it.
 | Kotlin/JS makes ES modules only when told to. `@JsExport` is experimental on both targets, and Kotlin/Wasm exports functions only. | [`one-seam-for-the-drawings.md`](research/one-seam-for-the-drawings.md) |
 | Compose for the web is Beta. It fetches fonts from another host unless told not to. Its defaults for WebGL2 and for the tree a screen reader uses change in 1.14.0-alpha01. A first visit loads about 5.4 MB. | [`kotlin-in-the-browser.md`](research/kotlin-in-the-browser.md) |
 | GitHub's immutable releases are off in `.dashboards`, and cover only releases published after the switch. | [`library-releases.md`](research/library-releases.md) |
-| The build framework has no plugin for a library of several targets. Its [issue 15](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/15) is that plugin, and names the `js` target for the libraries it serves. No issue there covers a program in a browser, or Compose. | read on 29 December 2026 |
+| The build framework has no plugin for a library of several targets. Its [issue 15](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/15) is that plugin, and names the `js` target for the libraries it serves. Its [issue 67](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/67) is a convention for an application on the JVM. No issue there covers a program in a browser, or Compose. | read on 29 December 2026 |
 
 ## 3. Assumptions
 
@@ -156,7 +158,7 @@ were otherwise.
 | | **The drawings and the setting** | |
 | 13 | One setting of the website says which of the three Kotlin drawings the live boards use: web pages first, Compose when its web application is built, SpartanUI when it can run in a browser. It changes through staging and approval, and every visitor sees the same drawing. There is no control for visitors. | A control would put one drawing first for one browser. |
 | 14 | The boards' look drawn by the JavaScript library stands behind the same setting, because that costs little. Today's pages and the plain drawing do not, because fitting them would be work that nothing else uses. | The look needs a way of its own to take over board by board. |
-| 15 | The setting holds for open boards, work boards and state boards at once. Closed boards keep their look until their repository accepts the new one. Accepting moves all closed boards of that repository together. | Each closed board names its own drawing. |
+| 15 | The setting holds for open boards, work boards and state boards at once. State boards are planned as web pages alone, first in JavaScript and then in Kotlin, so they stay web pages when Compose is chosen. Closed boards keep their look until their repository accepts the new one. Accepting moves all closed boards of that repository together. | State boards in Compose are one more unit in `.dashboards`. Each closed board names its own drawing. |
 | 16 | A closed board also keeps the kind of drawing it closed with. When the setting turns to Compose, a board that closed as a web page stays one until its repository accepts otherwise. | Closed boards change their look without their repository's word. |
 | 17 | Where pictures show no difference between two drawings, the setting may say that the one now draws the other's boards. That is how closed boards move from the look in JavaScript to the web pages in Kotlin. | The old version stays on the site for the boards it drew. |
 | 18 | Where the chosen drawing cannot draw a board whole, or a visitor's browser cannot run it, another drawing stands in for that board or that visitor. So the look takes over board by board, and nobody gets an empty page. | Such a visitor reads a sentence in place of a board. |
@@ -164,7 +166,7 @@ were otherwise.
 | 20 | The same holds for a drawing that cannot be used by keyboard alone, as SpartanUI is planned. | SpartanUI could not be chosen before it gains use by keyboard. |
 | 21 | One thing is a condition for every drawing: the keyboard has to be able to leave it again. In a trial, another project's Compose application kept the keyboard inside. Two ways out are known and not yet tried. | If neither works, that comes back as a question before Compose can be chosen. |
 | 22 | That Compose fits behind the setting was tried with another project's application, because the library has none yet. The library's own is tried as soon as there is one: the sample of its Theme. | If it does not fit, the seam is changed, not the requirement. |
-| 23 | The roadmap keeps the place for SpartanUI in a browser. Making SpartanUI run there is work of its own in other repositories. The Compose and SpartanUI applications for the desktop stay where they are in the plan of `.dashboards`, after the website, and are no units here. They read the same data at the same addresses. | The roadmap would wait for libraries that have no code. |
+| 23 | The roadmap keeps a place for SpartanUI in a browser: its last unit takes SpartanUI as a drawing. Making SpartanUI run there is work of its own in other repositories, and has no issue yet. The Compose and SpartanUI applications for the desktop stay where they are in the plan of `.dashboards`, after the website, and are no units here. They read the same data at the same addresses. | The seam would hold two Kotlin drawings, and SpartanUI would come back as a question of its own. |
 | | **The data** | |
 | 24 | The whole data of a running board is saved at every update in a new private repository. Somebody has to make it once and give the sender access. `board-data` is a suggested name. | The whole data of a running board would exist only on the machines of the work. |
 | 25 | With each document, the sender also states the board's line in the index: its kind, its title, its issue's number and the address of its committed page. The service copies that line and judges none of it. | The service would have to read boards to list them. |
@@ -178,17 +180,20 @@ were otherwise.
 | 32 | A released drawing is committed in the website's repository. A drawing of more than 5 MB a version, which today means Compose alone, is downloaded when the site is built and checked against a committed hash. | Each Compose version adds about 15 MB to the repository for good. |
 | | **The library** | |
 | 33 | The library's first release goes out with a file for Node.js alone. The file for a browser follows in a later release, before anything of the website loads the library. | A file for a browser in the first release would hold that release back, and nothing of the website needs it so early. |
-| 34 | GitHub's setting that makes releases unchangeable is switched on in `.dashboards` before that later release. Only an owner can do it ([Consideration 1](#12-considerations)). | A released file could be changed after the website has taken it. The committed hash would show it, and the download of a large drawing would fail. |
+| 34 | GitHub's setting that makes releases unchangeable is switched on in `.dashboards` after its first release and before that later one. It takes administrator rights to that repository ([Consideration 1](#12-considerations)). | A released file could be changed after the website has taken it. The committed hash would show it, and the download of a large drawing would fail. |
 | 35 | The changes made to today's pages are thrown away when the look has taken over. The parts of the page that read the address, follow the data, show whether the board is live and hand over are written apart, and stay. | They are written twice. |
 | 36 | The web pages in Kotlin get version numbers of their own, and Compose for the website is released as soon as its web application is built. Neither waits for the desktop applications ([Consideration 2](#12-considerations)). | Both wait for the Compose desktop application. |
-| 37 | The build framework is asked for one thing that has no issue yet: its conventions for a program that runs in a browser, and for Compose. Its issue 15 already names the JavaScript target. | The Kotlin drawings wait, and the look in JavaScript goes on drawing. |
+| 37 | The build framework is asked for two things that have no issue yet: a convention for a program that runs in a browser, and one for Compose. Its issue 15 already names the JavaScript target. | The Kotlin drawings wait, and the look in JavaScript goes on drawing. |
 | 38 | Once the Kotlin version does everything the JavaScript library does, nothing new uses that library. Retiring it is a later call. Its last versions stay on the site for the closed boards they drew, until the web pages in Kotlin draw those boards the same. | Retired earlier, the library would leave those closed boards with no drawing. |
 | | **Later, or not at all** | |
 | 39 | The login gives administrators and developers the full live view. Answering the questions of a running piece of work from a board is not part of this roadmap. | Answering from a board needs a way to write, which nothing here has. |
 | 40 | The board views on a developer's own computer are neither extended nor removed. The planned local board server is dropped. | With the local server kept, the web application would be checked on a machine, and not on the website. |
-| 41 | The login, the server of its own and the scripts in Kotlin get their place and order now, an issue each, and a detailed plan when their turn comes. SpartanUI in a browser gets no issue yet. | Without an issue, what is kept free for them now has no place to point at. |
+| 41 | The scripts in Kotlin, the server of its own, the login and SpartanUI as a drawing get their place and order now, an issue each, and a detailed plan when their turn comes. The roadmap closes only with the last of them. | Without an issue, what is kept free for them now has no place to point at. The roadmap would close sooner. |
 | 42 | Repositories go on keeping their drawn boards for now. The revision of the library's design says when and how they stop. Taking the drawn boards out is a change of its own in each repository, after this roadmap. | Taken out earlier, the drawn boards would leave closed boards with no look of their own. |
 | 43 | To list boards that were closed before the service existed, a desktop application needs a list of the copies in the library's form. That list is made when the desktop applications are built. | Made now, it would be a change to the publish of issue 130 that nothing on the website uses. |
+| | **Beside the units** | |
+| 44 | The organization's vocabulary for boards gains the kind `state-board`, and three words for what the website shows: *board copy*, *live board* and *public form* ([7.2](#72-the-work-kept-outside-these-repositories)). It also takes the names that the library's design asks for, without the local server. None of this is an issue here, because the vocabulary belongs to the organization's rules and is changed with them. | The words would differ from one repository to the next. |
+| 45 | Each release of the library that a unit here makes is made by hand, when a person says so, as its first release is. There are about a dozen. The unit stays open until its release is out. | A workflow would make the releases. The library has none, and no unit here adds one. |
 
 **What could not be established.**
 
@@ -209,7 +214,8 @@ were otherwise.
   for them, and public data keeps its open header for good. Accounts change what `read` gives a
   drawing, not the contract of a drawing.
 - **No unit for a desktop application,** and no list of the copies in the library's form (line 43).
-- **No unit for SpartanUI in a browser.** Its work lies in SpartanGraphics and SpartanUI first.
+- **Making SpartanUI run in a browser is no unit here.** That work lies in SpartanGraphics and
+  SpartanUI. `spartanui-drawing` waits for it.
 - **The drawn boards stay in the repositories.** Their removal comes after this roadmap (7.4).
 - **The copies of issue 130 are not redone.** Only their `links.js` changes. `/OrganizationPage/docs/`
   and the footer's link stay as they are.
@@ -357,9 +363,9 @@ stateDiagram-v2
   Silent --> GivenUp: given up from the saved data
   GivenUp --> Running: the work is taken up again
   Landed --> CopyCurrent: the committed copy is there
-  Running --> Removed: the repository becomes private
-  Landed --> Removed: the repository becomes private
-  GivenUp --> Removed: the repository becomes private
+  Running --> Private: the repository becomes private
+  Landed --> Private: the repository becomes private
+  GivenUp --> Private: the repository becomes private
 ```
 
 | State | At the service | In the private repository | What the address `/view/?repo=…&issue=…` does |
@@ -371,7 +377,7 @@ stateDiagram-v2
 | GivenUp | the trimmed document, marked, kept | moved to `given-up/` | Draws the trimmed board, marked as given up, for good. |
 | Landed | the full document, marked, kept | removed from `live/`; the history keeps it | Draws the landed board, design included. |
 | CopyCurrent | the same | the same | A board with no drawing of its own: leads to its committed page, the `#` kept in today's form. A board with a stamp or an acceptance: drawn at the address, from the copy's data. |
-| Removed | everything of the repository removed at once | unchanged: none of it is public | Says that there is no board here. |
+| Private | everything of the repository taken away at once | unchanged: none of it is public | Says that there is no board here. |
 
 - **A work board does not land.** `/view/?repo=…` is a repository's work board, and `/view/` the
   organization's. Each is live while anything under it runs, and is drawn from its copy otherwise.
@@ -386,6 +392,8 @@ stateDiagram-v2
   repository's acceptance names. The change that removes the drawn boards is that acceptance (7.4).
 - **Work given up** needs only the saved data: its last version is marked, its folder moves to
   `given-up/`, and the trimmed board is sent once more with its end.
+- **Work taken up on another machine** starts from the saved data: the documents, and the branch they
+  name. Its counters go on from what the service last reported.
 
 ### 6.3 The seam: the contract of a drawing
 
@@ -450,6 +458,10 @@ frame that the page makes from the folder's `frame.html`, by the same call.
 - **The stamp** is one field of a landed board's data. The boards' own scripts write it in the commit
   that lands the work, from `closing`. **The acceptance** is one committed file in a repository. It
   reaches the site with the copies, and moves all closed boards of that repository together.
+- **Before a repository accepts,** each of its closed boards can be looked at in a new drawing at the
+  trial address, `/try/<drawing>/?repo=…&issue=…`, drawn from the copy's data. A closed board that no
+  drawing can draw whole keeps its committed page, also when the others leave the repository. The
+  library's definitions read all 83 closed boards of 29 December 2026.
 - **A control for visitors** could later put one drawing before `order` for one browser. Nothing in
   the contract or in the setting changes for it. It is not built.
 - **Where a taken drawing is kept.** Its folder is committed under `drawings/`, with its hash in the
@@ -457,6 +469,8 @@ frame that the page makes from the folder's `frame.html`, by the same call.
   release, which cannot be changed, and checks it against the committed hash. Today that is Compose
   alone, at about 15 MB a version. Every version in `known` is in every build, because the upload
   deletes what a later build lacks.
+- **A later release of a drawing the site already has** is taken by one pull request: its folder, its
+  hash and its line in the setting, through staging and approval. It is no unit of its own.
 
 **What a drawing has to meet before the setting can name it.** Every drawing must:
 
@@ -488,7 +502,7 @@ list: it is a condition.
 | The look, in JavaScript | Inside, in the element. | `start` over its `mount(element, tree)`. | `look-takeover`: the manifest, the setting and the choosing come with it. |
 | Web pages in Kotlin | Inside, in the element. | A shell: `start`, the Workspace source over `read`, the end. | `web-pages-in-kotlin` |
 | Compose | Inside, in a frame. | The Web shell exports `start`; `ComposeViewport(element)`; no routing of its own; `fontFallbackUrl` set to `null`, with its own faces; accessibility set by name; the way out for the keyboard. | `compose-drawing`: the frame and the tests of what a browser can run come with it. |
-| SpartanUI | Inside, in a frame. | A shell on its web code; `read` as its store; its context released at the end. | Later. It joins as a folder and a line. |
+| SpartanUI | Inside, in a frame. | A shell on its web code; `read` as its store; its context released at the end. | `spartanui-drawing`, once SpartanUI runs in a browser. It joins as a folder and a line. |
 
 **One seam, two compilations.** The Compose application is `wasmJs`. The web pages in Kotlin are
 Kotlin/JS, and so is SpartanUI's planned web code. They meet only in the page, which compiles none of
@@ -568,27 +582,42 @@ hold rules of their own today (`scripts-in-js`).
 
 **What that work needs from the units.** From `hosting-trials`: the form of a write and the two
 addresses. From `live-service`: the interface's description, its cases, and a service that answers.
-From `store-contract`: the public forms and the form of an index line. From `first-release`: the
-library's file for Node.js. From `look-takeover`: `closing`, at an address that stays. From
-`boards-vocabulary`: the kind's name.
+From `store-contract`: the public forms and the form of an index line. From `js-first-release`: the
+library's file for Node.js. From `look-takeover`: `closing`, at an address that stays.
 
 **Who reads `heldBack` and `openQuestions`.** On the website, the script that is added to today's
 pages: it writes "Held back until the work lands." and the number. In the library, its definitions.
 The boards' own scripts and templates read neither.
 
+**What the organization's vocabulary gains.**
+[`boards.md`](https://github.com/SpartanLaboratories/.github/blob/main/policy/nomenclature/boards.md) in
+`.github` has no kind for a state board, and no word for what the website shows. Before
+`state-board-kind` starts, it gains the kind id `state-board` and three words.
+
+| Word | Meaning |
+|---|---|
+| board copy | A repository's committed board as the website shows it, under `/boards/`. "Published copy" is taken there: it names a private page. |
+| live board | A board at its address on the website while its work runs. |
+| public form | What a board's data holds for the website before the work lands. |
+
+The names that section 8.8 of the library's design asks for go in with them, without the local server.
+No unit changes this file. It belongs to the organization's rules and is changed with them.
+
 ### 7.3 The revision of the library's design
 
 One revision, under `.dashboards` issue 43, with the replaced version kept under `superseded/`. The
-library's first release does not wait for it.
+library's first release does not wait for it. Until it lands, a unit that the two documents describe
+differently follows this one. The unit numbers in this table, 1 to 32, are that design's own, not those
+of section 10.
 
 | Section of the library's design | Becomes |
 |---|---|
 | 1, what is built; "Nothing that exists changes"; "Live" | The website is the library's first reader, and module 1 draws the boards' look. Today's pages and scripts change, outside units 1 to 32. A board is also live at a web address. |
 | 1, "No JavaScript in or behind the Kotlin modules" | Gives way. `dashboards-core` gains a `js` target, a module draws HTML on Kotlin/JS, and each drawing carries a few hand-written lines: its entry and its frame page. |
 | 1, acceptance 4, 6 and 9 | 4: the Compose web application is checked on the website, at its trial address, and over the fixtures through the harness. 6 and 9 hold for units 1 to 32. |
-| 3, A7 and A15 to A18 | A7 also on a phone, with 2.58 MB. A15: such a browser gets the next drawing. A16 goes: the store states its pace. A17: three targets, no local server. A18: also a program in a browser. |
+| 3, A7 and A15 to A18 | A7 also on a phone, with 2.58 MB. A15: such a browser gets the next drawing. A16 goes: the store states its pace. A17: three targets, no local server. A18: unit 21 proves the conventions for Compose and for a program in a browser, unit 25 the one for the JVM. |
 | 4 | The first non-goal, on the boards' scripts and rules, and "No retirement of the HTML boards" hold for units 1 to 32; F14 ends the second. The non-goals on a Kotlin/JS target, on a public site and on serving in JavaScript go. State boards are scheduled. |
-| 5, 6.4, 8.7, 8.8 | `app-compose-server` goes everywhere. `dashboards-html` with its shell, `src/look/` and the contract of a drawing join. There are five version lines: the web pages in Kotlin have their own. |
+| 5, 6.4, 8.7, 8.8 | `app-compose-server` goes everywhere. `dashboards-html` with its shell, `src/look/` and the contract of a drawing join. There are five version lines: the web pages in Kotlin have their own. What 8.7 asks of the framework has an issue for each part: 15 and 67 there, and the two new ones of [section 10](#10-decomposition). |
 | 6 opening, 6.1 | A store is also what the website's service holds. The contract gains the store at a web address, the public forms, the link form, the host contract and `board-drawing/1`. |
 | 6.2 | The file for a browser; the plain drawing as a public function; the Look as a system beside the Preview. |
 | 6.3 | `dashboards-core` gains `js`. The Workspace source's interface stays. Reading a store at a web address joins the library, for the desktop applications. |
@@ -598,8 +627,8 @@ library's first release does not wait for it.
 | 8.1, 8.3, 8.6 | The website is the first reader. F2 comes early. Compose is served from the project site and the website, its accessibility set by name, and checked whole at every move. |
 | 9 | Tiers for the contract of a drawing, the store, the public forms and the link form ([section 8](#8-extension-and-stability)). The row of the local server's addresses goes. |
 | 10 | The three entries on a local server go. A Kotlin/JS target on `dashboards-core` is taken. Module 3 as Compose HTML stays rejected: the web pages in Kotlin are an addition, and module 3 stays one UI for two platforms. |
-| 11, units | Unit 27 goes; 28 and 29 lose it. The new units of [section 10](#10-decomposition) join. |
-| 11, follow-ups | F1, F2, F5 and F9 are scheduled. F4 keeps only the switch of the committed templates: its renderer is the look. F7: sound and progress notes stay on a machine. F11: the `js` target is taken. F12 goes: the website is that site. F14 is added (7.4). |
+| 11, units | Unit 27 goes; 28 and 29 lose it. The desktop's window moves from unit 21 to unit 25. Unit 14 also waits for the contract of a store. Unit 26 also waits for units 16 and 18, because its release has to draw all four boards. Unit 29 becomes the release that adds the desktop application. The new units of [section 10](#10-decomposition) join. |
+| 11, follow-ups | F1, F2, F5 and F9 are scheduled. F5 no longer waits for F3: what an event does to a board's data has no part in the page. F4 keeps only the switch of the committed templates: its renderer is the look. F7: sound and progress notes stay on a machine. F11: the `js` target is taken. F12 goes: the website is that site. F14 is added (7.4), and one for module 4 in a browser: the shell that `spartanui-drawing` takes. |
 | 12 | "A server on the machine" goes. New: a public website draws the data, so its size on a phone, input from outside and what may show are risks of the library too. |
 
 ### 7.4 What repositories keep
@@ -626,7 +655,9 @@ committed page stays, and a closed board needs it until its repository accepts a
 | The names `live.` and `live-staging.`: record, subdomain, certificate. The Node.js application for staging, and its token file. | the hosting account and its DNS | `hosting-trials` can run |
 | The same application for the live service, with a token of its own. The sender is given both tokens. | the hosting account; the sender's own store of secrets | the last piece of `live-service` |
 | The private repository, and the sender's access to it. | GitHub, by an owner | the first real board is sent |
-| Immutable releases in `.dashboards`. | GitHub, by an owner | the release of `browser-file` ([Consideration 1](#12-considerations)) |
+| The name `staging.`, led to a folder of its own, with a certificate that covers it. | the hosting account and its DNS | `staging-host` can land |
+| Immutable releases in `.dashboards`. | GitHub, with administrator rights to the repository | the release of `browser-file` ([Consideration 1](#12-considerations)) |
+| Each release of `.dashboards` that a unit makes: `browser-file`, `look-drawing`, the pieces of `look-whole-boards`, `state-board-kind`, `look-state-boards`, `html-drawing`, `kotlin-state-boards`, `compose-web-app`. About a dozen. | GitHub, when a person says so | the unit that takes its file |
 | The approval of each deployment of the site. Later: the server, and the move of the two names. | GitHub; the hosting | each landing here; `own-server` |
 
 ## 8. Extension and stability
@@ -662,126 +693,186 @@ committed page stays, and a closed board needs it until its repository accepts a
 ## 10. Decomposition
 
 Each unit is an issue of its own in the repository its work lands in, and lands there as any issue
-does. A tracking issue is used where the pieces land one by one.
+does. An issue marked *tracking* lands piece by piece. An issue that exists keeps its number and the
+tracking issue it belongs to.
 
-- **A need** means that the unit cannot land without the other. Only needs are linked on GitHub.
-  **Only after** is order alone, and this document is the one place that holds it.
-- A need is met by the other unit's landing, with two exceptions that are marked.
+- **The number** is a unit's place in one order over the three repositories. Of several units that are
+  free, the one with the lowest number goes first. A number alone makes no unit wait.
+- **A need** means that the unit cannot land without the other. Only needs are linked on GitHub. What
+  another need already brings is not repeated, except where an existing issue has the link.
+- **Only after** is order alone, and this document is the one place that holds it.
+- A need is met when the other unit has landed, with two exceptions that are marked.
   **(published)**: met only once Maven Central serves a version of
   `io.github.spartanlaboratories:build-catalog` that holds the other unit's work.
-  **(file)**: a file of a GitHub release, which Maven Central does not know. It is met by the landing
-  of the unit that makes the release. The unit that needs the file first checks that the release
-  holds it, with every fix it needs.
+  **(file)**: a file of a GitHub release, which Maven Central does not know. A unit that makes a release
+  stays open until the release is out, so its closing meets the need. The unit that takes the file first
+  checks that the release holds it, with every fix it needs.
+- **As filed** means that the issue's text stays as it is. Where such a text says "both targets", every
+  target of the revised design is meant, the `js` target among them.
 
-**OrganizationPage**
-
-| Unit | Issue | Kind | Scope | Needs | Only after | Touches here |
+| No. | Unit | Repository | Issue | Scope | Needs | Only after |
 |---|---|---|---|---|---|---|
-| `hosting-trials` | new | ordinary | The two host names with their certificates. A Node.js application on the staging name. Which form of write gets through, also from where the sender runs. Files, renames, headers and compression. Restart by upload. A week of running. Its record says Node.js or PHP, the form of a write, and what serves `data/`. | — | — | a trial program; a workflow started by hand; its record |
-| `live-service` | new | tracking | The write interface's description and its table of cases. The service with its tests, two processes writing one document among them. Its deployment as an artifact of its own, through staging and approval. The third publication in rule 10, and the documents. | `hosting-trials`; `store-contract` | — | `live-service` (new); wire forms in `shared`; the deployment workflow and the upload action; `workflow-checks`; rule 10, `docs/DEPLOYMENT.md`, README, the state boards |
-| `live-pages` | new | tracking | `/view/`: the lasting parts of a board's page, in a module of their own. Today's three pages on them, driven by one script: the held-back sentence, the two numbers, the links, the organization's board as one document. The hand-over. `links.js` of the copies. | `live-service` | — | `board-view` (new); `web`, which takes `view/`; `links.js` in `board-pages`; the staging marking; `workflow-checks`; README, the state boards |
-| `trial-page` | new | ordinary | `/try/dashboards-js/`: the plain drawing on live data, on the same lasting parts. The folder of released files, the list of their hashes, and the script that takes a release. | `live-pages`; `browser-file` (file) | `.dashboards` issues 63 and 65 to 68 | `board-view` (`try/`); `drawings/` (new); `web`, which takes both; `workflow-checks` |
-| `look-takeover` | new | tracking | First the record that the seven points below are met. Then the setting with its checks, the Chooser with what stands in, the rule for closed boards, the comparison of pictures, the trial address `/try/<drawing>/`, the faces. The look takes over each board it draws whole. | `trial-page`; `look-drawing` (file); `.dashboards` issues 55 and 62 | — | `board-view` (the Chooser); `drawings/` (the setting); `web` (the faces); `workflow-checks`; `docs/DEPLOYMENT.md` |
-| `todays-pages-retired` | new | ordinary | The look draws every running board, landed board and work board. Today's three pages, their script and its check are thrown away. | `look-takeover`; `look-whole-boards` (file); `.dashboards` issues 53 and 69 | `.dashboards` issues 49, 50, 52 and 54 | `board-view` (`today/` goes); `workflow-checks` |
-| `state-boards-drawn` | new | ordinary | A state board at `/view/?repo=…&state=…`, drawn from the copied data. A board without its model document stays a link to its committed page. | `look-takeover`; `look-state-boards` (file) | — | `board-view` |
-| `web-pages-in-kotlin` | new | ordinary | The folder is taken and tried at its trial address. Once it meets the list below, the setting names it first, and `replaced` moves closed boards where pictures show no difference. | `look-takeover`; `html-drawing` (file) | `todays-pages-retired` | `drawings/` |
-| `compose-drawing` | new | tracking | Frames in Board view. The tests for WebGL2 and WasmGC. The server's rules for `.wasm`. The checked download of a large folder. The keyboard's way out. What visitors lose, named where it is chosen. | `look-takeover`; `.dashboards` issue 29 (file) | `web-pages-in-kotlin`; issue 60 here | `board-view` (the frame); `drawings/` and the build (the download); `web` (an `.htaccess`); `workflow-checks`; `docs/DEPLOYMENT.md` |
-| `staging-host` | 75, amended | ordinary | Staging on a host name of its own, with its certificate, and not as a redirect. | — | `hosting-trials` | the workflows' staging folder and address; `board-view` (the switch to the staging store); `docs/DEPLOYMENT.md`, README |
-| `own-server` | new | tracking | A server of its own. The service on the `server` module, held by the same cases. The move of the two names. | `live-service` | — | `server`, `shared`, `live-service`; a deployment of the server; the documents |
-| `accounts` | new | tracking | A login whose administrators and developers see the whole of a live board. Not designed here. | `own-server`; `staging-host` | — | `server`, `shared`, `board-view` |
+| | **Under way** | | | | | |
+| 1 | `js-first-release` | `.dashboards` | 13, kept | As filed: the library's file for Node.js, released. | — | — |
+| | **Live boards, in today's pages** | | | | | |
+| 2 | `hosting-trials` | OrganizationPage | new | The two host names with their certificates. A Node.js application on the staging name. Which form of write gets through, also from where the sender runs. Files, renames, headers and compression. Restart by upload. Its record says Node.js or PHP, the form of a write, and what serves `data/`. A week of running begins here and goes on beside the next units. | — | — |
+| 3 | `store-contract` | `.dashboards` | new | `board-index/1` for a store at a web address. The public forms of the four boards as closed schemas, with pairs of fixtures. The meaning of `heldBack` and `openQuestions`. The form of a link, with fixtures. The rule that relates a key to a copy's address. | — | — |
+| 4 | `live-service` | OrganizationPage | new, tracking | The write interface's description and its table of cases. The service with its tests, two processes writing one document among them. Its deployment as an artifact of its own, through staging and approval. The third publication in rule 10, and the documents. It goes live only after the week of running has shown nothing against it. | `hosting-trials`; `store-contract` | — |
+| 5 | `live-pages` | OrganizationPage | new, tracking | `/view/`: the lasting parts of a board's page, in a module of their own. Today's three pages on them, driven by one script: the held-back sentence, the two numbers, the links, the organization's board as one document. The hand-over. `links.js` of the copies. | `live-service` | — |
+| | **The plain drawing, tried on live data** | | | | | |
+| 6 | `browser-file` | `.dashboards` | new | One ES module that a browser loads. The plain drawing as a public function. A drawn board changed in place. The version and the schemas it reads. A test in a browser. The release. | `js-first-release` | — |
+| 7 | `trial-page` | OrganizationPage | new | `/try/dashboards-js/`: the plain drawing on live data, on the same lasting parts. The folder of released files, the list of their hashes, and the script that takes a release. It takes the fixes that are in the release, and waits for no other. | `live-pages`; `browser-file` (file) | — |
+| | **The boards' look, drawn by the JavaScript library** | | | | | |
+| 8 | `design-revision` | `.dashboards` | 43, amended | The whole revision of 7.3, with the answers of 7.4. Documents only. | — | — |
+| 9 | `drawing-contract` | `.dashboards` | new | The contract of a drawing in `contract/`: the text of 6.3, `board-drawing/1`, the reference frame page, and the harness page with a small drawing that proves it. | — | `design-revision`; `store-contract`, whose index the harness gives a drawing |
+| 10 | `look-first-part` | `.dashboards` | new | The look of a board's upper part: 14 of the 31 kinds of element, 213 of 1,358 rules of style, 98 of 465 functions. Pure drawing to text, one stylesheet, the tokens. | — | — |
+| 11 | `held-back-definitions` | `.dashboards` | new | The definitions read `heldBack` and `openQuestions`. No sentence and no figure says "none" where something is held back. | `store-contract` | `js-first-release` |
+| 12 | `look-drawing` | `.dashboards` | new | The look as a drawing: `mount`, `lookCovers`, `start`, its manifest, its folder, its first release. | `look-first-part`; `browser-file`; `held-back-definitions`; `drawing-contract` | — |
+| 13 | `look-takeover` | OrganizationPage | new, tracking | The setting with its checks, the Chooser with what stands in, the rule for closed boards, the comparison of pictures, the trial address `/try/<drawing>/`, the faces. The record of the seven points below. The look takes over each board that has met them and that it draws whole. | `trial-page`; `look-drawing` (file) | — |
+| 14 | `look-whole-boards` | `.dashboards` | new, tracking | The rest of the look, each piece released: the Design Tab with the inspector; the Timeline Tab; Decisions, As built and Tests; the tracking board's Tabs; the Source Tab; the two work boards. | `look-drawing` | `trial-page`, because what it shows can still change the tree |
+| 15 | `todays-pages-retired` | OrganizationPage | new | The look draws every running board, landed board and work board. Today's three pages, their script and its check are thrown away. | `look-takeover`; `look-whole-boards` (file); `.dashboards` issues 52, 53, 55, 62, 71 and 73 | — |
+| | **State boards from their data** | | | | | |
+| 16 | `state-board-kind` | `.dashboards` | new, tracking | The kind `state-board`: the contract's additions, the JavaScript definition part by part, fixtures and golden trees, a release. | — | `js-first-release` |
+| 17 | `look-state-boards` | `.dashboards` | new | The state boards' look, released. | `state-board-kind`; `look-drawing` | — |
+| 18 | `state-boards-drawn` | OrganizationPage | new | A state board at `/view/?repo=…&state=…`, drawn from the copied data. A board without its model document stays a link to its committed page. | `look-takeover`; `look-state-boards` (file) | — |
+| | **Beside the others** | | | | | |
+| 19 | `scripts-in-js` | `.dashboards` | new, tracking | The boards' data rules, their writers, the builder of the public forms and its checks move into `dashboards-js`: F2 and F5 of the library's design. The state boards' rules are its last piece, which waits for `state-board-kind`. | `store-contract` | `js-first-release` |
+| 20 | `staging-host` | OrganizationPage | 75, amended | Staging on a host name of its own, with its certificate, and not as a redirect. | — | `hosting-trials` |
+| | **Web pages in Kotlin** | | | | | |
+| 21 | the multiplatform library plugin | SpartanLabsBuildFramework | 15, kept | As filed. | — | — |
+| 22 | `framework-browser-programs` | SpartanLabsBuildFramework | new | A convention for a module that is a program in a browser and no library: on Kotlin/JS with ES modules as its output, and on Kotlin/Wasm. | — | issue 15 there |
+| 23 | `gradle-build` | `.dashboards` | 14, amended | As filed, with a `js` target on `dashboards-core`. | `design-revision`; SpartanLabsBuildFramework issue 15 (published) | — |
+| 24 | `kotlin-elements` | `.dashboards` | 15, kept | As filed. | `gradle-build` | — |
+| 25 | `kotlin-view-state` | `.dashboards` | 16, kept | As filed. | `kotlin-elements` | — |
+| 26 | `kotlin-board-source` | `.dashboards` | 17, amended | As filed. The Workspace source also reads a store at a web address, through the same interface. | `kotlin-elements`; `store-contract` | — |
+| 27 | `kotlin-work-board` | `.dashboards` | 18, kept | As filed. | `kotlin-board-source` | `held-back-definitions`, so that the Kotlin definitions are written once |
+| 28 | `kotlin-org-work-board` | `.dashboards` | 19, kept | As filed. | `kotlin-work-board` | — |
+| 29 | `kotlin-plan-board-core` | `.dashboards` | 20, kept | As filed. | `kotlin-work-board` | — |
+| 30 | `kotlin-plan-board-tabs` | `.dashboards` | 21, kept | As filed. | `kotlin-plan-board-core` | — |
+| 31 | `html-drawing` | `.dashboards` | new, tracking | The module that draws the look's markup from Kotlin, with its shell. Released as a folder, on a version line of its own. | `kotlin-view-state`; `kotlin-org-work-board`; `kotlin-plan-board-tabs`; `look-whole-boards`; `framework-browser-programs` (published) | — |
+| 32 | `web-pages-in-kotlin` | OrganizationPage | new | The folder is taken and tried at its trial address. Once it meets the list below, the setting names it first, and `replaced` moves closed boards where pictures show no difference. | `look-takeover`; `html-drawing` (file) | `todays-pages-retired` |
+| 33 | `kotlin-state-boards` | `.dashboards` | new, tracking | The state boards' Kotlin definition, and their drawing in the web pages in Kotlin, released. | `look-state-boards`; `html-drawing` | — |
+| 34 | `scripts-in-kotlin` | `.dashboards` | new, tracking | The same rules and writers in Kotlin: F9 of the library's design. | `scripts-in-js`; `kotlin-plan-board-tabs` | `kotlin-state-boards` |
+| | **Compose** | | | | | |
+| 35 | `framework-compose` | SpartanLabsBuildFramework | new | A convention for Compose Multiplatform: its Gradle plugin, the compiler plugin at the framework's Kotlin, and its version in the published catalog. | — | issue 15 there |
+| 36 | `project-site` | `.dashboards` | 23, kept | As filed. | `gradle-build` | — |
+| 37 | `compose-theme` | `.dashboards` | 24, amended | As filed, without the desktop's window, which moves to issue 28. The Theme's sample also stands behind the harness in a frame, and both ways out for the keyboard are tried. | `kotlin-elements`; `drawing-contract`; `framework-browser-programs` and `framework-compose` (both published) | — |
+| 38 | `compose-elements` | `.dashboards` | 25, kept | As filed. | `kotlin-view-state`; `compose-theme` | — |
+| 39 | `compose-marks` | `.dashboards` | 26, kept | As filed. | `compose-elements` | — |
+| 40 | `compose-workspace-view` | `.dashboards` | 27, kept | As filed. | `kotlin-view-state`; `kotlin-board-source`; `compose-elements` | — |
+| 41 | `compose-web-app` | `.dashboards` | 29, amended | The Web shell as a drawing: `start`, its frame page, its manifest. Released as a folder that draws all four boards. It also runs alone over the fixtures, where it is checked first. No local server. | `kotlin-work-board`; `kotlin-org-work-board`; `kotlin-plan-board-tabs`; `project-site`; `compose-marks`; `compose-workspace-view` | — |
+| 42 | `compose-drawing` | OrganizationPage | new, tracking | Frames in Board view. The tests for WebGL2 and WasmGC. The server's rules for `.wasm`. The checked download of a large folder. The keyboard's way out. What visitors lose, named where it is chosen. | `look-takeover`; `compose-web-app` (file) | `web-pages-in-kotlin` |
+| | **Later** | | | | | |
+| 43 | `own-server` | OrganizationPage | new, tracking | A server of its own. The service on the `server` module, held by the same cases. The move of the two names. | `live-service` | — |
+| 44 | `accounts` | OrganizationPage | new, tracking | A login whose administrators and developers see the whole of a live board. Not designed here. | `own-server`; `staging-host` | — |
+| 45 | `spartanui-drawing` | OrganizationPage | new | The folder is taken and tried at its trial address, and the setting can name it once it meets what every drawing must. It also waits for SpartanUI to run in a browser, and for a browser shell of its application in `.dashboards`. Neither has an issue yet. | `compose-drawing`; `.dashboards` issue 35 | — |
 
-**`.dashboards`**
+**What the units touch in this repository.**
 
-| Unit | Issue | Kind | Scope | Needs | Only after |
-|---|---|---|---|---|---|
-| `first-release` | 13, kept | ordinary | As filed. | as filed | — |
-| `design-revision` | 43, amended | ordinary | The whole revision of 7.3. Issue 30 is closed with it, and the amended issues of this table get their new text. | — | — |
-| `store-contract` | new | ordinary | `board-index/1` for a store at a web address. The public forms of the four boards as closed schemas, with pairs of fixtures. The meaning of `heldBack` and `openQuestions`. The form of a link, with fixtures. The rule that relates a key to a copy's address. | — | — |
-| `held-back-definitions` | new | ordinary | The definitions read `heldBack` and `openQuestions`. No sentence and no figure says "none" where something is held back. | `store-contract` | — |
-| `drawing-contract` | new | ordinary | The contract of a drawing in `contract/`: the text of 6.3, `board-drawing/1`, the reference frame page, and the harness page with a small drawing that proves it. | — | `design-revision` |
-| `browser-file` | new | ordinary | One ES module that a browser loads. The plain drawing as a public function. A drawn board changed in place. The version and the schemas it reads. A test in a browser. The release. | `first-release` | — |
-| `look-first-part` | new | ordinary | The look of a board's upper part: 14 of the 31 kinds of element, 213 of 1,358 rules of style, 98 of 465 functions. Pure drawing to text, one stylesheet, the tokens. | — | — |
-| `look-drawing` | new | ordinary | The look as a drawing: `mount`, `lookCovers`, `start`, its manifest, its folder, its first release. | `look-first-part`; `browser-file`; `held-back-definitions`; `drawing-contract` | — |
-| `look-whole-boards` | new | tracking | The rest of the look, each piece released: the Design Tab with the inspector; the Timeline Tab; Decisions, As built and Tests; the tracking board's Tabs; the Source Tab; the two work boards. | `look-drawing` | the seven points |
-| `state-board-kind` | new | tracking | The kind `state-board`: the contract's additions, the JavaScript definition part by part, fixtures and golden trees, a release. | `boards-vocabulary` | `first-release` |
-| `look-state-boards` | new | ordinary | The state boards' look, released. | `state-board-kind`; `look-drawing` | — |
-| `scripts-in-js` | new | tracking | The boards' data rules, their writers, the builder of the public forms and its checks move into `dashboards-js`: F2 and F5 of the library's design. | `first-release` (file); `store-contract` | — |
-| `gradle-build` | 14, amended | ordinary | As filed, with a `js` target on `dashboards-core`. | `design-revision`; SpartanLaboratories/SpartanLabsBuildFramework#15 (published) | — |
-| the Kotlin library | 15, 16, 18 to 21, kept; 17, amended | ordinary | As filed. Issue 17: the source also fits a store at a web address, and its note on the organization's board is answered by 7.2. | as filed | — |
-| `html-drawing` | new | tracking | The module that draws the look's markup from Kotlin, with its shell. Released as a folder, on a version line of its own. | issues 14 and 16 to 21; `drawing-contract`; `look-whole-boards`; `framework-browser-programs` (published) | — |
-| `kotlin-state-boards` | new | ordinary | The state boards' Kotlin definition, and their drawing in the web pages in Kotlin. | `state-board-kind`; `look-state-boards`; `html-drawing` | — |
-| Compose on the web | 24 and 29, amended; 23, 25 to 27, kept | ordinary | Issue 24: the Theme's sample also stands behind the harness, and both ways out for the keyboard are tried. Issue 29: the Web shell is a drawing, released as a folder. | as filed; 24 and 29 also `drawing-contract`; 24 also `framework-browser-programs` (published) | — |
-| the rest of the library's plan | 30, closed; 2, 31 to 34, amended | — | Issue 30, the local server, is closed. Issues 2, 31 and 32 lose it. Issue 32 checks the web application on the website. Issues 33 and 34: Layout and Realisation are common code. | 32: `compose-drawing` | — |
-| `scripts-in-kotlin` | new | tracking | The same rules and writers in Kotlin: F9 of the library's design. | `scripts-in-js`; issue 21 | `kotlin-state-boards` |
+| Unit | Touches |
+|---|---|
+| `hosting-trials` | a trial program; a workflow started by hand; its record |
+| `live-service` | `live-service` (new); wire forms in `shared`; the deployment workflow and the upload action; `workflow-checks`; rule 10, `docs/DEPLOYMENT.md`, README, the state boards |
+| `live-pages` | `board-view` (new); `web`, which takes `view/`; `links.js` in `board-pages`; the staging marking; `workflow-checks`; README, the state boards |
+| `trial-page` | `board-view` (`try/`); `drawings/` (new); `web`, which takes both; `workflow-checks` |
+| `look-takeover` | `board-view` (the Chooser); `drawings/` (the setting); `web` (the faces); `workflow-checks`; `docs/DEPLOYMENT.md` |
+| `todays-pages-retired` | `board-view` (`today/` goes); `workflow-checks` |
+| `state-boards-drawn` | `board-view` |
+| `staging-host` | the workflows' staging folder and address; `board-view` (the switch to the staging store); `docs/DEPLOYMENT.md`, README |
+| `web-pages-in-kotlin`, `spartanui-drawing` | `drawings/` |
+| `compose-drawing` | `board-view` (the frame); `drawings/` and the build (the download); `web` (an `.htaccess`); `workflow-checks`; `docs/DEPLOYMENT.md` |
+| `own-server` | `server`, `shared`, `live-service`; a deployment of the server; the documents |
+| `accounts` | `server`, `shared`, `board-view` |
 
-**`.github` and SpartanLabsBuildFramework**
+**Issues of the library that change with the list and are no units.**
 
-| Unit | Issue | Kind | Scope | Needs | Only after |
-|---|---|---|---|---|---|
-| `boards-vocabulary` | new, in `.github` | ordinary | In the boards' vocabulary: the kind `state-board`; words for a board's copy on the website, for a live board and for a public board; no "local server". | — | — |
-| `framework-browser-programs` | new, in SpartanLabsBuildFramework | ordinary | Conventions for a program that runs in a browser, on Kotlin/JS with ES modules and on Kotlin/Wasm, and for Compose. | — | its issue 15 |
+| Issue of `.dashboards` | What changes |
+|---|---|
+| 30, the local server | Closed: it is not built. |
+| 2, the tracking issue of modules 2 and 3 | Loses issue 30. Gains the `js` target, the web pages in Kotlin and the Web shell as a drawing. |
+| 3, the tracking issue of module 4 | Names SpartanLabsBuildFramework issue 67 as what issue 33 waits for. |
+| 28, the Compose desktop application | Takes the desktop's window from issue 24. Needs SpartanLabsBuildFramework issue 67 (published). |
+| 31 and 32, the first releases of modules 2 and 3 | Lose issue 30. Issue 32 becomes the release that adds the desktop application. The web application is out by then, checked over the fixtures by `compose-web-app` and on the website by `compose-drawing`. |
+| 33 and 34, the SpartanUI application | Layout and Realisation are common code, so that a browser shell can use them. Issue 33 needs SpartanLabsBuildFramework issue 67 (published). |
 
-**The order.** A solid arrow is a need. A dotted arrow is order alone.
+**The order.** A solid arrow is a need. A dotted arrow is order alone. First, the way to the look and to
+the state boards.
 
 ```mermaid
 flowchart LR
-  subgraph O["OrganizationPage"]
-    ht["hosting-trials"] --> ls["live-service"] --> lp["live-pages"] --> tp["trial-page"] --> lt["look-takeover"]
-    lt --> tr["todays-pages-retired"] & sbd["state-boards-drawn"] & wk["web-pages-in-kotlin"] & cd["compose-drawing"]
-    ls --> srv["own-server"] --> acc["accounts"]
-    sh["staging-host (75)"] --> acc
-    ht -.-> sh
-    tr -.-> wk -.-> cd
-  end
   subgraph D[".dashboards"]
-    fr["first-release (13)"] --> bf["browser-file"]
-    sc["store-contract"] --> hb["held-back-definitions"]
-    dr["design-revision (43)"] -.-> dc["drawing-contract"]
-    lf["look-first-part"] & bf & hb & dc --> ld["look-drawing"] --> lw["look-whole-boards"]
-    sk["state-board-kind"] & ld --> lsb["look-state-boards"]
-    fr & sc --> sj["scripts-in-js"] --> skt["scripts-in-kotlin"]
-    dr --> gb["gradle-build (14)"] --> kl["the Kotlin library (15 to 21)"]
-    kl & dc & lw --> hd["html-drawing"]
-    hd & lsb & sk --> ksb["kotlin-state-boards"]
-    ksb -.-> skt
-    kl --> skt
-    kl & dc --> cw["Compose on the web (23 to 27, 29)"]
-    fx["issues 53, 55, 62, 69"]
+    fr["1 js-first-release"] --> bf["6 browser-file"] --> ld["12 look-drawing"]
+    sc["3 store-contract"] --> hb["11 held-back-definitions"] & sj["19 scripts-in-js"]
+    dr["8 design-revision"] -.-> dc["9 drawing-contract"]
+    hb & dc & lf["10 look-first-part"] --> ld --> lw["14 look-whole-boards"]
+    fr -.-> hb & sj & sk["16 state-board-kind"]
+    sk & ld --> lsb["17 look-state-boards"]
   end
-  subgraph G[".github"]
-    bv["boards-vocabulary"]
-  end
-  subgraph F["SpartanLabsBuildFramework"]
-    f15["issue 15"] -.-> fb["framework-browser-programs"]
+  subgraph O["OrganizationPage"]
+    ht["2 hosting-trials"] --> ls["4 live-service"] --> lp["5 live-pages"] --> tp["7 trial-page"] --> lt["13 look-takeover"]
+    lt --> tr["15 todays-pages-retired<br/>also needs .dashboards<br/>52, 53, 55, 62, 71, 73"] & sbd["18 state-boards-drawn"]
   end
   sc --> ls
   bf --> tp
-  ld & fx --> lt
-  lw & fx --> tr
+  tp -.-> lw
+  ld --> lt
+  lw --> tr
   lsb --> sbd
-  hd --> wk
-  cw --> cd
-  bv --> sk
+```
+
+Then the drawings and the scripts in Kotlin.
+
+```mermaid
+flowchart LR
+  subgraph F["SpartanLabsBuildFramework"]
+    f15["21 issue 15"] -.-> fb["22 framework-browser-programs"] & fc["35 framework-compose"]
+  end
+  subgraph D[".dashboards"]
+    dr["8 design-revision"] --> gb["23 gradle-build"] --> kl["24 to 30: the Kotlin library"]
+    lw["14 look-whole-boards"] & kl --> hd["31 html-drawing"]
+    lsb["17 look-state-boards"] & hd --> ksb["33 kotlin-state-boards"] -.-> skt["34 scripts-in-kotlin"]
+    sj["19 scripts-in-js"] & kl --> skt
+    dc["9 drawing-contract"] & kl --> cw["36 to 41: Compose on the web"]
+  end
+  subgraph O["OrganizationPage"]
+    lt["13 look-takeover"] --> wk["32 web-pages-in-kotlin"] & cd["42 compose-drawing"]
+    tr["15 todays-pages-retired"] -.-> wk -.-> cd --> su["45 spartanui-drawing<br/>also needs .dashboards 35"]
+  end
   f15 --> gb
   fb --> hd & cw
+  fc --> cw
+  hd --> wk
+  cw --> cd
 ```
+
+Not drawn, to keep the pictures readable: `own-server` needs `live-service`; `accounts` needs
+`own-server` and `staging-host`, which comes after `hosting-trials` in order alone; `kotlin-board-source`
+needs `store-contract`; and in order alone, `drawing-contract` comes after `store-contract`, and
+`kotlin-work-board` after `held-back-definitions`.
 
 **The first live pages wait for the service alone.** The service waits for the trials and for
 `store-contract`, which waits for nothing. The contract of a drawing is on no path to them. Neither
 are the scripts: they move into the JavaScript library after its first release, and to Kotlin once
 the Kotlin definitions have landed.
 
-**What the look has to have learned from the plain drawing.** `look-takeover` records each point
-with its evidence from the trial page, and takes nothing over before all seven hold.
+**What the look has to have learned from the plain drawing.** `look-takeover` records each point with
+its evidence from the trial page. It does so for each of the four boards by itself: the issue board, the
+tracking board, a repository's work board and the organization's. The look takes a board over only when
+all seven hold for it, and its `lookCovers` says no until then. So the boards of running issues can come
+first.
 
-1. Every published document, of every kind of board, was accepted. A refusal left the last drawing
-   standing, and was seen.
+1. Every published document of that board was accepted. A refusal left the last drawing standing, and
+   was seen.
 2. Every change showed, in each state of a piece of work, given up among them.
-3. A script found every fact of today's page in the library's tree, for each kind and each state.
+3. A script found every fact of today's page in the library's tree, for each state.
 4. No part was reported as impossible to draw.
 5. The largest documents drew and changed on a phone, with the time written down.
 6. Focus, place and selection survived a change.
 7. It ran in Chrome, Edge, Firefox and Safari, and on iOS and Android.
+
+Six open issues of `.dashboards` stand against the first and the third point: 55, 62 and 73 for a
+tracking board, 52 and 53 for a repository's work board, 52 and 71 for the organization's.
+`todays-pages-retired` is linked to all six, because every board has to have passed by then.
 
 **What the web pages in Kotlin have to meet** before `web-pages-in-kotlin` names them first, beside
 what every drawing must (6.3). For a kind of board they do not name yet, the look in JavaScript stays
@@ -804,20 +895,26 @@ next in `order`.
 - OrganizationPage 36: its check should also refuse a staging folder that holds the service's folders.
 - OrganizationPage 93, and 132, 134, 135, 137: the approval queue, and flaws of the upload action,
   which also carries the service's code and the drawings.
-- OrganizationPage 12 and 58 to 60: what a build downloads. `compose-drawing` adds a download.
+- OrganizationPage 12 and 58 to 60: what a build downloads. `compose-drawing` adds a download, and
+  waits for none of them.
 - OrganizationPage 40, 54 and 76: the new steps, systems and module meet them. 94, 95 and 124: the
   Ktor server and its image, which count for `own-server`.
-- `.dashboards` 40 to 42: 42 weighs more once data from outside is drawn in a browser. 1, 3, 22, 28
-  and 35: kept as filed; the desktop's side is no unit here.
+- `.dashboards` 40 to 42: 42 weighs more once data from outside is drawn in a browser.
+- `.dashboards` 63 and 65 to 68: flaws of the plain drawing, which the look does not share. 49, 50, 54
+  and 74: figures and words of the definitions, none of which loses a fact that today's pages show. No
+  unit waits for any of these nine.
+- `.dashboards` 1, 22 and 35 stay as filed. The desktop's side is no unit here.
 
 The other open issues of the two repositories bear on no unit.
 
-**The late units.** `own-server`, `accounts` and `scripts-in-kotlin` get an issue now, because
-something is kept for each today: the table of cases and the two names; `full/`, `auth/` and the open
-header; the builder of the public forms and its checks. Three things are named here and get no issue
-yet. A drawing by SpartanUI on the website: its needs lie in phases of SpartanGraphics and SpartanUI
-that have no issue, and nothing says yet whether its web code takes an element or a canvas. The
-removal of the drawn boards (7.4). The list of the copies in the library's form (line 43).
+**The late units.** `scripts-in-kotlin`, `own-server`, `accounts` and `spartanui-drawing` get an issue
+now, because something is kept for each today: the builder of the public forms and its checks; the
+table of cases and the two names; `full/`, `auth/` and the open header; the place in the seam. The
+roadmap stays open until they have landed. `spartanui-drawing` is the furthest. What it waits for lies
+in phases of SpartanGraphics and SpartanUI that have no issue, and nothing says yet whether SpartanUI's
+web code takes an element or a canvas. Three things are named here and get no issue yet: the removal of
+the drawn boards (7.4), the list of the copies in the library's form (line 43), and state boards in
+Compose (line 15).
 
 ## 11. Risks at the systems level
 
@@ -831,8 +928,9 @@ removal of the drawn boards (7.4). The list of the copies in the library's form 
 | Compose is Beta | It changes its defaults between versions. A Compose drawing is checked whole at every move, and the web pages in Kotlin stay next in the list. |
 | One sender for all repositories | While it is down, no board is live. The live mark says so by the age of what was last heard. |
 | Performance | The organization's board holds 1 MB and takes up to 2.7 seconds to redraw on a slow phone, so today's page redraws it at most once in some seconds and not while hidden. If JSON goes out uncompressed, as in one trial, the largest boards cost a reader megabytes a change. |
-| Four repositories, and work kept outside them | The library's contract changes under its present major, which its rule allows while it is Experimental. The write interface changes only together with the sender. A deployment left waiting holds up later approvals, a change of the setting among them (issue 93). |
+| Three repositories, and work kept outside them | The library's contract changes under its present major, which its rule allows while it is Experimental. The write interface changes only together with the sender. A deployment left waiting holds up later approvals, a change of the setting among them (issue 93). |
 | The move to a server of its own | It changes where two names lead, and nothing in a page, in the sender or in an application. |
+| One issue can be linked to at most 50 others of one kind ([GitHub, August 2025](https://blog.github.com/changelog/2025-08-21-dependencies-on-issues/)) | Issue 131 is *blocked by* each of its 45 units. If more than five join, some go under a tracking issue of their own. |
 
 ## 12. Considerations
 
@@ -841,25 +939,31 @@ No part of the requirement is cut down. Two calls are left for a person.
 **1. When GitHub's immutable releases are switched on in `.dashboards`.**
 
 - *Facts.* The setting was off on 29 December 2026. It covers only releases published after the
-  switch, and only an owner can switch it. The website checks every file it takes against a
-  committed hash, and downloads the Compose folder at each build.
-- *Options.* (a) Before the library's first release, issue 13. (b) Before the release of
+  switch, and it takes administrator rights to the repository to switch it. The website checks every
+  file it takes against a committed hash, and downloads the Compose folder at each build. While the
+  setting is off, a release whose file went wrong can be deleted and made again under its version. Once
+  it is on, that version is used up, and the next one has to go out.
+- *Options.* (a) Before the library's first release, issue 13. (b) After it, and before the release of
   `browser-file`, the first one the website takes. (c) Not at all.
-- *Recommendation.* (a) if it can be done without holding the first release back; otherwise (b). Not
-  (c): the checked download rests on a release that cannot change.
+- *Recommendation.* (b). Everything the website takes is then protected, and the first release, which
+  the website does not take, can still be made again as `0.1.0`.
 - *What would change it.* If every drawing were committed and none downloaded, (c) would cost the
   website nothing. Other readers of a release would still be unprotected.
 
 **2. How the Kotlin drawings are released ahead of the desktop applications.**
 
 - *Facts.* In the library's design, the Kotlin library and the Compose applications are first
-  released after the Compose desktop application (issues 31 and 32). The website comes first, and it
-  takes a drawing only as a released folder.
+  released after the Compose desktop application (issues 31 and 32), so that the library is not on
+  Maven Central before an application has run it. The website comes first, and it takes a drawing only
+  as a released folder. The Compose web application is checked on the website.
 - *Options.* (a) The web pages in Kotlin get a version line of their own. The Compose Web shell's
   folder is released when issue 29 lands, as the first release of the Compose applications' line,
   and issue 32 becomes the release that adds the desktop application. (b) Both wait for issues 31
   and 32 as filed, and reach the website only after the desktop application. (c) The library's first
-  release moves ahead of the applications, and the web pages in Kotlin take its version.
-- *Recommendation.* (a). This design is written to it.
-- *What would change it.* (c) wins if a Kotlin consumer outside the repository needs the published
-  library early. (b) wins if the desktop application is wanted before Kotlin on the website.
+  release moves ahead of the applications, and the web pages in Kotlin take its version. The Compose
+  folder is released as in (a).
+- *Recommendation.* (a). This design is written to it. The library itself still comes out with issue 31.
+  (b) puts the desktop before the website. It also closes a circle: issue 32 would wait for a check on
+  the website, and the website for issue 32.
+- *What would change it.* If a Kotlin program outside the repository needs the published library early,
+  (c) wins.
