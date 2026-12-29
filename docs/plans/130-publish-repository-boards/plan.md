@@ -1552,8 +1552,8 @@ formats and side effects of those that read or write; the module's overview on `
 comments on the raw HTML list, the anchor expression, the rules of `links.js` and the two rules of
 the uploader, and head comments in the workflow, the action and the scripts (what each reads and
 leaves). Level 2: none, `board-pages` is not in the Dokka aggregate. Level 3: `CLAUDE.md`,
-`docs/DEPLOYMENT.md`, `README.md`, `CHANGELOG.md`. Level 4: the state boards gain this system; they
-are brought up to date apart from this change.
+`docs/DEPLOYMENT.md`, `README.md`, `CHANGELOG.md`. Level 4: the state boards gain this system, in
+the same landing.
 
 `README.md` needs an update in this change.
 
