@@ -28,13 +28,14 @@ boards from their data.
   3. the boards' own look, drawn by the library, which then takes over from today's pages.
 
   The library's Kotlin version follows once it is built.
-- **One seam for every way of drawing a board.** Whatever draws the live boards stands behind one
-  seam of the website, on the same data and at the same addresses. One setting of the site says which
-  drawing is in use. It changes as the site's code does, by way of staging and a person's approval,
-  and every visitor sees the same drawing. To change the drawing is to change that one choice, and
-  never to build the live boards again. Of the drawings in Kotlin, web pages come first, because find
-  in page, copying, links and printing work there. Compose follows when its web application is built,
-  and SpartanUI when it can run in a browser.
+- **One seam for the drawings in Kotlin.** There are three of them: web pages, Compose, and SpartanUI
+  once it can run in a browser. They stand behind one seam of the website, on the same data and at the
+  same addresses, and one setting of the site says which is in use. To change the drawing is to change
+  that setting, and never to build the live boards again. It changes as the site's code does, by way
+  of staging and a person's approval, and every visitor sees the same drawing. The website starts its
+  Kotlin version with web pages, because find in page, copying, links and printing work there.
+  Compose follows, and then SpartanUI, each once it can run there. Today's pages and the two drawings
+  in JavaScript stand behind the same seam only where that makes nothing harder.
 - **A new look.** An open board and a state board take it by themselves. A closed board keeps the
   look it has until its repository accepts the new one.
 - **One form of data.** The Compose application and the SpartanUI application for the desktop can each
@@ -123,7 +124,8 @@ looked at. In three, the board's data stood on the public branch between 8 and 2
 work landed. In the other five it stood there for 3 to 73 minutes.
 
 **The hosting account.** 29.24 MB used of 20 GB, 1,135 of 300,000 files, 20 entry processes, 2 GB of
-memory. Its control panel offers Node.js applications, and none exists yet. The live host sends no
+memory. That was read before the copies of issue 130 went up, which added 249.4 MB in 1,463 files.
+Its control panel offers Node.js applications, and none exists yet. The live host sends no
 `Cache-Control` header with a file.
 
 ## What has landed since the findings were read
@@ -139,11 +141,18 @@ names what others may rely on: the addresses `/boards/`, `/boards/<repository>/`
 `/boards/<repository>/docs/…`, a document at its path followed by `/`, and the call that starts the
 workflow. For live boards these points matter besides:
 
-- **Nothing stands there yet.** On 29 December 2026 at 16:30 UTC `/boards/` answered `404`. The first
-  publish waits for a limit on size that the owner sets, and for a start by hand.
-- **Each copy has a record.** `/boards/<repository>/record.json` names the commit and lists every file
-  with its size and its SHA-256. A page can learn from it that a landed board's copy is there, and at
-  which path, without loading the board.
+- **The copies are live.** The first publish ran on 29 December 2026 from 16:42 to 16:56 UTC: 11
+  repositories, 1,463 files and 249.4 MB, under a limit of 1,000 MB. The documents page of this
+  repository links to them. Issue 130 stays open until a run that the timer started has been seen.
+- **Only this repository's landings start a publish.** The other repositories wait for the timer. It is
+  set for twice an hour, and GitHub starts such runs late or leaves some out. So a board that lands in
+  another repository can reach its copy well after its landing.
+- **Each copy has a record.** `/boards/record.json` names every copy with its commit.
+  `/boards/<repository>/record.json` lists every file of one copy with its size and its SHA-256. A page
+  can learn from them that a landed board's copy is there, and at which path, without loading the
+  board.
+- **A copied `.json` file goes out uncompressed** and without a `Cache-Control` header. The
+  organization's board is 1.06 MB that way. The script of the next point does go out compressed.
 - **One script leads the links between copies,** `/boards/_site/links.js`, which every copied board
   loads. A link to work that has not landed leads to GitHub. To lead it to a live board instead is a
   change to that script.
@@ -464,11 +473,17 @@ already exists and could serve a live board as it is.
 
 Findings: [`what-changes.md`](what-changes.md)
 
-### 13. Through what one seam can the website hold every way of drawing a live board?
+### 13. Through what one seam can the website hold the drawings of a live board, so that one setting of the site changes the drawing?
 
-A drawing may be written in JavaScript, in Kotlin compiled to JavaScript, or in Kotlin compiled to
-WebAssembly that draws to a canvas. Today's board pages are whole documents with scripts and styles of
-their own. The options worth comparing:
+The seam has to hold three kinds of drawing, on the same data and at the same addresses:
+
+- web pages by the library's Kotlin code, compiled to JavaScript, which draw HTML;
+- the Compose application, compiled to WebAssembly, which draws to a canvas;
+- SpartanUI, once it can run in a browser.
+
+It takes the library's two drawings in JavaScript and today's three board pages only where that does
+not make it more complicated. Today's pages are whole documents with scripts and styles of their own.
+The options worth comparing:
 
 - one page of the site that owns the address, the live data and all that the drawings share, and
   starts the chosen drawing as a module in an element it gives it;
@@ -484,7 +499,8 @@ An answer has to establish:
 - what becomes of finding text, copying, links, printing, zoom, the keyboard, a screen reader, the back
   button and a phone's scrolling under each option;
 - what is written once for all drawings, and what each has to write again;
-- how today's three pages can be shown at one address, and whether they can stand behind the same seam;
+- how today's three pages can be shown at one address, and which of them and of the two drawings in
+  JavaScript fit the seam as it is;
 - what happens in a browser that cannot run the chosen drawing;
 - how the setting is kept, and how a change of it and the way back go through staging;
 - that a drawing not written yet, such as SpartanUI in a browser, can join with no change to the seam.
@@ -493,9 +509,8 @@ Findings: [`one-seam-for-the-drawings.md`](one-seam-for-the-drawings.md)
 
 ## What the outside claims rest on
 
-The findings files of the first twelve questions rest on 178 claims about things outside these
-repositories, each with its source.
-Read again at the source on 29 December 2026, 169 of them hold. Four did not hold as they were
+The findings files rest on 202 claims about things outside these repositories, each with its source.
+Read again at the source on 29 December 2026, 193 of them hold. Four did not hold as they were
 written, and five cannot be settled from here. The files now say what holds and mark what is unclear.
 No approach below rests on a claim that did not hold.
 
@@ -526,6 +541,13 @@ Some claims hold and say less than they seem to:
   by its other members as far as the organization's base permission lets them.
 - **Compose for the web is still Beta**, also in the newest release (1.13.0), while Kotlin/Wasm itself
   is Stable.
+- **An error out of Kotlin/Wasm** reaches JavaScript as an error only in a browser that has
+  `WebAssembly.JSTag`: Chrome 115, Firefox 129, Safari 18.4, or a newer one. So the page can count
+  whatever a drawing throws as a failure, and read nothing from it.
+- **Kotlin/JS makes ES modules only when it is told to.** The build of each drawing has to say so.
+- **Compose changes its defaults between versions.** In 1.14.0-alpha01 a test for WebGL2 is gone, and
+  the tree that a screen reader uses is built only once the reader asks for it. A drawing by Compose is
+  therefore checked again as a whole whenever it moves to another version of Compose.
 
 ## What the findings say
 
@@ -541,9 +563,9 @@ Some claims hold and say less than they seem to:
    takes over from today's pages, board by board, wherever it can draw everything the board shows.
 5. A board has one address for its whole life. When its work has landed, that address leads to the
    committed copy, as soon as the copy is there.
-6. Every way of drawing stands behind one seam of the website, and one setting says which is in use.
-   The same addresses and the same data serve them all, the desktop applications, and later a server of
-   its own.
+6. The three drawings in Kotlin stand behind one seam of the website, and one setting says which is in
+   use. The look in JavaScript stands behind it too, because that costs little. The same addresses and
+   the same data serve every drawing, the desktop applications, and later a server of its own.
 
 ### The service on the present hosting
 
@@ -842,7 +864,7 @@ architecture model as JSON, a schema's name in two of the files, and a written f
 contract only gains fields. A page of the website draws a state board from the data in the copies, with
 the library version the site holds, so a new version redraws every state board with no commit anywhere.
 Until then the copies are shown. The data and the definition in JavaScript wait for no release. The
-page waits for a release that holds them and for issue 130, and it takes over once the look is there.
+page waits for a release that holds them, and it takes over once the look is there.
 
 **What does not fit.** Two kinds of board, although all state boards share one form of data. Keeping the
 drawn copies for good: a new look would then need a commit in every repository.
@@ -856,13 +878,14 @@ poorly or not at all, and loses real links, printing, translation and the browse
 needs extra work. A published application of this kind sends about 5.4 MB on a first visit. This site's
 own code is 221 KB.
 
-**Approach.** Both Kotlin drawings stand behind the one seam, and the site's setting chooses between
-them.
+**Approach.** The website gets three drawings in Kotlin, one after the other, and its setting chooses
+among them.
 
 - **Web pages in Kotlin come first,** so that a reader keeps what a canvas loses. The library's Kotlin
-  code makes the same HTML as the JavaScript drawing, with the same stylesheet. That needs a JavaScript
-  target in the library's core and in the build framework, and a small drawing module.
-- **The Compose web application joins** when it is built, and SpartanUI when it can run in a browser.
+  code makes the same HTML as the JavaScript drawing, with the same stylesheet. That needs a small
+  drawing module, a JavaScript target in the library's core, and the build framework's plugin for
+  libraries of several targets, which does not exist yet.
+- **Compose joins** when its web application is built, and **SpartanUI** when it can run in a browser.
   The file has Compose as an extra at an address of its own, which is less than the website needs.
 - **When Kotlin takes over from JavaScript** is said by nine conditions, each of which can be checked.
   A canvas cannot meet the fourth, which asks for all that a reader can do on a web page. What a drawing
@@ -872,16 +895,82 @@ them.
 **One form of data** holds either way: the Compose and the SpartanUI applications read the same
 documents at the same addresses.
 
+### One seam for the drawings
+
+Findings: [`one-seam-for-the-drawings.md`](one-seam-for-the-drawings.md)
+
+**What was found.** All three kinds of drawing in Kotlin can stand behind one seam. A small program in
+Kotlin/JS and one in Kotlin/Wasm kept the same contract, in an element of the page and in a frame. A
+published Compose application ran in both places. A Kotlin/JS program that draws with WebGL2 stood in
+for SpartanUI, which has no code for a browser. The library has no Compose application yet, so none of
+its own could be tried.
+
+**Approach.** The website has one page for a board, at `/view/`. That page owns the address, the data
+and its pace, the mark that says whether the board is live, the history, the links, the choice of a
+drawing, and the hand-over at landing. A drawing is a folder of built files under its name and version,
+with a short description of itself and one ES module, and the page starts it.
+
+- **What a drawing is given:** an element to draw into, the board it is asked for, a function that
+  gives it the index and the documents as the page last read them, the addresses its links lead to, and
+  what is open on the board. It reports what a reader opens, and says so when it cannot go on. Only
+  texts, numbers, truth values and functions cross, so the contract holds no type of any language.
+- **What it gives back:** a way to say that the data has changed, a way to open something, and a way to
+  end it. It gives back nothing when it cannot draw the board whole.
+- **Where it draws.** HTML goes into an element of the page. A canvas goes into an element of a frame
+  that the page makes, by the same code. In the page itself the tried Compose application looked for its
+  files beside the page and wrote into the page's address. The page reaches into the frame only while
+  both have the same origin, so the drawings' folders stand on the site's own host name.
+- **How it is chosen.** The setting is a list of drawings with their versions, in order. The drawing
+  that a closed board carries goes before the list. The first one that draws this kind of board, reads
+  its data and runs in this browser is used, and when it fails the next one is.
+- **What stands in when none can draw a board:** today's page while it exists, then the committed copy,
+  then a sentence. For a board whose work has landed the committed copy comes first.
+
+**Two lists decide whether a drawing can be chosen.** Every drawing has to meet the first: it answers
+every call; it draws each kind of board it names whole, in light and dark, and says what is held back;
+it changes nothing outside its element; it takes its data from the page and nothing from another host;
+it follows a change and keeps what the reader has open; it leaves nothing behind at its end; and the
+keyboard's focus can leave it. The second names what a drawing may lack, and the setting repeats each
+lack where the drawing is chosen: finding text, copying, a link in a new tab, printing, translation, the
+browser's text size, a screen reader, use by keyboard, a narrow screen.
+
+**What stands outside.** Today's pages and the plain drawing are not made to fit the contract, because
+each would need a wrapping that serves nothing else. They use the same parts of the website for the
+address, the data, the live mark and the hand-over. The look in JavaScript fits as it is planned,
+because it draws a tree into an element that it is given.
+
+**What Compose has to show before it can be chosen.** In the trial the keyboard's focus went into the
+application and did not come out again. Either Compose lets it go, or the page offers a key that takes
+it back, and neither has been tried. The library's own application has to run behind the seam, in a
+frame, with its own faces and with no fallback font from another host.
+
+**Two rules the file leaves open.** A closed board keeps the drawing it closed with when the setting
+turns to another, because a closed board changes its look only when its repository accepts a new one. A
+drawing that cannot be used by keyboard may be chosen, with that lack named like the others. Without
+that, SpartanUI could never be chosen, since its plan has no use by keyboard.
+
+**Where the contract stands.** In the library's `contract/`, with a page there that tries a drawing on
+the library's fixtures, because the library must not depend on the website. The page and the setting
+stand in the website. The contract stays Experimental until two drawings have used it.
+
+**What does not fit.** Each drawing as a page of its own: every one would repeat how the data is
+followed, and a change of the setting would change the address or need a rule of the web server. Every
+drawing in a frame: a board of 91 printed pages then printed as one.
+
 ### What changes in the two repositories
 
 Findings: [`what-changes.md`](what-changes.md)
 
 **In `.dashboards`.** The design changes in its requirements, systems, units, follow-ups and risks. One
-revision under issue 43 carries all of it, the library's part of the one seam among it, with the
-replaced version kept under `superseded/`. The first release, issue 13, goes out as designed and does
-not wait for it. Issue 30, the local server, is closed, and what waited for it no longer does. The
-boards' look is taken out of the chain in which it waits for the scripts and the templates to move into
-the library.
+revision under issue 43 carries all of it, with the replaced version kept under `superseded/`. The
+first release, issue 13, goes out as designed and does not wait for it. Issue 30, the local server, is
+closed, and what waited for it no longer does. The boards' look is taken out of the chain in which it
+waits for the scripts and the templates to move into the library.
+
+The seam asks that revision for four things: the contract of a drawing, with a page to try one on; a
+JavaScript target for the library's core; a module that draws HTML from Kotlin; and a Compose web
+application that another page can start. The design's sentence that its Kotlin modules have no
+JavaScript in or behind them gives way to the second.
 
 Issue 43 itself asks when and how the drawn boards leave the repositories, so that a repository keeps
 only its boards' data. That comes last, one change in each repository, once every kind of board is drawn
@@ -903,7 +992,11 @@ nothing of the service may stand there. The Ktor server is not used until the la
 | Who reads the mark `heldBack` | today's pages in [`public-version.md`](public-version.md); the boards' own scripts change nothing in [`todays-pages-live.md`](todays-pages-live.md) | The script that this website adds to today's pages reads the mark and `openQuestions`, and writes the sentence and the number. In the library, its definitions read both. The boards' own scripts and templates, kept outside these repositories, read neither. |
 | Whether the library has to read the mark before it draws a trimmed board | yes in [`public-version.md`](public-version.md); in [`library-releases.md`](library-releases.md) the page that tries the library uses the first release, which does not read it | The look does not start before the library reads the mark. The page that tries the plain drawing may start with the first release that holds a file for a browser. As long as the library does not read the mark, that page says in a line of its own that parts are held back. |
 | When the library's file for a browser comes | before the first release, in [`library-releases.md`](library-releases.md) and [`what-changes.md`](what-changes.md) | After it, in a release of its own. The first release serves scripts on Node.js, and nothing of the website loads the library before the page that tries it. |
-| Where the Compose web application stands | at an address of its own beside the boards, in [`kotlin-in-the-browser.md`](kotlin-in-the-browser.md) | Behind the one seam, at the boards' own addresses, once it meets what every drawing has to meet. What the file says of a canvas and of HTML stands. |
+| Where the Compose web application stands | at an address of its own beside the boards, in [`kotlin-in-the-browser.md`](kotlin-in-the-browser.md) | Behind the seam, at the boards' own addresses, once it meets what every drawing has to meet. What the file says of a canvas and of HTML stands. |
+| Where the versions of a drawing stand | `lib/dashboards-js/<version>/` and `versions.json` in [`library-releases.md`](library-releases.md); `drawings/<name>/<version>/` and one setting in [`one-seam-for-the-drawings.md`](one-seam-for-the-drawings.md) | One layout and one setting for all of them, under `drawings/`, because the Kotlin drawings have versions too. What a closed board carries names the drawing as well as the version. |
+| What reads the live data for a drawing in Kotlin | a store of the library's own, in [`kotlin-in-the-browser.md`](kotlin-in-the-browser.md); the page, in [`one-seam-for-the-drawings.md`](one-seam-for-the-drawings.md) | The page, once for every drawing. A drawing asks it for a document. |
+| Whether the website first moves to Kotlin 2.5.0 | yes in [`kotlin-in-the-browser.md`](kotlin-in-the-browser.md), no in [`one-seam-for-the-drawings.md`](one-seam-for-the-drawings.md) | No. The website takes each drawing as a folder of built files and compiles none of it. |
+| What becomes of the script for today's pages | plain JavaScript that is thrown away, in [`todays-pages-live.md`](todays-pages-live.md) | That holds for the part that reaches into today's pages. How the address is read, the data followed, the live mark set and the board handed over is written apart from it and stays. |
 | Who takes the board from the address and leads the links | the boards' own scripts in [`addresses.md`](addresses.md), the website's script in [`todays-pages-live.md`](todays-pages-live.md) | The website's script. These pages are thrown away once the library draws the boards. |
 | One page or three | one address in [`addresses.md`](addresses.md), three pages in [`todays-pages-live.md`](todays-pages-live.md) | One address. What it asks for decides which of the three pages is shown there, and no link names one of them. |
 | Where the documents stand on the account | in the site's folder in [`node-hosting.md`](node-hosting.md), under a name of its own in [`addresses.md`](addresses.md) | Under a name of its own. Where that name's folder may stand is one of the trials. |
@@ -920,29 +1013,30 @@ nothing of the service may stand there. The Ktor server is not used until the la
 - **For the library's first release, `.dashboards` issue 13:** the release that adds the file for a
   browser.
 - **For that release and the service:** the page that tries the library.
-- **For the first publish of issue 130:** links from a live board to a committed one, the hand-over at
-  landing, and state boards drawn from the copied data.
+- **For the revision of that design:** the contract of a drawing.
+- **For that contract and the look:** the setting, and the part of the page that chooses and starts a
+  drawing. Frames, and the tests of what a browser can run, wait for the first drawing on a canvas.
 - **For the seven points above:** the look, as it takes over from today's pages.
 - **For every kind of board to be drawn from its data:** taking the drawn boards out of the
   repositories.
-- **For the build framework's issue 15:** all of the library's Kotlin code, and with it both Kotlin
-  drawings on the website. The web pages in Kotlin also wait for the look, and the Compose drawing for
-  the library's Compose application.
+- **For the build framework's issue 15,** its plugin for libraries of several targets: all of the
+  library's Kotlin code, and with it every drawing in Kotlin. The web pages in Kotlin also need a
+  JavaScript target in that plugin, and wait for the look, whose markup and stylesheet they share. The
+  drawing by Compose waits for the library's Compose application.
 - **For SpartanUI to run in a browser:** a drawing by it on the website.
 - **Later, with a server of its own:** accounts.
 
-## What is still open
+Links from a live board to a committed one, the hand-over at landing, and state boards drawn from the
+copied data need the copies of issue 130, which are there.
 
-**The form of the seam.** Question 13 has no findings yet: which of its three options carries all three
-kinds of drawing, and what the seam hands over.
+## What is still open
 
 **What has to be done by hand on an account:**
 
 - the private repository made, and the sender let into it;
 - GitHub's immutable releases switched on in `.dashboards`, before the release that adds the file for a
   browser;
-- in the hosting account, the two host names, the Node.js application and its token;
-- the limit on size set and the first publish started, for issue 130.
+- in the hosting account, the two host names, the Node.js application and its token.
 
 **What only a trial can settle:**
 
@@ -953,4 +1047,7 @@ kinds of drawing, and what the seam hands over.
 - **GitHub:** whether the sender can save into a second repository.
 - **Browsers:** Firefox, Safari, a real phone and a screen reader. All trials ran in Chrome.
 - **Kotlin:** a build of the library's core for the browser, and its size.
+- **The seam:** the library's own Compose application behind it, in a frame and in an element; a way out
+  of it for the keyboard's focus; a board drawn with Compose HTML; and what the Gradle builds make for
+  each target, since only the compiler has been run.
 - **State boards:** how a large diagram looks when a renderer, and not the page, routes its lines.

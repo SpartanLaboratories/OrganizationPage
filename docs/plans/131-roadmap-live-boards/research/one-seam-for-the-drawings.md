@@ -1,4 +1,4 @@
-# One seam for every way of drawing a live board
+# One seam for the drawings of a live board
 
 Read and tried on 29 December 2026, in headless Chrome 159, with the Kotlin 2.5.0 compiler and the library at
 `.dashboards` commit `1d84956`.
@@ -48,10 +48,10 @@ drawing a page of its own, and the setting chooses which an address shows.
 | Keyboard | HTML: native. Compose: focus stayed inside (tried) | Compose: the same (tried) | Same trap (unknown) |
 | Screen reader | HTML: native tree (tried). Canvas: what the drawing mirrors | Frame needs a title (unknown) | Same as A |
 | Back button, `#` | The page owns them (design) | Frame has its own `#` (tried) | Each drawing writes it again |
-| Phone scrolling | HTML: native. Canvas: a drag did not move the page (tried) | Canvas: same (tried) | Canvas fills the page |
+| Phone scrolling | HTML: native. Canvas: a drag did not move the page (tried on one screen, see F4) | Canvas: same (tried) | Canvas fills the page |
 | Written once | Address, data, live mark, hand-over, choice | The same, and frame handling | Little: each drawing repeats all of it |
 | Today's pages | Cannot: whole documents (tried) | Can; lose printing (tried) | Are this already |
-| Browser cannot run it | Page tests first and takes the next | Same | Each page must send the reader on |
+| Browser cannot run it | The page tests first and takes the next | Same | Each page must send the reader on |
 | Setting and staging | One file of the site | Same | A redirect or a server rule |
 | A new drawing joins | A folder and a line | Same | A page that repeats the shared part |
 
@@ -64,10 +64,13 @@ live mark and the hand-over. B for every drawing is not used: an HTML board in a
   "cannot draw this board", over one common Kotlin file. Both read through `given.read`, saw changed data, called back
   and ended, in an element and in a frame.
 - **No JavaScript file was needed between page and program** with the compiler's ES module output. One `js()` line in
-  Kotlin makes the returned object.
+  Kotlin makes the returned object. Kotlin/JS does not make ES modules unless told to: its default target is `es5`,
+  with UMD modules (documented). Each drawing's build sets them.
 - Both run `main` on import. Kotlin/Wasm finds its file with `new URL('./draw.wasm', import.meta.url)`. Two Kotlin/JS
   modules in one page worked, each with its own standard library; one address imported twice is one instance.
-- A Kotlin exception reached the page as an `Error` with message and name. A failed import stayed failed until reload.
+- A Kotlin exception reached the page as an `Error` with message and name. From Kotlin/Wasm that needs a browser with
+  `WebAssembly.JSTag`: Chrome 115, Firefox 129, Safari 18.4 or newer (documented). So the page takes anything thrown
+  as a failure and reads nothing from it. A failed import stayed failed until reload.
 - `js("import(/* webpackIgnore: true */ url)")` compiled to `import(url)`. A Kotlin page bundled by webpack needs a
   hand-written JavaScript file for this call.
 
@@ -100,14 +103,20 @@ by the earlier findings). It takes `<body>`, so a trial line handed it the eleme
 | Address | The application wrote `#privacy_notice` into the page's address |
 | Keyboard | 30 presses of Tab or Shift+Tab never left the drawing (one screen with three controls) |
 | Wheel | Scrolled the page when the application had nothing to scroll there |
-| Touch drag on the canvas | Did not move the page |
+| Touch drag on the canvas | Did not move the page, on this screen and with this way of dragging |
 | End | Removing the element disposed it: listeners 36 to 4, no more frames asked for. The WebGL context stayed |
 | Start again | Worked; this bundle ran again and the JavaScript heap grew from 49 to 95 MB |
 
 - Source at `v1.13.0`: removal of Compose's own element disposes the composition. That element is registered as
   `compose-component` only if the name is free, so a second copy of Compose in one document would use the first copy's
   class, and its disposal would not fire (inferred, not tried). Without WebGL2, Compose writes a sentence and throws
-  nothing, so the page cannot learn it.
+  nothing, so the page cannot learn it. In 1.14.0-alpha01 that test is gone from `ComposeViewport(element, …)`. The
+  page therefore tests for WebGL2 itself.
+- **The drag may have been this trial's own.** The source at `v1.13.0` sets `touch-action: pan-y` on the canvas and
+  stops a `touchmove` only when Compose scrolled or used it. By that a drag should reach the page.
+- **Three defaults matter here.** Fonts for missing characters come from `fonts.gstatic.com` unless `fontFallbackUrl`
+  is `null`; then such characters show as boxes, so the drawing brings the faces its trees need. The tree that a screen
+  reader uses is built by default at 1.13.0, and only when the reader asks for it in 1.14.0-alpha01.
 - Resources default to `./$path`, relative to the current page; `configureWebResources` can map them elsewhere.
 
 ### F5. The same application in a frame (tried)
@@ -120,8 +129,10 @@ address stayed, and removing the frame lost the WebGL context. Keyboard, wheel a
 
 - **Planned (documented):** SpartanGraphics' `graphics-web`, its fourth phase: a canvas, WebGL2, its own frame driver,
   context loss handling, pointer and key events, and a `fetch` asset source with a configurable base address. It is
-  Kotlin/JS, with `wasmJs` only compiled. So it asks of the seam an element, a base address and an end.
-- **Compose is `wasmJs` and SpartanUI `js`**, so they cannot be one web build. They meet only in the page.
+  Kotlin/JS, with `wasmJs` only compiled, because the roadmap still takes Kotlin/Wasm for Beta. It has been Stable
+  since Kotlin 2.5.0. So the seam has to give it an element, a base address and an end.
+- **As planned, they are two web builds:** the library's Compose application is `wasmJs`, and SpartanUI's web code is
+  `js`. They meet only in the page. Compose itself builds for Kotlin/JS as well.
 - **Stand-in (tried):** a Kotlin/JS program with its own canvas, frame loop and resize observer started, updated,
   loaded a file from its folder, called back and ended. **An end must release the context:** of 30 starts and ends
   without release Chrome took away 14 contexts itself; with `WEBGL_lose_context` all 30 were released.
@@ -154,7 +165,7 @@ address stayed, and removing the frame lost the WebGL context. Keyboard, wheel a
 | Flutter 3.50, [embedding](https://docs.flutter.dev/platform-integration/web/embedding-flutter-web) | A `hostElement` with a definite size, `initialData`; `addView`, `removeView`. A frame is offered beside it | Both ways are supported. A frame isolates and costs its own engine and memory |
 | [single-spa](https://single-spa.js.org/docs/building-applications) | Named exports `bootstrap`, `mount`, `unmount` returning promises; `unload` optional | A small life cycle by name, with time limits for a part that hangs |
 | Compose 1.13.0 itself | A custom element whose `disconnectedCallback` disposes | Removal as the end signal; a fixed element name is shared by every copy |
-| Grafana 12.3.0 panels, [`PanelProps`](https://github.com/grafana/grafana/blob/v12.3.0/packages/grafana-data/src/types/panel.ts) | Data, time range and zone, options, width, height, callbacks | A wide set tied to the host's framework. Grafana had to deprecate its [Angular plugins](https://grafana.com/docs/grafana/latest/developers/angular_deprecation/) when it moved on |
+| Grafana 12.3.0 panels, [`PanelProps`](https://github.com/grafana/grafana/blob/v12.3.0/packages/grafana-data/src/types/panel.ts) | Data, time range and zone, options, width, height, callbacks | A wide set tied to the host's framework. Grafana had to deprecate its [Angular plugins](https://grafana.com/docs/grafana/v12.1/developers/angular_deprecation/) when it moved on |
 
 ## Pitfalls and regrets
 
@@ -169,7 +180,9 @@ address stayed, and removing the frame lost the WebGL context. Keyboard, wheel a
 
 One page at `/view/`. A drawing is a folder of built files, at `drawings/<name>/<version>/`, with `drawing.json` and
 one ES module entry. The page calls `start(element, given)`. For a canvas drawing, the element is the body of a frame
-that shows the folder's `frame.html`, so the same entry works in both cases and Compose needs no path mapping.
+that shows the folder's `frame.html`, so the same entry works in both cases and Compose needs no path mapping. The page
+reaches that body only while the frame has the page's own origin. So the folders stand on the site's own host name, and
+the frame has no `sandbox` that leaves out `allow-same-origin`.
 
 ### What a drawing is given
 
@@ -207,7 +220,8 @@ An entry that loads a large program does so inside `start`, so that importing th
 | A closed board | The drawing and version it closed with goes before the list | The list |
 | Filter | The kind is in `boards`, the data's schemas in `reads`, and each of `needs` passes a test | The next one |
 | Start | `start` answers a handle | On `null`, a throw or `failed`: the next one |
-| None left | The committed copy's page if there is one; else today's page while it exists; else a sentence | |
+| None left, work running | Today's page while it exists; else an older committed copy; else a sentence | |
+| None left, work landed | The committed copy's page; until that is there, today's page | |
 
 The setting is read with `cache: "no-cache"` and takes effect at the next load. A control for visitors could later put
 one drawing before the list, with no change to the contract.
@@ -241,7 +255,7 @@ then visible in the pull request. Compose and SpartanUI can be chosen this way.
 | 2. Plain JavaScript drawing | **Outside.** It stays at `/try/dashboards-js/` | Its own page | Would need a wrapper, a shadow root and new `#` links |
 | 3. The JavaScript look | Inside, in the element: convenient | `start` over its `mount(element, tree)` | Nothing |
 | 4. Kotlin HTML (required) | In the element | A web shell: `start`, the Workspace source over `read`, `dispose` at the end | One `js()` line for the handle |
-| 5. Compose (required) | In a frame | The Web shell exports `start`; `ComposeViewport(element)`; no routing of its own; no fallback font; accessibility set; keyboard exit | `frame.html`; a few lines if the build gives a classic bundle |
+| 5. Compose (required) | In a frame | The Web shell exports `start`; `ComposeViewport(element)`; no routing of its own; `fontFallbackUrl` set to `null`, with its own faces; accessibility set by name, since the default changes in 1.14; keyboard exit | `frame.html`; a few lines if the build gives a classic bundle |
 | 6. SpartanUI (required, later) | In a frame | A web shell on `graphics-web`; `read` as its store; context released at end | The same as 5 |
 
 Written once, in the page: the address, the index and documents, their pace, the live mark, the history, the links,
@@ -296,7 +310,7 @@ In the design (`docs/plans/1-contract-and-dashboards-js/architecture.md`):
 | `/view/` with address, following, live state, hand-over, today's page as its choice | OrganizationPage | the service's addresses |
 | `drawings/`, the setting, its repository check, the choosing | OrganizationPage | the contract; the first drawing |
 | `start` for the JavaScript look, in a release | `.dashboards` | the look; the contract |
-| `js` target in the framework's multiplatform plugin | SpartanLabsBuildFramework | its issue 15 |
+| The framework's multiplatform library plugin, with a `js` target | SpartanLabsBuildFramework | its issue 15, which is the whole plugin: none exists yet |
 | `dashboards-core` with `js`; the HTML drawing and its shell | `.dashboards` | that target; units 11 to 18; the look's markup |
 | The Compose Web shell as a drawing | `.dashboards` | unit 26 |
 | Frames and needs tests in `/view/` | OrganizationPage | the first canvas drawing |
@@ -357,10 +371,28 @@ Read on 29 December 2026.
     [single-spa](https://single-spa.js.org/docs/building-applications).
 18. "AngularJS is an old frontend framework whose active development stopped many years ago. Therefore, it poses a
     security risk."
-    [Grafana, Angular deprecation](https://grafana.com/docs/grafana/latest/developers/angular_deprecation/).
+    [Grafana 12.1, Angular deprecation](https://grafana.com/docs/grafana/v12.1/developers/angular_deprecation/).
 19. "we don't want the address to change in their browser. Solution: We rewrite the old URL to the new one internally"
     [Apache mod_rewrite](https://httpd.apache.org/docs/2.4/rewrite/remapping.html). LiteSpeed "can be used as a drop-in
     replacement for an Apache web server" ([LiteSpeed](https://docs.litespeedtech.com/lsws/)).
+20. "Set this to `null` to disable automatic fallback font downloads." and "By default, fonts are downloaded from
+    `fonts.gstatic.com/s/`".
+    [`ComposeViewportConfiguration.web.kt` at v1.13.0](https://github.com/JetBrains/compose-multiplatform-core/blob/v1.13.0/compose/ui/ui/src/webMain/kotlin/androidx/compose/ui/window/ComposeViewportConfiguration.web.kt).
+    Characters that no loaded font covers then show as boxes
+    ([web resources](https://kotlinlang.org/docs/multiplatform/compose-web-resources.html), 23 October 2026).
+21. Accessibility at 1.13.0: "By default, it is set to `true`." (`isA11YEnabled`, the file of claim 20). In
+    1.14.0-alpha01: "Configures when the viewport builds its accessibility tree. Defaults to
+    [WebAccessibilityActivation.OnUserRequest]."
+    [The same file at v1.14.0-alpha01](https://github.com/JetBrains/compose-multiplatform-core/blob/v1.14.0-alpha01/compose/ui/ui/src/webMain/kotlin/androidx/compose/ui/window/ComposeViewportConfiguration.web.kt).
+22. `cache: "no-cache"`: "The browser looks for a matching request in its HTTP cache. If there is a match, fresh or
+    stale, the browser will make a conditional request to the remote server."
+    [MDN `Request.cache`](https://developer.mozilla.org/en-US/docs/Web/API/Request/cache), 23 June 2025.
+23. `contentDocument` gives the frame's document "if the iframe and the iframe's parent document are Same Origin, else
+    returns null".
+    [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLIFrameElement/contentDocument), 13 November 2026.
+24. The build framework has no multiplatform plugin yet. Its issue 15, "The multiplatform library plugin", is open.
+    [SpartanLabsBuildFramework issue 15](https://github.com/SpartanLaboratories/SpartanLabsBuildFramework/issues/15),
+    opened 7 December 2026.
 
 ## Gaps
 
@@ -371,11 +403,12 @@ Read on 29 December 2026.
 - **Keyboard focus did not leave the Compose application**, in either place. Whether it can let go, or an exit key of
   the page's own works (a listener in the same-origin frame), was not tried.
 - **SpartanUI in a browser does not exist.** Whether its web backend takes an element or a ready canvas is not planned.
-- **Open:** whether a drawing with no keyboard operation may serve a public page, and whether a closed board drawn in
-  HTML stays on HTML when the list turns to Compose.
+- **Two rules this file does not set:** whether a drawing with no keyboard operation may serve a public page, and
+  whether a closed board drawn in HTML stays on HTML when the list turns to Compose. The
+  [summary](README.md#one-seam-for-the-drawings) says what holds.
 
 **Not tried or weakly established:** Compose HTML; what the Gradle builds emit for `js` and `wasmJs` (only the compiler
 ran); history owned by the page; `follow`, `failed` and `assets` in that form; the find bar, clipboard, screen readers,
-zoom, a real phone, Firefox, Safari; a browser without WasmGC; memory given back at the end; `.htaccess` rewrites on
+zoom, a real phone and a finger's drag on it, Firefox, Safari; a browser without WasmGC; memory given back at the end; `.htaccess` rewrites on
 this host; whether committed Compose folders stay bearable in git, or need the download-and-verify route that
 `library-releases.md` names as the fallback.
