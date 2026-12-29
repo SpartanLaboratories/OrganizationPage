@@ -427,6 +427,19 @@ class CompareScriptTest {
     }
 
     @Test
+    fun keepsACopyWhenTheOtherRepositoryStopsAnsweringLater() = listOf(1, 2).forEach { rounds ->
+        list(one, two)
+        github.publish(two, board)
+        // The comparison itself asks once, before the first round.
+        github.api(two, *Array(rounds + 1) { github.publicAnswer(two) }, GithubAnswer(404))
+        github.door(two, 404)
+        stands(Copy())
+        gone()
+        plan()
+        assertEquals("unanswered keep unanswered", decided(), "it answered in $rounds of 3 rounds")
+    }
+
+    @Test
     fun asksAboutAnotherPublicRepositoryWhenNoListedOneIs() {
         stands(Copy())
         gone()
@@ -679,6 +692,51 @@ class CompareScriptTest {
         }
         assertEndsTheRun("answered 000", "SITE_URL" to "http://127.0.0.1:1")
         assertEquals(emptyList(), runner.calls, "GitHub was asked")
+    }
+
+    @Test
+    fun takesNoAnswerThatBrokeOffForARecord() {
+        val copy = upToDate()
+        site.breaksOff = { path -> path == "/boards/record.json" }
+        assertEndsTheRun("answered 000")
+        assertEndsTheRun("answered 000", "FIRST_PUBLISH" to "true")
+        assertEquals(emptyList(), runner.calls, "GitHub was asked")
+
+        site.breaksOff = { path -> path == "/boards/One/record.json" }
+        plan()
+        assertEquals("null keep site", decided())
+        assertContains(runner.json(".repositories[0].trouble.message"), "answered 000")
+        assertEquals("null", runner.json(".repositories[0].record"))
+        assertEquals(copy.commit, live(".[0].commit"))
+        assertEquals(emptyList(), runner.calls, "GitHub was asked")
+    }
+
+    // ---- A command that fails itself
+
+    private fun assertDecidesNothing(what: String) {
+        val run = compare()
+        assertNotEquals(0, run.exitCode, "$what:\n${run.output}")
+        assertFalse("work" in run.outputs, what)
+    }
+
+    @Test
+    fun endsWhenItCannotReadItsOwnFiles() {
+        upToDate()
+        runner.failsAt("jq", "@json | .[1:-1]", 5)
+        assertDecidesNothing("the list of what to compare")
+        runner.failsAt("jq", ".indexStale or any", 5)
+        assertDecidesNothing("whether something is left to do")
+    }
+
+    @Test
+    fun keepsACopyWhenTheFoldersCannotBeReadFromTheListing() {
+        upToDate()
+        github.publish(one, mapOf("docs/plans/index.html" to Committed("a newer board")))
+        listOf("docs/plans", "docs/dashboards").forEach { folder ->
+            runner.failsAt("awk", folder, 2)
+            plan()
+            assertEquals("unanswered keep unanswered", decided(), folder)
+        }
     }
 
     // ---- The first publish and the limit

@@ -36,9 +36,22 @@ class BoardsSite(val root: File) : Closeable {
     @Volatile
     var instead: (path: String) -> Pair<Int, ByteArray>? = { null }
 
+    /** The paths it gives no answer for: it closes the connection. */
+    @Volatile
+    var silent: (path: String) -> Boolean = { false }
+
+    /** The paths whose answer breaks off: it names the whole length, sends half of the body and closes the connection. */
+    @Volatile
+    var breaksOff: (path: String) -> Boolean = { false }
+
+    /** The paths it answers for without naming the length of the body. */
+    @Volatile
+    var withoutLength: (path: String) -> Boolean = { false }
+
     private fun answer(exchange: HttpExchange) = exchange.use {
         val path = exchange.requestURI.path
         asked += "${exchange.requestMethod} ${exchange.requestURI}"
+        if (silent(path)) return@use
         val file = root.resolve(path.trimStart('/'))
         val folder = path.endsWith("/")
         val (status, body) = instead(path) ?: when {
@@ -49,11 +62,13 @@ class BoardsSite(val root: File) : Closeable {
         }
         // The server sends no length of its own for HEAD.
         if (exchange.requestMethod == "HEAD") {
-            exchange.responseHeaders.set("Content-Length", body.size.toString())
+            if (!withoutLength(path)) exchange.responseHeaders.set("Content-Length", body.size.toString())
             exchange.sendResponseHeaders(status, -1)
         } else {
-            exchange.sendResponseHeaders(status, if (body.isEmpty()) -1 else body.size.toLong())
-            exchange.responseBody.write(body)
+            // A length of 0 asks for a body in chunks, and -1 for none.
+            exchange.sendResponseHeaders(status, if (withoutLength(path)) 0 else if (body.isEmpty()) -1 else body.size.toLong())
+            exchange.responseBody.write(body, 0, if (breaksOff(path)) body.size / 2 else body.size)
+            exchange.responseBody.flush()
         }
     }
 

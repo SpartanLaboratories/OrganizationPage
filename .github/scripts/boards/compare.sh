@@ -119,13 +119,14 @@ jq -n --slurpfile listed "$work/listed.json" --slurpfile before "$work/copies-be
   | ($listed | map({owner, name, listed: true, shared: (.name as $n | any($shared[]; . == $n))}))
     + ($before[0] | map(select(.name as $n | all($names[]; . != $n))
         | {owner, name, listed: false, shared: false}))' > "$work/entries.json"
+jq -r '.[] | [(.owner, .name | @json | .[1:-1]), .listed, .shared] | map(tostring) | join("\u001f")' "$work/entries.json" > "$work/entries.lines"
 owners=() names=() listed=() shared=() refused=()
 while IFS=$'\x1f' read -r an_owner a_name is_listed is_shared; do
   owners+=("$an_owner") names+=("$a_name") listed+=("$is_listed") shared+=("$is_shared")
   if valid_owner "$an_owner" && valid_name "$a_name"; then refused+=(no); else refused+=(yes); fi
-done < <(jq -r '.[] | [(.owner, .name | @json | .[1:-1]), .listed, .shared] | map(tostring) | join("\u001f")' "$work/entries.json")
+done < "$work/entries.lines"
 
-# The copies' records, all asked for at once.
+# The copies' records, all asked for at once. An answer that broke off is none, whatever its status was.
 statuses=() numbers=()
 : > "$work/records.curl"
 for i in "${!names[@]}"; do
@@ -135,9 +136,9 @@ for i in "${!names[@]}"; do
   printf 'url = "%s"\noutput = "%s"\n' "$(site_address "${names[i]}/record.json")" "$records/$i" >> "$work/records.curl"
 done
 if (( ${#numbers[@]} > 0 )); then
-  while read -r number status; do
-    if [[ -n "$status" ]]; then statuses[numbers[number]]="$status"; fi
-  done < <(curl -sS --max-time 30 --retry 3 --parallel --parallel-max 8 -w '%{urlnum} %{http_code}\n' \
+  while read -r number status result; do
+    if [[ "$result" == 0 ]]; then statuses[numbers[number]]="$status"; fi
+  done < <(curl -sS --max-time 30 --retry 3 --parallel --parallel-max 8 -w '%{urlnum} %{http_code} %{exitcode}\n' \
     --config "$work/records.curl" || true)
 fi
 
@@ -187,8 +188,8 @@ stands() { [[ -s "$records/$1.stands" ]]; }
 read_trees() {
   local list
   list="$(git -C "$work/git/$1" ls-tree "$2" docs/plans docs/dashboards)" || return 1
-  plans="$(awk '$2 == "tree" && $4 == "docs/plans" { print $3 }' <<< "$list")"
-  dashboards="$(awk '$2 == "tree" && $4 == "docs/dashboards" { print $3 }' <<< "$list")"
+  plans="$(awk '$2 == "tree" && $4 == "docs/plans" { print $3 }' <<< "$list")" || return 1
+  dashboards="$(awk '$2 == "tree" && $4 == "docs/dashboards" { print $3 }' <<< "$list")" || return 1
 }
 
 # Asks about one repository, and again up to twice while there is no answer: ask_patiently <owner> <name> [<number>].
@@ -339,4 +340,4 @@ jq -s --arg commit "$commit" --arg made "$made" --arg maker "$page_maker" --arg 
     index: (if $index == "" then null else $index end), indexStale: $stale, resend: $resend,
     notice: (if $notice == "" then null else $notice end), troubles: [], repositories: ., live: $live[0]}' \
   "$work/planned.json" > "$work/plan.json"
-set_output work "$(work_left)"
+set_work

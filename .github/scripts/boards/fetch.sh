@@ -33,15 +33,17 @@ have_contents() {
     --no-tags --no-write-fetch-head --recurse-submodules=no --filter=blob:none --stdin origin < "$work/wanted"
 }
 
-# take <owner> <name> <commit>: writes the repository's files. When it cannot, $kind and $message say why.
+# take <owner> <name> <commit>: writes the repository's files. When it cannot, $kind and $message say why. It is
+# called as a condition, where a command that fails ends nothing by itself, so each one's failure is asked for.
 take() {
-  local bare="$work/git/$2" target="$work/source/$2" time taken=no meta path id
+  local bare="$work/git/$2" target="$work/source/$2" time taken=no meta path id found
   kind=fetch message="The files of $1/$2 could not be fetched from GitHub."
   have_commit "$1" "$2" "$3" || return 1
   GIT_NO_LAZY_FETCH=1 git -C "$bare" ls-tree -r -z --full-tree "$3" docs/plans docs/dashboards > "$work/listing" || return 1
-  refuse "$1/$2" "$(jq -Rsa "$refused_entries" "$work/listing")" || return 1
+  found="$(jq -Rsa "$refused_entries" "$work/listing")" || return 1
+  refuse "$1/$2" "$found" || return 1
 
-  tr '\0' '\n' < "$work/listing" | awk '{ print $3 }' | sort -u > "$work/wanted"
+  tr '\0' '\n' < "$work/listing" | awk '{ print $3 }' | sort -u > "$work/wanted" || return 1
   if [[ -s "$work/wanted" ]]; then
     for time in 1 2 3; do
       if have_contents "$2"; then taken=yes; break; fi
@@ -57,9 +59,9 @@ take() {
     GIT_NO_LAZY_FETCH=1 git -C "$bare" cat-file blob "$id" > "$target/$path" || return 1
   done < "$work/listing"
 
-  local found
   found="$(bash "$here/refuse.sh" "$target")" || return 1
-  refuse "$1/$2" "$(jq -Ra 'select(. != "")' <<< "$found")" || return 1
+  found="$(jq -Ra 'select(. != "")' <<< "$found")" || return 1
+  refuse "$1/$2" "$found" || return 1
 }
 
 # refuse <owner/name> <names, one JSON string a line>: fails, with $kind and $message set, when there is one.
@@ -72,6 +74,7 @@ refuse() {
   return 1
 }
 
+jq -r '.repositories[] | select(.action == "publish") | [.owner, .name, .commit] | @tsv' "$work/plan.json" > "$work/to-fetch"
 while IFS=$'\t' read -r owner name commit <&3; do
   if take "$owner" "$name" "$commit"; then
     echo "$owner/$name: $(find "$work/source/$name" -type f | wc -l) files fetched at $commit."
@@ -83,5 +86,5 @@ while IFS=$'\t' read -r owner name commit <&3; do
         |= (.action = (if $stands then "keep" else "none" end) | .trouble = {kind: $kind, message: $message})' \
       --arg name "$name" --arg kind "$kind" --arg message "$message"
   fi
-done 3< <(jq -r '.repositories[] | select(.action == "publish") | [.owner, .name, .commit] | @tsv' "$work/plan.json")
-set_output work "$(work_left)"
+done 3< "$work/to-fetch"
+set_work

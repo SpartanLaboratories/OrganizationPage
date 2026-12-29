@@ -21,6 +21,7 @@ import kotlin.test.assertContains
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 //endregion
 
@@ -43,14 +44,18 @@ class FetchScriptTest {
         "unconverted": [], "trouble": null}"""
 
     /** Runs the script over a plan that publishes these commits. */
-    private fun fetch(vararg commits: Pair<String, String>, standing: List<String> = emptyList(), stale: Boolean = false): ScriptRun {
+    private fun start(vararg commits: Pair<String, String>, standing: List<String> = emptyList(), stale: Boolean = false): ScriptRun {
         runner.work.mkdirs()
         runner.work.resolve("plan.json").writeText(
             """{"indexStale": $stale, "troubles": [], "live": [${standing.joinToString { """{"name": "$it"}""" }}],
                 "repositories": [${commits.joinToString { (repository, commit) -> entry(repository, commit) }}]}""",
         )
-        return runner.run("fetch.sh", mapOf("GH_TOKEN" to "a-token")).also { assertEquals(0, it.exitCode, it.output) }
+        return runner.run("fetch.sh", mapOf("GH_TOKEN" to "a-token"))
     }
+
+    /** Runs the script and holds it to an ordinary end. */
+    private fun fetch(vararg commits: Pair<String, String>, standing: List<String> = emptyList(), stale: Boolean = false): ScriptRun =
+        start(*commits, standing = standing, stale = stale).also { assertEquals(0, it.exitCode, it.output) }
 
     private fun decided(name: String = "One"): String =
         runner.json(".repositories[] | select(.name == \"$name\") | \"\\(.action) \\(.trouble.kind)\"")
@@ -170,6 +175,34 @@ class FetchScriptTest {
         github.gitFails("fetch", 2)
         fetch(one to commit)
         assertEquals("publish null", decided(), "the third try succeeded")
+    }
+
+    /** The file is a Git LFS stand-in, so a check that fails and is passed over would let it through. */
+    @Test
+    fun sendsNothingThatACheckCouldNotRead() {
+        val commit = github.publish(one, mapOf("docs/plans/a.html" to Committed("version https://git-lfs.github.com/spec/v1")))
+        listOf(
+            Triple("jq", "split(", 5), Triple("jq", "-Ra", 5), Triple("grep", "git-lfs", 2),
+            Triple("head", "a.html", 1),
+        ).forEach { (command, marker, exitCode) ->
+            runner.failsAt(command, marker, exitCode)
+            val run = fetch(one to commit, standing = listOf("One"))
+            assertEquals("keep fetch", decided(), "$command $marker:\n${run.output}")
+            assertFalse(runner.work.resolve("source/One").exists(), "$command $marker")
+            assertEquals("false", run.outputs["work"])
+            runner.standIn(command, "real \"\$@\"")
+        }
+    }
+
+    @Test
+    fun endsWhenItCannotReadThePlan() {
+        val commit = github.publish(one, mapOf("docs/plans/a.html" to Committed("a")))
+        listOf("@tsv", ".indexStale or any").forEach { marker ->
+            runner.failsAt("jq", marker, 5)
+            val run = start(one to commit)
+            assertNotEquals(0, run.exitCode, "$marker:\n${run.output}")
+            assertFalse("work" in run.outputs, marker)
+        }
     }
 
     @Test

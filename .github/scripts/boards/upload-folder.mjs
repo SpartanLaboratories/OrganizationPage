@@ -194,7 +194,7 @@ class Site {
     const failing = [];
     await Promise.all(Array.from({ length: 8 }, async () => {
       for (let item = queue.shift(); item !== undefined; item = queue.shift()) {
-        if (!holds(await this.ask('HEAD', pathOf(item)), item)) failing.push(item);
+        if (!await holds(await this.ask('HEAD', pathOf(item)), item)) failing.push(item);
       }
     }));
     return failing;
@@ -205,6 +205,17 @@ class Site {
     if (status !== 200 || !body.equals(Buffer.from(text))) {
       throw new Error(`${this.address} does not serve the record just sent (${status}).`);
     }
+  }
+
+  /** Those of the files that are not served whole: `200` and the size that was sent. */
+  notWhole(files) {
+    return this.failing(files, ({ path }) => path, async ({ status, headers }, { path, size }) => {
+      if (status !== 200) return false;
+      if (headers.has('content-length')) return Number(headers.get('content-length')) === size;
+      // An answer to HEAD need not name the length, so the file itself is asked for and counted.
+      const whole = await this.ask('GET', path);
+      return whole.status === 200 && whole.body.length === size;
+    });
   }
 
   stillThere(paths) { return this.failing(paths, (path) => path, ({ status }) => status === 404); }
@@ -265,8 +276,7 @@ async function publish({ settings, boards, folder, site, former, about, source, 
     }
     // The record of what now stands there says what the site has shown.
     const still = await site.stillThere(leaving);
-    const amiss = await site.failing(files, (file) => file.path, ({ status, headers }, file) =>
-      status === 200 && Number(headers.get('content-length') ?? file.size) === file.size);
+    const amiss = await site.notWhole(files);
     amiss.forEach((file) => pending.add(file));
     const complete = still.length === 0 && amiss.length === 0;
     const left = complete ? [] : gone;

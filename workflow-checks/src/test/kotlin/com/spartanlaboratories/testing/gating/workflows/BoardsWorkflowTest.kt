@@ -123,9 +123,40 @@ class BoardsWorkflowTest {
         assertEquals("&login", login.first())
         val secrets = listOf("FTP_SERVER", "FTP_USERNAME", "FTP_PASSWORD")
         secrets.forEach { assertContains(login, "    $it: \${{ secrets.SPACESHIP_$it }}") }
-        assertEquals(secrets.size, lines.count { "secrets." in it || "secrets[" in it }, "a secret is read elsewhere")
+        // The word itself is counted, because `toJSON(secrets)` and `secrets: inherit` hand over every one of them.
+        assertEquals(secrets.size, Regex("""\bsecrets\b""").findAll(lines.joinToString("\n")).count(), "the secrets are read elsewhere")
         assertEquals(listOf("Upload the index"), steps.filter { it.block("env")?.first() == "*login" }.map { it.name })
         assertEquals(1, text.split("*login").size - 1)
+    }
+
+    @Test
+    fun checksTheBoardsFolderAgainstAllThreeOthers() {
+        assertEquals(
+            listOf(
+                "",
+                "    PRODUCTION_REMOTE_DIR: \${{ steps.folders.outputs.production }}",
+                "    STAGING_REMOTE_DIR: \${{ steps.folders.outputs.staging }}",
+                "    DOCS_REMOTE_DIR: \${{ vars.SPACESHIP_DOCS_REMOTE_DIR }}",
+            ),
+            step("Check the boards folder").block("env"),
+        )
+    }
+
+    /** Each job reports what it saw, the first one only where the second does not start. */
+    @Test
+    fun reportsAlsoAfterAFailure() {
+        val summaries = steps.filter { it.name == "Summary" }.associateBy { it.job }
+        assertEquals(setOf("prepare", "publish"), summaries.keys)
+        assertEquals(
+            listOf("\${{ !cancelled() && steps.compare.outcome == 'success' && steps.limit.outputs.work != 'true' }}"),
+            summaries.getValue("prepare").block("if"),
+        )
+        assertEquals(listOf("\${{ !cancelled() }}"), summaries.getValue("publish").block("if"))
+        val status = "    JOB_STATUS: \${{ job.status }}"
+        // An INDEX in the first job would say that an upload was planned there.
+        assertEquals(listOf("", status), summaries.getValue("prepare").block("env"))
+        assertEquals(listOf("", status, "    INDEX: \${{ steps.index.outcome }}"), summaries.getValue("publish").block("env"))
+        assertContains(step("Upload the index").lines, "  id: index")
     }
 
     @Test

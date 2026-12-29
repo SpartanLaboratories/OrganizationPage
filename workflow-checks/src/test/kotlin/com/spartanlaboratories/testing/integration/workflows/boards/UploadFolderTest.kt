@@ -139,9 +139,9 @@ class UploadFolderTest {
         return upload(name, variables)
     }
 
-    private fun remove(name: String = "One"): ScriptRun {
+    private fun remove(name: String = "One", variables: Map<String, String> = emptyMap()): ScriptRun {
         writePlan(name, "remove", hash(boards.resolve("$name/record.json")), "", "/site/boards/", null)
-        return upload(name)
+        return upload(name, variables)
     }
 
     private fun result(name: String = "One"): String =
@@ -257,6 +257,33 @@ class UploadFolderTest {
         assertEquals(0, index(files - "_site/links.js", copies).exitCode)
         assertFalse(boards.resolve("_site/links.js").exists())
         assertFalse(runner.work.resolve("results/copy-.json").exists())
+    }
+
+    /** The copies are outside the index's folder, so [upload] holds them to what they were. */
+    @Test
+    fun leavesTheCopiesAloneWhateverTheIndexsRecordNames() {
+        publish(first)
+        val files = mapOf("index.html" to "all boards", "_site/links.js" to "l")
+        val copies = """[{"name": "One", "commit": "c1"}]"""
+        listOf("One/index.html", "docs/x", "../index.html", "_site/../One/index.html").forEach { path ->
+            val stray = """{"path": "$path", "size": 1, "sha256": "${"0".repeat(64)}"}"""
+            boards.resolve("record.json").writeText("""{"complete": true, "files": [$stray], "copies": []}""")
+            val run = index(files, copies)
+            assertEquals(0, run.exitCode, "$path:\n${run.output}")
+            assertFalse(server.commands.any { it.startsWith("DELE") || it.startsWith("RMD") }, "$path: ${server.commands}")
+            assertEquals(files.size + 2, stored().size, "the rest of a record that names $path was believed")
+        }
+    }
+
+    @Test
+    fun sendsNoIndexThatHoldsAFileOfACopy() {
+        publish(first)
+        listOf("One/index.html", "docs/x", "record.json").forEach { path ->
+            val run = index(mapOf("index.html" to "all boards", path to "x"), """[{"name": "One", "commit": "c1"}]""")
+            assertEquals(1, run.exitCode, "$path:\n${run.output}")
+            assertContains(run.output, "Not a file to publish")
+            assertEquals(emptyList<String>(), server.commands, path)
+        }
     }
 
     @Test
@@ -424,6 +451,69 @@ class UploadFolderTest {
         assertEquals(1, stored().count { it.endsWith("/b.html") }, "a file that is served as sent was sent again")
 
         site.instead = { null }
+        assertWhole(first, publish(first))
+    }
+
+    /** The first publish, with this file answered for as [answer] says. The run ends with its first attempt. */
+    private fun publishOnce(answer: Pair<Int, ByteArray>?): ScriptRun {
+        boards.resolve("One").deleteRecursively()
+        site.instead = { path -> answer.takeIf { path.endsWith("/a.html") } }
+        return publish(first + ("docs/plans/a.html" to "twelve bytes"), variables = mapOf("WAITS" to ""))
+    }
+
+    private fun assertNotConfirmed(run: ScriptRun, label: String) {
+        assertEquals(1, run.exitCode, "$label:\n${run.output}")
+        assertEquals("published site", result(), label)
+        assertContains(trouble(), "docs/plans/a.html")
+        assertEquals("false [\"docs/plans/a.html\"]", record("\"\\(.complete) \\([.files[] | select(.sha256 == null).path])\""), label)
+    }
+
+    @Test
+    fun countsAFileWhoseLengthTheSiteDoesNotName() {
+        site.withoutLength = { true }
+        assertWhole(first + ("docs/plans/a.html" to "twelve bytes"), publishOnce(null))
+        assertNotConfirmed(publishOnce(200 to "twelve".toByteArray()), "cut short")
+        assertNotConfirmed(publishOnce(200 to ByteArray(0)), "empty")
+    }
+
+    @Test
+    fun confirmsNoFileTheSiteRefusesToServe() = listOf(404, 403, 503).forEach { status ->
+        // The body has the file's own size, so the status alone tells the two apart.
+        assertNotConfirmed(publishOnce(status to "twelve bytes".toByteArray()), "$status")
+    }
+
+    @Test
+    fun takesNoRefusalForAFileThatIsGone() = listOf(403, 503).forEach { status ->
+        site.instead = { null }
+        boards.resolve("One").deleteRecursively()
+        publish(first)
+        site.instead = { path -> if (path.endsWith("/b.html")) status to ByteArray(0) else null }
+        val run = publish(second, variables = mapOf("WAITS" to ""))
+        assertEquals(1, run.exitCode, "$status:\n${run.output}")
+        assertEquals("published site", result(), "$status")
+        assertContains(trouble(), "docs/plans/b.html")
+        assertEquals("false", record(".complete"), "$status")
+        assertEquals("null", record(".files[] | select(.path == \"docs/plans/b.html\").sha256"), "$status")
+
+        val removal = remove(variables = mapOf("WAITS" to ""))
+        assertEquals(1, removal.exitCode, "$status:\n${removal.output}")
+        assertEquals("failed upload", result(), "$status")
+        assertContains(trouble(), "docs/plans/b.html")
+        assertEquals("false", record(".complete"), "the record went although the site did not show that the files are gone")
+    }
+
+    @Test
+    fun leavesTheRecordNotCompleteWhenTheSiteFallsSilent() {
+        val asked = "GET /boards/One/record.json"
+        // Asked once before the first record is sent, and once for that record.
+        site.silent = { path -> !path.endsWith("/record.json") || site.asked.count { it.startsWith(asked) } > 2 }
+        val run = publish(first, variables = mapOf("WAITS" to ""))
+        assertEquals(1, run.exitCode, run.output)
+        assertEquals("failed upload", result())
+        assertContains(trouble(), "gave no answer")
+        assertEquals("false", record(".complete"))
+        assertEquals(first.toSortedMap(), standing(boards.resolve("One")), "the site was still answering for the first record")
+        site.silent = { false }
         assertWhole(first, publish(first))
     }
 

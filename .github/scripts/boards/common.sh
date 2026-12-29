@@ -42,9 +42,11 @@ fail() {
 
 set_output() { printf '%s=%s\n' "$1" "$2" >> "${GITHUB_OUTPUT:-/dev/null}"; }
 
-# Whether the plan leaves something to send or to delete: true or false.
-work_left() {
-  jq '.indexStale or any(.repositories[]; .action == "publish" or .action == "remove")' "$work/plan.json"
+# Sets the output work: whether the plan leaves something to send or to delete, true or false.
+set_work() {
+  local left
+  left="$(jq '.indexStale or any(.repositories[]; .action == "publish" or .action == "remove")' "$work/plan.json")" || return 1
+  set_output work "$left"
 }
 
 # Changes the plan in place: change_plan <jq filter> [<jq option> ...].
@@ -81,8 +83,12 @@ valid_name() {
 # An address of a page on the site that no cache has an answer for: site_address <path below /boards/>.
 site_address() { printf '%s/boards/%s?%s' "${SITE_URL%"${SITE_URL##*[!/]}"}" "$1" "$$-$(date +%s%N)-$RANDOM"; }
 
-# Asks the site for one file below /boards/ and prints the status, 000 without an answer: site_get <path> <file>.
-site_get() { curl -sS --max-time 30 --retry 3 -o "$2" -w '%{http_code}' "$(site_address "$1")" || true; }
+# Asks the site for one file below /boards/ and prints the status, 000 without a whole answer: site_get <path> <file>.
+site_get() {
+  local status
+  status="$(curl -sS --max-time 30 --retry 3 -o "$2" -w '%{http_code}' "$(site_address "$1")")" || status=000
+  printf '%s' "$status"
+}
 
 # One question to GitHub without following a redirect. Leaves the status in $answer_status, 000 without an answer,
 # and the answer in $work/answer.body and $work/answer.head.

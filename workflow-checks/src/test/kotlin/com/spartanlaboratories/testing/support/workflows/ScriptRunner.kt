@@ -83,6 +83,16 @@ class ScriptRunner : Closeable {
     }
 
     /**
+     * Makes a command fail in one place, by a stand-in that starts the command itself everywhere else.
+     *
+     * @param command the command's name.
+     * @param marker a text of its arguments there, without an apostrophe.
+     * @param exitCode what it ends with there. It prints nothing.
+     */
+    fun failsAt(command: String, marker: String, exitCode: Int) =
+        standIn(command, "[[ \"\$*\" != *'$marker'* ]] || exit $exitCode\nreal \"\$@\"")
+
+    /**
      * A file in the folder the stand-ins keep theirs in.
      *
      * @param path the file's path below that folder.
