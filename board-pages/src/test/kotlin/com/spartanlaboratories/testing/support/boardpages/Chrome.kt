@@ -82,6 +82,8 @@ object Chrome {
     private fun printed(work: Path, url: String): String {
         val page = work.resolve("page.html")
         val log = work.resolve("log.txt")
+        // The page's timers get 20 seconds of their own clock, which runs ahead and stands still while something loads.
+        // Loading is broken off after 30 real seconds, and 90 leave room for the start and the end of Chrome itself.
         val process = ProcessBuilder(
             executable.toString(), "--headless=new", "--no-sandbox", "--disable-gpu", "--no-proxy-server", "--no-first-run",
             "--disable-extensions", "--user-data-dir=${work.resolve("profile").createDirectories()}",

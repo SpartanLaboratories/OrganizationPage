@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# What the scripts of the boards publish share. Sourced, not started. It sets how git and curl reach GitHub, with
-# the run's own token when GH_TOKEN is set, and leaves only functions and settings.
+# What the scripts of the boards publish share. Sourced, not started. It makes the folder build/boards, sets the
+# locale and how git and curl reach GitHub, with the run's own token when GH_TOKEN is set, and has the runner hide the
+# token's encoded form in the log. The rest are functions.
 
 export LC_ALL=C
 work=build/boards
@@ -24,7 +25,9 @@ fi
 # Text from outside as a JSON string: one line of ASCII, in which the runner reads no command.
 shown() { jq -na --arg text "$1" '$text | gsub("##\\["; "# #[")'; }
 
-# One annotation of the run: annotate <error|notice|warning> <message>.
+# One annotation of the run: annotate <error|notice|warning> <message>. The runner reads "##[" as a command wherever it
+# stands in a line. A line break would end the message and could begin a command of its own, so it is sent as %0A or
+# %0D, which the runner turns back, and a percent sign as %25, so that the message's own text is not read as either.
 annotate() {
   local message="$2"
   message="${message//'##['/'# #['}"
@@ -84,6 +87,8 @@ valid_name() {
 site_address() { printf '%s/boards/%s?%s' "${SITE_URL%"${SITE_URL##*[!/]}"}" "$1" "$$-$(date +%s%N)-$RANDOM"; }
 
 # Asks the site for one file below /boards/ and prints the status, 000 without a whole answer: site_get <path> <file>.
+# Up to four attempts of 30 seconds each. curl waits between them, and repeats only what may pass, such as a timeout or
+# a 503.
 site_get() {
   local status
   status="$(curl -sS --max-time 30 --retry 3 -o "$2" -w '%{http_code}' "$(site_address "$1")")" || status=000
@@ -91,7 +96,7 @@ site_get() {
 }
 
 # One question to GitHub without following a redirect. Leaves the status in $answer_status, 000 without an answer,
-# and the answer in $work/answer.body and $work/answer.head.
+# and the answer in $work/answer.body and $work/answer.head. One attempt of 30 seconds; the caller asks again.
 github_get() {
   local header=
   [[ -z "${GH_TOKEN:-}" ]] || header="Authorization: Bearer $GH_TOKEN"
@@ -128,7 +133,9 @@ git_status() {
 #   certain       yes when the API itself said "private", which needs no second question
 #   branch, head  of a public repository; head is empty when it has no commit
 #   place         where a moved repository now is
-#   retry_after   what an unusable answer asked to wait, limited: yes when the hourly limit is used up
+#   retry_after   the wait an unusable answer asked for, as its header has it, mostly in seconds
+#   limited       yes when an unusable answer says that the hourly limit is used up
+# Each question is one attempt: 30 seconds for curl, 300 for git.
 ask_github() {
   local full
   state=unanswered certain=no branch= head= place= retry_after= limited=no
@@ -175,7 +182,8 @@ plainly_public() {
 }
 
 # Fetches one commit with its folders, without the files' contents, into $work/git/<name>: fetch_commit <owner>
-# <name> <commit>. The folder is new each time, because a failed fetch can leave objects a later one accepts.
+# <name> <commit>. The folder is new each time, because a failed fetch can leave objects a later one accepts. One
+# attempt, which is stopped after 300 seconds.
 fetch_commit() {
   local bare="$work/git/$2"
   rm -rf "$bare"

@@ -32,7 +32,9 @@ class BoardsCopiedRulesTest {
 
     @Test
     fun theRefusedNamesAreThoseOfTheDocumentsPublish() {
+        //language=RegExp
         val list = Regex("""find \S+ \\\( \\\n(.*?)-o -type l \\\)""", RegexOption.DOT_MATCHES_ALL)
+        //language=RegExp
         val names = Regex("""-iname '[^']+'""")
         val (original, copy) = listOf("workflows/publish-docs.yml", "scripts/boards/refuse.sh").map { file ->
             val found = list.find(text(file)) ?: error("$file holds no list of refused names.")

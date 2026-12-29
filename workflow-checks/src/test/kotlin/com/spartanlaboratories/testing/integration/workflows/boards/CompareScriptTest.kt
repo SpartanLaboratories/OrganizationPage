@@ -72,9 +72,11 @@ class CompareScriptTest {
     private fun writeList(text: String) = file("docs/plans/org-work-board/board.json").writeText(text)
 
     private fun entry(repository: String) =
+        //language=JSON
         """{"owner": "${repository.substringBefore('/')}", "name": "${repository.substringAfter('/')}", "defaultBranch": "old", "head": "old"}"""
 
     private fun list(vararg repositories: String) = writeList(
+        //language=JSON
         """{"schema": "org-work-board/2", "repositories": [${repositories.joinToString { entry(it) }}], "organizations": []}""",
     )
 
@@ -129,19 +131,23 @@ class CompareScriptTest {
     ) {
         private val owner = repository.substringBefore('/')
         val name = repository.substringAfter('/')
+        //language=JSON prefix={ suffix=}
         private val from = """"owner": "$owner", "name": "$name", "branch": ${quoted(branch)}, "commit": ${quoted(commit)},
             "plans": ${quoted(plans)}, "dashboards": ${quoted(dashboards)}, "pageMaker": "$maker""""
 
         /** Two files of 5 and 7 bytes. */
+        //language=JSON
         fun record(complete: Boolean = true) = """{"complete": $complete, "made": "2026-12-30T08:23:41Z", $from, "files": [
             {"path": "index.html", "size": 5, "sha256": "${"d".repeat(64)}"},
             {"path": "docs/plans/index.html", "size": 7, "sha256": ${if (complete) quoted("e".repeat(64)) else "null"}}]}"""
 
+        //language=JSON
         fun entry() = """{$from, "files": 2, "bytes": 12, "made": ${quoted(if (commit == null) null else "2026-12-30T08:23:41Z")}}"""
     }
 
     private fun serveIndex(vararg copies: Copy, complete: Boolean = true, maker: String = this.maker): String = serve(
         "record.json",
+        //language=JSON
         """{"complete": $complete, "made": "2026-12-30T08:23:41Z", "pageMaker": "$maker",
             "files": [{"path": "index.html", "size": 3, "sha256": null}, {"path": "_site/links.js", "size": 3, "sha256": null}],
             "copies": [${copies.joinToString { it.entry() }}]}""",
@@ -168,6 +174,7 @@ class CompareScriptTest {
     @Test
     fun readsBothPlacesOfTheListAndNothingElse() {
         writeList(
+            //language=JSON
             """{"schema": "org-work-board/2", "repositories": [${entry(one)}],
                 "organizations": [{"owner": "Games", "repositories": [${entry("Games/Three")}]}],
                 "notShown": [{"repository": "Org/Hidden"}]}""",
@@ -209,6 +216,7 @@ class CompareScriptTest {
     fun refusesANameThatIsNoFolder() {
         val names = listOf("..", ".", "_site", "index.html", "record.json", "record.json.new", "a b", "a/b", "a\\nb", "Ω")
         writeList(
+            //language=JSON
             """{"schema": "org-work-board/2", "organizations": [], "repositories": [${entry(one)}, {"owner": "O/x", "name": "Fine"},
                 ${names.joinToString { """{"owner": "Org", "name": "$it"}""" }}]}""",
         )

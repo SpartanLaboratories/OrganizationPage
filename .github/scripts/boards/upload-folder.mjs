@@ -1,6 +1,6 @@
 // Uploads one folder under /boards/ on the live site, a repository's copy (COPY) or, without COPY, the
-// index, and confirms it by what the site then serves. Reads build/boards/plan.json and the prepared
-// folder; leaves build/boards/results/copy-<name>.json for a copy.
+// index, and confirms it by what the site then serves. Reads build/boards/plan.json, the prepared
+// folder and, for the index, build/boards/copies.json; leaves build/boards/results/copy-<name>.json for a copy.
 //
 // Two rules keep it inside that folder. Every command names its target by an absolute path that is
 // checked to lie in it. No command that changes the server's current folder is ever sent. A step the
@@ -9,6 +9,23 @@
 // Also read: SITE_URL, FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, FTP_PROTOCOL, FTP_PORT, FTP_TIMEOUT, and WAITS, the
 // seconds before the second and the third attempt, which only tests set. Exit code 0: as planned; 1: a trouble;
 // 2: a trouble, and the server gave no login in any attempt.
+//
+// One attempt to send a folder. When it fails, the next one takes the same steps and sends only what is still to send:
+//
+//   sequenceDiagram
+//     participant U as Uploader
+//     participant F as FTP server
+//     participant S as Site
+//     U->>F: log in, make the folder
+//     U->>F: the record, marked as not complete
+//     U->>S: is that record served?
+//     U->>F: delete the files that left, then their folders
+//     U->>F: make the new folders
+//     U->>F: send each file that differs
+//     U->>S: does what left answer 404?
+//     U->>S: is every file served whole?
+//     U->>F: the record, complete if both hold
+//     U->>S: is that record served?
 
 import { createHash } from 'node:crypto';
 import { once } from 'node:events';
@@ -24,15 +41,17 @@ const copy = env.COPY ?? '';
 const reserved = ['.', '..', '_site', 'index.html', 'record.json', 'record.json.new'];
 const isCopyName = /^[A-Za-z0-9._-]+$/.test(copy) && !reserved.includes(copy);
 
-// Text from outside: one line, and never a command to the runner.
+// Text from outside: one line, and never a command to the runner. The escapes are those of annotate in common.sh.
+// What shown gives is cut at 300 characters, so that a long text does not fill the log.
 const shown = (text) => JSON.stringify(String(text)).slice(0, 300).replaceAll('##[', '# #[');
 const say = (line) => console.log(line);
 const complain = (line) => console.log(`::error::${line.replaceAll('##[', '# #[').replaceAll('%', '%25')
   .replaceAll('\r', '%0D').replaceAll('\n', '%0A')}`);
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
-/** A path of this folder: printable ASCII, no empty, "." or ".." part, in one of its own places. */
+// Where the files of the index, and those of a copy, may stand.
 const ownPlaces = copy === '' ? /^(index\.html|_site\/.+)$/ : /^(index\.html|docs\/.+)$/;
+/** Whether it is a path of this folder: printable ASCII, no empty, "." or ".." part, in one of its own places. */
 const isOwn = (path) => typeof path === 'string' && /^[\x20-\x7e]+$/.test(path) && ownPlaces.test(path)
   && path.split('/').every((part) => part !== '' && part !== '.' && part !== '..');
 
@@ -45,7 +64,10 @@ const foldersOf = (paths) => [...new Set(paths.flatMap((path) => {
 /** A failure that trying again cannot help. */
 class Stop extends Error {}
 
-/** The login, held to the rules of the deploy action the site is uploaded with. */
+/**
+ * The login, held to the rules of the deploy action the site is uploaded with. A setting that is missing or breaks one
+ * of them throws a Stop.
+ */
 function login() {
   const { FTP_SERVER: host, FTP_USERNAME: user, FTP_PASSWORD: password } = env;
   if (!host || !user || !password) {
@@ -61,6 +83,7 @@ function login() {
   if (port === null || port === 22 || (port === 443 && !implicit)) {
     throw new Stop('SPACESHIP_FTP_PORT must be a port of an FTP server (not 22, and 443 only with ftps-legacy).');
   }
+  // The most is the longest delay a timer of Node can hold.
   const timeout = number(env.FTP_TIMEOUT || '90000', 1000, 2 ** 31 - 1);
   if (timeout === null) throw new Stop('SPACESHIP_FTP_TIMEOUT must be an integer in milliseconds (>= 1000).');
   // Always over TLS. The certificate is not checked, as in this repository's other uploads.
@@ -68,7 +91,7 @@ function login() {
   return { timeout, access: { host, port, user, password, secure: implicit ? 'implicit' : true, secureOptions } };
 }
 
-/** One login. Nothing else in this file speaks to the FTP server. */
+/** What is sent under one login. Besides it only withLogin speaks to the FTP server, to log in and to hang up. */
 class Remote {
   constructor(client, boards, folder) {
     Object.assign(this, { client, boards, folder });
@@ -86,6 +109,8 @@ class Remote {
     if (this.folder !== this.boards) await this.client.sendIgnoringError(`MKD ${this.folder.slice(0, -1)}`);
   }
 
+  // A folder is checked as the path of a page in it, because isOwn knows files alone. The cut takes "/index.html" off
+  // again.
   make(path) { return this.client.sendIgnoringError(`MKD ${this.at(`${path}/index.html`).slice(0, -11)}`); }
 
   dropFile(path) { return this.client.sendIgnoringError(`DELE ${this.at(path)}`); }
@@ -141,7 +166,10 @@ async function withLogin(settings, boards, folder, task) {
   }
 }
 
-/** The files of a local folder, sorted by path. */
+/**
+ * The files of a local folder, sorted by path, each with its size and hash. Throws a Stop over anything that is no
+ * regular file or has no path of this folder.
+ */
 async function localFiles(folder) {
   const files = [];
   for (const entry of await readdir(folder, { recursive: true, withFileTypes: true })) {
@@ -171,6 +199,11 @@ function readRecord(bytes) {
 class Site {
   constructor(address) { Object.assign(this, { address, asked: 0 }); }
 
+  /**
+   * One answer of the site, whatever its status; a redirect is not followed. Up to three attempts of 30 seconds each,
+   * two seconds apart: a status from 500 on, or no answer, is tried again. The third such status is returned, and a
+   * third silence throws. The query makes each address a new one, for which no cache holds an answer.
+   */
   async ask(method, path) {
     for (let time = 1; ; time += 1) {
       this.asked += 1;
@@ -188,7 +221,10 @@ class Site {
     }
   }
 
-  /** Those of the paths for which the test on the answer to HEAD does not hold, eight asked at a time. */
+  /**
+   * Those of the items that fail a test, in no certain order, eight asked about at a time. The test gets the answer to
+   * HEAD for the item's path, and the item, and may ask the site more by itself.
+   */
   async failing(items, pathOf, holds) {
     const queue = [...items];
     const failing = [];
@@ -218,13 +254,17 @@ class Site {
     });
   }
 
+  /** Those of the paths that do not answer 404. */
   stillThere(paths) { return this.failing(paths, (path) => path, ({ status }) => status === 404); }
 }
 
 /** How many paths, and the first few of them. */
 const some = (paths) => `${paths.length}: ${paths.slice(0, 3).map(shown).join(', ')}${paths.length > 3 ? ', …' : ''}`;
 
-/** Up to one attempt more than there are waits. An attempt that throws is tried again; a Stop is not. */
+/**
+ * Up to one attempt more than there are waits, which are 30 and 120 seconds. An attempt that throws is tried again; a
+ * Stop is not. Each attempt is told whether it is the last one.
+ */
 async function attempts(attempt) {
   const waits = (env.WAITS ?? '30 120').split(' ').filter(Boolean).map(Number);
   for (let number = 1; ; number += 1) {
@@ -240,7 +280,8 @@ async function attempts(attempt) {
 
 /**
  * Sends what differs, deletes what left, and confirms both by what the site serves.
- * Returns the trouble that is left after the last attempt, or null.
+ * Returns what the site still serves wrongly after the last attempt as a trouble, or null. Throws when that attempt
+ * could not be finished.
  */
 async function publish({ settings, boards, folder, site, former, about, source, whole }) {
   const files = await localFiles(source);
@@ -293,7 +334,7 @@ async function publish({ settings, boards, folder, site, former, about, source, 
   }));
 }
 
-/** Deletes a copy with its folder, and confirms that its address answers no more. */
+/** Deletes a copy with its folder, and confirms that its address answers no more. Throws when it could not. */
 async function remove({ settings, boards, folder, site, former }) {
   const files = (former?.files ?? []).map((file) => file.path);
   const folders = foldersOf(files).reverse();
@@ -323,6 +364,8 @@ async function remove({ settings, boards, folder, site, former }) {
 async function main() {
   const plan = JSON.parse(await readFile(`${work}/plan.json`, 'utf8'));
   const boards = plan.boardsDir;
+  // An absolute path that ends with /boards/, with no empty part, no "." or ".." and no control character in it. Every
+  // command to the server names this folder or something below it.
   if (!/^(?:\/[^/\x00-\x1f\x7f]+)*\/boards\/$/.test(boards) || /\/\.{1,2}\//.test(boards)) {
     throw new Stop(`Not the boards folder: ${shown(boards)}`);
   }

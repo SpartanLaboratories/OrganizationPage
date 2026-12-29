@@ -6,8 +6,8 @@ run-name: OrganizationPage boards publish (${{ github.event_name }})
 # directly, with no staging and no approval, as docs/ does (docs/DEPLOYMENT.md, rule 10).
 
 on:
-  # The fallback. GitHub starts timed runs late, and some not at all, so a landing in a listed repository starts
-  # this workflow through the API as well.
+  # The fallback. GitHub starts timed runs late, and some not at all, so a listed repository can also start
+  # this workflow through the API after a landing.
   schedule:
     - cron: '23,53 * * * *'
   push:

@@ -43,7 +43,7 @@ internal data class LiveCopy(
     val made: String?,
 )
 
-/** The order of copies wherever they are listed: by name, letter case ignored. */
+/** The order of copies wherever they are listed: by name, letter case ignored, then by the exact name. */
 internal val byCopyName: Comparator<LiveCopy> = compareBy(String.CASE_INSENSITIVE_ORDER, LiveCopy::name).thenBy(LiveCopy::name)
 
 /**
@@ -51,8 +51,10 @@ internal val byCopyName: Comparator<LiveCopy> = compareBy(String.CASE_INSENSITIV
  *
  * @param plan what the run set out to do, with the copies that stood before.
  * @param results what became of each copy, by name. A copy without a result is one whose upload was not finished.
+ *   The result of a copy that was to be neither published nor removed is ignored.
  * @return the copies that stand, whole or in part, ordered by name.
- * @throws IllegalStateException when the plan contradicts itself, or a result does not belong to what was planned.
+ * @throws IllegalStateException when the plan contradicts itself, or when a copy that was to be published was removed,
+ *   or the other way round.
  */
 internal fun liveCopiesAfter(plan: Plan, results: Map<String, CopyResult>): List<LiveCopy> {
     val planned = plan.repositories.associateBy { it.name }

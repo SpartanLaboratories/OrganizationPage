@@ -1,4 +1,4 @@
-/* The pages the boards publish writes itself. The committed boards bring their own styles. */
+/* Styles the pages that the boards publish makes itself. The committed boards bring their own styles. */
 :root { color-scheme: light; --ground: #ffffff; --ink: #1b1f24; --quiet: #59636e; --line: #d1d9e0; --raised: #f3f5f7; --link: #0a58ca; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { color-scheme: dark; --ground: #0d1117; --ink: #e6edf3; --quiet: #9198a1; --line: #3d444d; --raised: #171c24; --link: #79b8ff; }

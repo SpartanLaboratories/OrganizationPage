@@ -26,6 +26,7 @@ class LimitScriptTest {
     @AfterTest
     fun close() = runner.close()
 
+    //language=JSON
     private fun entry(name: String, action: String) = """{"owner": "Org", "name": "$name", "action": "$action",
         "files": null, "bytes": null, "unconverted": [], "trouble": null}"""
 
@@ -33,6 +34,7 @@ class LimitScriptTest {
     private fun prepare(actions: Map<String, String>, standing: Map<String, Long> = emptyMap(), stale: Boolean = false, index: String? = "a hash") {
         runner.work.mkdirs()
         runner.work.resolve("plan.json").writeText(
+            //language=JSON
             """{"index": ${index?.let { "\"$it\"" }}, "indexStale": $stale, "troubles": [], "repositories": [${actions.map { (name, action) -> entry(name, action) }.joinToString()}],
                 "live": [${standing.map { (name, bytes) -> """{"name": "$name", "bytes": $bytes}""" }.joinToString()}]}""",
         )
@@ -44,6 +46,7 @@ class LimitScriptTest {
         }
         // The page maker's own counts are of no weight: what is sent is what is counted.
         runner.work.resolve("pages.json").writeText(
+            //language=JSON
             """{"copies": [${published.joinToString { """{"name": "$it", "files": 1, "bytes": 1, "unconverted": ["docs/plans/x.md"]}""" }}]}""",
         )
     }

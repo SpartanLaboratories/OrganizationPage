@@ -53,11 +53,13 @@ class RepositoryPagesTest {
     )
 
     private fun entry(name: String, action: String) =
+        //language=JSON
         """{"owner":"O","name":"$name","state":"public","action":"$action","record":null,"branch":"main","commit":"0123456789abcdef",
             "plans":"p","dashboards":"d","trouble":null}"""
 
     private fun plan(vararg repositories: String): Path = work.resolve("plan.json").apply {
         writeText(
+            //language=JSON
             """{"commit":"c","made":"2026-12-30T08:23:41Z","pageMaker":"m","boardsDir":"/site/boards/","index":null,"indexStale":false,
                 "resend":"","notice":null,"troubles":[],"repositories":[${repositories.joinToString()}],"live":[]}""",
         )
@@ -104,6 +106,7 @@ class RepositoryPagesTest {
 
         val bytes = copy.walk().sumOf { it.fileSize() }
         assertEquals(
+            //language=JSON
             """{"copies":[{"name":"Tools","files":${files.size},"bytes":$bytes,"unconverted":["docs/dashboards/broken.md"]}]}""",
             work.resolve("copies.json").readText(),
         )
@@ -140,6 +143,7 @@ class RepositoryPagesTest {
         writeSource("Tools")
         val copy = prepare(plan(entry("Tools", "publish"))).resolve("Tools")
         val listing = copy.resolve("docs/plans/8-docs/index.html").readText()
+        //language=RegExp
         val links = Regex("<li><a href=\"([^\"]*)\">([^<]*)</a></li>").findAll(listing).map { it.groupValues[1] to it.groupValues[2] }.toList()
         assertEquals(
             listOf(

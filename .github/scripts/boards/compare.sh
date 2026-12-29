@@ -127,6 +127,7 @@ jq -n --slurpfile listed "$work/listed.json" --slurpfile before "$work/copies-be
   | ($listed | map({owner, name, listed: true, shared: (.name as $n | any($shared[]; . == $n))}))
     + ($before[0] | map(select(.name as $n | all($names[]; . != $n))
         | {owner, name, listed: false, shared: false}))' > "$work/entries.json"
+# The fields are parted by a control character. No name can hold it, because @json writes such characters as escapes.
 jq -r '.[] | [(.owner, .name | @json | .[1:-1]), .listed, .shared] | map(tostring) | join("\u001f")' "$work/entries.json" > "$work/entries.lines"
 owners=() names=() listed=() shared=() refused=()
 while IFS=$'\x1f' read -r an_owner a_name is_listed is_shared; do
@@ -134,7 +135,8 @@ while IFS=$'\x1f' read -r an_owner a_name is_listed is_shared; do
   if valid_owner "$an_owner" && valid_name "$a_name"; then refused+=(no); else refused+=(yes); fi
 done < "$work/entries.lines"
 
-# The copies' records, all asked for at once. An answer that broke off is none, whatever its status was.
+# The copies' records, eight asked for at a time, each in up to four attempts of 30 seconds. An answer that broke off is
+# none, whatever its status was.
 statuses=() numbers=()
 : > "$work/records.curl"
 for i in "${!names[@]}"; do
@@ -206,6 +208,8 @@ read_trees() {
 }
 
 # Asks about one repository, and again up to twice while there is no answer: ask_patiently <owner> <name> [<number>].
+# It waits ten seconds in between, or as long as GitHub asks for, up to a minute. Past the hourly limit it does not ask
+# again.
 # With a number, the repository is one of the list, and a public one leaves its two folders' ids too. A head that is
 # the recorded commit needs no fetch.
 ask_patiently() {
@@ -232,6 +236,8 @@ ask_patiently() {
 unanswered_message() { printf 'GitHub gave no usable answer about %s/%s, so its copy stays as it is.' "${owners[$1]}" "${names[$1]}"; }
 
 states=() actions=() kinds=() messages=() branches=() commits=() plan_trees=() dashboard_trees=() candidates=()
+# The public repository that is asked beside those GitHub refuses, to tell a refusal from an outage: the first listed
+# one that answers as public and has a commit, or actions/checkout when none does.
 control=actions/checkout
 control_found=no
 

@@ -44,6 +44,7 @@ class ReportScriptTest {
         runner.work.deleteRecursively()
         runner.work.resolve("results").mkdirs()
         runner.work.resolve("plan.json").writeText(
+            //language=JSON
             """{"notice": ${quoted(notice)}, "troubles": $troubles, "repositories": [${entries.joinToString()}]}""",
         )
     }

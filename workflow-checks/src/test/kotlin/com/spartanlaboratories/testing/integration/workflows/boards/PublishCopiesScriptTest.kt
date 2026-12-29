@@ -56,6 +56,7 @@ class PublishCopiesScriptTest {
     private fun plan(vararg actions: Pair<String, String>) {
         runner.work.mkdirs()
         runner.work.resolve("plan.json").writeText(
+            //language=JSON
             """{"repositories": [${actions.joinToString { (name, action) -> """{"owner": "Org", "name": "$name", "action": "$action"}""" }}]}""",
         )
     }

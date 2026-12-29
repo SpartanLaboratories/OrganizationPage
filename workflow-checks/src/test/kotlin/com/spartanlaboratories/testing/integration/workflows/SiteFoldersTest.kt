@@ -49,6 +49,7 @@ class SiteFoldersTest {
      * step is an input or, when that is empty, the text beside it, and an output is one of the step's own.
      */
     private fun folders(inputs: Map<String, String>): Map<String, String> {
+        //language=RegExp
         val variables = Regex("""(?m)^ {8}(\w+): \$\{\{ inputs\.(\w+) \|\| '([^']*)' }}$""").findAll(action)
             .map { it.destructured }.associate { (name, input, default) -> name to inputs.getValue(input).ifEmpty { default } }
         assertEquals(2, variables.size, "the variables of the step were not found")
@@ -66,7 +67,9 @@ class SiteFoldersTest {
         check(finished) { "The step did not finish." }
         assertEquals(0, process.exitValue(), log.readText())
         val left = handedOver.readLines().associate { it.substringBefore('=') to it.substringAfter('=') }
+        //language=RegExp
         val step = Regex("""(?m)^ {6}id: (\S+)$""").findAll(action).single().groupValues[1]
+        //language=RegExp
         return Regex("""(?m)^ {2}(\w+):\n {4}description: .*\n {4}value: \$\{\{ steps\.(\w+)\.outputs\.(\w+) }}$""").findAll(action)
             .map { it.destructured }.associate { (name, from, output) ->
                 assertEquals(step, from, "the step that $name is read from")

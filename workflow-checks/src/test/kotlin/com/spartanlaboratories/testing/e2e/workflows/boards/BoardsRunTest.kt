@@ -101,6 +101,7 @@ class BoardsRunTest {
         val games = if (ofGames.isEmpty()) "" else """{"owner": "Games", "repositories": [$entries]}"""
         write(
             "docs/plans/org-work-board/board.json",
+            //language=JSON
             """{"schema": "org-work-board/2", "repositories": [{"owner": "Org", "name": "One"}], "organizations": [$games]}""",
         )
         git("add", "--all")

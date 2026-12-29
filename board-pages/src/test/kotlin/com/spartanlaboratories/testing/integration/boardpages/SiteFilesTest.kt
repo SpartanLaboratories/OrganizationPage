@@ -42,11 +42,13 @@ class SiteFilesTest {
     private val withoutPlans = LiveCopy("SpartanLabsGaming", "beta", "work/a", "bbbbbbbbbb", null, "d", "m", 3, 30, "2026-12-28T12:34:56Z")
     private val uncertain = LiveCopy("SpartanLaboratories", "HalfSent", null, null, null, null, "m", 3, 30, null)
 
+    //language=JSON
     private val repository = """{"owner":"SpartanLaboratories","name":"WebTools","state":"public","action":"publish","record":null,"branch":"master",
         "commit":"cccccccccc","plans":"p","dashboards":null,"files":7,"bytes":70,"unconverted":[],"trouble":null}"""
 
     private fun site(live: List<LiveCopy>, result: String?, repository: String = this.repository): Path {
         work.resolve("plan.json").writeText(
+            //language=JSON
             """{"commit":"c","made":"2026-12-30T08:23:41Z","pageMaker":"m","boardsDir":"/site/boards/","index":null,"indexStale":false,
                 "resend":"","notice":null,"troubles":[],"repositories":[$repository],"live":${planJson.encodeToString(live)}}""",
         )
@@ -71,6 +73,7 @@ class SiteFilesTest {
     @Test
     fun indexNamesEachCopyInOrderWithItsCommit() {
         val index = site(listOf(standing, withoutPlans), """{"name":"WebTools","result":"published","trouble":null}""").resolve("index.html").readText()
+        //language=RegExp
         val rows = Regex("<tr><td>.*</td></tr>").findAll(index).map { it.value }.toList()
         assertEquals(
             listOf("beta", "OrganizationPage", "WebTools"),

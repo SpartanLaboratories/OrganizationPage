@@ -23,6 +23,7 @@
 
   // Rule 2: a GitHub address of something a copy holds.
   function toCopy(url) {
+    // A query or a line anchor such as #L12 asks for a view that only GitHub has.
     if (url.hostname !== 'github.com' || url.search || /^#L\d/.test(url.hash)) return null;
     const [, owner = '', name = '', kind, ...rest] = url.pathname.split('/');
     if (kind !== 'blob' && kind !== 'tree') return null;

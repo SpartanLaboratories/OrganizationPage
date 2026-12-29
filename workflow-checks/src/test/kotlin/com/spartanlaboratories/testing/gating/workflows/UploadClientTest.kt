@@ -54,6 +54,7 @@ class UploadClientTest {
 
     @Test
     fun theDependencyNamesTheVersionOfTheFolder() {
+        //language=RegExp
         val dependencies = Regex(""""dependencies": \{ "basic-ftp": "([^"]+)" \}""")
         val text = folder.resolve("package.json").readText()
         assertEquals(version, dependencies.find(text)?.groupValues?.get(1), text)

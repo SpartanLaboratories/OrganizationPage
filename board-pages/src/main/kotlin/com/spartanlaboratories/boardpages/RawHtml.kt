@@ -75,6 +75,8 @@ private fun blockOf(node: Node): Node = generateSequence(node) { it.parent }.fir
 private fun cut(literal: String): List<Piece> = buildList {
     var textFrom = 0
     var at = literal.indexOf('<')
+    // Whether an end of a comment may still follow. Where none follows one place, none follows a later one, and without
+    // this the rest would be searched again for every "<!--".
     var commentsEnd = true
     fun piece(end: Int, piece: Piece?) {
         if (at > textFrom) add(Piece.Text(literal.substring(textFrom, at)))

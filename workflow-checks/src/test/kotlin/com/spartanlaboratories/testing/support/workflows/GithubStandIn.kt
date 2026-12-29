@@ -27,7 +27,7 @@ class Committed(val content: ByteArray, val mode: String = "100644") {
 /**
  * GitHub for the scripts a [ScriptRunner] starts. `curl` gets answers for `api.github.com` and `github.com` from a
  * table and reaches every other address itself; `git` reads local bare repositories in place of `github.com`; `sleep`
- * returns at once. All three write their calls down.
+ * returns at once. Written down are the calls of `curl` for GitHub, of `git ls-remote` and `git fetch`, and of `sleep`.
  *
  * @param runner whose scripts are to see it.
  */
@@ -133,9 +133,11 @@ class GithubStandIn(private val runner: ScriptRunner) {
      *
      * @param repository its owner and name with a slash between them.
      * @param branch its default branch.
+     * @return the answer.
      */
     fun publicAnswer(repository: String, branch: String = "main") = GithubAnswer(
         200,
+        //language=JSON
         """{"full_name": "$repository", "private": false, "visibility": "public", "disabled": false, "default_branch": "$branch"}""",
     )
 
@@ -148,7 +150,8 @@ class GithubStandIn(private val runner: ScriptRunner) {
     fun gitFails(command: String, times: Int) = runner.standInFile("fail-$command").writeText("x\n".repeat(times))
 
     /**
-     * Makes a public repository with one commit, or adds a commit to it. Both doors answer for it as usual.
+     * Makes a public repository with one commit, or puts a new commit in the place of what its branch holds. No
+     * commit has a parent. Both doors answer for it as usual.
      *
      * @param repository its owner and name with a slash between them.
      * @param files what the commit holds, by path. Any name git can store is possible.

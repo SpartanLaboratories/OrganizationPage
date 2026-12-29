@@ -27,6 +27,7 @@ class PageSafetyTest {
                 "secure", "securityLevel", "startOnLoad", "maxTextSize", "suppressErrorRendering", "maxEdges", "themeCSS",
                 "dompurifyConfig",
             ),
+            //language=RegExp
             Regex("'([^']*)'").findAll(secured).map { it.groupValues[1] }.toList(),
         )
     }

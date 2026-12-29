@@ -79,7 +79,10 @@ internal fun run(command: Command): Result<Unit> = when (command) {
     is Command.Site -> writeIndex(command)
 }
 
-/** The report of `pages`: what `limit.sh` puts into the plan. */
+/**
+ * The report of `pages`, written as JSON in UTF-8. `limit.sh` reads it: every copy to be sent has to be in it, and the
+ * unconverted documents of each go into the plan. The files and bytes `limit.sh` counts for itself.
+ */
 @Serializable
 private data class PagesReport(val copies: List<CopyReport>)
 
@@ -89,7 +92,7 @@ private data class CopyReport(val name: String, val files: Int, val bytes: Long,
 private fun writePages(command: Command.Pages): Result<Unit> = readPlan(command.plan).mapCatching { plan ->
     val copies = plan.repositories.filter { it.action == Action.PUBLISH }
     logger.info { "Making the pages of ${copies.size} copies." }
-    // Also when nothing is prepared: what packs the work expects the folder.
+    // Made also when there is no copy to write: the workflow packs this folder, and tar fails when it is missing.
     command.out.createDirectories()
     val written = copies.map { copy ->
         val report = writeCopy(copy, plan.made, command.source.resolve(copy.name), command.out.resolve(copy.name)).getOrThrow()

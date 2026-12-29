@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Works out the folder of the boards and refuses one that could reach the site, staging or the documents.
-# Reads PRODUCTION_REMOTE_DIR, STAGING_REMOTE_DIR and DOCS_REMOTE_DIR (may be empty). Leaves the output boards_dir.
+# Reads PRODUCTION_REMOTE_DIR, STAGING_REMOTE_DIR and DOCS_REMOTE_DIR, of which only the last may be empty. Leaves the
+# output boards_dir.
 # Folders are compared as resolved text, and nothing on this machine is consulted.
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"

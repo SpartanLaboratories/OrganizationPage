@@ -94,6 +94,7 @@ class UploadFolderTest {
     private fun writePlan(name: String, action: String, record: String?, resend: String, boardsDir: String, index: String?) {
         runner.work.mkdirs()
         runner.work.resolve("plan.json").writeText(
+            //language=JSON
             """{"boardsDir": "$boardsDir", "made": "2026-12-30T08:23:41Z", "pageMaker": "maker", "index": ${quoted(index)}, "resend": "$resend",
                 "repositories": [{"owner": "Org", "name": "$name", "action": "$action", "record": ${quoted(record)},
                 "branch": "main", "commit": "c1", "plans": "t1", "dashboards": null}]}""",
@@ -247,6 +248,7 @@ class UploadFolderTest {
     fun publishesTheIndexBesideTheCopies() {
         publish(first)
         val files = mapOf("index.html" to "all boards", "_site/links.js" to "l", "_site/mermaid-1/m.js" to "m")
+        //language=JSON
         val copies = """[{"name": "One", "commit": "c1"}]"""
         val run = index(files, copies)
         assertEquals(0, run.exitCode, run.output)
@@ -264,8 +266,10 @@ class UploadFolderTest {
     fun leavesTheCopiesAloneWhateverTheIndexsRecordNames() {
         publish(first)
         val files = mapOf("index.html" to "all boards", "_site/links.js" to "l")
+        //language=JSON
         val copies = """[{"name": "One", "commit": "c1"}]"""
         listOf("One/index.html", "docs/x", "../index.html", "_site/../One/index.html").forEach { path ->
+            //language=JSON
             val stray = """{"path": "$path", "size": 1, "sha256": "${"0".repeat(64)}"}"""
             boards.resolve("record.json").writeText("""{"complete": true, "files": [$stray], "copies": []}""")
             val run = index(files, copies)

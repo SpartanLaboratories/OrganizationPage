@@ -9,6 +9,8 @@ import java.net.URLEncoder
 /** The two folders of a repository that are copied to the site. Everything else of it stays on GitHub. */
 internal val copiedFolders: List<String> = listOf("docs/plans", "docs/dashboards")
 
+// An address that begins with a scheme: a letter, then letters, digits, "+", "." or "-", up to the first colon.
+//language=RegExp
 private val withScheme = Regex("""^[A-Za-z][A-Za-z0-9+.-]*:""")
 
 /**
@@ -22,7 +24,12 @@ internal fun percentEncodePath(path: String): String = path.split('/').joinToStr
     URLEncoder.encode(part, Charsets.UTF_8).replace("+", "%20").replace("*", "%2A")
 }
 
-/** Whether a file name is a Markdown document's, whatever its letter case. */
+/**
+ * Whether a file is a Markdown document by its name, whatever the letter case. Pure.
+ *
+ * @param name the file's name, or a path that ends with it.
+ * @return whether it ends with `.md`.
+ */
 internal fun isDocument(name: String): Boolean = name.endsWith(".md", ignoreCase = true)
 
 /**
@@ -87,5 +94,6 @@ internal class DocumentLinks(
 
     /** A part as the file is named. One that is not properly encoded is taken as it stands. */
     private fun decoded(part: String): String =
+        // URLDecoder reads form data, where a plus is a space. In a path it is a plus.
         if ('%' !in part) part else runCatching { URLDecoder.decode(part.replace("+", "%2B"), Charsets.UTF_8) }.getOrDefault(part)
 }

@@ -12,7 +12,8 @@ allprojects {
     version = "0.1.0"
 }
 
-// The API reference of all three modules, aggregated into one publication (build/dokka/html).
+// The API reference of shared, server and web, aggregated into one publication (build/dokka/html). The other two
+// modules have none: board-pages is a program without a public API, and workflow-checks holds only tests.
 dependencies {
     dokka(project(":shared"))
     dokka(project(":server"))

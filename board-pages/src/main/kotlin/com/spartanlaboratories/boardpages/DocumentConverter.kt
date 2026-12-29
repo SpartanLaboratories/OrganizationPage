@@ -75,6 +75,8 @@ private val extensions = listOf(
     TaskListItemsExtension.create(),
 )
 
+// An address that leads off the site: one with a scheme, or one that begins with "//" and so names a host.
+//language=RegExp
 private val otherHost = Regex("""^(?:[A-Za-z][A-Za-z0-9+.-]*:|//)""")
 
 /**
@@ -94,14 +96,16 @@ internal class DocumentConverter(private val links: LinkRewrite) {
      * Converts one document. The same text gives the same page.
      *
      * @param markdown the document's text.
-     * @return the page's content, or the failure when the document goes past a limit of the converter: too many table
-     *   cells, or nested too deeply.
+     * @return the page's content, or the failure when the document cannot be converted: a table has more cells than the
+     *   Markdown library reads, or it is nested too deeply.
      */
     fun convert(markdown: String): Result<Page> = runCatching {
         val document = parser.parse(markdown)
         val findings = Findings().also(document::accept)
         val rendered = rendererFor(findings.anchors, rawHtmlReplacements(document)).render(document)
         Page(cleaned(rendered), findings.hasDiagram)
+        // Only the document's own nesting overflows the stack here. Any other error, such as a lack of memory, says
+        // nothing about the document, which must not pass for one that cannot be converted.
     }.onFailure { if (it is Error && it !is StackOverflowError) throw it }
 
     private fun rendererFor(anchors: Map<Node, String>, rawHtml: Map<Node, String>): HtmlRenderer = HtmlRenderer.builder()

@@ -38,6 +38,7 @@ class FetchScriptTest {
     @AfterTest
     fun close() = runner.close()
 
+    //language=JSON
     private fun entry(repository: String, commit: String) = """{"owner": "${repository.substringBefore('/')}",
         "name": "${repository.substringAfter('/')}", "state": "public", "action": "publish", "record": null,
         "branch": "main", "commit": "$commit", "plans": null, "dashboards": null, "files": null, "bytes": null,
@@ -47,6 +48,7 @@ class FetchScriptTest {
     private fun start(vararg commits: Pair<String, String>, standing: List<String> = emptyList(), stale: Boolean = false): ScriptRun {
         runner.work.mkdirs()
         runner.work.resolve("plan.json").writeText(
+            //language=JSON
             """{"indexStale": $stale, "troubles": [], "live": [${standing.joinToString { """{"name": "$it"}""" }}],
                 "repositories": [${commits.joinToString { (repository, commit) -> entry(repository, commit) }}]}""",
         )

@@ -86,6 +86,7 @@ object BoardsWorkflow {
      * The step with a name.
      *
      * @param name a name that one step of the whole file has.
+     * @return the step.
      * @throws RuntimeException when none has it, or more than one.
      */
     fun step(name: String): Step = steps.single { it.name == name }
@@ -95,6 +96,7 @@ object BoardsWorkflow {
      *
      * @param opening the line that opens it, whole.
      * @param within the lines it is looked for in.
+     * @return the lines, their indentation kept.
      * @throws IllegalStateException when no line is [opening].
      */
     fun block(opening: String, within: List<String> = lines): List<String> {
@@ -108,6 +110,7 @@ object BoardsWorkflow {
      * Lines of the form `key: value` as a map.
      *
      * @param lines the lines, whatever their indentation.
+     * @return the value by the key, both without the spaces around them.
      */
     fun entries(lines: List<String>): Map<String, String> =
         lines.filter { it.isNotBlank() }.associate { it.substringBefore(':').trim() to it.substringAfter(':').trim() }

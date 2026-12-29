@@ -125,6 +125,7 @@ class BoardsWorkflowTest {
         val limits = uploads.map { step(it).value("timeout-minutes")!!.toInt() }
         val lastStart = step("Upload the copies").value("run")!!.substringAfterLast(' ').toInt()
         val script = File("../.github/scripts/boards/publish-copies.sh").readText()
+        //language=RegExp
         val each = Regex("""\btimeout (\d+)m\b""").findAll(script).single().groupValues[1].toInt()
         assertTrue(lastStart + each + 4 <= limits.first(), "a copy may be started after $lastStart minutes and take $each")
         val job = jobs.getValue("publish").single { it.startsWith("    timeout-minutes: ") }.substringAfter(": ").toInt()
@@ -188,6 +189,7 @@ class BoardsWorkflowTest {
 
     @Test
     fun everyScriptItNamesExists() {
+        //language=RegExp
         val named = Regex("""\.github/scripts/boards/[A-Za-z.-]+""").findAll(lines.joinToString("\n")).map { it.value }.toList()
         assertEquals(7, named.distinct().size, "$named")
         named.forEach { assertTrue(File("../$it").isFile, it) }

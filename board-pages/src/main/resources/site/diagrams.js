@@ -6,12 +6,14 @@
   const system = matchMedia('(prefers-color-scheme: dark)');
   const chosen = () => { try { return localStorage.getItem('dashboards-theme'); } catch { return null; } };
   const theme = () => (chosen() ?? (system.matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'default';
+  // The first word of such a diagram, behind any comment lines that begin with "%%".
   const semicolonsEndStatements = /^\s*(?:%%[^\n]*\n\s*)*(?:sequenceDiagram|stateDiagram(?:-v2)?)\b/;
   let drawn;
   let queue = Promise.resolve();
 
   // In sequence and state diagrams a semicolon ends the statement. Behind a colon the author means it as text, and
-  // Mermaid reads "#59;" as that. Only what is handed to Mermaid changes.
+  // Mermaid reads "#59;" as that. A code that is already written, such as "#35;", stays. Only what is handed to Mermaid
+  // changes.
   function drawable(text) {
     if (!semicolonsEndStatements.test(text)) return text;
     return text.split('\n').map((line) => {

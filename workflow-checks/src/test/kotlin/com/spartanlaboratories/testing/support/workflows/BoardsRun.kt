@@ -125,6 +125,7 @@ class BoardsRun(
         }
 
         private fun holds(condition: String): Boolean = condition.removePrefix("\${{ ").removeSuffix(" }}").split(" && ").all { term ->
+            //language=RegExp
             val comparison = Regex("""([\w.-]+) ([!=])= '([^']*)'""").matchEntire(term)
             when {
                 term == "!cancelled()" -> true
@@ -136,6 +137,7 @@ class BoardsRun(
         /** A value of the file with its expressions worked out. */
         private fun filled(value: String): String = Regex("""\$\{\{ (.*?) }}""").replace(value.removeSurrounding("'")) { found ->
             val expression = found.groupValues[1]
+            //language=RegExp
             val withDefault = Regex("""(vars\.\w+) \|\| '([^']*)'""").matchEntire(expression)
             if (withDefault == null) valueOf(expression) else withDefault.destructured.let { (name, default) -> valueOf(name).ifEmpty { default } }
         }

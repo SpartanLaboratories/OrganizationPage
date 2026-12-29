@@ -9,7 +9,9 @@ source "$here/common.sh"
 rm -rf "$work/source"
 mkdir -p "$work/source" "$work/git"
 
-# Names what the tree listing alone shows must not be published, as one JSON string for each path.
+# Names what the tree listing alone shows must not be published, as one JSON string for each path: what is no regular
+# file, and a path with anything but printable ASCII, with a backslash or "##[", or with a part that is empty, "." or
+# ".." or ends with a space.
 refused_entries='
   split("\u0000") | map(select(. != "") | {mode: .[:6], path: .[index("\t") + 1:]})
   | map(select((.mode != "100644" and .mode != "100755") or (.path | test("\\A[\\x20-\\x7e]+\\z") | not)
@@ -17,6 +19,9 @@ refused_entries='
   | .[].path'
 
 # Leaves the commit in $work/git/<name>, taking up what the comparison fetched: have_commit <owner> <name> <commit>.
+# Up to three fetches, ten seconds apart. The repository leaves out the files' contents, and git would ask GitHub for a
+# missing object by itself, one at a time and outside these attempts. With GIT_NO_LAZY_FETCH, here and below, it fails
+# instead.
 have_commit() {
   local time
   if GIT_NO_LAZY_FETCH=1 git -C "$work/git/$2" cat-file -e "$3^{tree}" 2> /dev/null; then return 0; fi
@@ -28,6 +33,7 @@ have_commit() {
 }
 
 # Fetches the contents of every listed file in one request: have_contents <name>, with the ids in $work/wanted.
+# One attempt, which is stopped after 300 seconds.
 have_contents() {
   timeout 300 git -C "$work/git/$1" -c fetch.negotiationAlgorithm=noop -c fetch.fsckObjects=true fetch --quiet \
     --no-tags --no-write-fetch-head --recurse-submodules=no --filter=blob:none --stdin origin < "$work/wanted"
@@ -35,6 +41,7 @@ have_contents() {
 
 # take <owner> <name> <commit>: writes the repository's files. When it cannot, $kind and $message say why. It is
 # called as a condition, where a command that fails ends nothing by itself, so each one's failure is asked for.
+# The contents get up to three attempts, ten seconds apart, the later two over a repository fetched anew.
 take() {
   local bare="$work/git/$2" target="$work/source/$2" time taken=no meta path id found
   kind=fetch message="The files of $1/$2 could not be fetched from GitHub or checked."
