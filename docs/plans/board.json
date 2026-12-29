@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/OrganizationPage",
-  "generated": "2026-12-29T22:25:27Z",
+  "generated": "2026-12-29T22:51:55Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "4f6f6b0"
+    "sha": "e62a118"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -2645,7 +2645,8 @@
     {
       "issue": 130,
       "title": "Publish every repository's committed dashboards on the website",
-      "state": "OPEN",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
       "created": "2026-12-29",
       "parent": null,
       "waitsOn": [],
@@ -3886,16 +3887,6 @@
       "system": "deployment"
     },
     {
-      "issue": 130,
-      "title": "Publish every repository's committed dashboards on the website",
-      "labels": [
-        "enhancement",
-        "type: feature"
-      ],
-      "created": "2026-12-29",
-      "system": "boards-publish"
-    },
-    {
       "issue": 124,
       "title": "No workflow builds the Docker image",
       "labels": [],
@@ -4205,8 +4196,10 @@
     },
     {
       "issue": 130,
-      "state": "OPEN",
-      "created": "2026-12-29"
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-12-29",
+      "closedAt": "2026-12-29"
     },
     {
       "issue": 131,
