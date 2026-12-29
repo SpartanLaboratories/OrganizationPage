@@ -57,7 +57,7 @@ go live as soon as the service stands. The seam arrives with the look, not befor
 **The work** is 45 units in three repositories: 27 new issues, and 18 that exist, six of them amended.
 Seven more issues of the library are amended and one is closed. Those eight are no units
 ([section 10](#10-decomposition)). [Section 3](#3-assumptions) lists what the design takes as given.
-[Section 12](#12-considerations) holds the two calls that are left for a person.
+No call is open ([section 12](#12-considerations)).
 
 ## 1. Requirements
 
@@ -180,9 +180,9 @@ were otherwise.
 | 32 | A released drawing is committed in the website's repository. A drawing of more than 5 MB a version, which today means Compose alone, is downloaded when the site is built and checked against a committed hash. | Each Compose version adds about 15 MB to the repository for good. |
 | | **The library** | |
 | 33 | The library's first release goes out with a file for Node.js alone. The file for a browser follows in a later release, before anything of the website loads the library. | A file for a browser in the first release would hold that release back, and nothing of the website needs it so early. |
-| 34 | GitHub's setting that makes releases unchangeable is switched on in `.dashboards` after its first release and before that later one. It takes administrator rights to that repository ([Consideration 1](#12-considerations)). | A released file could be changed after the website has taken it. The committed hash would show it, and the download of a large drawing would fail. |
+| 34 | GitHub's setting that makes releases unchangeable is switched on in `.dashboards` after its first release and before that later one. It takes administrator rights to that repository ([7.5](#75-what-a-person-does-by-hand)). | A released file could be changed after the website has taken it. The committed hash would show it, and the download of a large drawing would fail. |
 | 35 | The changes made to today's pages are thrown away when the look has taken over. The parts of the page that read the address, follow the data, show whether the board is live and hand over are written apart, and stay. | They are written twice. |
-| 36 | The web pages in Kotlin get version numbers of their own, and Compose for the website is released as soon as its web application is built. Neither waits for the desktop applications ([Consideration 2](#12-considerations)). | Both wait for the Compose desktop application. |
+| 36 | The web pages in Kotlin get version numbers of their own, and Compose for the website is released as soon as its web application is built. Neither waits for the desktop applications. The Kotlin library itself is still first released with `.dashboards` issue 31, after the Compose desktop application. | Both wait for the Compose desktop application. |
 | 37 | The build framework is asked for two things that have no issue yet: a convention for a program that runs in a browser, and one for Compose. Its issue 15 already names the JavaScript target. | The Kotlin drawings wait, and the look in JavaScript goes on drawing. |
 | 38 | Once the Kotlin version does everything the JavaScript library does, nothing new uses that library. Retiring it is a later call. Its last versions stay on the site for the closed boards they drew, until the web pages in Kotlin draw those boards the same. | Retired earlier, the library would leave those closed boards with no drawing. |
 | | **Later, or not at all** | |
@@ -656,7 +656,7 @@ committed page stays, and a closed board needs it until its repository accepts a
 | The same application for the live service, with a token of its own. The sender is given both tokens. | the hosting account; the sender's own store of secrets | the last piece of `live-service` |
 | The private repository, and the sender's access to it. | GitHub, by an owner | the first real board is sent |
 | The name `staging.`, led to a folder of its own, with a certificate that covers it. | the hosting account and its DNS | `staging-host` can land |
-| Immutable releases in `.dashboards`. | GitHub, with administrator rights to the repository | the release of `browser-file` ([Consideration 1](#12-considerations)) |
+| Immutable releases, switched on in `.dashboards` once `js-first-release` is out. | GitHub, with administrator rights to the repository | the release of `browser-file` |
 | Each release of `.dashboards` that a unit makes: `browser-file`, `look-drawing`, the pieces of `look-whole-boards`, `state-board-kind`, `look-state-boards`, `html-drawing`, `kotlin-state-boards`, `compose-web-app`. About a dozen. | GitHub, when a person says so | the unit that takes its file |
 | The approval of each deployment of the site. Later: the server, and the move of the two names. | GitHub; the hosting | each landing here; `own-server` |
 
@@ -689,6 +689,10 @@ committed page stays, and a closed board needs it until its repository accepts a
 | A plain JavaScript service | The smallest program now, written again in Kotlin at the move, with a second toolchain to test it. | the hosting does not run the compiled one (line 31) |
 | Ended boards removed from the service | The hand-over, given-up work and the desktop applications each need a board's last document. | every reader were a page of the site |
 | The contract of a drawing in the website's repository | Drawings are built and tested in the library, which must not depend on the website. | the website built the drawings |
+| Immutable releases from the library's first release on | The website does not take that release. While the setting is off, a release whose file went wrong can be deleted and made again as `0.1.0`. Once it is on, that version is used up. | the website took the file of the first release |
+| No immutable releases | A released file could be replaced after the website has taken it, and the build, which downloads the Compose folder each time, would then fail. | every drawing were committed, and nobody else took a release |
+| The web pages in Kotlin and Compose for the website released only after the Compose desktop application, with issues 31 and 32 of `.dashboards` as they were filed | The desktop would come before the website. It also closes a circle: issue 32 would wait for a check on the website, and the website for issue 32. | the desktop came first |
+| The Kotlin library released ahead of its applications, with the web pages in Kotlin on its version line | The library would stand on Maven Central before an application has run it. The website needs only a drawing's folder. | a Kotlin program outside the repository needed the library early |
 
 ## 10. Decomposition
 
@@ -720,7 +724,7 @@ tracking issue it belongs to.
 | 4 | `live-service` | OrganizationPage | new, tracking | The write interface's description and its table of cases. The service with its tests, two processes writing one document among them. Its deployment as an artifact of its own, through staging and approval. The third publication in rule 10, and the documents. It goes live only after the week of running has shown nothing against it. | `hosting-trials`; `store-contract` | — |
 | 5 | `live-pages` | OrganizationPage | new, tracking | `/view/`: the lasting parts of a board's page, in a module of their own. Today's three pages on them, driven by one script: the held-back sentence, the two numbers, the links, the organization's board as one document. The hand-over. `links.js` of the copies. | `live-service` | — |
 | | **The plain drawing, tried on live data** | | | | | |
-| 6 | `browser-file` | `.dashboards` | new | One ES module that a browser loads. The plain drawing as a public function. A drawn board changed in place. The version and the schemas it reads. A test in a browser. The release. | `js-first-release` | — |
+| 6 | `browser-file` | `.dashboards` | new | One ES module that a browser loads. The plain drawing as a public function. A drawn board changed in place. The version and the schemas it reads. A test in a browser. The release, made with immutable releases switched on ([7.5](#75-what-a-person-does-by-hand)). | `js-first-release` | — |
 | 7 | `trial-page` | OrganizationPage | new | `/try/dashboards-js/`: the plain drawing on live data, on the same lasting parts. The folder of released files, the list of their hashes, and the script that takes a release. It takes the fixes that are in the release, and waits for no other. | `live-pages`; `browser-file` (file) | — |
 | | **The boards' look, drawn by the JavaScript library** | | | | | |
 | 8 | `design-revision` | `.dashboards` | 43, amended | The whole revision of 7.3, with the answers of 7.4. Documents only. | — | — |
@@ -760,7 +764,7 @@ tracking issue it belongs to.
 | 38 | `compose-elements` | `.dashboards` | 25, kept | As filed. | `kotlin-view-state`; `compose-theme` | — |
 | 39 | `compose-marks` | `.dashboards` | 26, kept | As filed. | `compose-elements` | — |
 | 40 | `compose-workspace-view` | `.dashboards` | 27, kept | As filed. | `kotlin-view-state`; `kotlin-board-source`; `compose-elements` | — |
-| 41 | `compose-web-app` | `.dashboards` | 29, amended | The Web shell as a drawing: `start`, its frame page, its manifest. Released as a folder that draws all four boards. It also runs alone over the fixtures, where it is checked first. No local server. | `kotlin-work-board`; `kotlin-org-work-board`; `kotlin-plan-board-tabs`; `project-site`; `compose-marks`; `compose-workspace-view` | — |
+| 41 | `compose-web-app` | `.dashboards` | 29, amended | The Web shell as a drawing: `start`, its frame page, its manifest. Released as a folder that draws all four boards, the first release of the Compose applications' version line. It also runs alone over the fixtures, where it is checked first. No local server. | `kotlin-work-board`; `kotlin-org-work-board`; `kotlin-plan-board-tabs`; `project-site`; `compose-marks`; `compose-workspace-view` | — |
 | 42 | `compose-drawing` | OrganizationPage | new, tracking | Frames in Board view. The tests for WebGL2 and WasmGC. The server's rules for `.wasm`. The checked download of a large folder. The keyboard's way out. What visitors lose, named where it is chosen. | `look-takeover`; `compose-web-app` (file) | `web-pages-in-kotlin` |
 | | **Later** | | | | | |
 | 43 | `own-server` | OrganizationPage | new, tracking | A server of its own. The service on the `server` module, held by the same cases. The move of the two names. | `live-service` | — |
@@ -792,7 +796,7 @@ tracking issue it belongs to.
 | 2, the tracking issue of modules 2 and 3 | Loses issue 30. Gains the `js` target, the web pages in Kotlin and the Web shell as a drawing. |
 | 3, the tracking issue of module 4 | Names SpartanLabsBuildFramework issue 67 as what issue 33 waits for. |
 | 28, the Compose desktop application | Takes the desktop's window from issue 24. Needs SpartanLabsBuildFramework issue 67 (published). |
-| 31 and 32, the first releases of modules 2 and 3 | Lose issue 30. Issue 32 becomes the release that adds the desktop application. The web application is out by then, checked over the fixtures by `compose-web-app` and on the website by `compose-drawing`. |
+| 31 and 32, the first releases of modules 2 and 3 | Lose issue 30. Issue 31 stays the Kotlin library's first release. Issue 32 becomes the release that adds the desktop application. The web application is out by then, checked over the fixtures by `compose-web-app` and on the website by `compose-drawing`. |
 | 33 and 34, the SpartanUI application | Layout and Realisation are common code, so that a browser shell can use them. Issue 33 needs SpartanLabsBuildFramework issue 67 (published). |
 
 **The order.** A solid arrow is a need. A dotted arrow is order alone. First, the way to the look and to
@@ -934,36 +938,5 @@ Compose (line 15).
 
 ## 12. Considerations
 
-No part of the requirement is cut down. Two calls are left for a person.
-
-**1. When GitHub's immutable releases are switched on in `.dashboards`.**
-
-- *Facts.* The setting was off on 29 December 2026. It covers only releases published after the
-  switch, and it takes administrator rights to the repository to switch it. The website checks every
-  file it takes against a committed hash, and downloads the Compose folder at each build. While the
-  setting is off, a release whose file went wrong can be deleted and made again under its version. Once
-  it is on, that version is used up, and the next one has to go out.
-- *Options.* (a) Before the library's first release, issue 13. (b) After it, and before the release of
-  `browser-file`, the first one the website takes. (c) Not at all.
-- *Recommendation.* (b). Everything the website takes is then protected, and the first release, which
-  the website does not take, can still be made again as `0.1.0`.
-- *What would change it.* If every drawing were committed and none downloaded, (c) would cost the
-  website nothing. Other readers of a release would still be unprotected.
-
-**2. How the Kotlin drawings are released ahead of the desktop applications.**
-
-- *Facts.* In the library's design, the Kotlin library and the Compose applications are first
-  released after the Compose desktop application (issues 31 and 32), so that the library is not on
-  Maven Central before an application has run it. The website comes first, and it takes a drawing only
-  as a released folder. The Compose web application is checked on the website.
-- *Options.* (a) The web pages in Kotlin get a version line of their own. The Compose Web shell's
-  folder is released when issue 29 lands, as the first release of the Compose applications' line,
-  and issue 32 becomes the release that adds the desktop application. (b) Both wait for issues 31
-  and 32 as filed, and reach the website only after the desktop application. (c) The library's first
-  release moves ahead of the applications, and the web pages in Kotlin take its version. The Compose
-  folder is released as in (a).
-- *Recommendation.* (a). This design is written to it. The library itself still comes out with issue 31.
-  (b) puts the desktop before the website. It also closes a circle: issue 32 would wait for a check on
-  the website, and the website for issue 32.
-- *What would change it.* If a Kotlin program outside the repository needs the published library early,
-  (c) wins.
+No call is open: nothing in sections 1 to 11 waits for a decision. No part of the requirement is cut
+down.
