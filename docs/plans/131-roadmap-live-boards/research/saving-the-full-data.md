@@ -17,7 +17,7 @@ An answer has to meet these:
 
 - **Save in a private repository of the organization that holds board data and nothing else**, on one branch, written with `git commit` and `git push`. A visitor can read none of it. The sender needs no new service or account, and the site can later read it with a read-only credential.
 - **One commit for each update, at most one push every 10 seconds.** A push is two requests to git and none to the REST API. It carries all commits since the last one, so every update is kept and GitHub's recommended 6 pushes a minute is not passed.
-- **Growth is small because git stores differences.** Real board versions cost about 5 KB each. That is about 50 MB a month at 320 updates a day and 80 MB at 520. GitHub's 10 GB limit is 10 to 16 years away, and its advised 1 GB is 12 to 20 months away.
+- **Growth is small because git stores differences.** Real board versions cost about 5 KB each. That is about 50 MB a month at 320 updates a day and 80 MB at 520. The 10 GB that GitHub gives as its recommended maximum is 10 to 16 years away, and the 1 GB it calls ideal is 12 to 20 months away.
 - **Running work stands under `live/`, given-up work under `given-up/`.** A landed issue's folder is removed from `live/`; history keeps it. Giving up sends one last version with the status `abandoned`, which the library already draws, and moves the folder.
 - **Not the work's own branch, and not a public branch.** What is pushed there is public for good. In this repository, every push to a branch other than `main` also starts a CI run.
 - **Next best: a private bucket at a storage service** (Cloudflare R2). It keeps the data unreadable too, but adds an account and a secret, and stores a whole copy for every update.
@@ -29,13 +29,13 @@ How well each is established: **documented** (the maker's own documentation or a
 ### What the sender's cloud machine allows (documented, read on 29 December 2026)
 
 - Its git proxy "rejects branch deletions and pushes of anything other than a branch, such as a tag" ([cloud environments](https://code.claude.com/docs/en/cloud-environments.md#github-proxy)). So other refs and notes cannot be pushed from there.
-- The same proxy serves GitHub API requests only for repositories attached to the cloud session. A data repository has to be attached.
+- The same proxy serves GitHub API requests only for repositories attached to the cloud session. The documentation does not say whether a `git push` needs the same. The proxy's refusal for a repository that is not attached says that write access comes from attaching it (observed on 29 December 2026). So a data repository most likely has to be attached, and only a trial shows whether the sender can then push to it.
 - All other traffic goes through an HTTP/HTTPS proxy. FTP is not among what it carries, so the sender cannot write files to the hosting account itself.
 - A paused machine keeps its files and can later be reclaimed. Commits that were not pushed are then lost ([environment expired](https://code.claude.com/docs/en/claude-code-on-the-web.md#environment-expired)).
 
 ### GitHub's limits (documented, read on 29 December 2026)
 
-- [Repository limits](https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits): 10 GB on disk, 2 GB for a push, 100 MB for a file (1 MB recommended), and 6 pushes a minute (recommended).
+- [Repository limits](https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits): 10 GB on disk (a recommended maximum), 2 GB for a push, 100 MB for a file (1 MB recommended), and 6 pushes a minute (recommended).
 - [Large files](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github): ideally under 1 GB, under 5 GB strongly recommended. The same page says "Git is not designed to serve as a backup tool". That argues against dumping large changing files into git. These documents are small and textual, and their difference from version to version is small.
 - [Rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api): at most 80 content-creating requests a minute and 500 an hour, counted together with actions on the web pages. GitHub's list names REST and GraphQL and does not name git pushes.
 - A push to a branch runs the workflow files that the pushed commit holds. `.github/workflows/ci.yml` here runs on `push` with `branches-ignore: main`, so a data commit on a work branch would start a build and a Dokka run. Such runs are on record for branches of 29 December. The library's `ci.yml` runs on pushes to `main` only. A branch with no workflow files starts nothing.
@@ -100,7 +100,7 @@ The last row is what a store without differences pays. In git it would reach 10 
 | The work's own branch | anyone | for good; a landing that merges the branch puts every data commit in `main` | no |
 | Data branch in the same public repository | anyone; every full clone fetches it | for good | no |
 | Public data repository | anyone | for good | no |
-| **Private data repository** | members with access | until removed from outside the cloud | **yes** |
+| **Private data repository** | the organization's owners and security managers always; other members as far as its base permission or an access given to them allows | until removed from outside the cloud | **yes** |
 | Other refs or notes, public repository | anyone who lists refs | for good | cannot be pushed |
 | Release files, public repository | anyone (a draft release: those with push access) | while the release exists | 1,000 files |
 | Private bucket | holders of a key | until deleted | next best |
@@ -120,11 +120,11 @@ The last row is what a store without differences pays. In git it would reach 10 
 
 - **A branch that only grows cannot be trimmed by the sender.** Keep the data in its own repository, so that trimming it, or starting a new one and keeping the old one as an archive, touches no code.
 - **A rejected push must never be forced.** Fetch, keep the version with the higher counter for each document, commit and push again.
-- **A counter that restarts low silences a board.** The website may hold a counter that never reached the store. A new sender that reads only the store would send lower ones, and the service would ignore them. The next counter must be no lower than the time of day, or than what the service holds.
+- **A counter that restarts low silences a board.** The website may hold a counter that never reached the store. A new sender that reads only the store would send lower ones, and the service would ignore them. So a new sender asks the service what it holds and counts on from there. The time of day does not serve in its place: every rule that used the sender's clock failed once two clocks differed ([`write-interface.md`](write-interface.md), finding 7).
 - **Saved is not the same as sent.** Success on the website says nothing about the store, and the reverse. The sender reports the two apart.
 - **A commit is not saved until it is pushed.**
 - **Data is not the whole work.** Code that was not pushed is lost with the machine, whatever is done for the board's data.
-- **A private repository does not stop its readers from copying.** Every member with access reads every board in full. Later accounts have to be checked by the site, not by who holds its credential.
+- **A private repository does not stop its readers from copying.** Every member with access reads every board in full. The organization's base permission decides whether that is every member, so it is looked at when the repository is made. Later accounts have to be checked by the site, not by who holds its credential.
 - **A public store cannot be made private for what has left it.** A repository turned private leaves its [public forks public](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/what-happens-to-forks-when-a-repository-is-deleted-or-changes-visibility).
 
 ## Recommendation for this repository
@@ -166,7 +166,7 @@ Until a push succeeds, the data exists only on the machines of the work and of t
 3. Read `live/<owner>/<repository>/docs/plans/<issue folder>/plan.json`: its status, step, last time and `branch`. A recent time means that the work may still be running.
 4. Fetch and check out that code branch.
 5. Copy the issue's documents, and the shared boards, to the same paths in the working copy without committing, and draw the pages with the boards' own scripts.
-6. Continue sending. The counters come from `counters.json`, subject to the rule under Pitfalls.
+6. Continue sending. The counters come from what the service reports, as under Pitfalls; `counters.json` says what the last sender used.
 
 **When the work lands:** the commit at landing is the record. Once it is on the default branch, the sender removes the issue's folder from `live/` in one commit. History still holds every version.
 
@@ -193,21 +193,21 @@ Until a push succeeds, the data exists only on the machines of the work and of t
 ## Load-bearing claims
 
 1. "**Push restrictions**: the proxy rejects branch deletions and pushes of anything other than a branch, such as a tag. It doesn't limit which branches a push can update." [Cloud environments, GitHub proxy](https://code.claude.com/docs/en/cloud-environments.md#github-proxy), read 29 December 2026.
-2. "**Repository scope**: the proxy serves GitHub API requests for the repositories attached to the session." Same page and date.
+2. "**Repository scope**: the proxy serves GitHub API requests for the repositories attached to the session." Same page and date. **Unclear** for what rests on it: the sentence covers API requests, and no page read says that a `git push` to a second repository works once that repository is attached. A trial decides.
 3. "Cloud sessions in Anthropic-hosted environments run behind an HTTP/HTTPS network proxy for security and abuse prevention purposes." [Security proxy](https://code.claude.com/docs/en/cloud-environments.md#security-proxy), 29 December 2026.
 4. "**Unpushed commits and file edits**: Before you leave a session that can push to a repository, ask Claude to commit and push work you want to keep." (listed under "Not restored") [Environment expired](https://code.claude.com/docs/en/claude-code-on-the-web.md#environment-expired), 29 December 2026.
-5. "**On-disk size**: 10 GB" [Repository limits](https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits), 29 December 2026.
+5. "**On-disk size**: 10 GB" [Repository limits](https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits), 29 December 2026. A recommended maximum, not a hard limit.
 6. "**Push rate**: The recommended maximum limit is 6 pushes per minute per repository." Same page and date.
 7. "We recommend repositories remain small, ideally less than 1 GB, and less than 5 GB is strongly recommended." [About large files](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github), 29 December 2026.
 8. "In general, no more than 80 content-generating requests per minute and no more than 500 content-generating requests per hour are allowed. [...] Content creation limits include actions taken on the GitHub web interface as well as via the REST API and GraphQL API." [REST rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api), 29 December 2026.
-9. "Private repositories are only accessible to you, people you explicitly share access with, and, for organization repositories, certain organization members." [About repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories), 29 December 2026.
+9. "Private repositories are only accessible to you, people you explicitly share access with, and, for organization repositories, certain organization members." [About repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories), 29 December 2026. Those members are the owners, who have [admin access to every repository](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization), the [security managers](https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization), who can read all, and others by the [base permission](https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization) the owners set.
 10. "Clones a repository into a newly created directory, creates remote-tracking branches for each branch in the cloned repository" [git-clone](https://git-scm.com/docs/git-clone), 29 December 2026.
 11. "Usually, git push refuses to update a remote ref that is not an ancestor of the local ref used to overwrite it." [git-push](https://git-scm.com/docs/git-push), 29 December 2026.
-12. "Each workflow run will use the version of the workflow that is present in the associated commit SHA or Git ref of the event." [Triggering a workflow](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow), 29 December 2026.
+12. "Each workflow run will use the version of the workflow that is present in the associated commit SHA or Git ref of the event." [Workflows](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows), 29 December 2026.
 13. "Making a conditional request does not count against your primary rate limit if a `304` response is returned and the request was made while correctly authorized" [REST best practices](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api), 29 December 2026.
 14. "This endpoint supports blobs up to 100 megabytes in size." [Git blobs](https://docs.github.com/en/rest/git/blobs), 29 December 2026.
 15. "If you only rewrite your history and force push it, the commits with sensitive data may still be accessible elsewhere: In any clones or forks of your repository; Directly via their commit hashes in cached views on GitHub" [Removing sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository), 29 December 2026.
-16. "Spaceship services are not intended to be used for data backup or archiving purposes." [Hosting terms](https://www.spaceship.com/legal/hosting-tos/), search engine's text, 29 December 2026; the page answered `403` to a direct read.
+16. "Spaceship services are not intended to be used for data backup or archiving purposes." [Hosting terms](https://www.spaceship.com/legal/hosting-tos/), 29 December 2026. **Unclear:** the page answers `403` to a direct read, and only a search engine's text of it shows the sentence.
 17. "Up to 1000 release assets may be associated with a single release." [About releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases), 29 December 2026.
 18. "By default, buckets are never publicly accessible and will always require explicit user permission to enable." [R2 public buckets](https://developers.cloudflare.com/r2/buckets/public-buckets/), 29 December 2026.
 19. "The conditional headers on `PutObject` (such as `If-Match` and `If-None-Match`) are evaluated atomically against the committed bucket state" [R2 S3 API](https://developers.cloudflare.com/r2/api/s3/api/), 29 December 2026.
@@ -215,7 +215,7 @@ Until a push succeeds, the data exists only on the machines of the work and of t
 
 ## Gaps
 
-- **Not tried: the sender pushing to a second, private repository from a cloud machine.** The documentation allows it for an attached repository. Whether a repository can be attached to the sender's running cloud session, and pushed to, decides the recommendation.
+- **Not tried: the sender pushing to a second, private repository from a cloud machine.** The documentation does not say that it works. Whether a repository can be attached to the sender's running cloud session, and pushed to, decides the recommendation.
 - **Whether a private repository is acceptable.** The repositories concerned are all public. This one would be private for as long as it holds unlanded boards.
 - **What "the whole data" covers.** This answer takes it to be a board's data documents. Progress notes under `docs/plans/.live/`, and documents a board links to that are not yet committed, would be further files: they could stand in the same store, but were not measured.
 - **How the documents reach the sender** is not settled here. What never reaches the sender is not saved.

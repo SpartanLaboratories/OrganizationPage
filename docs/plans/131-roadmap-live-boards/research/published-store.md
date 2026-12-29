@@ -22,7 +22,8 @@ organization's work board follows each repository's boards; and the changes to `
   cache without asking, so every reader revalidates. The host sends no `ETag`, so two index writes within one second
   can leave a reader stale until the next write, so the index is written at most once a second.
 - **Age is measured on the server's clock**: times the service writes into the index, held against the `Date` header of
-  the answer. The visitor's clock is not used.
+  the answer. The visitor's clock is not used. When the data stands under another host name than the page, the server has
+  to send `Access-Control-Expose-Headers: Date`, or the page cannot read that header.
 - **The organization's work board lists its own document and names the repositories' `board.json` documents it also
   reads.** A change in one run then costs 9 to 31 KB, against 100 KB for the whole organization document.
 - **`board-index/1` changes while it is still Experimental**: a document may say where its bytes stand (`at`), the two
@@ -165,7 +166,8 @@ made from the exchanges above.
 ```
 <live>/index.json        the one name a reader knows
 <live>/d/<sha256>.json   one file for each revision of a document, never written twice
-<live>/.htaccess         Cache-Control: no-cache for index.json; long and immutable for d/
+<live>/.htaccess         Cache-Control: no-cache for index.json; long and immutable for d/;
+                         Access-Control-Expose-Headers: Date, for pages under another host name
 ```
 
 - A change: write `d/<sha256>.json` under a temporary name and rename it; then write the index the same way.
@@ -302,7 +304,7 @@ notice can be added without changing the store: an optional index field naming a
 | A following reader in JavaScript | `.dashboards` | the contract change |
 | The org work board's definition reads further documents | `.dashboards` | the contract change |
 | The same reader and definition in Kotlin | `.dashboards` | the Kotlin units that own the Board source and the definitions |
-| Trials on the account: headers from `.htaccess`, 304 and compression for `.json`, any limit per address | OrganizationPage | a test folder the web server serves |
+| Trials on the account: headers from `.htaccess`, `Date` read by a page of another name, 304 and compression for `.json`, any limit per address | OrganizationPage | a test folder the web server serves |
 | The service writes the store: content names, renames, one index write a second, clean-up | OrganizationPage | what the host allows an application; the write interface; the address |
 | Today's pages follow the store | OrganizationPage | the service |
 | A sign of life while a run is quiet, at intervals under 5 minutes; repository boards trimmed by the organization board's rule | the boards' own scripts, kept outside these repositories | the write interface |
@@ -336,15 +338,17 @@ notice can be added without changing the store: an optional index field naming a
    [TUF specification §6.2.1](https://theupdateframework.github.io/specification/latest/), 1.0.37, 8 October 2026.
 9. "A CORS-safelisted response-header name, given a list of header names list, is a header name that is a
    byte-case-insensitive match for one of `Cache-Control` `Content-Language` `Content-Length` `Content-Type` `Expires`
-   `Last-Modified` `Pragma`". `Date` is not among them. [Fetch standard](https://fetch.spec.whatwg.org/), 21 December
-   2026.
+   `Last-Modified` `Pragma` Any item in list that is not a forbidden response-header name." The list is taken from
+   `Access-Control-Expose-Headers`, and the forbidden names are `Set-Cookie` and `Set-Cookie2`. So a page of another
+   origin cannot read `Date` by default, and can once the server sends `Access-Control-Expose-Headers: Date`.
+   [Fetch standard](https://fetch.spec.whatwg.org/), 21 December 2026.
 10. "The page has been hidden for more than 5 minutes." (one condition, after which) "the browser will check timers in
     this group once per minute." [Chrome 88 timer throttling](https://developer.chrome.com/blog/timer-throttling-in-chrome-88),
     January 2021.
 11. "Firefox for Android has a minimum timeout of 15 minutes for inactive tabs and may unload them entirely."
     [MDN, `setTimeout`](https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout), modified 26 October 2026.
 12. "In the frozen state the browser suspends execution of freezable tasks in the page's task queues until the page is
-    unfrozen." [Page Lifecycle API](https://developer.chrome.com/docs/web-platform/page-lifecycle-api), updated
+    unfrozen." [Chrome, page lifecycle](https://developer.chrome.com/docs/web-platform/page-lifecycle-api), updated
     16 October 2026. Also: "From Chrome 133 (February 2025), eligible CPU-intensive background tabs will be frozen when
     Energy Saver mode is active."
     [Freezing on Energy Saver](https://developer.chrome.com/blog/freezing-on-energy-saver), 20 January 2025.

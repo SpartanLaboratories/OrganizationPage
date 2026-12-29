@@ -91,7 +91,8 @@ that are quiet or end, with a token being replaced, and with the service moving 
 11. **ModSecurity's recommended settings refuse a body over 131,072 bytes that holds no file, and answer `400` to a
     body its parser cannot read**
     ([`modsecurity.conf-recommended`, v3.0.14](https://github.com/owasp-modsecurity/ModSecurity/blob/v3.0.14/modsecurity.conf-recommended)).
-    The same file ships in detection-only mode. What this host runs is not known.
+    The same file ships in detection-only mode. These settings are of ModSecurity's own engine, and LiteSpeed has
+    another. What this host runs is not known.
 
 ### Tokens
 
@@ -108,7 +109,7 @@ that are quiet or end, with a token being replaced, and with the service moving 
 ### State that outlives its sender
 
 15. **A store of last known values keeps them for ever unless someone removes them.** One source, the product's own
-    warning: [Pushgateway's README](https://github.com/prometheus/pushgateway/blob/v1.11.2/README.md) (v1.11.2).
+    warning: [When to use the Pushgateway](https://prometheus.io/docs/practices/pushing/).
 16. **A deletion that forgets its number lets a late write back.** Elasticsearch keeps a deleted document's version
     for 60 seconds by default
     ([Delete API](https://www.elastic.co/guide/en/elasticsearch/reference/8.19/docs-delete.html), 8.19). Keep the number.
@@ -364,7 +365,8 @@ file move stay in `server`.
     [KIP-98](https://cwiki.apache.org/confluence/display/KAFKA/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging),
     read 29 December 2026.
 15. "The Pushgateway never forgets series pushed to it and will expose them to Prometheus forever unless those series are
-    manually deleted". [README](https://github.com/prometheus/pushgateway/blob/v1.11.2/README.md), v1.11.2.
+    manually deleted". [When to use the Pushgateway](https://prometheus.io/docs/practices/pushing/), Prometheus
+    documentation, read 29 December 2026.
 16. "setvar:'tx.allowed_methods=|GET| |HEAD| |POST| |OPTIONS|'"
     [REQUEST-901](https://github.com/coreruleset/coreruleset/blob/v4.32.0/rules/REQUEST-901-INITIALIZATION.conf), CRS v4.32.0.
 17. "setvar:'tx.restricted_headers_basic=/content-encoding/ /proxy/ /lock-token/ /content-range/ /if/
@@ -385,6 +387,7 @@ file move stay in `server`.
     [MessageDigest.isEqual](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/MessageDigest.html), Java 21.
 23. "The reason it is a list, and not just one signature is to support zero downtime secret rotation."
     [Standard Webhooks](https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md), `main`, read 29 December 2026.
+    It speaks of the secrets that sign webhooks; two accepted bearer tokens are the same idea applied to another case.
 24. "The HTTP Idempotency-Key request header field can be used to make non-idempotent HTTP methods such as POST or PATCH
     fault-tolerant." [draft-09](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/), expires 25 May 2027.
 25. "cache-control: max-age=300", the answer header of

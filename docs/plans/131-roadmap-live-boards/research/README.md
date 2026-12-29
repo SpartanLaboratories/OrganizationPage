@@ -402,3 +402,437 @@ For each place it says what changes, what stays, and what has to be there first.
 already exists and could serve a live board as it is.
 
 Findings: [`what-changes.md`](what-changes.md)
+
+## What the outside claims rest on
+
+The findings files rest on 178 claims about things outside these repositories, each with its source.
+Read again at the source on 29 December 2026, 169 of them hold. Four did not hold as they were
+written, and five cannot be settled from here. The files now say what holds and mark what is unclear.
+No approach below rests on a claim that did not hold.
+
+| Did not hold as written | What was wrong | What holds |
+|---|---|---|
+| [`node-hosting.md`](node-hosting.md), 5 | The code that was cited does not show that an idle application is stopped after 300 seconds. | The time is a setting of the web server. The configuration that OpenLiteSpeed ships says 300 seconds, its documentation gives "not stopped" as the default, and the value on this host is unknown. |
+| [`published-store.md`](published-store.md), 9 | The quotation left out the last clause of the rule. | A page under another host name cannot read the `Date` header by default. It can once the server sends `Access-Control-Expose-Headers: Date`. |
+| [`write-interface.md`](write-interface.md), 15 | The sentence is not in the file that was cited. | It stands in the product's documentation, and what it says is true. |
+| [`saving-the-full-data.md`](saving-the-full-data.md), 12 | The sentence is not on the page that was cited. | It stands on another page of the same documentation, and what it says is true. |
+
+| Unclear | Why | What rests on it |
+|---|---|---|
+| [`node-hosting.md`](node-hosting.md), 1, 7 and 22 | The hosting company's pages refuse a direct read. Only a search engine's text of them shows the sentences. | How the host runs a Node.js application, that a process of its own is forbidden, and that a firewall stands in front. The trials on the account settle each as far as the design needs it. |
+| [`saving-the-full-data.md`](saving-the-full-data.md), 2 | The documentation speaks of requests to GitHub's API, not of `git push`. | That the sender of board updates can save into a second repository. Only a trial settles it. |
+| [`saving-the-full-data.md`](saving-the-full-data.md), 16 | The hosting terms refuse a direct read. | One of several reasons against the hosting account as the place of the full data. The others stand without it. |
+
+Some claims hold and say less than they seem to:
+
+- **The firewall.** The limit of 128 KB for a JSON body belongs to ModSecurity's own engine.
+  LiteSpeed has another engine, so the limit is not shown for this host. The newest OWASP rule set
+  (4.32.0, 22 December 2026) agrees with the older one that was read: neither lets a `PUT`, a
+  `Content-Encoding` header or a gzip body through by default. Whether this host runs those rules is
+  unknown.
+- **Requests for files.** OpenLiteSpeed limits them for no address unless it is told to. This host's
+  setting is unknown.
+- **GitHub's 10 GB** for a repository is a recommended maximum, not a hard limit.
+- **A private repository** is read by the organization's owners and security managers in any case, and
+  by its other members as far as the organization's base permission lets them.
+- **Compose for the web is still Beta**, also in the newest release (1.13.0), while Kotlin/Wasm itself
+  is Stable.
+
+## What the findings say
+
+### The whole in short
+
+1. The sender of board updates takes a change, saves the whole data, makes the public documents from
+   a closed list of what may show, and sends each document to the service with a counter.
+2. The service checks the token and the counter, and stores the document as a file beside an index.
+   The web server hands both out by itself.
+3. An open page asks for the index every few seconds and fetches only the documents that changed.
+4. Today's board pages draw this data first, driven by one script of the website. The library's plain
+   drawing reads the same data on a page of its own. The boards' look, drawn by the library, then
+   takes over from today's pages, board by board, wherever it can draw everything the board shows.
+5. A board has one address for its whole life. When its work has landed, that address leads to the
+   committed copy, as soon as the copy is there.
+6. The same addresses and the same data serve the Kotlin version, the desktop applications, and later
+   a server of its own.
+
+### The service on the present hosting
+
+Findings: [`node-hosting.md`](node-hosting.md)
+
+**What was found.** The documentation supports a small application that takes updates. The host may
+stop it at any time, and may run more than one copy of it at once. The largest risk is a firewall in
+front of it, which may turn away some forms of request. Nothing has been tried on the account.
+
+**Approach.** The application takes updates only. Each document becomes a file that the web server
+hands out by itself, so no reader waits for the application, and none takes one of the account's 20
+entry processes. It keeps nothing in memory and uses no package. While it writes, it holds a lock made
+of numbered file names, writes the document aside and renames it into place. In a trial on one machine
+with several processes, some of them killed as they wrote, this never let an older document replace a
+newer one. Of the five other ways tried, only a lock on a socket did as well, and the name of such a
+socket may be shared with other accounts on the host.
+
+The token stands in a file outside every served folder. Staging has its own folders and its own token.
+New code goes up from a workflow of this repository, as an artifact of its own. The application ends
+itself when an uploaded marker changes, because the documented way to restart it has been reported to
+fail.
+
+**What does not fit.** An application that also answers the readers: each of them would wait for it
+and may hold an entry process. An upload over FTPS for each update: it cannot refuse an older
+document, and its password can write the whole site.
+
+**If it does not work.** A PHP script with a file lock does the same, and stands behind the same
+firewall. Eleven trials, in order, show which of the two it is. The first three decide between Node.js
+and PHP and find the form of request that gets through. If no form does, this host cannot carry the
+service.
+
+### The live data
+
+Findings: [`published-store.md`](published-store.md)
+
+**What was found.** Of seven ways to store an index and its documents, one never showed a reader the
+two in disagreement: each document stands under a name made from its content, and a replaced one is
+kept for a while. A browser may also show an old file without asking for a newer one, because the host
+sends no `Cache-Control`.
+
+**Approach.** One `index.json` for all live boards, and each document as `d/<sha256>.json`. The service
+puts the document in place first and the index after it, each by a rename, and writes the index at most
+once a second. Replaced documents go after ten minutes. A page asks for the index every few seconds
+while it can be seen, always checking with the server. That costs 139 bytes when nothing has changed,
+and less than 3 KB a minute. A hidden page stops, and asks at once when it is seen again. The index
+states the pace, so that the service can slow its readers down.
+
+The library's `board-index/1` gains the times, the pace, the place of each document, the issue's number,
+the address of the committed page and the end of a board, and two of its fields become optional. The
+contract is Experimental and no code reads an index yet, so this is best done before the first reader
+is written.
+
+**How old the data is** follows from times that the service writes, held against the server's own time
+in the `Date` header. The data stands under another host name than the page, so the server has to
+expose that header. The visitor's clock is not used.
+
+**The organization's work board** lists its own document and names the repositories' documents that it
+also reads. A change then costs 9 to 31 KB instead of 100 KB. Until the library reads several documents
+for one board, it is sent whole, which today's page needs in any case. What is sent for a repository
+leaves out the names of private repositories, as the committed board does.
+
+**What does not fit.** Server-sent events, held requests and WebSockets each need an open connection
+for every reader, in an application that is always running, and still need the asking page when a
+connection drops. A notice that says "look again" can be added on a later server without changing the
+rest.
+
+### How an update is sent
+
+Findings: [`write-interface.md`](write-interface.md)
+
+**Approach.** Each whole document is sent under its own key with a counter, and is applied only if its
+counter is greater than the stored one. An update that is ignored still gets a success as its answer,
+which says what is stored.
+
+- **The counter** is the number the service last reported for the document plus one, fixed before the
+  data is read. A search through every order of events between two senders found no case where this
+  rule let older data win. Every rule that used the sender's clock failed once two clocks differed. The
+  rule needs a source that never gives older data on a later read, so a cached address does not serve.
+- **One change to several documents** is several requests, the lowest board first, so that no board
+  points to one that is not there yet.
+- **A quiet board** stays live through one small request every five minutes that names every running
+  board. A board that nothing has been heard of for 15 minutes is called silent.
+- **A board that nobody ends** is removed after seven days without a word, and comes back when its
+  sender does.
+- **A repository that becomes private** is closed as a whole. Everything of it is removed at once, and
+  what arrives late is ignored. Only the sender notices the change. While no sender runs, the documents
+  stay readable until a person removes them or the seven days have passed.
+- **The token** can be replaced without a gap, because the service accepts two for as long as that
+  takes.
+- **One table of cases**, kept as data, tests the Node.js service and the later Kotlin one alike.
+
+**The form of the request** is a `PUT` with a compressed body if the host lets it through. Otherwise it
+is a `POST` that carries the document as a file. The trial picks one before the sender is written.
+
+**What does not fit.** One request for all documents of a change: it needs all or nothing across
+several files and is the largest body to get past the firewall. A request that carries only the
+difference: the service would have to understand the boards. HTTP's own conditions: they compare for
+equality and cannot tell which of two documents is newer.
+
+### The addresses
+
+Findings: [`addresses.md`](addresses.md)
+
+**What was found.** On shared hosting, a path of the main site cannot be handed on to another server.
+A name of its own can, by changing where it leads.
+
+**Approach.**
+
+- **The service and the live data** stand at `live.spartanlaboratories.org`, and the staging service at
+  `live-staging.spartanlaboratories.org`. `data/` is readable from every page and `write/` is for the
+  sender. `full/` and `auth/` are kept free for accounts.
+- **A board's page** is `spartanlaboratories.org/view/?repo=<repository>&issue=<number>` from its first
+  day on. Without an issue it is the repository's work board, and without a repository the
+  organization's. What is open on the board stands behind the `#`, and today's forms stay accepted.
+- **After the landing** the page leads to the committed copy only when the live data says that the work
+  has landed, the copy's data is at least as new, and the copy's page answers. Until then it goes on
+  showing the landed data, design included.
+- **The page that tries the library** stands at `/try/dashboards-js/`: open to everyone, linked from
+  nowhere and kept out of search engines. A page on staging alone does not fit the rule that the live
+  site gets exactly what was staged, and the page holds nothing that may not show.
+- **The form of a link** belongs in the library's contract, with fixtures, because the desktop
+  applications use it too.
+- **Staging** shares the live site's address today. It needs a host name of its own before the first
+  sign-in.
+
+**What does not fit.** A status, a folder or a title in an address: each changes during the life of a
+board. Anything of this work under `/boards/`, where an upload can empty a folder.
+
+### The full data
+
+Findings: [`saving-the-full-data.md`](saving-the-full-data.md)
+
+**Approach.** A private repository of the organization that holds board data and nothing else. The data
+stands on a branch of its own beside `main`, because a change to a repository's default branch goes
+through a pull request. Each update is one commit, and a push follows at most every ten seconds. Git
+stores differences, so an update costs about 5 KB, and a month 50 to 80 MB. GitHub advises less than
+1 GB for a repository, which is one to two years. A new one can then be started and the old one kept.
+
+- **When the work lands,** the commit that lands it is the record. The issue's folder leaves `live/`,
+  and the history keeps it.
+- **When the work is given up,** its last version is marked as given up and its folder moves to
+  `given-up/`. This needs only the stored copy, so it works when the machine is gone.
+- **When the work is taken up on another machine,** the newest data is read from `live/`.
+- **Saved and sent are reported apart.** If saving fails, readers still get the update, and the sender
+  says since when nothing has been saved.
+
+**What does not fit.** The work's own branch: it shows on GitHub what the board holds back, starts a
+build of this repository at every update, and has no place for the organization's board. A branch for
+data in a public repository: public as well. Releases, workflow artifacts, caches and packages: limited
+in number or time. The hosting account: the machine that serves the public copy would also hold what
+that copy leaves out. **Next best** is a private bucket at a storage service, which needs an account
+and a key and stores whole copies, 0.76 GB a month.
+
+### What a public board holds
+
+Findings: [`public-version.md`](public-version.md)
+
+**What was found.** Today's pages and the library both accept a document with parts left out, and then
+say things that are not true, such as "No rows yet" or "0 of 10 units landed".
+
+**Approach.** The public document keeps the form of the full one. It is built new from a closed list of
+the fields that may show, and never by deleting from a copy, so a field added later is held back until
+someone lists it. A mark, `heldBack`, says on each trimmed part which fields are not told, and
+`openQuestions` gives the number of questions put during the work that have no answer yet. Before a
+document leaves, it is checked against the same list. Tests plant marked texts in full data and show
+that none comes out.
+
+- **A review's outcome** includes how many reviews the work may have and how many findings were put
+  right on the spot. Both show, although the tables in the file still hold them back. The parts inside a
+  stage stay held back.
+- **A tracking issue lands part by part.** Its units show whole once its architecture is on the default
+  branch, and only a running unit is trimmed.
+- **Stage names show.** 34 of 428 in the committed boards read like the name of a class or a file. Only
+  a rule for naming stages, where they are written, can change that.
+- **The list governs what is sent, not what is committed.** A board that stands on a default branch
+  while its work goes on is public in full, on GitHub and among the copies.
+
+**What does not fit.** A smaller form of its own: every board would need a second definition, in two
+languages. The rest left out without a mark: the pages then say what is not true.
+
+### Today's pages on live data
+
+Findings: [`todays-pages-live.md`](todays-pages-live.md)
+
+**Approach.** Three pages, made from committed board pages with their data emptied: one for issues and
+tracking issues, one for a repository's work, one for the organization's. One script of the website
+drives them, with a few rules of style. In a trial, all four kinds of board followed a change within
+seconds, without a script error and without a change to the pages' own scripts.
+
+The script fetches the data, writes the mark that says whether the board is live, redraws, rewrites the
+links so that they lead to the right place, writes "Held back until the work lands." where the data says
+so, takes the organization's board as one document, and hands over at landing. It relies on the service
+for the order of documents, because the page's own check drops a document whose time inside is older. A
+visitor reads "Waiting" where the board says "Waiting on you".
+
+The organization's board is the one to watch. A redraw took 1.6 to 2.7 seconds on a processor slowed
+four times. It should be redrawn at most once in some seconds and not while it is hidden, which has not
+been tried.
+
+**What does not fit.** Live data laid over the committed copy: a new issue has no copy, and a copied
+page carries the whole plan. A page for each board: new site code for every piece of work. Only
+widening the condition in the page that makes it live: the organization's board then sent 46 failing
+requests in 12 seconds. A `<base>` element: the first press on a Tab replaced the page's address.
+
+### The library's versions on the website
+
+Findings: [`library-releases.md`](library-releases.md)
+
+**Approach.** Each released file is committed in this repository under its version, beside a list with
+its hash, the forms of data it reads, and which version replaces which. All versions stay on the site
+side by side. A new one goes live as site code does: a pull request, staging, a person's approval.
+
+- **Open boards, work boards and state boards** are drawn by the current version.
+- **A closed board** carries the version that was current when it landed. A repository accepts a newer
+  look with one committed line, which moves all its closed boards. A board with neither is shown by its
+  committed page.
+- **A correction** is written in the list: this version is now drawn by that one. It reaches closed
+  boards too.
+- **Before a version goes live,** it has to read every committed board. Pictures of old and new are made
+  in the same run and compared, since a change of style shows in no text.
+
+The library reads all 83 closed boards and all 6 repository work boards of today. It refuses one of 11
+open issue boards and the organization's board, so both have to be put right first. The closed boards
+carry 37 different looks, which no release can reproduce, so their committed pages stay until their
+repositories accept a version.
+
+**The library's first release** serves the website only if it holds a file that a browser can load, with
+the plain drawing as a public function and the version as a text, and if GitHub's immutable releases
+are switched on before it is published.
+
+**What does not fit.** Fetching the file while the site is built: in a trial, the build failed when its
+cache was empty and the source gave no answer. A package registry: there is none, and it adds a second
+way to release.
+
+### The plain drawing, and the boards' look
+
+Findings: [`drawing-the-look.md`](drawing-the-look.md)
+
+**Approach.** The library makes text of HTML from the element tree, and the page is then changed in
+place, element by element. In a trial this kept the reader's focus, selection and open parts, and
+putting the text in whole lost all of them. The look gets a drawing layer of its own beside the plain
+one, one stylesheet, and its colours from the contract.
+
+**The size of the first part,** which is what a public live board shows: 14 of the 31 kinds of element,
+213 of today's 1,358 rules of style, and 98 of 465 functions. The plain drawing already draws all 14
+kinds. The first part can be built now. Before it comes the piece that changes a page in place, which
+the plain drawing uses as well. Five pieces follow it, each of which can land alone: the design with its
+inspector, the timeline, the decisions with what was built and the tests, the tracking board's Tabs, and
+the work boards.
+
+**When the look takes over.** The library says of each document whether it can draw all of it. At first
+that is a running board whose design is held back, as the mark `heldBack` tells. Every other board stays
+on today's page. A board whose work has landed is taken over only when the look also draws its design,
+its later Tabs and its Source Tab.
+
+**What the plain drawing has to have shown on live data before that:**
+
+1. Every published document, of every kind of board, was accepted, and a refusal left the last drawing
+   standing and was seen.
+2. Every change showed, in each state of a piece of work, given up among them.
+3. A script found every fact of today's page in the library's tree, for each kind of board and each
+   state.
+4. No part was reported as impossible to draw.
+5. The largest documents drew and changed on a phone, with the time written down.
+6. Focus, place and selection survived a change.
+7. It ran in Chrome, Edge, Firefox and Safari, and on iOS and Android.
+
+**What does not fit.** A user interface library: it would put foreign code into the one file and rewrite
+the drawing in its terms.
+
+### State boards
+
+Findings: [`state-boards-data.md`](state-boards-data.md)
+
+**What was found.** The content of all 18 public state boards is already data. Missing are the
+architecture model as JSON, a schema's name in two of the files, and a written form of the third.
+
+**Approach.** One kind of board in the library, `state-board`. All 31 kinds of element stay, and the
+contract only gains fields. A page of the website draws a state board from the data in the copies, with
+the library version the site holds, so a new version redraws every state board with no commit anywhere.
+Until then the copies are shown. The data and the definition in JavaScript wait for no release. The
+page waits for a release that holds them and for issue 130, and it takes over once the look is there.
+
+**What does not fit.** Two kinds of board, although all state boards share one form of data. Keeping the
+drawn copies for good: a new look would then need a commit in every repository.
+
+### Kotlin on the website
+
+Findings: [`kotlin-in-the-browser.md`](kotlin-in-the-browser.md)
+
+**What was found.** A Compose application draws to a canvas. There a reader finds text in the page
+poorly or not at all, and loses real links, printing, translation and the browser's text size. Copying
+needs extra work. A published application of this kind sends about 5.4 MB on a first visit. This site's
+own code is 221 KB.
+
+**Approach.** The library's Kotlin code makes the same HTML as the JavaScript drawing, with the same
+stylesheet, in this site's own kind of page. That needs a JavaScript target in the library's core and in
+the build framework, a small drawing module, and Kotlin 2.5.0 on this site first. The Compose web
+application can stand at an address of its own beside it. Nine conditions, each of which can be checked,
+say when Kotlin takes over from JavaScript.
+
+**One form of data** holds either way: the Compose and the SpartanUI applications read the same
+documents at the same addresses.
+
+### What changes in the two repositories
+
+Findings: [`what-changes.md`](what-changes.md)
+
+**In `.dashboards`.** The design changes in its requirements, systems, units, follow-ups and risks. One
+revision under issue 43 carries all of it, before the first release, with the replaced version kept
+under `superseded/`. Issue 30, the local server, is closed, and what waited for it no longer does. Issue
+12 stays as it is. The boards' look is taken out of the chain in which it waits for the scripts and the
+templates to move into the library.
+
+**In this repository.** The board data changes the live site without staging and without approval, which
+`CLAUDE.md` and `docs/DEPLOYMENT.md` allow for `docs/` alone today, so both have to name it. The upload
+action refuses a folder without an `index.html`, so it cannot carry the service as it is. One option of
+the deployment empties the staging folder, so nothing of the service may stand there. The old copy of
+this repository's own `docs/`, at `/OrganizationPage/docs/`, is retired once issue 130 serves it under
+`/boards/`. The Ktor server is not used until the later move.
+
+### Where the findings differ
+
+| Point | What the files say | What holds, and why |
+|---|---|---|
+| When a board counts as silent | 5 minutes in [`published-store.md`](published-store.md), 15 in [`write-interface.md`](write-interface.md) | 15 minutes, which is three missed signs of life. A sign comes every 5 minutes, so the shorter time would call quiet boards silent. "No change for n minutes" is another message. The service states the figure, and no page holds it. |
+| How often a page asks | 3 seconds in [`published-store.md`](published-store.md), 5 in [`todays-pages-live.md`](todays-pages-live.md) | Either is within seconds. The index states the pace. |
+| What becomes of an ended board's data at the service | removed in [`write-interface.md`](write-interface.md), kept in [`addresses.md`](addresses.md) | Kept, and marked as landed or given up. The hand-over needs it, given-up work has no committed copy, and a desktop application has no copy to go to. Only what belongs to a private repository is removed. The index lists boards that ended lately, so an older one needs a way to be found by its number. |
+| Who reads the mark `heldBack` | today's pages in [`public-version.md`](public-version.md); the boards' own scripts change nothing in [`todays-pages-live.md`](todays-pages-live.md) | The script that this website adds to today's pages reads the mark and `openQuestions`, and writes the sentence and the number. In the library, its definitions read both. The boards' own scripts and templates, kept outside these repositories, read neither. |
+| Whether the library has to read the mark before it draws a trimmed board | yes in [`public-version.md`](public-version.md); in [`library-releases.md`](library-releases.md) the page that tries the library uses the first release, which does not read it | The look does not start before the library reads the mark. The page that tries the plain drawing may start with the first release. As long as the library does not read the mark, that page says in a line of its own that parts are held back. |
+| Who takes the board from the address and leads the links | the boards' own scripts in [`addresses.md`](addresses.md), the website's script in [`todays-pages-live.md`](todays-pages-live.md) | The website's script. These pages are thrown away once the library draws the boards. |
+| One page or three | one address in [`addresses.md`](addresses.md), three pages in [`todays-pages-live.md`](todays-pages-live.md) | One address. What it asks for decides which of the three pages is shown there, and no link names one of them. |
+| Where the documents stand on the account | in the site's folder in [`node-hosting.md`](node-hosting.md), under a name of its own in [`addresses.md`](addresses.md) | Under a name of its own. Where that name's folder may stand is one of the trials. |
+
+### What waits for what
+
+- **For nothing:** the trials on the hosting account; the revision of the design of `.dashboards`; the
+  additions to its contract for the index, the public documents and the mark; the first part of the
+  look, up to the number of open questions, which waits for the form of the public documents; the data
+  form of the state boards; `.dashboards` issues 53 and 55.
+- **For the library's built file, `.dashboards` issue 12:** a file of the library that a browser can
+  load.
+- **For the trials:** the service and the sender.
+- **For the service:** today's pages on live data, and the page that tries the library, which also waits
+  for a release that a browser can load.
+- **For issue 130:** links from a live board to a committed one, the hand-over at landing, and state
+  boards drawn from the copied data.
+- **For the seven points above:** the look, as it takes over from today's pages.
+- **For the build framework's issue 15:** all of the library's Kotlin code, and with it the Kotlin
+  version on the website, which also waits for the look and for Kotlin 2.5.0 here.
+- **Later, with a server of its own:** accounts.
+
+## What is still open
+
+**Four points, each with a recommended way:**
+
+1. **Where a running board's full data stands until its work lands.** Recommended is the private
+   repository. Whether the sender can write to a second repository is untried. If it cannot, a storage
+   service comes next. The work's own branch would need nothing new, and would show everything on GitHub
+   before the landing.
+2. **Whether the library's file for a browser comes before its first release or after it.** Recommended
+   is before, as a small piece ahead of
+   [`.dashboards` issue 13](https://github.com/SpartanLaboratories/.dashboards/issues/13). After it, the
+   first release holds nothing that a web page can load, and the page that tries the library waits for a
+   second one.
+3. **In what form the Kotlin version draws on the website.** Recommended is HTML, as above. The other
+   form is the Compose web application.
+4. **Whether a live board names the issues that its own is tied to.** Recommended is to show their
+   number, title and state, which are public on GitHub, and not why one waits for another. Otherwise the
+   board says that the ties are held back, or it reads as if there were none. An issue of a private
+   repository is named in neither case, as on every committed board.
+
+**What only a trial can settle:**
+
+- **The hosting account:** the eleven trials of [`node-hosting.md`](node-hosting.md); whether the two
+  host names can be made, each with a certificate; whether an application can stand beside plain files
+  under one name; whether response headers can be set for files; whether JSON is sent compressed, which
+  a file of 1 MB was not on 29 December 2026; and any limit on requests for one address.
+- **GitHub:** whether the sender can save into a second repository.
+- **Browsers:** Firefox, Safari, a real phone and a screen reader. All trials ran in Chrome.
+- **Kotlin:** a build of the library's core for the browser, and its size.
+- **State boards:** how a large diagram looks when a renderer, and not the page, routes its lines.

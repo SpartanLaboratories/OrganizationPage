@@ -12,13 +12,16 @@ copy apart from the live one, where its token stands, and what stands in for it 
 - **Make the application take writes only.** It stores each document as a file in a web-served folder,
   and the web server answers every reader. It holds nothing in memory, uses no package, and is safe when
   two copies of it run at once. Documentation supports this shape; the account has not been tried.
-- **The host can stop it at any time and may run more than one copy.** Idle processes are ended after
-  about 300 seconds by default, and LiteSpeed has had recent defects that left several or old processes
-  running. A write needs a lock that a killed process does not keep, plus write-aside and rename. In a
-  local trial, every way without such a lock let an older document replace a newer one.
-- **The largest risk is the filter in front of the application.** Under the stock rules of common web
-  firewalls, `PUT`, a `Content-Encoding` header and a JSON body over 128 KB are each refused. Spaceship
-  states that its shared plans run Imunify360 [22]. Which form of write passes is the first thing to try.
+- **The host can stop it at any time and may run more than one copy.** How long an idle process may stay
+  is a setting of the server, unknown here; the configuration OpenLiteSpeed ships says 300 seconds [5].
+  LiteSpeed has had recent defects that left several or old processes running. A write needs a lock that
+  a killed process does not keep, plus write-aside and rename. In a local trial, every way without such a
+  lock let an older document replace a newer one.
+- **The largest risk is the filter in front of the application.** The stock rules of common web firewalls
+  refuse `PUT` and a `Content-Encoding` header [13]. ModSecurity's own engine also refuses a JSON body
+  over 128 KB [12]; LiteSpeed has an engine of its own, so that limit is not shown for this host. By a
+  search engine's text, Spaceship's shared plans run Imunify360 [22]. Which form of write passes is the
+  first thing to try.
 - **A restart by file upload is documented but not dependable.** `tmp/restart.txt` is the documented way.
   A report of December 2026 shows it, and the panel's Restart button, leaving the old process running.
   The application should also exit by itself when an uploaded release marker changes.
@@ -45,16 +48,19 @@ automated reads, so what they say is quoted from a search engine's excerpts and 
   most likely runs the commercial server, which is closed. Behaviour read from the source is *inferred*
   for this host.
 - **Node.js versions.** Spaceship's page is excerpted as offering 6.x to 24.x (one source, weak).
-  Node 22 ends in April 2027 and Node 24 in April 2028 [3]. CloudLinux can also package Node 26, and
-  the host decides what it installs.
+  Node 22 ends in April 2027 and Node 24 in April 2028 [3]. Both are in maintenance; Node 26 has been the
+  active long-term version since 28 October 2026. CloudLinux can package it too, and the host decides
+  what it installs.
 - **The startup file.** The launcher loads it with `require` and takes over `listen()`; standard output
   goes to `/dev/null` unless `LSNODE_CONSOLE_LOG` is set [4]. A CommonJS `app.js` is the safe form.
 
 ### Stop, processes, memory, connections
 
-- **Idle stop** (inferred): OpenLiteSpeed's default idle time is 300 seconds, and from 1.9.5 the
-  launcher itself exits after that long without a request [5]. With 320 updates a day the average gap is
-  about 4.5 minutes, so many updates will meet a stopped application.
+- **Idle stop** (inferred): how long an application may stay without a request is a setting of the
+  server, and from 1.9.5 OpenLiteSpeed's launcher itself exits after that time. The configuration
+  OpenLiteSpeed ships says 300 seconds for Node.js applications; its help gives "not stopped" as the
+  default of the setting [5]. The value on this host is unknown (trial 6). With 320 updates a day the
+  average gap is about 4.5 minutes, so at 300 seconds many updates would meet a stopped application.
 - **Several processes** (established that it happens, not how often here): OpenLiteSpeed configures one
   instance for a Node.js application, but LiteSpeed's release log records fixes for processes left
   running in 6.3.7 and 6.4.0 [6], and LiteSpeed's CloudLinux trouble page records pile-ups of `lsnode`
@@ -74,19 +80,23 @@ automated reads, so what they say is quoted from a search engine's excerpts and 
   its documentation [10]. The value on this host is not visible.
 - **The web firewall.** Node.js requests are scanned by ModSecurity rules under LiteSpeed since 6.3.4
   [11]. With ModSecurity's recommended settings a JSON body may hold 128 KB; a multipart file part is
-  not counted against that, only against 12.5 MB [12]. The stock OWASP rule set allows `GET`, `HEAD`,
-  `POST` and `OPTIONS`, lists `Content-Encoding` and `Expect` (which some clients add to large requests
-  on their own) as restricted headers, and does not list
-  `application/gzip` as a body type [13]. The host's real rules are not known.
+  not counted against that, only against 12.5 MB [12]. Those limits belong to the ModSecurity project's
+  engine. LiteSpeed has its own, whose release log adds the reading of JSON bodies only in the
+  pre-release 6.4.0 RC2 [11], so they are not shown to hold here. The stock OWASP rule set allows `GET`,
+  `HEAD`, `POST` and `OPTIONS`, lists `Content-Encoding` and `Expect` (which some clients add to large
+  requests on their own) as restricted headers, and does not list `application/gzip` as a body type [13].
+  The host's real rules are not known.
 - **So the filters constrain the form of a write.** Under those stock values a `POST` as
   `multipart/form-data` with the compressed document as a file part is the form most likely to pass.
   Node reads it without a package, through `new Response(body, {headers}).formData()` (observed, 22.24).
 - **Time.** LiteSpeed closes a connection with no traffic for its "Connection Timeout" [14], whose value
-  here is unknown. OpenLiteSpeed gives a Node.js application 120 seconds to begin its first answer [5].
-  A write here needs well under a second of work: 9 ms to decompress and parse 2.5 MB (observed).
-- **Buffering, compression, long answers.** OpenLiteSpeed's default for application answers is no
-  buffering [5]. An unfinished answer counts as activity for the idle exit. How long this host lets one
-  answer stay open, and whether it compresses or caches application answers, is not documented.
+  here is unknown. The configuration OpenLiteSpeed ships gives a Node.js application 60 seconds to begin
+  its first answer on a new connection [5]. A write here needs well under a second of work: 9 ms to
+  decompress and parse 2.5 MB (observed).
+- **Buffering, compression, long answers.** The configuration OpenLiteSpeed ships does not buffer an
+  application's answers [5]. An unfinished answer counts as activity for the idle exit. How long this
+  host lets one answer stay open, and whether it compresses or caches application answers, is not
+  documented.
 - **What the host does to a plain file** (observed): the 1,061,842-byte
   `OrganizationPage/docs/plans/org-work-board/board.json` arrives uncompressed although `gzip, br` was
   offered. It has `Last-Modified`, no `ETag`, no `Cache-Control`, and a matching `If-Modified-Since`
@@ -151,7 +161,8 @@ sends each, and a third process reading without pause. Node 22.24, Linux. Two ru
   reports a lost one (`onCompromised`). A lock judged by age can be lost; its owner is told, not stopped.
 - **LiteSpeed's `lsnode.js`**
   ([v1.9.6](https://github.com/litespeedtech/openlitespeed/blob/v1.9.6/dist/fcgi-bin/lsnode.js)) ends
-  its process when idle or when its socket is replaced. An application on it has to expect that.
+  its process when its socket is replaced, and after the idle time the server hands it, if it hands it
+  one. An application on it has to expect both.
 - **Passenger** describes `restart.txt` as made for shared hosts that offer only FTP
   ([Restarting applications](https://www.phusionpassenger.com/library/admin/apache/restart_app.html)).
 
@@ -284,8 +295,9 @@ The sender stands outside these repositories and has to send the form that trial
 ## Load-bearing claims
 
 1. "The feature is powered by CloudLinux and runs applications using Passenger."
-   [Spaceship help](https://www.spaceship.com/knowledgebase/setup-nodejs-application-spaceship-hosting/)
-   (search excerpt; page answers 403).
+   [Spaceship help](https://www.spaceship.com/knowledgebase/setup-nodejs-application-spaceship-hosting/).
+   **Unclear:** the page answers 403 to a direct read, and only a search engine's text of it shows the
+   sentence.
 2. "LiteSpeed supports the Apache mod_passenger configuration generated through CloudLinux selectors.
    However, behind the scenes, LiteSpeed's is a completely different implementation."
    [LiteSpeed CloudLinux](https://docs.litespeedtech.com/lsws/cp/cpanel/cloudlinux/), read 29 December 2026.
@@ -294,18 +306,26 @@ The sender stands outside these repositories and has to send the form that trial
 4. `var consoleLog = process.env.LSNODE_CONSOLE_LOG || '/dev/null';` and
    `serveApplication(require(startupFile));`
    [`lsnode.js` v1.9.6](https://github.com/litespeedtech/openlitespeed/blob/v1.9.6/dist/fcgi-bin/lsnode.js).
-5. `console.error('lsnode: no request in ' + maxIdleSecs + ' seconds, exit.');` (same file, v1.9.6; absent
-   in v1.9.4) and, in
-   [`appconfig.cpp` v1.9.6](https://github.com/litespeedtech/openlitespeed/blob/v1.9.6/src/extensions/registry/appconfig.cpp),
-   `s_pAppDefault->setTimeout(120);`, `s_pAppDefault->setBuffering(0);`,
-   `s_pAppDefault->setMaxIdleTime(300);`.
+5. The idle time is a setting of the server. OpenLiteSpeed's shipped configuration holds
+   `extMaxIdleTime 300`, `initTimeout 60` and `respBuffer 0` under `nodeDefaults`
+   ([`httpd_config.conf.in` v1.9.6](https://github.com/litespeedtech/openlitespeed/blob/v1.9.6/dist/conf/httpd_config.conf.in)).
+   Its help says: "When set to "-1", the external application will not be stopped by the server unless
+   running in ProcessGroup mode where idle external applications will be stopped after 30 seconds.", with
+   the default value -1
+   ([App Server help, v1.9.6](https://github.com/litespeedtech/openlitespeed/blob/v1.9.6/dist/docs/App_Server_Help.html)).
+   The launcher exits by the time the server hands it:
+   `console.error('lsnode: no request in ' + maxIdleSecs + ' seconds, exit.');` (`lsnode.js`, v1.9.6;
+   absent in v1.9.4). The line `setMaxIdleTime(300)` in `appconfig.cpp` is no evidence of a default: the
+   configuration is read over it a few lines further on. All of this is OpenLiteSpeed's code, not the
+   commercial server's.
 6. "Improve nodejs process management to avoid lingering idle workers." (6.3.7, 23 September 2026) and
    "Address Node.js application process management issue that leaves multiple worker processes running."
    (6.4.0 RC1, 13 August 2026).
    [Release log](https://download.litespeedtech.com/products/litespeed-web-server/release-log).
 7. "Running stand-alone, unattached server-side processes/daemons is strictly prohibited."
-   [Spaceship hosting AUP](https://www.spaceship.com/legal/hosting-aup/) (search excerpt; page answers
-   403). The same excerpt gives 20 entry processes and 200 processes on every plan.
+   [Spaceship hosting AUP](https://www.spaceship.com/legal/hosting-aup/). **Unclear:** the page answers
+   403 to a direct read. A search engine's text of it shows the sentence, though not in every search, and
+   gives 20 entry processes and 200 processes on the Essential, Pro and Supreme plans.
 8. "NPROC controls the total number of processes and threads within LVE."
    [CloudLinux limits](https://docs.cloudlinux.com/cloudlinuxos/limits/), read 29 December 2026.
 9. "The process enter's into LVE when there is a new HTTP request for CGI/PHP." and "In the case of
@@ -314,18 +334,22 @@ The sender stands outside these repositories and has to send the form that trial
 10. "Specifies the maximum size of an HTTP request body. For a 32Bit OS, 2GB is the hard limit. For a
     64Bit OS, it is virtually unlimited."
     [Server tuning help](https://github.com/litespeedtech/openlitespeed/blob/031b2c8973b3d377efad54f165decd5ce8b9a4a5/dist/docs/ServTuning_Help.html).
-11. "Fix nodejs/python applications skipping modsecurity scanning issue." (6.3.4, 1 August 2025),
+11. "Fix nodejs/python applications skipping modsecurity scanning issue." (6.3.4, 1 August 2025) and "Add
+    JSON request body processing for mod_security engine." (6.4.0 RC2, a pre-release),
     [release log](https://download.litespeedtech.com/products/litespeed-web-server/release-log).
 12. "With the default settings, ModSecurity allows 12.5MB for SecRequestBodyLimit and 128kB for
     SecRequestBodyNoFilesLimit", "every byte that is not part of the file content counts against the
     SecRequestBodyNoFilesLimit" and "if the content type of the request is JSON, XML, or URL-encoded,
     then SecRequestBodyNoFilesLimit (the lower value) will be the effective limit".
     [ModSecurity project](https://modsecurity.org/20260222/how-big-is-too-big-a-deep-dive-into-modsecurity-request-body-limits/),
-    22 February 2026.
+    22 February 2026. It describes the ModSecurity project's engine, not LiteSpeed's.
 13. `tx.allowed_methods=GET HEAD POST OPTIONS`; `tx.restricted_headers_basic=/content-encoding/ ... /expect/`; the
     default `tx.allowed_request_content_type` lists urlencoded, multipart/form-data, XML, SOAP, JSON and
     two report types, and no gzip type.
     [`crs-setup.conf.example` v4.20.0](https://github.com/coreruleset/coreruleset/blob/v4.20.0/crs-setup.conf.example).
+    The newest rule set, 4.32.0 of 22 December 2026, has the same methods and headers and no gzip type
+    either; it drops the two report types from the list and lets any `application/*+json` type pass.
+    Whether this host runs these rules is not known.
 14. "Specifies the maximum connection idle time allowed during processing one request. The connection will
     be closed if it has been idle, i.e. no I/O activity, for this period of time." (source of claim 10).
 15. "# DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION BEGIN" and "# DO NOT REMOVE OR MODIFY.
@@ -351,9 +375,11 @@ The sender stands outside these repositories and has to send the form that trial
 21. "The Directory text box defines the new FTP account’s top level of directory access."
     [cPanel FTP Accounts](https://docs.cpanel.net/cpanel/files/ftp-accounts/), read 29 December 2026.
 
-22. "All Shared Hosting plans include Imunify360"
-    [Spaceship help](https://www.spaceship.com/knowledgebase/protect-website-with-imunify360-spaceship/)
-    (search excerpt; page answers 403).
+22. "All Shared Hosting plans include Imunify360, a comprehensive security suite that actively protects
+    your website."
+    [Spaceship help](https://www.spaceship.com/knowledgebase/protect-website-with-imunify360-spaceship/).
+    **Unclear:** the page answers 403 to a direct read. A search engine's text shows the sentence, but it
+    could not be tied to this page.
 
 ## Gaps
 
