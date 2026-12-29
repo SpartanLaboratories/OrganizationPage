@@ -42,7 +42,8 @@ repository's own boards now starts the boards publish beside the documents publi
 **The site's build.** `./gradlew check`, and with it `OrganizationPage CI` and the build of every
 site deployment, also builds and tests `board-pages` and runs the new `workflow-checks` tests. On a
 runner these need `bash`, `jq`, Node.js and Chrome, and a missing one fails the build. On another
-machine the tests that need it are skipped.
+machine the tests that need it are skipped. One of the `workflow-checks` tests carries out whole runs
+of the boards workflow, so that module's tests now build `board-pages` first.
 
 **Deployments that change nothing.** This landing starts a staging run and asks for a production
 approval although no byte of the site changes, and so does every later change to `board-pages/`,
@@ -55,8 +56,9 @@ make production's sync remove every copy. The other documents that change are li
 plan](plan.md#8-documentation-impact). The state boards gain this system with their next update,
 apart from this change.
 
-**The hosting account** takes about 220 MB of its 20 GB and about 2,400 files and folders of its
-300,000 (estimates).
+**The hosting account** takes about 229 MB of its 20 GB (measured: 228.9 MB as prepared, from
+219.9 MB of files in the repositories) and about 2,400 files and folders of its 300,000 (an
+estimate).
 
 **Runs and notices.** About 48 timed runs a day are asked for, and one more starts with each landing
 that calls. One that finds nothing changed takes well under a minute (estimate). A trouble that
@@ -112,7 +114,7 @@ None: this is the only unit of the work.
   publish resolves with `realpath`). The function it asks for now also stands in a script of its
   own, `common.sh`.
 - **[#40](https://github.com/SpartanLaboratories/OrganizationPage/issues/40)** (one runner for the
-  step tests). It can build on the new runner for scripts.
+  step tests). It can build on the new runner for scripts, which also starts the body of a step.
 - **[#54](https://github.com/SpartanLaboratories/OrganizationPage/issues/54)** (type and adoption
   state of each system). The boards publish is one more system to record.
 - **[#55](https://github.com/SpartanLaboratories/OrganizationPage/issues/55)** (time limits). The
@@ -199,9 +201,14 @@ risks](plan.md#10-risks-and-edge-cases).
 
 - **Damage by hand on the host is not seen.** An ordinary run trusts a copy's record. A start with
   `resend` sends the copy again whole.
-- **Two leftovers need a deletion on the host by hand:** a file that somebody put into a copy's
-  folder, when that copy is to be removed; and what was sent of a copy whose first upload broke off
-  together with the index, when its repository leaves the list before the next run.
+- **Three leftovers need a deletion on the host by hand.** The first two are named by a failed run,
+  the third by none:
+  - what stands in a copy's folder without being in its record, a file put there by hand for
+    instance, when that copy is to be removed;
+  - a copy whose record cannot be used: the whole of it, still public, when the copy is to be
+    removed, and otherwise whatever had left it before it was sent again;
+  - what was sent of a copy whose first upload broke off together with the index, when its
+    repository leaves the list before the next run.
 - **A missing timed run is not noticed,** and only one account hears of a failed one.
 - **A link can lead to a missing page** until the next good run, when it names a board that landed
   after the last one or that is in a copy held back.

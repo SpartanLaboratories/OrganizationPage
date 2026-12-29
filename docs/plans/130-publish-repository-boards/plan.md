@@ -118,7 +118,8 @@ Baseline: `main` after #129. The branch adds only the research documents of this
 
 | Fact | Source |
 |---|---|
-| A push in another repository starts nothing here. A timed run can be late or dropped. `queue: max` lets up to 100 runs wait. A step that runs out of time fails; a job that does is cancelled. | [starting the workflow](research/starting-the-workflow.md) |
+| A push in another repository starts nothing here. A timed run can be late or dropped. `queue: max` lets up to 100 runs wait. | [starting the workflow](research/starting-the-workflow.md) |
+| A step that runs out of time fails, and the steps marked for that case follow. GitHub ends the step's own shell alone: what that shell had started goes on beside them until the job ends. A job that runs out of time is cancelled. | [time limits](research/starting-the-workflow.md#f5-time-limits), [`ProcessInvoker` 2.339.1](https://github.com/actions/runner/blob/v2.339.1/src/Runner.Sdk/ProcessInvoker.cs) |
 | The API redirects a moved repository and git does not. GitHub has answered "not found" wrongly. An anonymous refusal by git proves nothing. | [reading other repositories](research/reading-other-repositories.md) |
 | A folder named `plan.md` is redirected to its slash, and browsers keep the heading. | [addresses and links](research/document-addresses-and-links.md) |
 | commonmark-java 0.33.0 and jsoup 1.24.1 convert these documents. | [Markdown to HTML](research/markdown-to-html.md) |
@@ -138,7 +139,7 @@ Baseline: `main` after #129. The branch adds only the research documents of this
 |---|---|
 | The host serves a folder named `plan.md`, and pages under `/boards/.dashboards/`, like any other. | Documents move to `plan.md.html` with one more rule in `links.js`, and dot repositories need another folder name. |
 | The host's FTP server lets a file be renamed, also over one that stands there. Pure-FTPd does unless renaming is switched off, and ProFTPD where files may be overwritten, as the documents publish does in every run ([source](research/uploading-many-sets.md#an-uploader-of-our-own)). | Every copy fails by name, at its first record or its second, and nothing outside the copies' folders changes. The uploader then has to write the record in place. |
-| The time limits fit the first publish. They are estimates. | A copy or the step ends at its limit and the run fails. What is finished stands; raise the limit and start again. |
+| The time limits fit the first publish. They are estimates. | The run fails and names every copy that was stopped or not started. What is finished stands, and the next run takes up the others. A copy that by itself needs more than 30 minutes needs a higher limit. |
 | The runner image keeps Node.js, Chrome, `jq`, `git` and `curl`. | The tests that need them fail in CI, the site's own build included. Without Node nothing is uploaded. |
 | The run's token fetches other public repositories over git, by the header `actions/checkout` sends. | Every other repository reads as unanswered; the run fails and every copy stays. |
 | The API answers `200` for an empty public repository. | An empty repository reads as unanswered and fails the run. |
@@ -275,7 +276,7 @@ answer names at most 60. A used-up hourly limit is not waited out.
 
 | What GitHub shows | A copy stands | No copy stands | The run |
 |---|---|---|---|
-| public, something differs | publish | publish | passes |
+| public, something differs | publish | publish | passes; fails once when the copy's record [cannot be used](#the-records) |
 | public, nothing differs | none | – | passes |
 | public, no commit or neither folder | remove | none | passes |
 | private or gone | remove, once confirmed | none, named in the summary | fails once, at the removal |
@@ -434,6 +435,7 @@ was sent, and that the look did not find amiss, is not sent again. What a run le
 | all as sent | `published` | none | complete |
 | everything sent, but the site does not serve a file as sent or still serves one that left | `published` | `site`: how many files, the first few by name | not complete; the files concerned have no hash |
 | anything else | `failed` | `upload`: the step and the server's answer | not complete, or as it was when not even the first record was taken |
+| not reached: the uploader was stopped after 30 minutes | `failed`, written by `publish-copies.sh` | `upload`: "It was stopped after 30 minutes. The next run tries it again." | the same |
 
 A record that is not complete is something that differs, so the next run finishes the copy, and one
 whose trouble lasts fails every run until it is mended. Nothing is emptied on the way: pages that
@@ -453,17 +455,43 @@ record without any hash, deletes the files and then the folders, the deepest fir
 site; only then do the record and the folder itself go, and the copy's address must answer `404`. No
 page takes its place. The boards folder itself is never removed.
 
-A file that somebody put into the folder by hand keeps the folder from going. The run fails and
-says so until that file is deleted on the host.
+What stands in the folder without being in the record, a file put there by hand for instance, keeps
+the folder from going. The run fails until it is deleted on the host, with "The site still answers
+for <the addresses>. What stands in <the folder> without being in its record has to be deleted on
+the host."
+
+**A record that is served but [cannot be used](#the-records)** names nothing to delete. The uploader
+then stops before it logs in, and nothing is deleted, the record included: it may only be served
+wrongly, and without it a later run would know no more. Every run fails, with "The record of this
+copy cannot be used, so which files belong to it is not known, and nothing was deleted. The copy
+stays public until <the folder> is deleted on the host." Once that is done, the next run finds `404`
+and counts the copy as removed.
+
+The server is not asked for a list of the folder in place of the record. Such a list has another
+form on each kind of server and can name a link that leads out of the folder. It would also help
+only where a record breaks shortly before its copy has to go, because a run gives a copy that stays
+a record that can be used.
 
 #### The order, and one more question
 
 `publish-copies.sh` takes what the plan has to remove, then what it has to publish, and starts the
-uploader for one copy after another, each for 30 minutes at most. Before each copy to publish it
-asks GitHub once more. Unless the answer is plainly public, the copy is `withheld`: nothing is sent,
-the run fails, and the next run decides afresh, a removal included. When the server gave no login in
-any attempt for one copy, those behind it are not tried. The index comes last, so that it names only
-copies that were sent. While there is no index yet and no copy is live either, it is not sent.
+uploader for one copy after another, each for 30 minutes at most. A copy that it does not start is
+`withheld`: nothing of it is sent or deleted, the run fails and says why, and the next run decides
+afresh. Before each copy it looks for these reasons, in this order:
+
+| A copy is not started when | Its message |
+|---|---|
+| the server gave no login in any attempt for a copy before it | "It was not started, because the FTP server gave no login. The next run takes it up." |
+| 55 minutes have passed since the script began | "It was not started, because no copy is started after 55 minutes. The next run takes it up." |
+| it is to be published, and GitHub, asked once more, does not plainly show the repository as public | "GitHub does not show `<owner>/<name>` as public any more, so its copy is not sent. The next run decides what becomes of it." |
+
+**The 55 minutes** make the script end by itself, after 86 minutes at the latest, in a step that may
+take 90. At the step's limit GitHub would end only its shell, and the script would go on, start
+further copies and upload beside the index. A copy has its whole 30 minutes or is not started,
+because the next run sends again everything that a stopped upload had sent.
+
+The index comes last, so that it names every copy that was finished and none that was never sent.
+While there is no index yet and no copy is live either, it is not sent.
 
 #### The records
 
@@ -497,8 +525,15 @@ there.
 |---|---|---|
 | `404` | nothing is live | the copy has none |
 | `200`, JSON of the shape above, with names that pass [the name check](#the-list-of-repositories) | the record | the record |
-| `200`, anything else | the run fails and names the way out: a start with `first-publish`, which begins the record anew | a copy stands of which nothing is known; it is sent whole |
+| `200`, anything else: the record **cannot be used** | the run fails and names the way out: a start with `first-publish`, which begins the record anew | a copy stands of which nothing is known. One that stays is sent whole and so gets a new record; a trouble of kind `site` names its folder, because a file that has left the copy may still stand there. One that has to go is [left as it is](#a-removal) |
 | anything else | the run stops before it changes anything, `first-publish` or not | a trouble of kind `site`; that copy is left as it is |
+
+That trouble reads: "The record of this copy on the site cannot be used, so a file that has left the
+copy may still stand in <the folder>. To be sure, delete that folder on the host; the next run then
+sends the copy anew." The run that sends the copy fails with it; the one after that finds the new
+record and passes. A record is replaced in one step, so an upload that breaks off leaves none that
+cannot be used. A hand on the host can, and so could a change to the record's form: code that changes
+it has to go on reading the present one.
 
 **What stands** is worked out from both: a copy's own record when it is complete, else its entry in
 `copies`, else, when there is a record all the same, an entry without a commit. When that list is
@@ -514,15 +549,15 @@ next one.
 | `publish` | `failed`, or none | the former entry; an entry without a commit if there was none |
 | `publish` | `withheld` | the former entry; none if there was none |
 | `remove` | `removed` | gone |
-| `remove` | `failed`, or none | an entry without a commit |
+| `remove` | `failed`, `withheld`, or none | an entry without a commit |
 | `keep`, `none` | – | the former entry; none if there was none |
 
-An entry without a commit (`branch`, `commit`, `plans`, `dashboards` and `made` null) says that part
-of a copy may stand at that address and is named nowhere: a first upload or a removal broke off. The
-next run sends the copy, or removes it when the repository is closed to the public or off the list
-by then. So that the size limit counts it, its `files` and `bytes` are those planned for the upload,
-those of the former entry after a removal, or those the copy's record lists, 0 when that record is
-broken.
+An entry without a commit (`branch`, `commit`, `plans`, `dashboards` and `made` null) says that a
+copy, or part of one, may stand at that address and is named nowhere: a first upload or a removal
+broke off, or a removal was not started. The next run sends the copy, or removes it when the
+repository is closed to the public or off the list by then. So that the size limit counts it, its
+`files` and `bytes` are those planned for the upload, those of the former entry after a removal, or
+those the copy's record lists, 0 when that record is broken.
 
 ### The index
 
@@ -782,7 +817,9 @@ hour allow about 70 such runs (estimate).
 
 The workflow's decisions live in committed scripts so that tests can start them as committed over
 fixtures, with the site, the FTP server and GitHub stood in for. Text guards hold what only the YAML
-says. The page maker is tested in its own module, in Chrome where a browser decides. See
+says. The page maker is tested in its own module, in Chrome where a browser decides. One test
+carries out the steps of the workflow's file one after another, over the same stand-ins and with the
+page maker itself, so that each part gets what the part before it really left. See
 [Test plan](#9-test-plan).
 
 ### The widened rule
@@ -796,26 +833,33 @@ environment.
 ### The limit on size and the host's space
 
 `SPACESHIP_BOARDS_MAX_MB` is a repository variable: a whole number of megabytes (1 MB = 1,000,000
-bytes), else the run fails before it fetches anything. **An unset limit allows nothing.** 1,000 is
-the suggested value. The copies need about 220 MB of the account's 20 GB, and about 2,400 files and
-folders of 300,000 (estimates).
+bytes), else the run fails before it fetches anything. **An unset limit allows no copy.** 1,000 is
+the suggested value. The copies need about 229 MB of the account's 20 GB (measured: 228.9 MB as
+prepared, from 219.9 MB of files in the repositories), and about 2,400 files and folders of 300,000
+(an estimate).
 
 The total is the prepared copies to be sent plus the recorded sizes of the others. The index and the
 shared files, a few megabytes, are not counted.
+
+**The limit holds back copies and nothing else.** Removals go ahead, whatever it is, and so does the
+index, which is never sent for the first time [before a copy is
+finished](#the-order-and-one-more-question). A fresh site has no copy to remove and none to name, so
+there a start without a limit sends nothing.
 
 | Nothing is live | `first-publish` | Limit | What happens |
 |---|---|---|---|
 | yes | no | not set | the run ends at once and passes, with a notice that says what to do; GitHub is not asked |
 | yes | no | set | the run fails and says how to start the first publish: a lost record must not pass quietly |
-| yes | yes | not set | a rehearsal: everything is read, converted and counted, then the run fails with the figures and sends nothing |
+| yes | yes | not set | a rehearsal: everything is read, converted and counted, no copy is sent, and the run fails with the figures |
 | yes | yes | set, enough | the first publish |
-| yes | yes | set, too small | the run fails with both figures and sends nothing |
-| no | either | not set, or passed | no copy is sent; removals and the index still go ahead; a run that had a copy to send fails and names the variable or both figures |
+| yes | yes | set, too small | no copy is sent, and the run fails with both figures |
+| no | either | not set, or passed | no copy is sent; a run that had a copy to send fails and names the variable or both figures |
 | no | either | set, enough | an ordinary run; with `first-publish` it carries a notice |
 
 "Nothing is live" means that `/boards/record.json` answers `404`. A first publish that was cut off
 before the index leaves it so, and is started again with `first-publish`. The copies that were
-finished are not sent again, because their own records stand.
+finished are not sent again, because their own records stand. That start sends the index that names
+them, whatever the limit is, and the limit makes it fail only when a copy is still to be sent.
 
 ### Copies only
 
@@ -835,10 +879,11 @@ is used.
 
 **The uploader.** Inside it a failure is thrown. One kind, `Stop`, says that trying again cannot
 help and ends the script at once: a setting or a name that breaks a rule, a path that is not the
-folder's own, a record other than the one compared with. Every other failure ends the attempt. One
-`catch` at the end turns what is left into the copy's result, the `::error::` line and the exit
-code, so a copy it was started for gets a result unless its time ran out or its name breaks the
-rule.
+folder's own, a record other than the one compared with, a copy to be removed whose record cannot be
+used. Every other failure ends the attempt. One `catch` at the end turns what is left into the
+copy's result, the `::error::` line and the exit code, so a copy it was started for gets a result
+unless its name breaks the rule or its time ran out. In the second case `publish-copies.sh` writes
+the result.
 
 **Kotlin.** An expected failure (a file that cannot be read or written, input that does not parse, a
 document that does not convert) is a `Result`. A broken resource or a plan that contradicts itself
@@ -852,7 +897,7 @@ into the source-text page.
 | scripts | each repository's state and action; each confirmation round | plain line |
 | uploader | how many files are to be sent and deleted; whether a check of the server's certificate would have passed; an attempt that failed, with its reason; the result | plain line |
 | scripts | nothing live and nothing to do; `first-publish` on an ordinary run | `::notice::` |
-| scripts | a fault of the run; a copy that is withheld; the one summary line of `report.sh` | `::error::` |
+| scripts | a fault of the run; a copy that is withheld or was stopped; the one summary line of `report.sh` | `::error::` |
 | uploader | a copy or an index that failed, or that the site does not serve as sent | `::error::` |
 | `board-pages` | a command starting, with its counts; each copy written, with files and bytes; the index written | INFO |
 | `board-pages` | a document not converted: its path and the exception's class | WARN |
@@ -1081,8 +1126,6 @@ one login open at a time, and leaves out handing results between jobs. In full:
     if: ${{ needs.prepare.outputs.work == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - name: Checkout the scripts
         uses: actions/checkout@v6
@@ -1107,18 +1150,21 @@ one login open at a time, and leaves out handing results between jobs. In full:
         id: work
         run: mkdir -p build/boards/results && tar -xf build/boards.tar -C build/boards
 
+      # No copy is started after 55 minutes and each may take 30, so this step ends by itself before its limit. At
+      # the limit GitHub would end its shell alone, and the uploads would go on beside the steps that follow.
       - name: Upload the copies
         timeout-minutes: 90
         env: &login
+          GH_TOKEN: ${{ github.token }}
           FTP_SERVER: ${{ secrets.SPACESHIP_FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.SPACESHIP_FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.SPACESHIP_FTP_PASSWORD }}
           FTP_PROTOCOL: ${{ vars.SPACESHIP_FTP_PROTOCOL }}
           FTP_PORT: ${{ vars.SPACESHIP_FTP_PORT }}
           FTP_TIMEOUT: ${{ vars.SPACESHIP_FTP_TIMEOUT }}
-        run: bash .github/scripts/boards/publish-copies.sh
+        run: bash .github/scripts/boards/publish-copies.sh 55
 
-      # Also when the step above ran out of time: the index then names what was finished.
+      # Also when the step above failed: the index then names what was finished.
       - name: Write the index and the shared files
         id: pages
         if: ${{ !cancelled() && steps.work.outcome == 'success' }}
@@ -1142,9 +1188,13 @@ one login open at a time, and leaves out handing results between jobs. In full:
         run: bash .github/scripts/boards/report.sh
 ```
 
-`GH_TOKEN` is for the question `publish-copies.sh` puts to GitHub before each copy. A copy in trouble
-does not fail "Upload the copies"; "Summary" fails the run for it. The third time limit is inside
-that step: 30 minutes for one copy.
+`GH_TOKEN` is for the question `publish-copies.sh` puts to GitHub before each copy to publish. It
+stands in the block that the two upload steps share, so no other step of the job sees it. The
+index's upload does not read it; leaving it out there would mean writing the login twice.
+
+A copy in trouble does not fail "Upload the copies"; "Summary" fails the run for it. That step has
+two more time limits inside it: no copy is started after 55 minutes, and each may take 30. For the
+index's upload the step's own limit is enough, because nothing that writes follows it.
 
 ### 7.4 `.github/scripts/boards/upload-folder.mjs` (new)
 
@@ -1173,8 +1223,18 @@ It holds the settings to the deploy action's own rules: the three secrets set; t
 21 when empty, not 22, and 443 only with `ftps-legacy`; the timeout 90,000 ms when empty and at
 least 1,000. It stops before a login when one of these fails, and also for a boards folder or a name
 that breaks its rule, a name for which nothing is planned, a prepared file that is not a regular
-file in one of the folder's own places, a record other than the one compared with, and a site that
-answers neither `200` nor `404` for the record.
+file in one of the folder's own places, a record other than the one compared with, a copy to be
+[removed](#a-removal) whose record is served and cannot be used, and a site that answers neither
+`200` nor `404` for the record. The stop before such a removal, in `main`:
+
+```js
+if (planned?.action === 'remove') {
+  // The record stays as well: it may only be served wrongly, and without it a later run knows no more.
+  if (standing !== null && former === null) {
+    throw new Stop(`The record of this copy cannot be used, so which files belong to it is not known, and nothing was deleted. The copy stays public until ${folder} is deleted on the host.`);
+  }
+  await remove({ settings, boards, folder, site, former });
+```
 
 ### 7.5 The shell scripts, `.github/scripts/boards/`
 
@@ -1199,7 +1259,7 @@ sends, for `https://github.com/` alone, given through `GIT_CONFIG_COUNT`, `GIT_C
 | `fetch.sh` | `GH_TOKEN`; `plan.json` | `build/boards/source/<name>/docs/…`; `plan.json` brought up to date; output `work` | a fault of its own only; a repository's is trouble `refused-file` or `fetch`, and `keep` | minutes for all copies |
 | `refuse.sh <folder>` | the folder | refused names on standard output, one a line | the folder cannot be read | seconds |
 | `limit.sh` | `MAX_MB`; `plan.json`; `pages.json`; the prepared folders | `plan.json` with `files`, `bytes`, `unconverted`; output `work` | a bad limit, a missing report | seconds |
-| `publish-copies.sh` | `GH_TOKEN`; `plan.json`; what the uploader reads | the result of each copy that is withheld; starts the uploader for the others | a fault of its own only | minutes; the first publish 10 to 20 |
+| `publish-copies.sh <minutes>` | the minutes after which no copy is started; `GH_TOKEN`; `plan.json`; what the uploader reads | the result of each copy that is withheld or was stopped; starts the uploader for the others | a fault of its own only, a list of copies it cannot read among them | minutes; the first publish 10 to 20; never more than 86 |
 | `report.sh` | `plan.json`, `results/`, `JOB_STATUS`, `INDEX` (unset in `prepare`) | the summary table, one `::error::` | see below | a second |
 
 A retried fetch starts in a new, empty folder, because a failed fetch can leave objects that a later
@@ -1211,15 +1271,65 @@ index's record; apply [the size table](#the-limit-on-size-and-the-hosts-space) f
 read the copies' records with one `curl`; decide each repository by
 [the tables](#what-becomes-of-each-copy); confirm removals; work out
 [what stands](#the-records) and set `indexStale`. A site with neither an index nor a copy has no
-stale index. Where nothing is asked, the plan has no repositories and an empty `live`.
+stale index. Where nothing is asked, the plan has no repositories and an empty `live`. A copy that is
+to be published over a record that was served and cannot be used gets [its trouble](#the-records)
+beside the action, at the end of `decide_public`:
+
+```bash
+else
+  actions[i]=publish
+  # Which files stand there is then not known, so those that have left the copy cannot be deleted.
+  if [[ "${statuses[i]}" == 200 ]] && ! jq -e '.usable' "$records/$i.read" > /dev/null; then
+    kinds[i]=site messages[i]="The record of this copy on the site cannot be used, so a file that has left the copy may still stand in $BOARDS_DIR${names[i]}/. To be sure, delete that folder on the host; the next run then sends the copy anew."
+  fi
+fi
+```
 
 **`limit.sh`** counts what the prepared folders hold. When the limit is unset or passed it turns
 every `publish` into `keep`, or `none` where no copy stands, and adds a run trouble of kind `limit`.
-`work` is `true` while a `publish`, a `remove` or a stale index is left.
+It changes neither a `remove` nor `indexStale`, whether an index is live or not. `work` is `true`
+while a `publish`, a `remove` or a stale index is left.
 
-**`publish-copies.sh`** is [the order of the uploads](#the-order-and-one-more-question): for each
-copy `COPY="$name" timeout 30m node …/upload-folder.mjs`, with the script's exit code read and not
-passed on, and no further copy after an exit code of 2.
+**`publish-copies.sh`** is [the order of the uploads](#the-order-and-one-more-question). It reads the
+list before it starts anything, so that a plan it cannot read fails the step and does not pass for
+one with nothing to do. The uploader's exit code is read and not passed on: 2 means no login, and
+124 comes from `timeout`.
+
+```bash
+minutes="$1"
+
+# settle <name> <result> <kind of trouble> <message>
+settle() {
+  annotate error "$1: $4"
+  jq -n --arg name "$1" --arg result "$2" --arg kind "$3" --arg message "$4" \
+    '{name: $name, result: $result, trouble: {kind: $kind, message: $message}}' > "$work/results/copy-$1.json"
+}
+
+jq -r '.repositories | map(select(.action == "publish" or .action == "remove"))
+  | sort_by(.action != "remove") | .[] | [.owner, .name, .action] | @tsv' "$work/plan.json" > "$work/to-upload"
+login=yes
+while IFS=$'\t' read -r owner name action <&3; do
+  why=
+  if [[ "$login" == no ]]; then
+    why="It was not started, because the FTP server gave no login. The next run takes it up."
+  elif (( SECONDS >= minutes * 60 )); then
+    why="It was not started, because no copy is started after $minutes minutes. The next run takes it up."
+  elif [[ "$action" == publish ]] && ! plainly_public "$owner" "$name"; then
+    # The comparison can be old by now, and what is sent can be read by anyone.
+    why="GitHub does not show $owner/$name as public any more, so its copy is not sent. The next run decides what becomes of it."
+  fi
+  if [[ -n "$why" ]]; then
+    settle "$name" withheld withheld "$why"
+    continue
+  fi
+  status=0
+  COPY="$name" timeout 30m node "$here/upload-folder.mjs" || status=$?
+  case "$status" in
+    2) login=no ;;
+    124) settle "$name" failed upload "It was stopped after 30 minutes. The next run tries it again." ;;
+  esac
+done 3< "$work/to-upload"
+```
 
 **`report.sh`** writes a row per repository (action, result, commit, files, size, trouble), lists
 the unconverted documents, and says first that an earlier step failed when `JOB_STATUS` is not
@@ -1267,7 +1377,8 @@ the unconverted documents, and says first that an earlier step failed when `JOB_
 - `live` is [what stands](#the-records), worked out by `compare.sh`; empty when nothing does.
 - A trouble is `{ "kind", "message" }`. A repository's kinds: `moved`, `private`, `blocked`,
   `unanswered`, `refused-file`, `refused-name`, `fetch`, `site`; a result's: `upload`, `site`,
-  `withheld`.
+  `withheld`. A repository's trouble can stand beside any action: `private` and `blocked` beside
+  `remove`, and `site` beside `publish` when the copy's record cannot be used.
 
 `build/boards/pages.json`: `{ "copies": [ { "name", "files", "bytes", "unconverted": [] } ] }`.
 
@@ -1328,6 +1439,7 @@ registerSetTest("gatingTest", "gating")
 registerSetTest("deterministicTest", "deterministic")
 registerSetTest("componentTest", "component")
 registerSetTest("integrationTest", "integration")
+registerSetTest("nonfunctionalTest", "nonfunctional")
 ```
 
 Two commands:
@@ -1355,8 +1467,8 @@ effects.
 |---|---|---|
 | `Main.kt` | `fun main(args: Array<String>)`; `sealed interface Command { data class Pages(plan, source, out, report: Path); data class Site(plan, results, out, copies: Path) }`; `fun command(args: List<String>): Result<Command>`; `fun run(command: Command): Result<Unit>`. Its KDoc gives the module's overview and lifecycle. | unwraps: logs, exits 2 for bad arguments, 1 for a failed command |
 | `Plan.kt` | `@Serializable data class Plan(val commit, made, pageMaker, boardsDir: String, val index: String?, val indexStale: Boolean, val resend: String, val notice: String?, val troubles: List<Trouble>, val repositories: List<PlannedCopy>, val live: List<LiveCopy>)`; `PlannedCopy(val owner, name: String, val state: String?, val action: Action, val record: String?, val branch: String?, val commit: String?, val plans: String?, val dashboards: String?, val files: Int? = null, val bytes: Long? = null, val unconverted: List<String> = emptyList(), val trouble: Trouble?)`; `enum class Action` (`publish`, `remove`, `keep`, `none` on the wire); `data class Trouble(val kind, message: String)`; `fun readPlan(file: Path): Result<Plan>` | `Result` for a file that cannot be read or decoded; unknown keys fail |
-| `LiveCopies.kt` | `data class LiveCopy(val owner, name: String, val branch: String?, val commit: String?, val plans: String?, val dashboards: String?, val pageMaker: String, val files: Int, val bytes: Long, val made: String?)`; `fun liveCopiesAfter(plan: Plan, results: Map<String, CopyResult>): List<LiveCopy>`; `fun writeCopies(copies: List<LiveCopy>, file: Path): Result<Unit>` | the first two pure, by the last table of [the records](#the-records); `Result` for the file |
-| `CopyResult.kt` | `data class CopyResult(val name: String, val result: Outcome, val trouble: Trouble?)`; `enum class Outcome` (`published`, `removed`, `withheld`, `failed`); `fun readResults(folder: Path): Result<Map<String, CopyResult>>` | a missing result is not a failure; an unreadable one is |
+| `LiveCopies.kt` | `data class LiveCopy(val owner, name: String, val branch: String?, val commit: String?, val plans: String?, val dashboards: String?, val pageMaker: String, val files: Int, val bytes: Long, val made: String?)`; `fun liveCopiesAfter(plan: Plan, results: Map<String, CopyResult>): List<LiveCopy>`; `fun writeCopies(copies: List<LiveCopy>, file: Path): Result<Unit>` | the first two pure, by the last table of [the records](#the-records); a result that does not fit the action, `published` for a removal or `removed` for an upload, throws; `Result` for the file |
+| `CopyResult.kt` | `data class CopyResult(val name: String, val result: Outcome, val trouble: Trouble?)`; `enum class Outcome` (`published`, `removed`, `withheld`, `failed`), where `withheld` says that the copy was not started, so nothing of it was sent or deleted; `fun readResults(folder: Path): Result<Map<String, CopyResult>>` | a missing result is not a failure; an unreadable one is |
 | `DocumentConverter.kt` | `data class Page(val body: String, val hasDiagram: Boolean)`; `fun interface LinkRewrite { fun rewrite(address: String): String }`; `class DocumentConverter(private val links: LinkRewrite) { fun convert(markdown: String): Result<Page> }`. An `img` whose rewritten address has a scheme or starts `//` becomes a link. | `Result`; a `StackOverflowError` is a failure of the document, another `VirtualMachineError` is thrown on |
 | `RawHtml.kt` | `fun rawHtmlReplacements(document: Node): Map<Node, String>`: each raw node's literal cut into tags, comments and text, tags paired, the safe form of each | pure; unpaired and unlisted become escaped text |
 | `GithubAnchors.kt` | `fun githubSlug(text: String): String` = lowercase, drop all but `\p{L}\p{M}\p{N}\p{Pc}`, space and `-`, spaces to `-`; `class Anchors { fun next(headingText: String): String }`, one per document | cannot fail |
@@ -1387,7 +1499,23 @@ the name and `"mermaid": "11.17.2"` as a dependency), and `logback.xml` as in `s
   entries under it.
 - `workflow-checks/build.gradle.kts`: declare `.github/actions` and, once it exists,
   `.github/scripts` as test inputs, like `.github/workflows`. The uploader and its client are under
-  the second.
+  the second. The set `e2e` gets its task. Its test starts the page maker, and `test` runs that set
+  as well, so for both the page maker is built first and is an input. The file's head comment says
+  so.
+
+  ```kotlin
+  registerLevelTest("e2eTest", "e2e")
+
+  // The e2e tests start the page maker as a run does, so it is built first and is one of their inputs.
+  listOf("test", "e2eTest").forEach { name ->
+      tasks.named<Test>(name) {
+          dependsOn(":board-pages:installDist")
+          inputs.dir(rootDir.resolve("board-pages/build/install/board-pages"))
+              .withPathSensitivity(PathSensitivity.RELATIVE)
+              .withPropertyName("pageMaker")
+      }
+  }
+  ```
 
 ### 7.8 `.gitattributes` (new)
 
@@ -1468,12 +1596,48 @@ and 2 say "outside what rule 10 exempts" where they say "outside `docs/`". Rule 
     `compare.sh` to read it); a lost or broken record of the index (start with `first-publish`; the
     copy of a repository that left the list in the meantime then has to be deleted on the host by
     hand); files the site does not serve as sent (each run sends them again; when that does not
-    help, the host is asked why); a file put into a copy's folder by hand, which keeps the folder
-    from being removed (delete it on the host);
+    help, the host is asked why); and those of [the words below](#these-passages-word-for-word);
   - starting the workflow again rather than re-running failed jobs of an old run;
   - timed runs: some are late or missing, GitHub switches them off after 60 days without activity in
     the repository, and only one account hears of a failed one (the workflow's creator, or whoever
     last changed the `cron` line).
+
+#### These passages word for word
+
+They say what a run does when the time, the login, the limit or a record holds something back. Under
+"Boards workflow", the second of its two jobs:
+
+> - **Upload and report** runs only when there is something to send or to delete. Removals go first,
+>   then the copies one after another, then the index. Before each copy it asks GitHub once more, and
+>   sends nothing of a repository that is no longer plainly public. Only changed files are sent. No
+>   copy is started once the uploads have run for 55 minutes, or after the server gave no login: the
+>   next run takes up those that are left.
+
+Under "Operating the boards":
+
+> - **Seeing what would be published:** a start with `first-publish` while the limit is not set reads,
+>   converts and counts everything, sends no copy, and fails with the figures. On a fresh site it
+>   sends nothing at all. After a first publish that was cut off, it still removes the copies that
+>   have to go and sends the index that names the finished ones; when no copy is left to send, it
+>   passes.
+
+In the table of what the summary can name:
+
+> | Trouble | What to do |
+> |---|---|
+> | The limit is not set, or passed | Set or raise `SPACESHIP_BOARDS_MAX_MB`, with the host's space in mind. Until then no copy is sent; removals and the index go ahead. |
+> | A copy was withheld: it was not started | Nothing: the next run takes it up, or decides what becomes of it. |
+> | The record of a copy cannot be used | The copy was sent again whole, but a file that had left it may still stand in its folder. To be sure, delete the folder on the host; the next run sends the copy anew. A copy that was to be removed still stands, and is public, until its folder is deleted on the host. |
+> | A copy's folder cannot be removed | Something stands in it that its record does not name, such as a file put there by hand. Delete it on the host. |
+> | An upload failed | The next run finishes it. If it fails again, the message names the step and the server's answer. One that is stopped after 30 minutes each time needs a higher limit, in `publish-copies.sh` and in the workflow. |
+
+The paragraph on the tests of the boards:
+
+> For the boards the same module runs each script, as committed, against stand-ins for GitHub, the
+> site and the FTP server, and carries out whole runs of the workflow, the page maker included. It
+> holds the workflow's file to what only it says: its triggers, its queue, and that only the two
+> upload steps see the login. The module `board-pages` holds the tests of the pages, some of them in
+> Chrome.
 
 ### `README.md`
 
@@ -1484,7 +1648,7 @@ and 2 say "outside what rule 10 exempts" where they say "outside `docs/`". Rule 
 - "Deployment: staging, then production": two exemptions; a paragraph on the boards workflow after
   the one on the documents publish.
 - One-time setup: the boards publish uses the secrets; the variables table gains
-  `SPACESHIP_BOARDS_MAX_MB` (no default: nothing is uploaded without it).
+  `SPACESHIP_BOARDS_MAX_MB` (no default: without it no copy is sent).
 - "Documentation": the address https://spartanlaboratories.org/boards/.
 
 ### `CHANGELOG.md`, `[Unreleased]`
@@ -1496,8 +1660,8 @@ and 2 say "outside what rule 10 exempts" where they say "outside `docs/`". Rule 
 
 ## 9. Test plan
 
-`uat`, `e2e` and `nonfunctional` get no committed tests: what only the live site can show is looked
-at [after the landing](#after-the-landing).
+`uat` gets no committed tests: what only the live site can show is looked at [after the
+landing](#after-the-landing).
 
 ### What is run
 
@@ -1523,14 +1687,14 @@ JUnit 5, under `board-pages/src/test/kotlin/com/spartanlaboratories/testing/<set
 | deterministic | `GithubAnchorsTest` | the anchor rule; repeats counting on until free; a heading that already ends in `-1` |
 | deterministic | `DocumentLinksTest` | one case per row of the address table, `//host`, a `..` above the root, dot repositories and percent-encoding included |
 | deterministic | `BoardCopyTest` | the line at the last `</body>`, at the end without one; taking it out gives the same bytes |
-| deterministic | `LiveCopiesTest` | one case per row of the last table of [the records](#the-records); the entry after an upload equals the one a later run reads from the copy's own record |
+| deterministic | `LiveCopiesTest` | one case per result of each row of the last table of [the records](#the-records), a removal that was `withheld` among them; the entry after an upload equals the one a later run reads from the copy's own record |
 | component | `DocumentConverterTest` | tables, task lists, autolinks, code, a Mermaid block kept whole, relative links kept, a failing document |
 | component | `RawHtmlTest` | paired tags pass, unpaired and unlisted ones show as text, comments go, no script address survives |
 | integration | `RepositoryPagesTest` | a small committed repository to its whole folder: which files, which pages, "Source on GitHub" with `?plain=1`, the same bytes twice; `<out>` made with nothing to prepare |
-| integration | `HostileDocumentsTest` | deeply nested input and a 700 kB document, each within a time limit |
 | integration | `SiteFilesTest` | index, shared files, the new list of copies, `links.js` with its list; a copy without a commit is in the new list and named nowhere else; no copy's folder in the output |
 | integration | `DiagramPageTest` | in Chrome: which of a committed set of diagrams are drawn |
 | integration | `LinksScriptTest` | in Chrome: both rules, the exceptions (`?plain=1` among them), links added or changed after load |
+| nonfunctional | `HostileDocumentsTest` | robustness: deeply nested input and a 700 kB document, each within a time limit, because one document must not hold up a run |
 
 - `DiagramPageTest` converts one committed document: a nested `subgraph`, `<br/>`, text outside
   ASCII, `<name>`, sequence notes and blocks, a semicolon in a message, a state and a class diagram,
@@ -1555,8 +1719,15 @@ The module keeps its test library, `kotlin.test` on JUnit 4; moving it to JUnit 
 **Support** (`testing/support/workflows/`): `ScriptRunner` starts a committed script by its absolute
 path in a temporary folder, with the variables it needs, a limit of 60 seconds and a folder of
 stand-in executables first on `PATH`, and returns exit code, output and the files left for
-`GITHUB_OUTPUT` and the step summary. The existing tests keep their own runners (#40). Tests that
-need `bash`, `jq` or `node` are skipped where one is missing, and fail where `CI` is set.
+`GITHUB_OUTPUT` and the step summary. Its `runBody(body, folder, variables)` does the same for the
+body of a step, as the runner does: `bash -e <file>` in the job's folder. The existing tests keep
+their own runners (#40). Tests that need `bash`, `jq` or `node` are skipped where one is missing, and
+fail where `CI` is set.
+
+`BoardsWorkflow` reads `publish-boards.yml` as text, by its own layout: the jobs, their steps, and of
+a step its `run:` body as the runner writes it into a file, its `env:`, an alias followed to its
+anchor, and its `with:`. `BoardsWorkflowTest` and [the whole runs](#whole-runs) both read the file
+through it.
 
 - **The site** is the JDK's `HttpServer` on the loopback address, and `SITE_URL` points at it, so
   the scripts' own `curl` options, the parallel requests and the redirects are what is tried. That
@@ -1567,8 +1738,9 @@ need `bash`, `jq` or `node` are skipped where one is missing, and fail where `CI
   or where to cut the connection.
 - **`curl`** is a stand-in that answers for `api.github.com` and `github.com` alone, from a table
   (status, headers, body), logs what it was asked and hands every other call to the real one.
-- **`node`** is the real one in the test of the uploader, and in the test of `publish-copies.sh` a
-  stand-in that logs the copy it was started for and ends as the test says.
+- **`node`** is the real one in the test of the uploader and in the whole runs. In the test of
+  `publish-copies.sh` it is a stand-in that logs the copy it was started for, and takes as long and
+  ends as the test says.
 - **`sleep`** returns at once and logs.
 - **`git`** passes on to the real one with `-c url.<fixtures>.insteadOf=https://github.com/`, where
   the fixtures are local bare repositories addressed as `file://`, with `uploadpack.allowFilter` and
@@ -1580,7 +1752,7 @@ need `bash`, `jq` or `node` are skipped where one is missing, and fail where `CI
 
 | Class | Holds |
 |---|---|
-| `BoardsWorkflowTest` | the three triggers, the cron line, the path filter; no `environment`; every job limited to `main` directly or through `needs`; `ubuntu-24.04` and `timeout-minutes` on both jobs and both upload steps; `contents: read` and nothing more; the four lines of the concurrency block at the level of the workflow; no `${{` inside a `run:` body; the FTP secrets in the `env:` of the two upload steps and nowhere else; no use of the deploy action; every script named exists |
+| `BoardsWorkflowTest` | the three triggers, the cron line, the path filter; no `environment`; every job limited to `main` directly or through `needs`; `ubuntu-24.04` and `timeout-minutes` on both jobs and both upload steps; `contents: read` and nothing more; the four lines of the concurrency block at the level of the workflow; no `${{` inside a `run:` body; the FTP secrets in the `env:` of the two upload steps and nowhere else; `GH_TOKEN` in the same block, `github.token` three times in the whole file, and no job with an `env:` of its own; "Upload the copies" runs `publish-copies.sh 55`, and these 55 minutes with the 30 of the script's `timeout 30m` end at least four minutes before the step's limit; the limits of both upload steps together stay below the job's; no use of the deploy action; every script named exists |
 | `BoardsCopiedRulesTest` | `refuse.sh` holds the same refusal list as `publish-docs.yml`, and `common.sh` the same `resolve` as `deploy-spaceship.yml`; each quoted folder default stands exactly once under `.github/` |
 | `UploadClientTest` | the SHA-256 of every file of the committed FTP client, its version in the folder's name and in `package.json`, its licence beside it |
 
@@ -1589,11 +1761,15 @@ need `bash`, `jq` or `node` are skipped where one is missing, and fail where `CI
 | Class | Cases |
 |---|---|
 | `CheckTargetScriptTest` | the table below |
-| `CompareScriptTest` | one per row of the state table and of the size table, the three rounds and the control repository, each answer for the index's record and for a copy's, a copy whose record is not complete, an index behind the copies' records, a copy known only from the index's record, `resend`, a list with entries in both places and others under `notShown`, an empty list, each way of being unreadable (another format among them), two equal names, each refused name |
+| `CompareScriptTest` | one per row of the state table and of the size table, the three rounds and the control repository, each answer for the index's record and for a copy's, a copy whose record is not complete, one whose record cannot be used (published, with the trouble that names its folder), an index behind the copies' records, a copy known only from the index's record, `resend`, a list with entries in both places and others under `notShown`, an empty list, each way of being unreadable (another format among them), two equal names, each refused name |
 | `FetchScriptTest` | a plain repository byte for byte (with attributes that would change bytes on a checkout), an empty one, one without the folders, equal trees under a new head, a symbolic link, a submodule, a Git LFS stand-in, each kind of refused name, a file of the refusal list |
-| `LimitScriptTest` | not set, not a number, enough, exceeded; a first publish and a later one; removals and a stale index going ahead |
-| `PublishCopiesScriptTest` | removals first; one failure does not stop the rest; a repository made private, moved or not answered for since the comparison is withheld and not uploaded; a removal asks GitHub nothing; no login for one copy and the rest is not tried; a copy past its time; nothing to do |
+| `LimitScriptTest` | not set, not a number, enough, exceeded; a first publish and a later one; removals and a stale index going ahead, with an index live and with none; a site without a copy, where nothing is left to do |
+| `PublishCopiesScriptTest` | started with `55`, as the workflow starts it: removals first; one failure does not stop the rest; a repository made private, moved or not answered for since the comparison is withheld and not uploaded; a removal asks GitHub nothing; no login for one copy, and each one behind it is withheld by name; one stopped after 30 minutes is `failed` by name, and the next is started; the 55 minutes over after the first of three copies, so the other two are withheld by name and GitHub is not asked about them; a list that cannot be read ends the script with a failure and starts nothing; nothing to do |
 | `ReportScriptTest` | every row of the state table; each result, and a planned copy without one; an index not sent; which fail the run; text from outside escaped |
+
+The 55 minutes are tried without waiting for them. bash counts `SECONDS` on from the value its
+environment gives it, so the test starts the script with `SECONDS=3297`, three seconds before the
+55 minutes are over, and the stand-in for the first upload takes four.
 
 **`UploadFolderTest`**, in the same package, starts the committed uploader with `node` against the
 two stand-in servers. After each case it compares every file outside the uploaded folder with its
@@ -1607,8 +1783,8 @@ every path in them to the folder. The waits are set to nothing. Its cases:
 | changes of shape | a file that becomes a folder and the reverse; a folder that leaves beside one whose name begins alike; a dot file; a file of no bytes; names with a space, `#` and `%` |
 | a step refused, once and lasting | the login; making the boards folder, the copy's folder and a folder in it; the record; its rename; a file; deleting a file and a folder; the next ordinary run then makes the copy whole |
 | a connection cut | at the record, at a file, at a deletion; the next run makes the copy whole, also when its source went back to the version before in between |
-| the site | a folder that is not the one at the address; a file served with another size; a file that left and is still served; no answer |
-| the record served | another than the run compared with; one where the run saw none; no JSON; one that lists a path outside the folder |
+| the site | a folder that is not the one at the address; a file served with another size; a file that left and is still served; what stands in a folder to be removed without being in its record, which is named and keeps the folder; no answer |
+| the record served | another than the run compared with; one where the run saw none; no JSON; one that lists a path outside the folder. Over each of the last two an upload sends everything. A removal sends no command, leaves the folder as it is and fails with its message, and counts as `removed` once the folder is gone |
 | settings | each rule of the deploy action; a boards folder that breaks its rule; a name that breaks its rule; nothing planned for the copy; a prepared symbolic link |
 
 Folders for `CheckTargetScriptTest`, production as the live variable has it
@@ -1627,6 +1803,45 @@ Folders for `CheckTargetScriptTest`, production as the live variable has it
 
 The existing `DeployPushFilterTest`, both `StagingTargetCheckTest` classes and `StagingMarkingTest`
 run unchanged over the edited deploy workflow.
+
+#### Whole runs
+
+**End to end** (`testing/e2e/workflows/boards/`): `BoardsRunTest` carries out the workflow four times,
+over the same stand-ins for GitHub, the site and the FTP server, with the real uploader and the real
+page maker. No part gets a file made for the test in place of what the part before it left.
+
+| Start | What it shows |
+|---|---|
+| the first, with `first-publish`, of two repositories, one listed under `repositories` and one under an organization; a document of one holds a table, a diagram and a link to a board of the other | both jobs pass; the pages, the index, the shared files and the records stand on the site, each copy's record complete and the index naming both commits |
+| the same once more | the first job finds nothing to do, `publish` is not started, and the FTP server is sent no command |
+| one repository changed, the other off the list | what changed is sent and what left is gone, the other copy with its folder is gone, and the index names one copy |
+| the same once more | nothing to do, as in the second |
+
+After each start every file outside the boards folder is as it was before.
+
+`BoardsRun` in the support folder carries out what the workflow's file says, so that a name or a path
+that is changed in one place only breaks a run:
+
+- The jobs run one after the other, each in a new, empty folder, and `publish` only when its `if:`
+  holds.
+- A step's `run:` body is started as written, with the `env:` of the workflow, the job and the step.
+  After a step that failed, only a step whose `if:` holds `!cancelled()` is started.
+- An `if:` is read as terms joined by `&&`: `!cancelled()`, `<name> == '<text>'` and
+  `<name> != '<text>'`.
+- A `${{ … }}` is read as one of `vars.<name>`, also with `|| '<default>'`, `secrets.<name>`,
+  `inputs.<name>`, `github.ref`, `github.token`, `job.status`, `steps.<id>.outputs.<name>`,
+  `steps.<id>.outcome` and `needs.prepare.outputs.<name>`. An output that no step set is empty.
+- Six actions are known. The checkout is a clone of a small repository that stands for `main`: the
+  committed `.github`, the list, a `board-pages` folder and a version catalogue for the page maker's
+  id, and a `gradlew` that answers `:board-pages:installDist` by copying the page maker that Gradle
+  built before the test. `site-folders` hands back the folders it is given. The two artifact actions
+  copy the file. The two set-up actions do nothing.
+- Any other expression, condition or action fails the test, so that the test cannot pass over a part
+  of the workflow it does not know.
+
+Besides what the file says, a run is given `vars` (production folder `/site`, staging folder
+`/site/staging`, the site's address, a limit of 50 and the FTP port), `secrets` for the stand-in's
+login, the inputs of the start, `WAITS="0 0"`, and `JAVA_HOME` from the JVM the test runs on.
 
 ### Changes that must each fail a named test
 
@@ -1653,6 +1868,15 @@ run unchanged over the edited deploy workflow.
 | dropping the comparison with the record the run compared with | `UploadFolderTest` |
 | going on to the next copy after no login was given | `PublishCopiesScriptTest` |
 | dropping the last question to GitHub | `PublishCopiesScriptTest` |
+| starting a copy once the 55 minutes are over | `PublishCopiesScriptTest` |
+| leaving a copy that was not started, or was stopped, without a result | `PublishCopiesScriptTest` |
+| going on when the list of copies cannot be read | `PublishCopiesScriptTest` |
+| giving the copies as much time as their step has | `BoardsWorkflowTest` |
+| giving a whole job the token | `BoardsWorkflowTest` |
+| holding back a removal or the index together with the copies | `LimitScriptTest` |
+| deleting the record of a copy to be removed when that record cannot be used | `UploadFolderTest` |
+| sending a copy over such a record without saying what may be left | `CompareScriptTest` |
+| going on naming a copy whose removal was not started | `LiveCopiesTest` |
 | leaving a failed first upload out of the list of copies | `LiveCopiesTest` |
 | naming a copy without a commit in the index | `SiteFilesTest` |
 | accepting a symbolic link | `FetchScriptTest` |
@@ -1664,6 +1888,7 @@ run unchanged over the edited deploy workflow.
 | "Source on GitHub" without `?plain=1` | `RepositoryPagesTest` |
 | `links.js` rewriting only once, at load | `LinksScriptTest` |
 | writing `${{ … }}` into a `run:` body | `BoardsWorkflowTest` |
+| renaming a key of `plan.json`, a file or an output of a step in one place only | `BoardsRunTest` |
 
 ### What cannot be automated
 
@@ -1684,8 +1909,8 @@ links to the runs:
 3. **The boards workflow** starts by its push filter, ends in its first job, passes with its notice,
    and `/boards/` still answers `404`. A timed run appears within the day.
 4. **A rehearsal:** started by hand with `first-publish` and no limit set, it fails with the figures
-   and sends nothing. The figures are near those of the research (about 220 MB, about 1,393 files,
-   both estimates for the day).
+   and sends nothing. The figures are near those of the copies as last prepared, 229 MB, and about
+   1,393 files (an estimate), and grow with the boards.
 5. **The first publish:** `SPACESHIP_BOARDS_MAX_MB` set, the workflow started at once by hand with
    `first-publish`. Until that start, every timed run fails and says how to begin.
 6. **The live site:** for every copy, the commit in `/boards/record.json` is the head of its default
@@ -1709,7 +1934,9 @@ site.
 | The FTP client is third-party code held in this repository. | It is committed unchanged with a tested checksum, depends on nothing, and is named in a `package.json`, so that advisories against it are raised. |
 | The server's certificate is not checked, so somebody who can redirect the runner's connection could read the login. The three uploads that exist have the same gap. | The log says whether a check would pass. Checking it belongs to all uploads at once. |
 | A copy stands for a repository that left the list before any index named it: its first upload broke off together with the index. | It is named nowhere, and has to be deleted on the host by hand. |
-| A file put into a copy's folder by hand keeps that folder from being removed. | The run fails and says so until the file is deleted on the host. |
+| Something stands in a copy's folder that its record does not name, a file put there by hand for instance. It keeps the folder from being removed. | The run fails and says so until it is deleted on the host. |
+| A copy's record cannot be used: a hand changed it, or a change to its form no longer reads it. | A copy that stays is sent again whole, and one failed run names its folder, where a file that had left may still stand. A copy that has to go stays public, and every run fails and names its folder, until that is deleted on the host. Nothing is deleted there by guess. |
+| The uploads take longer than their time. | No copy is started after 55 minutes and one is stopped after 30, the run fails and names each, and the next run takes up what is left. |
 | Maven Central refusing a download stops a run that has something to do, a removal included. | The next run tries again; the build cache usually holds what is needed. |
 | Timed runs come late or not at all; a caller never calls. | Every run reads the present state. |
 | Pages of the first publish stand without their shared files until the index is sent, last of all. | Minutes. |
