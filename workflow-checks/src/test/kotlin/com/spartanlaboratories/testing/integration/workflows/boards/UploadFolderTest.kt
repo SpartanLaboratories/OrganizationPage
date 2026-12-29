@@ -52,9 +52,11 @@ class UploadFolderTest {
         "docs/plans/b.html" to "b",
         "docs/plans/deep/er/c.html" to "c",
     )
+
+    /** `a.html` keeps its size, so that asking the site for sizes alone does not show which version stands there. */
     private val second = mapOf(
         "index.html" to "the page",
-        "docs/plans/a.html" to "a, changed",
+        "docs/plans/a.html" to "A",
         "docs/plans/new/d.html" to "d",
     )
 
@@ -314,11 +316,12 @@ class UploadFolderTest {
         server.fault = { null }
         assertWhole(second, publish(second))
 
-        // The same when the source went back to the version before in between.
+        // The same when the source went back to the version before in between. The run ends with its first attempt, as
+        // one that is stopped does, so no later attempt corrects what the record says.
         if (before == null) return
         start()
         fault(lasting = true, what, matches)
-        publish(second)
+        publish(second, variables = mapOf("WAITS" to ""))
         server.fault = { null }
         assertWhole(before, publish(before))
     }

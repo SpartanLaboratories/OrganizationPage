@@ -490,6 +490,8 @@ class CompareScriptTest {
     fun keepsACopyWithoutAUsableAnswer() {
         val place = "https://api.github.com/repositories/7"
         github.answer(place, GithubAnswer(500))
+        // Without it, no copy would be removed whatever the answers are taken for.
+        github.publish("actions/checkout", board)
         mapOf(
             "a refusal that is no block" to GithubAnswer(403, """{"message": "Forbidden"}"""),
             "a refused token" to GithubAnswer(401),
