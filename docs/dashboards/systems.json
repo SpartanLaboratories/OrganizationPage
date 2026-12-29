@@ -5,16 +5,16 @@
     {"slug": "organizationpage", "name": "OrganizationPage", "kind": "repo", "parent": null, "status": "built",
      "function": "The Spartan Laboratories website: a Kotlin multi-module build whose shared models and copy feed a Compose HTML frontend and a Ktor server, the deployment system that moves it to the live host, and the boards publish, which puts every listed repository's boards on it.",
      "paths": ["."], "version": null,
-     "asIs": {"ref": "feat/issue-130-publish-repository-boards", "sha": "383a08d", "date": "2026-12-29T12:20:08Z"},
-     "lastAmended": {"issue": 130, "sha": "383a08d"},
+     "asIs": {"ref": "docs/issue-131-roadmap-live-boards", "sha": "cb61725", "date": "2026-12-29T20:53:54Z"},
+     "lastAmended": {"issue": 131, "sha": "cb61725"},
      "board": "index.html", "dsl": "workspace.dsl",
-     "partPaths": {"repo.web.lockRule": ["kotlin-js-store/yarn.lock"], "repo.deploy.gradleJob": [".github/actions/gradle-job/"], "repo.deploy.storeDefinition": [".github/actions/dependency-store/"], "repo.deploy.dependenciesWorkflow": [".github/workflows/dependencies.yml"]}},
+     "partPaths": {"repo.web.lockRule": ["kotlin-js-store/yarn.lock"], "repo.deploy.gradleJob": [".github/actions/gradle-job/"], "repo.deploy.storeDefinition": [".github/actions/dependency-store/"], "repo.deploy.dependenciesWorkflow": [".github/workflows/dependencies.yml"], "repo.drawings.setting": ["drawings/drawings.json"]}},
 
     {"slug": "shared", "name": "shared", "kind": "system", "parent": null, "status": "built",
      "function": "Data models, API routes, JSON configuration and the site copy, the single contract between the backend and the frontend.",
      "paths": ["shared/"], "version": "0.1.0",
-     "asIs": {"ref": "docs/issue-34-import-grouping", "sha": "07b1ae8", "date": "2026-12-25T23:34:06Z"},
-     "lastAmended": {"issue": 34, "sha": "07b1ae8"}},
+     "asIs": {"ref": "docs/issue-131-roadmap-live-boards", "sha": "cb61725", "date": "2026-12-29T20:53:54Z"},
+     "lastAmended": {"issue": 131, "sha": "cb61725"}},
 
     {"slug": "server", "name": "server", "kind": "system", "parent": null, "status": "built",
      "function": "Ktor backend on Netty: the JSON API under /api and the compiled frontend with its API reference, packaged as one runnable jar.",
@@ -31,14 +31,32 @@
     {"slug": "deployment", "name": "deployment", "kind": "system", "parent": null, "status": "built",
      "function": "Moves repository content to the live host on two paths: the site through staging and a person's approval to production, and docs/ straight to the documents folder; the test-only workflow-checks module holds the regression tests of its workflows and of the boards publish.",
      "paths": [".github/", "Dockerfile", "workflow-checks/"], "version": null,
-     "asIs": {"ref": "feat/issue-130-publish-repository-boards", "sha": "383a08d", "date": "2026-12-29T12:20:08Z"},
-     "lastAmended": {"issue": 130, "sha": "383a08d"}},
+     "asIs": {"ref": "docs/issue-131-roadmap-live-boards", "sha": "cb61725", "date": "2026-12-29T20:53:54Z"},
+     "lastAmended": {"issue": 131, "sha": "cb61725"}},
 
     {"slug": "boards-publish", "name": "boards publish", "kind": "system", "parent": null, "status": "built",
      "function": "Puts the boards and plan documents that each repository on the org work board commits on the live site under /boards/, one folder for each repository with an index of them all, and makes web pages of the documents.",
      "paths": ["board-pages/", ".github/workflows/publish-boards.yml", ".github/scripts/boards/"], "version": null,
-     "asIs": {"ref": "feat/issue-130-publish-repository-boards", "sha": "383a08d", "date": "2026-12-29T12:20:08Z"},
-     "lastAmended": {"issue": 130, "sha": "383a08d"},
-     "board": "boards-publish/index.html", "dsl": "boards-publish/workspace.dsl"}
+     "asIs": {"ref": "docs/issue-131-roadmap-live-boards", "sha": "cb61725", "date": "2026-12-29T20:53:54Z"},
+     "lastAmended": {"issue": 131, "sha": "cb61725"},
+     "board": "boards-publish/index.html", "dsl": "boards-publish/workspace.dsl"},
+
+    {"slug": "live-service", "name": "live service", "kind": "system", "parent": null, "status": "planned",
+     "function": "Will take each change of a running board's public documents from their sender and store it for every reader: it checks the sender's token and the counter, and never what a board says.",
+     "paths": ["live-service/"], "version": null,
+     "plannedBy": {"issue": 131, "architecture": "docs/plans/131-roadmap-live-boards/architecture.md", "units": [{"unit": 4, "slug": "live-service"}, {"unit": 43, "slug": "own-server"}]},
+     "c4": {"workspace.dsl": "repo.liveService"}},
+
+    {"slug": "board-view", "name": "board view", "kind": "system", "parent": null, "status": "planned",
+     "function": "Will be the page of every board, at one address for its whole life under /view/: it follows the stored data, says whether the board is live, picks what draws it and hands over to the committed copy.",
+     "paths": ["board-view/"], "version": null,
+     "plannedBy": {"issue": 131, "architecture": "docs/plans/131-roadmap-live-boards/architecture.md", "units": [{"unit": 5, "slug": "live-pages"}, {"unit": 7, "slug": "trial-page"}, {"unit": 13, "slug": "look-takeover"}, {"unit": 15, "slug": "todays-pages-retired"}, {"unit": 18, "slug": "state-boards-drawn"}, {"unit": 20, "slug": "staging-host"}, {"unit": 42, "slug": "compose-drawing"}, {"unit": 44, "slug": "accounts"}]},
+     "c4": {"workspace.dsl": "repo.boardView", "boards-publish/workspace.dsl": "repo.boardView"}},
+
+    {"slug": "drawings", "name": "drawings", "kind": "system", "parent": null, "status": "planned",
+     "function": "Will hold every released drawing the site has taken, each in a folder for its version, and the setting that says which one is used.",
+     "paths": ["drawings/"], "version": null,
+     "plannedBy": {"issue": 131, "architecture": "docs/plans/131-roadmap-live-boards/architecture.md", "units": [{"unit": 7, "slug": "trial-page"}, {"unit": 13, "slug": "look-takeover"}, {"unit": 32, "slug": "web-pages-in-kotlin"}, {"unit": 42, "slug": "compose-drawing"}, {"unit": 45, "slug": "spartanui-drawing"}]},
+     "c4": {"workspace.dsl": "repo.drawings"}}
   ]
 }

@@ -1,9 +1,9 @@
 {
   "slug": "organizationpage",
   "version": null,
-  "asIs": {"ref": "feat/issue-130-publish-repository-boards", "sha": "383a08d", "date": "2026-12-29T12:20:08Z"},
-  "lastAmended": {"issue": 130, "title": "Publish every repository's committed dashboards on the website", "sha": "383a08d"},
-  "written": {"sha": "383a08d"},
-  "consumers": {"computed": {"sha": "383a08d", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-29T13:40:16Z", "scanned": {"read": 12, "noCheckout": 1, "noCheckoutPublic": [".scripts"]}, "systems": []},
-  "figures": {"computed": {"sha": "383a08d", "from": "git"}, "systems": [{"slug": "shared", "source": {"files": 5, "lines": 235}, "types": {"public": 11, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 3, "tests": 10}}, {"slug": "server", "source": {"files": 5, "lines": 201}, "types": {"public": 1, "internal": 1}, "seams": 0, "dump": null, "tests": {"classes": 4, "tests": 21}}, {"slug": "web", "source": {"files": 6, "lines": 668}, "types": {"public": 3, "internal": 1}, "seams": 0, "dump": null, "tests": null}, {"slug": "deployment", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 17, "tests": 181}}, {"slug": "boards-publish", "source": {"files": 12, "lines": 1260}, "types": {"public": 0, "internal": 23}, "seams": 0, "dump": null, "tests": {"classes": 13, "tests": 71}}]}
+  "asIs": {"ref": "docs/issue-131-roadmap-live-boards", "sha": "cb61725", "date": "2026-12-29T20:53:54Z"},
+  "lastAmended": {"issue": 131, "title": "Roadmap for live boards on the website", "sha": "cb61725"},
+  "written": {"sha": "cb61725"},
+  "consumers": {"computed": {"sha": "cb61725", "from": "git and the sibling checkouts"}, "checkedAt": "2026-12-29T21:10:17Z", "scanned": {"read": 13, "noCheckout": 0, "noCheckoutPublic": []}, "systems": []},
+  "figures": {"computed": {"sha": "cb61725", "from": "git"}, "systems": [{"slug": "shared", "source": {"files": 5, "lines": 235}, "types": {"public": 11, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 3, "tests": 10}}, {"slug": "server", "source": {"files": 5, "lines": 201}, "types": {"public": 1, "internal": 1}, "seams": 0, "dump": null, "tests": {"classes": 4, "tests": 21}}, {"slug": "web", "source": {"files": 6, "lines": 668}, "types": {"public": 3, "internal": 1}, "seams": 0, "dump": null, "tests": null}, {"slug": "deployment", "source": {"files": 0, "lines": 0}, "types": {"public": 0, "internal": 0}, "seams": 0, "dump": null, "tests": {"classes": 17, "tests": 181}}, {"slug": "boards-publish", "source": {"files": 12, "lines": 1279}, "types": {"public": 0, "internal": 23}, "seams": 0, "dump": null, "tests": {"classes": 13, "tests": 71}}]}
 }
