@@ -1,0 +1,1528 @@
+{
+  "schema": "state-board/2",
+  "kind": "system",
+  "slug": "boards-publish",
+  "header": {
+    "trail": "[OrganizationPage](at:docs/dashboards) › boards publish",
+    "name": "boards publish",
+    "function": "Puts the boards and plan documents that each repository on the org work board commits on the live site under `/boards/`, one folder for each repository with an index of them all, and makes web pages of the documents.",
+    "chips": [
+      {"id": "live", "label": "live", "value": "**nothing yet**"},
+      {"id": "platform", "label": "platform", "value": "**GitHub Actions · bash · Node.js · Kotlin/JVM**"},
+      {"from": "asis"},
+      {"from": "written"},
+      {"from": "model"}
+    ]
+  },
+  "figures": [
+    {"id": "scripts", "label": "Scripts", "value": "9 files", "note": "8 bash, 835 lines · the Node.js uploader, 384"},
+    {"id": "jobs", "label": "Jobs", "value": "2", "note": "only the second one's two uploads see the login"},
+    {"id": "script-tests", "label": "Script tests", "value": "11 classes", "note": "156 tests · in deployment's workflow-checks"},
+    {"id": "open-issues", "label": "Open issues", "value": "3", "note": "none a bug · 2026-12-29"}
+  ],
+  "sides": {
+    "server": "Compare and prepare",
+    "client": "Upload and report",
+    "wire": "used by both jobs",
+    "consumer": "what starts a run",
+    "external": "outside the repository"
+  },
+  "tabs": [
+    {
+      "id": "structure",
+      "label": "Structure",
+      "title": "The workflow, its scripts and the page maker",
+      "lede": "Nesting is ownership. Click a box for its role and files, and its place in the C4 model.",
+      "alt": "Component map of the boards publish",
+      "map": {
+        "h": 730,
+        "lanes": [
+          {"id": "workflow", "text": "WORKFLOW", "at": {"x": 40, "y": 44}, "align": "start"},
+          {"id": "first-job", "text": "FIRST JOB", "at": {"x": 40, "y": 130}, "align": "start"},
+          {"id": "second-job", "text": "SECOND JOB", "at": {"x": 520, "y": 130}, "align": "start"}
+        ],
+        "notes": [],
+        "nodes": [
+          {
+            "id": "wf",
+            "side": "wire",
+            "vis": "pub",
+            "x": 40,
+            "y": 56,
+            "w": 920,
+            "h": 48,
+            "t": "publish-boards.yml",
+            "s": "twice an hour · a push to main · GitHub's API · by hand · up to 100 runs queue",
+            "d": {
+              "role": "The workflow. It starts at minutes 23 and 53 of every hour, on a push to main that changes docs/plans/, docs/dashboards/ or board-pages/, through GitHub's API and by hand, where first-publish and resend can be set. Every run works from main as it then is and compares every listed repository. Runs wait for each other and none is replaced or cancelled. It declares no GitHub environment, so no approval applies.",
+              "vis": "the surface: what a person or another repository starts",
+              "files": [".github/workflows/publish-boards.yml"],
+              "threads": ["Compare and prepare", "Upload and report"]
+            }
+          },
+          {
+            "id": "prep",
+            "side": "server",
+            "vis": "int",
+            "container": true,
+            "x": 40,
+            "y": 140,
+            "w": 440,
+            "h": 236,
+            "t": "Compare and prepare",
+            "s": "first job · 40 minutes at most · sees no FTP login",
+            "d": {
+              "role": "The first job. It checks the boards folder, compares every listed repository with its copy on the site, fetches what changed, makes the pages and holds the total to the size limit. It changes nothing on the site. When there is nothing to send or to delete, the run ends here with a summary.",
+              "vis": "internal · job",
+              "files": [".github/workflows/publish-boards.yml"],
+              "threads": ["Compare and prepare"]
+            }
+          },
+          {
+            "id": "target",
+            "side": "server",
+            "vis": "int",
+            "x": 56,
+            "y": 196,
+            "w": 200,
+            "h": 46,
+            "t": "check-target.sh",
+            "s": "guards the boards folder",
+            "d": {
+              "role": "Works out the boards folder, boards/ in the production folder, and refuses the run when the production folder is the FTP root, or when the staging or the documents folder is, sits inside, or contains the boards folder.",
+              "vis": "internal · script",
+              "files": [".github/scripts/boards/check-target.sh"],
+              "threads": ["Compare and prepare"]
+            }
+          },
+          {
+            "id": "compare",
+            "side": "server",
+            "vis": "int",
+            "x": 264,
+            "y": 196,
+            "w": 200,
+            "h": 46,
+            "t": "compare.sh",
+            "s": "decides for each copy",
+            "d": {
+              "role": "Reads the list, docs/plans/org-work-board/board.json, the records the site serves and what GitHub shows of each repository, and decides whether each copy is published, removed, kept or left alone. A copy is made again when the git id of either folder, the default branch or the owner changed, or when the page maker or the version catalog did.",
+              "vis": "internal · script",
+              "files": [".github/scripts/boards/compare.sh"],
+              "threads": ["Compare and prepare", "record requests"]
+            }
+          },
+          {
+            "id": "fetch",
+            "side": "server",
+            "vis": "int",
+            "x": 56,
+            "y": 254,
+            "w": 200,
+            "h": 46,
+            "t": "fetch.sh",
+            "s": "docs/plans, docs/dashboards",
+            "d": {
+              "role": "Fetches the two folders of each repository to publish, byte for byte as committed, and holds a repository back whole when it cannot be fetched or holds a file that must not be published. The other repositories go on.",
+              "vis": "internal · script",
+              "files": [".github/scripts/boards/fetch.sh"],
+              "threads": ["Compare and prepare"]
+            }
+          },
+          {
+            "id": "refuse",
+            "side": "server",
+            "vis": "int",
+            "x": 264,
+            "y": 254,
+            "w": 200,
+            "h": 46,
+            "t": "refuse.sh",
+            "s": "names what must not go up",
+            "d": {
+              "role": "Prints each symbolic link, Git LFS stand-in and name the server would execute or interpret. The names are those the documents publish refuses. It runs on the fetched files and once more on the finished copy.",
+              "vis": "internal · script",
+              "files": [".github/scripts/boards/refuse.sh"],
+              "threads": ["Compare and prepare"]
+            }
+          },
+          {
+            "id": "limit",
+            "side": "server",
+            "vis": "int",
+            "x": 56,
+            "y": 312,
+            "w": 408,
+            "h": 46,
+            "t": "limit.sh",
+            "s": "holds all copies together to SPACESHIP_BOARDS_MAX_MB",
+            "d": {
+              "role": "Counts the prepared copies and those that stay. Without a limit, or past it, no copy is sent and the run fails; removals and the index go ahead.",
+              "vis": "internal · script",
+              "files": [".github/scripts/boards/limit.sh"],
+              "threads": ["Compare and prepare"]
+            }
+          },
+          {
+            "id": "pub",
+            "side": "client",
+            "vis": "int",
+            "container": true,
+            "x": 520,
+            "y": 140,
+            "w": 440,
+            "h": 236,
+            "t": "Upload and report",
+            "s": "second job · 120 minutes at most · its two uploads see the login",
+            "d": {
+              "role": "The second job, which runs only when there is something to send or to delete. It unpacks what the first job made, uploads the copies, writes and uploads the index, and ends with the summary. Only its two upload steps are given the FTP login.",
+              "vis": "internal · job",
+              "files": [".github/workflows/publish-boards.yml"],
+              "threads": ["Upload and report"]
+            }
+          },
+          {
+            "id": "copiesSh",
+            "side": "client",
+            "vis": "int",
+            "x": 536,
+            "y": 196,
+            "w": 408,
+            "h": 46,
+            "t": "publish-copies.sh",
+            "s": "removals first, then the copies, one after another",
+            "d": {
+              "role": "Starts the uploader for one copy after another, 30 minutes at most each. It starts none once 55 minutes have passed or the server gave no login, and asks GitHub before each copy whether the repository is still plainly public.",
+              "vis": "internal · script",
+              "files": [".github/scripts/boards/publish-copies.sh"],
+              "threads": ["Upload and report"]
+            }
+          },
+          {
+            "id": "uploader",
+            "side": "client",
+            "vis": "int",
+            "x": 536,
+            "y": 254,
+            "w": 200,
+            "h": 46,
+            "t": "upload-folder.mjs",
+            "s": "one folder, absolute paths",
+            "d": {
+              "role": "Uploads one copy, or the index, and confirms it by what the site then serves. Every command names its target by an absolute path that is checked to lie in the one folder it was started for, and no command that changes the server's current folder is ever sent.",
+              "vis": "internal · Node.js program",
+              "files": [".github/scripts/boards/upload-folder.mjs"],
+              "threads": ["uploader", "site look-ups"]
+            }
+          },
+          {
+            "id": "ftp",
+            "side": "client",
+            "vis": "int",
+            "x": 744,
+            "y": 254,
+            "w": 200,
+            "h": 46,
+            "t": "basic-ftp 6.2.8",
+            "s": "committed as published",
+            "d": {
+              "role": "The FTP client the uploader speaks through, committed in the repository beside its licence. Nothing is installed in a run, and a test holds every file to the published one.",
+              "vis": "internal · third-party",
+              "files": [".github/scripts/boards/basic-ftp-6.2.8/package.json"],
+              "threads": ["uploader"]
+            }
+          },
+          {
+            "id": "indexStep",
+            "side": "client",
+            "vis": "int",
+            "x": 536,
+            "y": 312,
+            "w": 408,
+            "h": 46,
+            "t": "The index's steps",
+            "s": "board-pages site, then the uploader without a copy's name",
+            "d": {
+              "role": "After the copies, also when some of them failed, the page maker works out which copies stand and writes the index and the shared files; the uploader then sends them to /boards/ itself.",
+              "vis": "internal · workflow steps",
+              "files": [".github/workflows/publish-boards.yml"],
+              "threads": ["page maker: site", "uploader"]
+            }
+          },
+          {
+            "id": "common",
+            "side": "wire",
+            "vis": "int",
+            "x": 40,
+            "y": 400,
+            "w": 452,
+            "h": 46,
+            "t": "common.sh",
+            "s": "how the scripts reach GitHub and the site · the name rules",
+            "d": {
+              "role": "Sourced by every bash script but refuse.sh. It sets how git and curl reach GitHub with the run's own token, asks GitHub about a repository at the API and at git's own address, resolves folders as text and says which names may become a folder.",
+              "vis": "internal · script",
+              "files": [".github/scripts/boards/common.sh"],
+              "threads": ["Compare and prepare", "Upload and report"]
+            }
+          },
+          {
+            "id": "report",
+            "side": "wire",
+            "vis": "int",
+            "x": 508,
+            "y": 400,
+            "w": 452,
+            "h": 46,
+            "t": "report.sh",
+            "s": "the run's summary, and its failure when anything was amiss",
+            "d": {
+              "role": "Writes one line for each repository into the run's summary, with the documents published as their source, and fails the run with one error line that names every trouble. It ends the first job when nothing is to be uploaded, else the second.",
+              "vis": "internal · script",
+              "files": [".github/scripts/boards/report.sh"],
+              "threads": ["Compare and prepare", "Upload and report"]
+            }
+          },
+          {
+            "id": "pm",
+            "side": "wire",
+            "vis": "int",
+            "container": true,
+            "x": 40,
+            "y": 470,
+            "w": 920,
+            "h": 236,
+            "t": "board-pages",
+            "s": "the page maker · a Kotlin/JVM program started for one command, pages or site · touches neither the site nor GitHub",
+            "d": {
+              "role": "The page maker, a Gradle module with no public API. pages prepares the copies that change; site writes the index once the uploads are over. It ends with 0 when the command was carried out, 1 when it failed and 2 when the arguments make no command.",
+              "vis": "internal · only main is public",
+              "files": ["board-pages/src/main/kotlin/com/spartanlaboratories/boardpages/Main.kt"],
+              "threads": ["page maker: pages", "page maker: site"]
+            }
+          },
+          {
+            "id": "plan",
+            "side": "wire",
+            "vis": "int",
+            "x": 56,
+            "y": 526,
+            "w": 212,
+            "h": 46,
+            "t": "Plan",
+            "s": "what the run decided",
+            "d": {
+              "role": "Reads build/boards/plan.json, which the scripts write. A field the program does not know fails the reading, because two parts of one run would then disagree.",
+              "vis": "internal",
+              "files": ["board-pages/src/main/kotlin/com/spartanlaboratories/boardpages/Plan.kt"],
+              "threads": ["page maker: pages", "page maker: site"]
+            }
+          },
+          {
+            "id": "repoPages",
+            "side": "wire",
+            "vis": "int",
+            "x": 282,
+            "y": 526,
+            "w": 212,
+            "h": 46,
+            "t": "RepositoryPages",
+            "s": "makes one repository's copy",
+            "d": {
+              "role": "Writes every committed file as it is, a board with one script line added, a document as the page <name>.md/index.html, a listing for each folder without an index.html, and the repository's own page.",
+              "vis": "internal",
+              "files": ["board-pages/src/main/kotlin/com/spartanlaboratories/boardpages/RepositoryPages.kt"],
+              "threads": ["page maker: pages"]
+            }
+          },
+          {
+            "id": "live",
+            "side": "wire",
+            "vis": "int",
+            "x": 508,
+            "y": 526,
+            "w": 212,
+            "h": 46,
+            "t": "LiveCopies",
+            "s": "which copies stand",
+            "d": {
+              "role": "Works out from the plan and the upload results which copies stand once the uploads are over. A copy whose upload or removal broke off is listed without a commit, and no page names it.",
+              "vis": "internal",
+              "files": [
+                "board-pages/src/main/kotlin/com/spartanlaboratories/boardpages/LiveCopies.kt",
+                "board-pages/src/main/kotlin/com/spartanlaboratories/boardpages/CopyResult.kt"
+              ],
+              "threads": ["page maker: site"]
+            }
+          },
+          {
+            "id": "siteFiles",
+            "side": "wire",
+            "vis": "int",
+            "x": 734,
+            "y": 526,
+            "w": 210,
+            "h": 46,
+            "t": "SiteFiles",
+            "s": "the index, _site/",
+            "d": {
+              "role": "Writes the index of every copy and, under _site/, the files every page shares. links.js gets the list of the copies that stand.",
+              "vis": "internal",
+              "files": ["board-pages/src/main/kotlin/com/spartanlaboratories/boardpages/SiteFiles.kt"],
+              "threads": ["page maker: site"]
+            }
+          },
+          {
+            "id": "conv",
+            "side": "wire",
+            "vis": "int",
+            "x": 56,
+            "y": 584,
+            "w": 212,
+            "h": 46,
+            "t": "DocumentConverter",
+            "s": "Markdown to safe HTML",
+            "d": {
+              "role": "Reads Markdown as GitHub does and writes safe HTML: tables, task lists, strikethrough and bare links, a figure for each Mermaid block, and an image of another host as a link. A document past its limits is published as its source.",
+              "vis": "internal",
+              "files": ["board-pages/src/main/kotlin/com/spartanlaboratories/boardpages/DocumentConverter.kt"],
+              "threads": ["page maker: pages"]
+            }
+          },
+          {
+            "id": "raw",
+            "side": "wire",
+            "vis": "int",
+            "x": 282,
+            "y": 584,
+            "w": 212,
+            "h": 46,
+            "t": "RawHtml",
+            "s": "a short list of tags passes",
+            "d": {
+              "role": "Settles what each piece of raw HTML in a document becomes: a short list of tags passes when properly paired, comments go, and everything else shows as text.",
+              "vis": "internal",
+              "files": ["board-pages/src/main/kotlin/com/spartanlaboratories/boardpages/RawHtml.kt"],
+              "threads": ["page maker: pages"]
+            }
+          },
+          {
+            "id": "docLinks",
+            "side": "wire",
+            "vis": "int",
+            "x": 508,
+            "y": 584,
+            "w": 212,
+            "h": 46,
+            "t": "DocumentLinks",
+            "s": "to the copy, or to GitHub",
+            "d": {
+              "role": "Rewrites each address of a document for the page it becomes: into the two copied folders it leads to the copy, anywhere else in the repository to the file on GitHub.",
+              "vis": "internal",
+              "files": ["board-pages/src/main/kotlin/com/spartanlaboratories/boardpages/DocumentLinks.kt"],
+              "threads": ["page maker: pages"]
+            }
+          },
+          {
+            "id": "anchors",
+            "side": "wire",
+            "vis": "int",
+            "x": 734,
+            "y": 584,
+            "w": 210,
+            "h": 46,
+            "t": "GithubAnchors",
+            "s": "GitHub's heading anchors",
+            "d": {
+              "role": "Gives each heading the anchor GitHub gives it, repeats told apart by a number, so links to a heading keep working.",
+              "vis": "internal",
+              "files": ["board-pages/src/main/kotlin/com/spartanlaboratories/boardpages/GithubAnchors.kt"],
+              "threads": ["page maker: pages"]
+            }
+          },
+          {
+            "id": "copy",
+            "side": "wire",
+            "vis": "int",
+            "x": 56,
+            "y": 642,
+            "w": 212,
+            "h": 46,
+            "t": "BoardCopy",
+            "s": "one script line in a board",
+            "d": {
+              "role": "Adds the line that loads links.js to a committed board, before its last </body>. It works on bytes, so nothing else of the file changes.",
+              "vis": "internal",
+              "files": ["board-pages/src/main/kotlin/com/spartanlaboratories/boardpages/BoardCopy.kt"],
+              "threads": ["page maker: pages"]
+            }
+          },
+          {
+            "id": "layout",
+            "side": "wire",
+            "vis": "int",
+            "x": 282,
+            "y": 642,
+            "w": 212,
+            "h": 46,
+            "t": "PageLayout",
+            "s": "the frame, the page policy",
+            "d": {
+              "role": "Puts the frame around a page. Its policy lets nothing load from another host, no inline script run and no form be sent.",
+              "vis": "internal",
+              "files": ["board-pages/src/main/kotlin/com/spartanlaboratories/boardpages/PageLayout.kt"],
+              "threads": ["page maker: pages", "page maker: site"]
+            }
+          },
+          {
+            "id": "res",
+            "side": "wire",
+            "vis": "int",
+            "x": 508,
+            "y": 642,
+            "w": 436,
+            "h": 46,
+            "t": "Shared files",
+            "s": "links.js · theme.js · diagrams.js · pages.css · Mermaid 11.17.2",
+            "d": {
+              "role": "What the pages load in the reader's browser from /boards/_site/. links.js leads links to the copy or to GitHub, on the copied boards too; theme.js applies the choice made with the boards' theme switch; diagrams.js draws Mermaid diagrams and leaves the source below each.",
+              "vis": "internal · browser side",
+              "files": [
+                "board-pages/src/main/resources/site/links.js",
+                "board-pages/src/main/resources/site/theme.js",
+                "board-pages/src/main/resources/site/diagrams.js",
+                "board-pages/src/main/resources/site/pages.css",
+                "board-pages/src/main/resources/site/mermaid-11.17.2/package.json"
+              ],
+              "threads": []
+            }
+          }
+        ]
+      },
+      "legend": [
+        {"id": "public-shared", "mark": {"side": "wire", "visibility": "public"}, "text": "started from outside"},
+        {"id": "internal-prepare", "mark": {"side": "server", "visibility": "internal"}, "text": "internal · Compare and prepare"},
+        {"id": "internal-upload", "mark": {"side": "client", "visibility": "internal"}, "text": "internal · Upload and report"},
+        {"id": "internal-shared", "mark": {"side": "wire", "visibility": "internal"}, "text": "internal · used by both jobs"}
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "C4 model",
+      "lede": "Nothing here is drawn by hand. Step down the ladder to zoom in; hover an element to see what it touches.",
+      "elements": {
+        "wf": "repo.boards.workflow",
+        "prep": "repo.boards.workflow",
+        "pub": "repo.boards.workflow",
+        "indexStep": "repo.boards.workflow",
+        "target": "repo.boards.target",
+        "compare": "repo.boards.compare",
+        "fetch": "repo.boards.fetch",
+        "refuse": "repo.boards.fetch",
+        "limit": "repo.boards.limit",
+        "copiesSh": "repo.boards.publishCopies",
+        "uploader": "repo.boards.uploader",
+        "ftp": "repo.boards.uploader",
+        "common": "repo.boards.common",
+        "report": "repo.boards.report",
+        "pm": "repo.boards.plan",
+        "plan": "repo.boards.plan",
+        "live": "repo.boards.plan",
+        "repoPages": "repo.boards.copies",
+        "copy": "repo.boards.copies",
+        "siteFiles": "repo.boards.index",
+        "conv": "repo.boards.converter",
+        "raw": "repo.boards.converter",
+        "anchors": "repo.boards.converter",
+        "docLinks": "repo.boards.docLinks",
+        "layout": "repo.boards.layout",
+        "res": "repo.boards.shared"
+      }
+    },
+    {
+      "id": "threads",
+      "label": "Threads",
+      "title": "Processes of a run",
+      "lede": "Nothing runs between runs. Click a process for when it starts and what it sends.",
+      "groups": [
+        {"id": "prepare", "title": "Compare and prepare", "threads": ["Compare and prepare", "record requests", "page maker: pages"]},
+        {"id": "upload", "title": "Upload and report", "threads": ["Upload and report", "uploader", "site look-ups", "page maker: site"]}
+      ],
+      "threads": [
+        {
+          "name": "Compare and prepare",
+          "side": "server",
+          "kind": "process",
+          "created": "in every run on main, on ubuntu-24.04",
+          "runs": "The scripts of the first job, one after another. Setup, build and page making are skipped when nothing changed.",
+          "sends": ["questions to GitHub", "record requests to the site"],
+          "note": "40 minutes at most. It is given no FTP login; only the comparison and the fetch are given the run's own GitHub token.",
+          "start": {"kind": "eager", "word": "every run"},
+          "short": "compares, fetches, makes the pages, checks the size",
+          "shown": "Compare and prepare {kind|process}"
+        },
+        {
+          "name": "record requests",
+          "side": "server",
+          "kind": "process",
+          "created": "in the comparison, once the index's record has been read",
+          "runs": "One curl that asks for every copy's record, eight at a time.",
+          "sends": ["GET /boards/<repository>/record.json"],
+          "note": "An answer that broke off counts as none, whatever its status was.",
+          "start": {"kind": "cond", "word": "after the index's record"},
+          "short": "every copy's record, eight at a time",
+          "shown": "record requests {kind|process}"
+        },
+        {
+          "name": "page maker: pages",
+          "side": "server",
+          "kind": "process",
+          "created": "after the fetch, only when a copy is to be made",
+          "runs": "board-pages pages: the copies that change, one after another.",
+          "sends": [],
+          "note": "One JVM, on Java 21. It writes files and a report, and reaches no network.",
+          "start": {"kind": "cond", "word": "if a copy changed"},
+          "short": "makes the pages of each changed copy",
+          "shown": "page maker: pages {kind|process}"
+        },
+        {
+          "name": "Upload and report",
+          "side": "client",
+          "kind": "process",
+          "created": "after the first job, only when there is something to send or to delete",
+          "runs": "publish-copies.sh, the page maker's site command, the uploader for the index, report.sh.",
+          "sends": ["one question to GitHub before each copy"],
+          "note": "120 minutes at most: the copies' step ends by itself, since none is started after 55 minutes and each may take 30.",
+          "start": {"kind": "cond", "word": "if there is work"},
+          "short": "the copies, the index, the summary",
+          "shown": "Upload and report {kind|process}"
+        },
+        {
+          "name": "uploader",
+          "side": "client",
+          "kind": "process",
+          "created": "once for each copy, and once for the index",
+          "runs": "upload-folder.mjs: one login at a time, up to three attempts with waits of 30 and 120 seconds.",
+          "sends": ["FTPS: records, files, deletions"],
+          "note": "30 minutes at most for a copy, 15 for the index's step.",
+          "start": {"kind": "cond", "word": "per folder"},
+          "short": "one folder: sends, deletes, confirms",
+          "shown": "uploader {kind|process}"
+        },
+        {
+          "name": "site look-ups",
+          "side": "client",
+          "kind": "process",
+          "created": "in the uploader, after the files were sent",
+          "runs": "HEAD requests for every file of the folder and for every path that left it, eight at a time.",
+          "sends": ["HEAD and GET below /boards/"],
+          "note": "Each is asked up to three times. An answer without a length makes it fetch the file and count.",
+          "start": {"kind": "cond", "word": "after a send"},
+          "short": "every file, as the site serves it",
+          "shown": "site look-ups {kind|process}"
+        },
+        {
+          "name": "page maker: site",
+          "side": "client",
+          "kind": "process",
+          "created": "after the copies, also when some failed",
+          "runs": "board-pages site: which copies stand, the index, the shared files.",
+          "sends": [],
+          "start": {"kind": "cond", "word": "after the copies"},
+          "short": "the index and the shared files",
+          "shown": "page maker: site {kind|process}"
+        }
+      ],
+      "after": [
+        {
+          "id": "who-speaks-to-whom",
+          "title": "Who speaks to whom",
+          "lede": "Which process reaches GitHub, the site and the FTP server.",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "matrix",
+              "wide": true,
+              "columns": [
+                {"id": "traffic", "text": "Traffic"},
+                {"id": "compare", "text": "Compare and prepare"},
+                {"id": "page-maker", "text": "page maker"},
+                {"id": "upload", "text": "publish-copies.sh"},
+                {"id": "uploader", "text": "uploader"}
+              ],
+              "rows": [
+                {"id": "records", "cells": ["Reads the records the site serves", "{dot}", "", "", "{dot}"]},
+                {"id": "github-state", "cells": ["Asks GitHub what it shows of a repository", "{dot}", "", "{dot}", ""]},
+                {"id": "files", "cells": ["Fetches a repository's files from GitHub", "{dot}", "", "", ""]},
+                {"id": "login", "cells": ["Logs in to the FTP server, sends and deletes", "", "", "", "{dot}"]},
+                {"id": "look", "cells": ["Asks the site for each file after an upload", "", "", "", "{dot}"]}
+              ]
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "prepare", "mark": {"thread": "server"}, "text": "Compare and prepare"},
+        {"id": "upload", "mark": {"thread": "client"}, "text": "Upload and report"},
+        {"id": "every-run", "mark": {"start": "eager", "word": "every run"}, "text": "started in every run"},
+        {"id": "only-under-condition", "mark": {"start": "cond", "word": "if …"}, "text": "only under a condition"},
+        {"id": "does-it", "mark": {"shape": "dot"}, "text": "does it (table below)"}
+      ]
+    },
+    {
+      "id": "datagrams",
+      "label": "Decision paths",
+      "title": "What becomes of a copy, and of a run",
+      "lede": "Pick what is found; the path lights up.",
+      "alt": "Decision paths of the boards publish",
+      "flows": [
+        {
+          "id": "copy",
+          "label": "a copy",
+          "kicker": "DECISION PATH",
+          "runsOn": "compare.sh",
+          "foot": "runs in compare.sh, once for each listed repository and each copy whose repository left the list",
+          "controls": [
+            {
+              "id": "rec",
+              "label": "The copy's record",
+              "def": "yes",
+              "options": [["yes", "served: a copy stands"], ["no", "404: no copy stands"], ["odd", "another answer"]]
+            },
+            {"id": "on", "label": "On the list", "def": "yes", "options": [["yes", "yes"], ["no", "no longer"]]},
+            {
+              "id": "gh",
+              "label": "GitHub shows",
+              "def": "changed",
+              "options": [
+                ["changed", "public, something changed"],
+                ["same", "public, nothing changed"],
+                ["empty", "public, neither folder"],
+                ["private", "private"],
+                ["refused", "no such repository"],
+                ["moved", "renamed or moved"],
+                ["silent", "no usable answer"]
+              ]
+            },
+            {"id": "rounds", "label": "Three rounds", "def": "yes", "options": [["yes", "refused in each"], ["no", "not in each"]]}
+          ],
+          "names": {
+            "changed": "public, changed",
+            "same": "public, unchanged",
+            "empty": "public, neither folder",
+            "private": "private",
+            "refused": "no such repository",
+            "moved": "renamed or moved",
+            "silent": "no usable answer",
+            "yes": "yes",
+            "no": "no",
+            "odd": "another answer"
+          },
+          "nodes": {
+            "IN": {"c": 0, "r": 1, "k": "p", "t": ["one repository", "or one copy"]},
+            "SITE": {"c": 1, "r": 1, "k": "d", "t": ["site answers", "200 or 404?"]},
+            "LIST": {"c": 2, "r": 1, "k": "d", "t": ["still on", "the list?"]},
+            "GH": {"c": 3, "r": 1, "k": "d", "t": ["what does", "GitHub show?"]},
+            "R3": {"c": 4, "r": 2, "k": "d", "t": ["refused in all", "three rounds?"]},
+            "PUBL": {"c": 5, "r": 0, "k": "t", "lvl": "PUBLISH", "status": "good", "t": ["made anew", "and sent"]},
+            "NOTHING": {"c": 4, "r": 0, "k": "t", "lvl": "NONE", "t": ["nothing to do"]},
+            "GONE": {"c": 5, "r": 2, "k": "t", "lvl": "REMOVE", "t": ["copy removed"]},
+            "KEEP": {"c": 3, "r": 3, "k": "t", "lvl": "KEEP", "status": "serious", "t": ["left as it is,", "the run fails"]}
+          },
+          "edges": [
+            ["IN", "SITE"],
+            ["SITE", "LIST", "yes"],
+            ["SITE", "KEEP", "no"],
+            ["LIST", "GH", "yes"],
+            ["LIST", "GONE", "no"],
+            ["GH", "PUBL", "changed"],
+            ["GH", "NOTHING", "nothing new"],
+            ["GH", "GONE", "private, empty"],
+            ["GH", "R3", "refused"],
+            ["GH", "KEEP", "moved, silent"],
+            ["R3", "GONE", "yes"],
+            ["R3", "KEEP", "no"]
+          ],
+          "paths": [
+            {
+              "id": "site-odd",
+              "when": {"rec": "odd"},
+              "path": ["IN", "SITE", "KEEP"],
+              "outcome": "Without a usable answer about the record nothing is known about what stands there, so the copy is left alone and the run fails, naming it.",
+              "irrelevant": ["on", "gh", "rounds"]
+            },
+            {
+              "id": "unlisted-none",
+              "when": {"on": "no", "rec": "no"},
+              "path": ["IN", "SITE", "LIST", "GONE"],
+              "outcome": "Looked at only when the index's record still names it: what may be left of the copy is deleted.",
+              "irrelevant": ["gh", "rounds"]
+            },
+            {
+              "id": "unlisted",
+              "when": {"on": "no"},
+              "path": ["IN", "SITE", "LIST", "GONE"],
+              "outcome": "A copy whose repository left the list is deleted with its folder, and the site is asked whether its addresses still answer.",
+              "irrelevant": ["gh", "rounds"]
+            },
+            {
+              "id": "changed",
+              "when": {"gh": "changed"},
+              "path": ["IN", "SITE", "LIST", "GH", "PUBL"],
+              "outcome": "One of the two folders, the default branch, the owner, the page maker or the version catalog changed, or resend names the copy, or none stands yet: the files are fetched, the pages made and the changed files sent.",
+              "irrelevant": ["rounds"]
+            },
+            {
+              "id": "same-none",
+              "when": {"gh": "same", "rec": "no"},
+              "path": ["IN", "SITE", "LIST", "GH", "PUBL"],
+              "outcome": "No copy stands, so one is made and sent.",
+              "irrelevant": ["rounds"]
+            },
+            {
+              "id": "same",
+              "when": {"gh": "same"},
+              "path": ["IN", "SITE", "LIST", "GH", "NOTHING"],
+              "outcome": "The finished copy matches both folders, the branch and the page maker: nothing is fetched or sent.",
+              "irrelevant": ["rounds"]
+            },
+            {
+              "id": "empty-none",
+              "when": {"gh": ["empty", "private"], "rec": "no"},
+              "path": ["IN", "SITE", "LIST", "GH", "NOTHING"],
+              "outcome": "There is nothing to publish and no copy to remove. The run passes.",
+              "irrelevant": ["rounds"]
+            },
+            {
+              "id": "empty",
+              "when": {"gh": "empty"},
+              "path": ["IN", "SITE", "LIST", "GH", "GONE"],
+              "outcome": "A repository with neither folder, or without a commit, has no copy: the one that stands is removed.",
+              "irrelevant": ["rounds"]
+            },
+            {
+              "id": "private",
+              "when": {"gh": "private"},
+              "path": ["IN", "SITE", "LIST", "GH", "GONE"],
+              "outcome": "GitHub itself says the repository is private, so its copy is removed in this run, and the run fails so that somebody sees it.",
+              "irrelevant": ["rounds"]
+            },
+            {
+              "id": "moved",
+              "when": {"gh": "moved"},
+              "path": ["IN", "SITE", "LIST", "GH", "KEEP"],
+              "outcome": "The repository has another name or owner now: whatever stands stays, and the run fails until the list is corrected.",
+              "irrelevant": ["rounds"]
+            },
+            {
+              "id": "silent",
+              "when": {"gh": "silent"},
+              "path": ["IN", "SITE", "LIST", "GH", "KEEP"],
+              "outcome": "GitHub was asked up to three times and gave no usable answer: whatever stands stays, and the run fails. The next one asks again.",
+              "irrelevant": ["rounds"]
+            },
+            {
+              "id": "refused-none",
+              "when": {"gh": "refused", "rec": "no"},
+              "path": ["IN", "SITE", "LIST", "GH", "NOTHING"],
+              "outcome": "The repository is private or gone and no copy stands: it is passed over, and the run passes.",
+              "irrelevant": ["rounds"]
+            },
+            {
+              "id": "refused-yes",
+              "when": {"gh": "refused", "rounds": "yes"},
+              "path": ["IN", "SITE", "LIST", "GH", "R3", "GONE"],
+              "outcome": "Refused in three rounds five minutes apart, in each of which another public repository answered as usual: the copy is removed and the run fails. A repository GitHub has blocked goes the same way.",
+              "irrelevant": []
+            },
+            {
+              "id": "refused-no",
+              "when": {"gh": "refused", "rounds": "no"},
+              "path": ["IN", "SITE", "LIST", "GH", "R3", "KEEP"],
+              "outcome": "One round gave another answer, or the other public repository did not answer either: it may be an outage, so the copy stays and the run fails.",
+              "irrelevant": []
+            }
+          ]
+        },
+        {
+          "id": "run",
+          "label": "a run",
+          "kicker": "DECISION PATH",
+          "runsOn": "",
+          "foot": "compare.sh reads the index's record; limit.sh reads SPACESHIP_BOARDS_MAX_MB, which has no default",
+          "controls": [
+            {
+              "id": "idx",
+              "label": "The index's record",
+              "def": "none",
+              "options": [["none", "404: nothing is live"], ["live", "served"], ["odd", "another answer"]]
+            },
+            {"id": "first", "label": "first-publish", "def": "no", "options": [["no", "not set"], ["yes", "set by hand"]]},
+            {
+              "id": "max",
+              "label": "Size limit",
+              "def": "unset",
+              "options": [["unset", "not set"], ["fits", "set, the copies fit"], ["over", "set, they do not fit"]]
+            }
+          ],
+          "names": {
+            "none": "nothing live",
+            "live": "boards live",
+            "odd": "another answer",
+            "no": "not set",
+            "yes": "first-publish",
+            "unset": "no limit",
+            "fits": "within the limit",
+            "over": "past the limit"
+          },
+          "nodes": {
+            "IN": {"c": 0, "r": 1, "k": "p", "t": ["a run starts"]},
+            "IDX": {"c": 1, "r": 1, "k": "d", "t": ["what of the", "index's record?"]},
+            "BLIND": {"c": 1, "r": 2, "k": "t", "lvl": "FAIL", "status": "serious", "t": ["nothing known,", "nothing changed"]},
+            "FP": {"c": 2, "r": 1, "k": "d", "t": ["started with", "first-publish?"]},
+            "LS": {"c": 2, "r": 2, "k": "d", "t": ["is the", "limit set?"]},
+            "WAIT": {"c": 3, "r": 3, "k": "t", "lvl": "PASS", "t": ["a notice,", "nothing sent"]},
+            "ASK": {"c": 3, "r": 2, "k": "t", "lvl": "FAIL", "status": "serious", "t": ["asks for a", "start by hand"]},
+            "CMP": {"c": 3, "r": 0, "k": "p", "t": ["compare, fetch,", "make the pages"]},
+            "FIT": {"c": 4, "r": 0, "k": "d", "t": ["do the copies", "fit the limit?"]},
+            "SEND": {"c": 5, "r": 0, "k": "t", "lvl": "UPLOAD", "status": "good", "t": ["removals, copies,", "then the index"]},
+            "HOLD": {"c": 5, "r": 1, "k": "t", "lvl": "FAIL", "status": "serious", "t": ["no copy sent"]}
+          },
+          "edges": [
+            ["IN", "IDX"],
+            ["IDX", "CMP", "served"],
+            ["IDX", "FP", "404"],
+            ["IDX", "BLIND", "other"],
+            ["FP", "CMP", "yes"],
+            ["FP", "LS", "no"],
+            ["LS", "ASK", "yes"],
+            ["LS", "WAIT", "no"],
+            ["CMP", "FIT"],
+            ["FIT", "SEND", "yes"],
+            ["FIT", "HOLD", "no"]
+          ],
+          "paths": [
+            {
+              "id": "blind",
+              "when": {"idx": "odd"},
+              "path": ["IN", "IDX", "BLIND"],
+              "outcome": "The site gave no usable answer for the index's record, so nothing is known about what is live and the run fails before it changes anything.",
+              "irrelevant": ["first", "max"]
+            },
+            {
+              "id": "waiting",
+              "when": {"idx": "none", "first": "no", "max": "unset"},
+              "path": ["IN", "IDX", "FP", "LS", "WAIT"],
+              "outcome": "The state before the first publish: every run says in a notice what to do, and passes.",
+              "irrelevant": []
+            },
+            {
+              "id": "ask",
+              "when": {"idx": "none", "first": "no", "max": ["fits", "over"]},
+              "path": ["IN", "IDX", "FP", "LS", "ASK"],
+              "outcome": "The limit is set but nothing is live: this may be the first publish or a lost record, so a person starts the workflow with first-publish.",
+              "irrelevant": []
+            },
+            {
+              "id": "first-fits",
+              "when": {"idx": "none", "first": "yes", "max": "fits"},
+              "path": ["IN", "IDX", "FP", "CMP", "FIT", "SEND"],
+              "outcome": "The first publish: every listed repository with one of the two folders gets its copy, and the index names those that were finished.",
+              "irrelevant": []
+            },
+            {
+              "id": "first-held",
+              "when": {"idx": "none", "first": "yes", "max": ["unset", "over"]},
+              "path": ["IN", "IDX", "FP", "CMP", "FIT", "HOLD"],
+              "outcome": "Everything is read, converted and counted, no copy is sent, and the run fails with the figures. Without a limit this is the way to see what would be published.",
+              "irrelevant": []
+            },
+            {
+              "id": "live-fits",
+              "when": {"idx": "live", "max": "fits"},
+              "path": ["IN", "IDX", "CMP", "FIT", "SEND"],
+              "outcome": "An ordinary run: only what changed is sent. When nothing did, it ends after the comparison.",
+              "irrelevant": ["first"]
+            },
+            {
+              "id": "live-held",
+              "when": {"idx": "live", "max": ["unset", "over"]},
+              "path": ["IN", "IDX", "CMP", "FIT", "HOLD"],
+              "outcome": "When a copy is to be sent, none goes and the run fails; removals and the index go ahead.",
+              "irrelevant": ["first"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reliable",
+      "label": "Sequence",
+      "title": "A run that publishes a changed copy",
+      "lede": "Step through it, or click any message.",
+      "alt": "Sequence of a run",
+      "sequence": {
+        "kicker": "SEQUENCE",
+        "lifelines": [
+          {"id": "starter", "n": "timer, push or person", "side": "consumer"},
+          {"id": "prepare", "n": "Compare and prepare", "side": "server"},
+          {"id": "page-maker", "n": "page maker", "side": "wire"},
+          {"id": "upload", "n": "Upload and report", "side": "client"},
+          {"id": "github", "n": "GitHub", "side": "external"},
+          {"id": "site", "n": "the site", "side": "external"},
+          {"id": "ftp-server", "n": "FTP server", "side": "external"}
+        ],
+        "steps": [
+          {
+            "id": "start",
+            "from": "starter",
+            "to": "prepare",
+            "label": "starts a run",
+            "n": "At minutes 23 and 53 of every hour, on a push to main that changes the boards or the page maker, through GitHub's API or by hand. A run that is under way is waited for."
+          },
+          {
+            "id": "check-folder",
+            "from": "prepare",
+            "to": "prepare",
+            "label": "check the boards folder",
+            "self": true,
+            "n": "The production, staging and documents folders are resolved as text; a boards folder that could reach staging or the documents stops the run."
+          },
+          {
+            "id": "read-records",
+            "from": "prepare",
+            "to": "site",
+            "label": "the index's and the copies' records",
+            "n": "GET record.json, past every cache. Each record says from which commit a copy was made and which files it holds."
+          },
+          {
+            "id": "ask-github",
+            "from": "prepare",
+            "to": "github",
+            "label": "each listed repository",
+            "n": "Public or not, the default branch and its head. Only a head that differs from the recorded commit is fetched, without the files' contents, to read the ids of the two folders."
+          },
+          {
+            "id": "fetch-files",
+            "from": "prepare",
+            "to": "github",
+            "label": "the changed folders' files",
+            "n": "docs/plans and docs/dashboards alone, byte for byte as committed. A file that must not be published holds its whole repository back."
+          },
+          {
+            "id": "make-pages",
+            "from": "prepare",
+            "to": "page-maker",
+            "label": "board-pages pages",
+            "n": "Every changed copy: the files, the documents as pages, the listings, the repository's own page."
+          },
+          {
+            "id": "size-limit",
+            "from": "prepare",
+            "to": "prepare",
+            "label": "hold to the size limit",
+            "self": true,
+            "n": "The new copies and those that stay, together, against SPACESHIP_BOARDS_MAX_MB."
+          },
+          {
+            "id": "hand-over",
+            "from": "prepare",
+            "to": "upload",
+            "label": "the plan and the copies",
+            "n": "One stored file, kept for a day, with the built page maker in it. The second job starts only when something is to be sent or deleted."
+          },
+          {
+            "id": "still-public",
+            "from": "upload",
+            "to": "github",
+            "label": "still public?",
+            "n": "Asked again before each copy, because the comparison can be old by now. A repository that is not plainly public is not sent."
+          },
+          {
+            "id": "open-record",
+            "from": "upload",
+            "to": "ftp-server",
+            "label": "a record marked not complete",
+            "n": "It lists every file that will be sent or deleted, and replaces the old record in one step."
+          },
+          {
+            "id": "same-folder",
+            "from": "upload",
+            "to": "site",
+            "label": "is that record served here?",
+            "n": "Only when the site serves exactly that record at the copy's address does the upload go on: the folder is then the one at that address."
+          },
+          {
+            "id": "send-files",
+            "from": "upload",
+            "to": "ftp-server",
+            "label": "deletions, folders, changed files",
+            "n": "Every path is absolute and checked to lie in the copy's folder."
+          },
+          {
+            "id": "confirm-files",
+            "from": "upload",
+            "to": "site",
+            "label": "every file, and what left",
+            "n": "Each file must be served whole, and each deleted path must answer 404."
+          },
+          {
+            "id": "close-record",
+            "from": "upload",
+            "to": "ftp-server",
+            "label": "the record marked complete",
+            "n": "A record that stays not complete makes the next run finish the copy."
+          },
+          {
+            "id": "write-index",
+            "from": "upload",
+            "to": "page-maker",
+            "label": "board-pages site",
+            "n": "Also when a copy failed: the index names the copies that stand."
+          },
+          {
+            "id": "send-index",
+            "from": "upload",
+            "to": "ftp-server",
+            "label": "the index and the shared files",
+            "n": "Uploaded and confirmed as a copy is, into /boards/ itself."
+          },
+          {
+            "id": "summary",
+            "from": "upload",
+            "to": "starter",
+            "label": "the summary",
+            "ret": true,
+            "n": "A line for each repository. The run fails when anything was amiss, since a failed run is the only notice of it."
+          }
+        ],
+        "phases": [
+          {"id": "compare", "label": "COMPARE", "from": "start", "to": "ask-github"},
+          {"id": "prepare", "label": "PREPARE", "from": "fetch-files", "to": "hand-over"},
+          {"id": "copies", "label": "EACH COPY", "from": "still-public", "to": "close-record"},
+          {"id": "index", "label": "INDEX", "from": "write-index", "to": "summary"}
+        ]
+      }
+    },
+    {
+      "id": "lifecycles",
+      "label": "Lifecycles",
+      "title": "Lifecycles and rules",
+      "lede": "The first publish, a copy's states, its removal, and the times and rules that hold.",
+      "cards": [
+        {
+          "id": "first-publish",
+          "title": "The first publish",
+          "sub": "nothing is live before it",
+          "phase": "start",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "set-limit", "text": "set `SPACESHIP_BOARDS_MAX_MB`"},
+                {"id": "start-by-hand", "text": "Run workflow with first-publish"},
+                {"id": "every-copy", "text": "every listed repository's copy"},
+                {"id": "index", "text": "the index at /boards/"},
+                {"id": "runs-by-itself", "text": "from then on by itself"}
+              ]
+            },
+            {
+              "id": "nothing-live",
+              "kind": "note",
+              "text": "**Nothing is live yet.** Until the repository's owner sets the size limit and starts the first publish by hand, `/boards/` answers 404, and each run on `main` passes with a notice and sends nothing."
+            }
+          ]
+        },
+        {
+          "id": "copy-on-site",
+          "title": "A copy on the site",
+          "sub": "what its record.json says",
+          "phase": "run",
+          "body": [
+            {
+              "id": "drawing",
+              "kind": "states",
+              "label": "The states of a copy on the site",
+              "size": {"width": 640, "height": 200},
+              "states": [
+                {
+                  "id": "no-copy",
+                  "name": "NO COPY",
+                  "phase": "stop",
+                  "at": {"x": 40, "y": 80},
+                  "size": {"width": 140, "height": 40},
+                  "text": {"x": 110, "y": 105}
+                },
+                {
+                  "id": "not-complete",
+                  "name": "NOT COMPLETE",
+                  "phase": "start",
+                  "at": {"x": 250, "y": 80},
+                  "size": {"width": 150, "height": 40},
+                  "text": {"x": 325, "y": 105}
+                },
+                {
+                  "id": "complete",
+                  "name": "COMPLETE",
+                  "phase": "run",
+                  "at": {"x": 470, "y": 80},
+                  "size": {"width": 140, "height": 40},
+                  "text": {"x": 540, "y": 105}
+                }
+              ],
+              "moves": [
+                {
+                  "id": "first-record",
+                  "from": "no-copy",
+                  "to": "not-complete",
+                  "text": "first record",
+                  "textAt": {"x": 215, "y": 72},
+                  "align": "middle",
+                  "points": [{"x": 180, "y": 92}, {"x": 248, "y": 92}]
+                },
+                {
+                  "id": "all-confirmed",
+                  "from": "not-complete",
+                  "to": "complete",
+                  "text": "confirmed",
+                  "textAt": {"x": 435, "y": 72},
+                  "align": "middle",
+                  "points": [{"x": 400, "y": 92}, {"x": 468, "y": 92}]
+                },
+                {
+                  "id": "changed-or-leaving",
+                  "from": "complete",
+                  "to": "not-complete",
+                  "text": "something changed, or it is to go",
+                  "textAt": {"x": 430, "y": 170},
+                  "align": "middle",
+                  "curve": true,
+                  "points": [{"x": 540, "y": 120}, {"x": 540, "y": 160}, {"x": 350, "y": 160}, {"x": 350, "y": 122}]
+                },
+                {
+                  "id": "removed",
+                  "from": "not-complete",
+                  "to": "no-copy",
+                  "text": "removed, and 404 confirmed",
+                  "textAt": {"x": 200, "y": 170},
+                  "align": "middle",
+                  "curve": true,
+                  "points": [{"x": 300, "y": 120}, {"x": 300, "y": 160}, {"x": 110, "y": 160}, {"x": 110, "y": 122}]
+                }
+              ],
+              "notes": [{"id": "broke-off", "text": "a run that broke off leaves it here; the next one finishes it", "at": {"x": 325, "y": 40}, "align": "middle"}]
+            }
+          ]
+        },
+        {
+          "id": "removal",
+          "title": "A copy that has to go",
+          "phase": "stop",
+          "body": [
+            {
+              "id": "steps",
+              "kind": "steps",
+              "items": [
+                {"id": "mark", "text": "mark the record not complete"},
+                {"id": "files", "text": "delete its files"},
+                {"id": "folders", "text": "delete its folders"},
+                {"id": "still-there", "text": "ask the site for each"},
+                {"id": "record", "text": "delete the record"},
+                {"id": "folder", "text": "delete the copy's folder"}
+              ]
+            },
+            {
+              "id": "record-last",
+              "kind": "note",
+              "text": "**The record goes last**: until then it says what may still stand. Without a usable record nothing is deleted, because which files belong to the copy is not known; its folder is then deleted on the host by hand."
+            }
+          ]
+        },
+        {
+          "id": "time",
+          "title": "Time and attempts",
+          "phase": "run",
+          "body": [
+            {
+              "id": "table",
+              "kind": "table",
+              "use": "facts",
+              "columns": [{"id": "what", "text": "What"}, {"id": "holds", "text": "Holds"}],
+              "rows": [
+                {"id": "runs", "cells": ["Runs", "one at a time, up to 100 waiting, none replaced or cancelled"]},
+                {"id": "first-job", "cells": ["Compare and prepare", "40 minutes at most"]},
+                {
+                  "id": "second-job",
+                  "cells": ["Upload and report", "120 minutes at most; no copy is started after 55, each may take 30, the index's upload 15"]
+                },
+                {"id": "attempts", "cells": ["One upload", "up to three attempts, 30 and 120 seconds apart"]},
+                {"id": "handed-over", "cells": ["What the first job hands on", "kept for a day"]}
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rules",
+          "title": "Rules that hold",
+          "phase": "run",
+          "body": [
+            {
+              "id": "one-folder",
+              "kind": "note",
+              "text": "**One folder at a time, by absolute paths.** The uploader checks that each path lies in the folder it was started for and never changes the server's current folder, so a step the server refuses cannot send or delete a file elsewhere."
+            },
+            {
+              "id": "compared-state",
+              "kind": "note",
+              "text": "**Only onto what was compared.** The uploader stops when the record on the site is not the one the first job read: something was published since, and the workflow is started again."
+            },
+            {"id": "same-bytes", "kind": "note", "text": "**The same input gives the same bytes**, so an upload sends only what differs."},
+            {
+              "id": "own-host",
+              "kind": "note",
+              "text": "**A page loads nothing from another host**, and runs no script of its document. The copied boards are the committed files with one script line added."
+            }
+          ]
+        }
+      ],
+      "legend": [
+        {"id": "start-creation", "mark": {"phase": "start"}, "text": "start · being made"},
+        {"id": "run-steady-state", "mark": {"phase": "run"}, "text": "run · what stands and the rules that hold"},
+        {"id": "stop-teardown", "mark": {"phase": "stop"}, "text": "stop · removal"}
+      ]
+    }
+  ],
+  "guarantees": [
+    {
+      "id": "failure-model",
+      "title": "Failure model",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "one-fails-others-go-on", "text": "A repository whose files are refused or cannot be fetched keeps its last copy; the others are updated."},
+            {
+              "id": "trouble-fails-run",
+              "text": "Every trouble that lasts fails every run until it is put right; the run's summary names it. A failed run is the only notice."
+            },
+            {"id": "confirmed-by-site", "text": "Sent is not enough: a copy counts as published only once the site serves each file whole."},
+            {
+              "id": "retried",
+              "text": "Tried again inside a run: questions to GitHub and the site, fetches, and uploads, the last in up to three attempts. What is left over, the next run takes up."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extension-points",
+      "title": "Extension points",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "list",
+              "text": "The org work board's [list](file:docs/plans/org-work-board/board.json): a repository on it gets a copy, one taken off loses it."
+            },
+            {
+              "id": "variables",
+              "text": "`SPACESHIP_BOARDS_MAX_MB`, whole megabytes for all copies together, no default; the site's other `SPACESHIP_*` variables and secrets."
+            },
+            {"id": "inputs", "text": "Run workflow inputs: `first-publish`, and `resend` with a repository's name or `all`."},
+            {
+              "id": "from-another-repository",
+              "text": "GitHub's API starts it after a landing elsewhere, with a token that has Actions: write here; without the call the next timed run brings the change."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-sets",
+      "title": "Test sets",
+      "sub": "13 classes, and 11 for the scripts",
+      "body": [
+        {
+          "id": "bars",
+          "kind": "bars",
+          "label": "Test classes of board-pages per test set",
+          "rows": [
+            {"id": "gating", "name": "gating", "count": 2, "text": "2"},
+            {"id": "component", "name": "component", "count": 2, "text": "2"},
+            {"id": "integration", "name": "integration", "count": 4, "text": "4"},
+            {"id": "deterministic", "name": "deterministic", "count": 4, "text": "4"},
+            {"id": "nonfunctional", "name": "nonfunctional", "count": 1, "text": "1"}
+          ]
+        },
+        {
+          "id": "module-tests",
+          "kind": "text",
+          "text": "`board-pages` holds 71 tests in packages `testing.<set>.boardpages`; `./gradlew :board-pages:gatingTest`, `componentTest`, … run one set. Its page tests open Chrome: skipped where it is missing, failed on a build server."
+        },
+        {
+          "id": "script-tests",
+          "kind": "text",
+          "text": "deployment's `workflow-checks` holds the workflow's and the scripts': 156 tests in 11 classes, 3 gating, 7 integration and 1 e2e, against stand-ins for GitHub, the site and the FTP server, whole runs included. {gap|No run against the real host is tested.}"
+        }
+      ]
+    },
+    {
+      "id": "compatibility-versioning",
+      "title": "Compatibility & versioning",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {
+              "id": "no-version",
+              "text": "No version of its own; `board-pages` carries the build's `0.1.0` and publishes no artifact. A copy records the page maker that made it, by git id, and a changed one makes every copy again."
+            },
+            {
+              "id": "addresses",
+              "text": "Addresses: `/boards/`, `/boards/<repository>/`, below it `docs/plans/` and `docs/dashboards/` as in the repository, and a document at `<name>.md/`."
+            },
+            {"id": "records", "text": "`/boards/record.json` lists the copies, each with its commit; `/boards/<repository>/record.json` the files of one."},
+            {"id": "list-format", "text": "The list is read only in the format `org-work-board/2`; another one stops the run."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thread-safety",
+      "title": "Thread safety",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "one-run", "text": "One run at a time: `publish-boards` queues the others and cancels none."},
+            {
+              "id": "other-uploads",
+              "text": "No sync of the site, staging or the documents is held up. {gap|The staging job does not check that its folder is clear of the boards}; the boards workflow does, when it runs."
+            },
+            {"id": "page-maker-one-thread", "text": "The page maker works on one thread; its models are immutable."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resources-to-close",
+      "title": "Resources to close",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "nothing-open", "text": "Nothing stays open: each login, process and stored file ends with its run or a day after."},
+            {
+              "id": "space-on-host",
+              "text": "On the host: the copies, up to the size limit, until their repositories leave the list. Beside the total it counts, the index and the shared files take a few megabytes."
+            },
+            {"id": "timer", "text": "GitHub switches timed runs off after 60 days without activity in the repository."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-your-classpath",
+      "title": "On your classpath",
+      "body": [
+        {
+          "id": "list",
+          "kind": "list",
+          "items": [
+            {"id": "nothing", "text": "Nothing: `board-pages` is a program, and every dependency is `implementation`."},
+            {"id": "libraries", "text": "It uses commonmark-java 0.33.0, jsoup 1.24.1, kotlinx-serialization, kotlin-logging and logback."},
+            {
+              "id": "committed",
+              "text": "Committed, not fetched: basic-ftp 6.2.8 for the uploader and Mermaid 11.17.2 for the pages, each held to its published files by a test."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "context": [
+    {
+      "id": "roadmap",
+      "title": "Roadmap",
+      "sub": "no item · 2026-12-29",
+      "body": [{"id": "none", "kind": "text", "text": "No roadmap item of the repository holds work on this system. [#131](issue:131) asks for one."}]
+    },
+    {
+      "id": "unscheduled-issues",
+      "title": "Unscheduled issues",
+      "sub": "3 open besides [#130](issue:130) · 2026-12-29",
+      "body": [
+        {
+          "id": "issues",
+          "kind": "issues",
+          "rows": [
+            {
+              "id": "organizationpage-137",
+              "issue": 137,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "Uploads accept any certificate the FTP server shows",
+              "board": true
+            },
+            {
+              "id": "organizationpage-131",
+              "issue": 131,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "Roadmap for live boards on the website",
+              "board": true
+            },
+            {
+              "id": "organizationpage-54",
+              "issue": 54,
+              "repo": "SpartanLaboratories/OrganizationPage",
+              "title": "Record the system type and adoption state of each system",
+              "board": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plans-documents",
+      "title": "Plans and documents",
+      "body": [
+        {
+          "id": "documents",
+          "kind": "documents",
+          "items": [
+            {
+              "id": "deployment-reference",
+              "text": "[Deployment reference](file:docs/DEPLOYMENT.md): rule 10, the boards workflow, and operating the boards with every trouble a run can name"
+            },
+            {
+              "id": "plan",
+              "text": "[Plan](file:docs/plans/130-publish-repository-boards/plan.md) and [as-built record](file:docs/plans/130-publish-repository-boards/final-implementation.md) of the boards publish"
+            },
+            {"id": "workspace-dsl", "text": "`workspace.dsl`: the C4 model beside this board; the C4 tab is rendered from it"},
+            {"id": "issue-boards", "text": "Issue board: [#130](issue:130)"},
+            {"id": "repository-work-board", "text": "[Repository work board](work-board:): every planning and development run in the repository"}
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "Corresponds to `workspace.dsl`. Code is authoritative on any conflict.",
+  "hints": {
+    "structure": "Click a box for its role, its source files and its place in the C4 model.",
+    "threads": "Click a process for when it starts, what it does and what it sends.",
+    "lifecycles": "The facts are on the cards themselves."
+  },
+  "links": {
+    "repository": "https://github.com/SpartanLaboratories/OrganizationPage",
+    "source": "https://github.com/SpartanLaboratories/OrganizationPage/blob/main/",
+    "workBoard": "at:docs/plans",
+    "boards": {"130": "at:docs/plans/130-publish-repository-boards"}
+  }
+}

@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/OrganizationPage",
-  "generated": "2026-12-29T10:26:15Z",
+  "generated": "2026-12-29T13:47:12Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "eb10fee"
+    "sha": "2b5fa6f"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -680,6 +680,14 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "top": "server",
       "status": "built",
       "board": null
+    },
+    {
+      "slug": "boards-publish",
+      "name": "boards publish",
+      "slot": 5,
+      "top": "boards publish",
+      "status": "built",
+      "board": "docs/dashboards/boards-publish/index.html"
     }
   ],
   "groups": [
@@ -2599,23 +2607,220 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "parent": null,
       "waitsOn": [],
       "blocks": [],
-      "board": null,
-      "folder": null,
+      "board": "130-publish-repository-boards/dashboard.html",
+      "folder": "130-publish-repository-boards/",
       "branch": "feat/issue-130-publish-repository-boards",
-      "system": "deployment",
-      "step": null,
-      "detail": "",
-      "qa": [],
-      "status": "in-progress",
-      "tracker": {
-        "branch": "feat/issue-130-publish-repository-boards",
-        "pr": null
-      },
-      "active": false,
+      "system": "boards-publish",
+      "step": "document",
+      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "since": "2026-12-29T12:31:59Z",
+      "updated": "2026-12-29T13:44:22Z",
+      "qa": [
+        {
+          "note": "Changes requested, with 15 findings on the change as it stands at `001ecec`: eight in the tests and seven in the code, three of them minor. They touch eight of the twelve Rows. Copying the boards: uploads could go on after the upload step ran out of time; a copy whose record is damaged could not be removed, and the message named the wrong cause; and, minor, the GitHub token reached every step of the second job. Refusing copied files: a check that failed by itself read as nothing refused. The upload's target: a file whose size the site does not name counted as whole; no test for a file the site refuses to serve. The index: no test that its upload leaves the copies alone. Plan documents, minor: `HostileDocumentsTest` stands in the wrong test set. Keeping current: an answer of the site that broke off was read as a full one; no test for the control repository failing in a later round. The tests of the publish path: none of the action that gives the site's folders; none that the workflow's folder check and its two reports stay wired; none that hands one part's real output to the next; and, minor, the login check missed a step that takes every secret at once. Hosting space: a first publish without a limit could still send the index. The 237 tests the run lists, of the page maker, the workflows and the served API reference, all pass. One more fault came up while these were fixed and is none of the 15: a failing tool could make a repository look empty, which would have removed its copy; `a7ec561` fixes it. The plan was revised first where a finding needed it, and all 15 are fixed at `17523a5`.",
+          "pass": 1,
+          "verdict": "changes-requested",
+          "date": "2026-12-29",
+          "at": "2026-12-29T10:38:29Z",
+          "findings": {
+            "test": 8,
+            "code": 7
+          },
+          "severity": {
+            "minor": 3,
+            "other": 12
+          },
+          "route": "re-plan-then-remediation",
+          "report": "build/reports/tests/index.html"
+        },
+        {
+          "pass": 2,
+          "verdict": "changes-requested",
+          "date": "2026-12-29",
+          "at": "2026-12-29T12:01:13Z",
+          "findings": {
+            "test": 2,
+            "code": 2
+          },
+          "severity": {
+            "minor": 3,
+            "other": 1
+          },
+          "route": "remediation",
+          "report": "build/reports/tests/index.html",
+          "note": "Changes requested, with four findings on the change as it stands at `17523a5`: two in the tests and two in the code, three of them minor. They touch five of the twelve Rows. The tests of the publish path and copying the boards: the test of whole runs has no run in which a repository is in trouble. Keeping current, both minor: no test holds the line that hands the input `resend` to the comparison, and a `git` call that fails could write a broken version id into the records, which would stop the next run. The index and the list of repositories, minor: in a start with `first-publish`, a `jq` that fails could begin the index's record anew over a good one, so a copy whose repository is off the list would stay public unnoticed. All 15 findings of Quality Review 1 are closed. The 262 tests the run lists all pass, and so does the build on GitHub. All four are fixed at `383a08d`, and so is a fault of the same kind in how a copy's own record is checked. The description of the input `first-publish` now says that without a size limit no copy is sent. The plan needed no new review."
+        },
+        {
+          "pass": 3,
+          "verdict": "approved",
+          "date": "2026-12-29",
+          "at": "2026-12-29T12:31:59Z",
+          "findings": {
+            "test": 0,
+            "code": 0
+          },
+          "severity": {
+            "minor": 0,
+            "other": 0
+          },
+          "report": "build/reports/tests/index.html"
+        }
+      ],
+      "qaMax": 3,
+      "status": "building",
+      "fixOf": null,
       "landed": null,
-      "reconciliation": null,
-      "systemName": "deployment",
-      "run": null,
+      "reconciliation": {
+        "state": "partial",
+        "landed": null,
+        "total": null
+      },
+      "active": true,
+      "systemName": "boards publish",
+      "run": {
+        "visits": [
+          {
+            "step": "interview",
+            "label": "Interview · visit 1",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-29T02:15:33Z",
+            "to": "2026-12-29T02:33:17Z",
+            "ms": 1064000
+          },
+          {
+            "step": "interview",
+            "label": "Interview · visit 2",
+            "family": "planning",
+            "shade": 33,
+            "from": "2026-12-29T02:47:58Z",
+            "to": "2026-12-29T03:09:13Z",
+            "ms": 1275000
+          },
+          {
+            "step": "research",
+            "label": "Research",
+            "family": "planning",
+            "shade": 67,
+            "from": "2026-12-29T03:09:13Z",
+            "to": "2026-12-29T06:38:12Z",
+            "ms": 12539000
+          },
+          {
+            "step": "plan",
+            "label": "Plan",
+            "family": "planning",
+            "shade": 100,
+            "from": "2026-12-29T06:38:12Z",
+            "to": "2026-12-29T09:07:15Z",
+            "ms": 8943000
+          },
+          {
+            "step": "branch",
+            "label": "Branch",
+            "family": "build",
+            "shade": 0,
+            "from": "2026-12-29T09:07:15Z",
+            "to": "2026-12-29T09:10:13Z",
+            "ms": 178000
+          },
+          {
+            "step": "implementation",
+            "label": "Implementation",
+            "family": "build",
+            "shade": 100,
+            "from": "2026-12-29T09:10:13Z",
+            "to": "2026-12-29T10:25:20Z",
+            "ms": 4507000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 1",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-29T10:25:20Z",
+            "to": "2026-12-29T10:38:29Z",
+            "ms": 789000
+          },
+          {
+            "step": "remediation",
+            "label": "Resolution",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-29T10:38:29Z",
+            "to": "2026-12-29T11:47:55Z",
+            "ms": 4166000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 2",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-29T11:47:55Z",
+            "to": "2026-12-29T12:01:13Z",
+            "ms": 798000
+          },
+          {
+            "step": "remediation",
+            "label": "Correction of Quality Review 2",
+            "family": "checking",
+            "shade": 100,
+            "from": "2026-12-29T12:01:13Z",
+            "to": "2026-12-29T12:20:10Z",
+            "ms": 1137000
+          },
+          {
+            "step": "qa",
+            "label": "Quality Review 3",
+            "family": "checking",
+            "shade": 0,
+            "from": "2026-12-29T12:20:10Z",
+            "to": "2026-12-29T12:31:59Z",
+            "ms": 709000
+          }
+        ],
+        "activeMs": 36105000,
+        "untimed": 1,
+        "rows": 12,
+        "asBuilt": {
+          "amended": 7,
+          "as-planned": 5
+        },
+        "qa": [
+          {
+            "pass": 1,
+            "verdict": "changes-requested",
+            "at": "2026-12-29T10:38:29Z",
+            "findings": {
+              "test": 8,
+              "code": 7
+            },
+            "route": "re-plan-then-remediation"
+          },
+          {
+            "pass": 2,
+            "verdict": "changes-requested",
+            "at": "2026-12-29T12:01:13Z",
+            "findings": {
+              "test": 2,
+              "code": 2
+            },
+            "route": "remediation"
+          },
+          {
+            "pass": 3,
+            "verdict": "approved",
+            "at": "2026-12-29T12:31:59Z",
+            "findings": {
+              "test": 0,
+              "code": 0
+            },
+            "route": null
+          }
+        ],
+        "sized": "2026-12-29T02:15:33Z",
+        "merged": null
+      },
       "group": "other",
       "order": 8
     }
@@ -2703,7 +2908,7 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
         "type: feature"
       ],
       "created": "2026-12-29",
-      "system": "deployment"
+      "system": "boards-publish"
     },
     {
       "issue": 124,
