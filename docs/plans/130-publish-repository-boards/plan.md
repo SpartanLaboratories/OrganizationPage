@@ -10,7 +10,8 @@ pages, and the widened deployment rule.
 **Status:** planning only. **Target version:** none; no published artifact changes.
 
 The evidence behind this plan is in [`research/`](research/README.md). Where this plan and a finding
-differ, this plan holds.
+differ, this plan holds. Where the build differs from this plan, [the as-built
+record](final-implementation.md#deviations) says how and why.
 
 ---
 
@@ -457,15 +458,15 @@ page takes its place. The boards folder itself is never removed.
 
 What stands in the folder without being in the record, a file put there by hand for instance, keeps
 the folder from going. The run fails until it is deleted on the host, with "The site still answers
-for <the addresses>. What stands in <the folder> without being in its record has to be deleted on
-the host."
+for `<the addresses>`. What stands in `<the folder>` without being in its record has to be deleted
+on the host."
 
 **A record that is served but [cannot be used](#the-records)** names nothing to delete. The uploader
 then stops before it logs in, and nothing is deleted, the record included: it may only be served
 wrongly, and without it a later run would know no more. Every run fails, with "The record of this
 copy cannot be used, so which files belong to it is not known, and nothing was deleted. The copy
-stays public until <the folder> is deleted on the host." Once that is done, the next run finds `404`
-and counts the copy as removed.
+stays public until `<the folder>` is deleted on the host." Once that is done, the next run finds
+`404` and counts the copy as removed.
 
 The server is not asked for a list of the folder in place of the record. Such a list has another
 form on each kind of server and can name a link that leads out of the folder. It would also help
@@ -529,11 +530,11 @@ there.
 | anything else | the run stops before it changes anything, `first-publish` or not | a trouble of kind `site`; that copy is left as it is |
 
 That trouble reads: "The record of this copy on the site cannot be used, so a file that has left the
-copy may still stand in <the folder>. To be sure, delete that folder on the host; the next run then
-sends the copy anew." The run that sends the copy fails with it; the one after that finds the new
-record and passes. A record is replaced in one step, so an upload that breaks off leaves none that
-cannot be used. A hand on the host can, and so could a change to the record's form: code that changes
-it has to go on reading the present one.
+copy may still stand in `<the folder>`. To be sure, delete that folder on the host; the next run
+then sends the copy anew." The run that sends the copy fails with it; the one after that finds the
+new record and passes. A record is replaced in one step, so an upload that breaks off leaves none
+that cannot be used. A hand on the host can, and so could a change to the record's form: code that
+changes it has to go on reading the present one.
 
 **What stands** is worked out from both: a copy's own record when it is complete, else its entry in
 `copies`, else, when there is a record all the same, an entry without a commit. When that list is
@@ -1262,6 +1263,9 @@ sends, for `https://github.com/` alone, given through `GIT_CONFIG_COUNT`, `GIT_C
 | `publish-copies.sh <minutes>` | the minutes after which no copy is started; `GH_TOKEN`; `plan.json`; what the uploader reads | the result of each copy that is withheld or was stopped; starts the uploader for the others | a fault of its own only, a list of copies it cannot read among them | minutes; the first publish 10 to 20; never more than 86 |
 | `report.sh` | `plan.json`, `results/`, `JOB_STATUS`, `INDEX` (unset in `prepare`) | the summary table, one `::error::` | see below | a second |
 
+As built, `compare.sh` has two failures more, each for a record that could not be checked
+([deviation 8](final-implementation.md#deviations)).
+
 A retried fetch starts in a new, empty folder, because a failed fetch can leave objects that a later
 one accepts. `fetch.sh` uses the repository `compare.sh` left when it holds the commit, asks for all
 blob ids in one request, and writes with `GIT_NO_LAZY_FETCH=1 git cat-file blob`.
@@ -1629,6 +1633,8 @@ In the table of what the summary can name:
 > | The limit is not set, or passed | Set or raise `SPACESHIP_BOARDS_MAX_MB`, with the host's space in mind. Until then no copy is sent; removals and the index go ahead. |
 > | A copy was withheld: it was not started | Nothing: the next run takes it up, or decides what becomes of it. |
 > | The record of a copy cannot be used | A copy that stays is sent again whole, but a file that had left it may still stand in its folder. To be sure, delete the folder on the host; the next run sends the copy anew. A copy that was to be removed still stands, and is public, until its folder is deleted on the host. |
+> | The record of the index could not be checked | Nothing at first: the next run checks again. The check itself broke off, which says nothing about the record, so there is no reason to begin it anew. |
+> | The record of a copy could not be checked | Nothing at first: the next run checks again. The check itself broke off, which says nothing about the copy, so leave its folder on the host alone. |
 > | A copy's folder cannot be removed | Something stands in it that its record does not name, such as a file put there by hand. Delete it on the host. |
 > | An upload failed | The next run finishes it. If it fails again, the message names the step and the server's answer. One that is stopped after 30 minutes each time needs a higher limit, in `publish-copies.sh` and in the workflow. |
 
@@ -1642,22 +1648,32 @@ The paragraph on the tests of the boards:
 
 ### `README.md`
 
-- Module table: a row `board-pages` (Kotlin/JVM application: makes the pages of the boards publish);
-  the `workflow-checks` row widened to the boards workflow's scripts.
-- "the three modules that build for the JVM" becomes four.
-- Common tasks: `./gradlew :board-pages:test`; the comment on `verifyJavaFloor` says four.
-- "Deployment: staging, then production": two exemptions; a paragraph on the boards workflow after
-  the one on the documents publish.
-- One-time setup: the boards publish uses the secrets; the variables table gains
-  `SPACESHIP_BOARDS_MAX_MB` (no default: without it no copy is sent).
-- "Documentation": the address https://spartanlaboratories.org/boards/.
+- "Modules": a row `board-pages` (Kotlin/JVM application: makes the pages of the boards publish, with
+  their scripts and styles; the site's build output holds nothing of it). The `workflow-checks` row
+  also names the boards workflow: its scripts, its uploader and whole runs of it.
+- The paragraph on `build-logic/`: "the three modules that build for the JVM" becomes four.
+- "Common tasks": a line `./gradlew :board-pages:test`; the comment on `:workflow-checks:test` also
+  covers the boards workflow; the one on `verifyJavaFloor` says four. The API reference stays that
+  of three modules, here and under "Documentation", because `board-pages` is not in it.
+- "Deployment: staging, then production": two exemptions, files under `docs/` and everything under
+  `/boards/` on the site. After the paragraph on the documents publish, one on the boards workflow:
+  what it puts under `/boards/`, its four ways of starting, no staging and no approval, and that
+  `/boards/record.json` names the commit of each copy.
+- "One-time setup": the boards publish uses the three secrets too; the variables table gains
+  `SPACESHIP_BOARDS_MAX_MB` (the size limit in MB; no default: without it no copy is sent).
+- "Documentation": the address https://spartanlaboratories.org/boards/, which answers from the first
+  publish on.
 
 ### `CHANGELOG.md`, `[Unreleased]`
 
-- Added: the boards publish, `OrganizationPage Boards Publish`, with the address `/boards/`, its
-  four ways of starting and that it uploads nothing until `SPACESHIP_BOARDS_MAX_MB` is set and the
-  first publish is started by hand; the `board-pages` module.
-- Changed: the two existing workflows read the folder defaults from one place.
+- Added: the boards publish, `OrganizationPage Boards Publish`: what it publishes at
+  https://spartanlaboratories.org/boards/, with no staging and no approval, its four ways of
+  starting, and that it uploads nothing until `SPACESHIP_BOARDS_MAX_MB` is set and the first publish
+  is started by hand.
+- Added: the module `board-pages`, and the tests of the boards workflow in `workflow-checks`. The
+  entry on the Java floor, unreleased as well, names `board-pages` too.
+- Changed: the site deployment and the documents publish read the folder defaults from one place,
+  `.github/actions/site-folders`.
 
 ## 9. Test plan
 
@@ -1818,7 +1834,9 @@ page maker. No part gets a file made for the test in place of what the part befo
 | one repository changed, the other off the list | what changed is sent and what left is gone, the other copy with its folder is gone, and the index names one copy |
 | the same once more | nothing to do, as in the second |
 
-After each start every file outside the boards folder is as it was before.
+After each start every file outside the boards folder is as it was before. As built, the class has a
+second case, of two starts, for what goes wrong in a run
+([deviation 9](final-implementation.md#deviations)).
 
 `BoardsRun` in the support folder carries out what the workflow's file says, so that a name or a path
 that is changed in one place only breaks a run:

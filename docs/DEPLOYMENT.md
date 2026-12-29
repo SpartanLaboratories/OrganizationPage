@@ -130,11 +130,11 @@ the boards and documents that each repository on the
 and declares no GitHub environment. Its decisions are in the scripts of
 `.github/scripts/boards/`, and its pages are made by the module `board-pages`.
 
-**It starts** twice an hour, on a push to `main` that changes `docs/plans/`,
-`docs/dashboards/` or `board-pages/`, by a call to the API after a landing in a listed
-repository, and by hand. Every run works from `main` as it then is and compares all
-repositories, so one run catches up on everything before it. Runs wait for each other, up
-to 100 of them. A run with nothing to do ends in the first job.
+**It starts** twice an hour, and on a push to `main` that changes `docs/plans/`,
+`docs/dashboards/` or `board-pages/`. It can also be started by hand, and by a call to the
+API, for instance after a landing in a listed repository. Every run works from `main` as it
+then is and compares all repositories, so one run catches up on everything before it. Runs
+wait for each other, up to 100 of them. A run with nothing to do ends in the first job.
 
 **Its two jobs:**
 
@@ -352,6 +352,8 @@ What the summary can name, and what puts it right:
 | A copy was withheld: it was not started | Nothing: the next run takes it up, or decides what becomes of it. |
 | The record of the index is lost or cannot be used | Start with `first-publish`, which begins it anew. If a repository left the list in the meantime, delete its folder on the host by hand. |
 | The record of a copy cannot be used | A copy that stays is sent again whole, but a file that had left it may still stand in its folder. To be sure, delete the folder on the host; the next run sends the copy anew. A copy that was to be removed still stands, and is public, until its folder is deleted on the host. |
+| The record of the index could not be checked | Nothing at first: the next run checks again. The check itself broke off, which says nothing about the record, so there is no reason to begin it anew. |
+| The record of a copy could not be checked | Nothing at first: the next run checks again. The check itself broke off, which says nothing about the copy, so leave its folder on the host alone. |
 | The site gives no usable answer for a record | See whether the site is up. The copy is left alone until it answers. |
 | The site does not serve files as sent | Nothing at first: each run sends them again. If that does not help, ask the host why. |
 | A copy's folder cannot be removed | Something stands in it that its record does not name, such as a file put there by hand. Delete it on the host. |

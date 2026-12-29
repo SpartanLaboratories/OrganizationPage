@@ -344,6 +344,23 @@ Claims 22 and 23 in `starting-the-workflow.md`, 20 to 24 in `reading-other-repos
 19 in `diagrams-in-documents.md` and 20 to 29 in `uploading-many-sets.md` were added after that and
 read at their sources the same day.
 
+**Did not hold in the build:**
+
+- **What the time limit of a step ends** ([time limits](starting-the-workflow.md#f5-time-limits)):
+  that the process tree is killed once both signals have passed. On Linux the signals and the kill
+  reach the step's own shell alone (`SendSignal` and `NixKillProcessTree` in
+  [`ProcessInvoker`](https://github.com/actions/runner/blob/v2.339.1/src/Runner.Sdk/ProcessInvoker.cs)),
+  and what that shell has started goes on until the job ends. The uploads of the copies therefore
+  [end by themselves](../plan.md#the-order-and-one-more-question), before the limit of their step.
+- **The size of the copies on the host.** The files in the repositories come to about 220 MB, as
+  measured. The findings give the same figure for what is uploaded and stored: under [what is
+  live](#what-is-live-and-the-limit-on-size) below, and in
+  [`uploading-many-sets.md`](uploading-many-sets.md) under its bottom line, the list of folders known
+  only at run time, the first upload and the gaps. Prepared, the copies take [228.9
+  MB](../final-implementation.md#measurements): a document's page is larger than its source, and
+  folders without an index get a page that lists them. No finding turns on the difference, which adds
+  about five seconds to the estimate of the first upload.
+
 ## Summary of findings
 
 ### Starting the workflow

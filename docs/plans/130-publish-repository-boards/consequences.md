@@ -1,7 +1,8 @@
 # Consequences: the boards publish
 
 What this change does to its surroundings and what it leaves behind. The design is in
-[`plan.md`](plan.md) and the evidence behind it in [`research/README.md`](research/README.md).
+[`plan.md`](plan.md), the evidence behind it in [`research/README.md`](research/README.md), and what
+was built and measured in [`final-implementation.md`](final-implementation.md).
 
 ## Published artifacts
 
@@ -56,9 +57,8 @@ make production's sync remove every copy. The other documents that change are li
 plan](plan.md#8-documentation-impact). The state boards gain this system with their next update,
 apart from this change.
 
-**The hosting account** takes about 229 MB of its 20 GB (measured: 228.9 MB as prepared, from
-219.9 MB of files in the repositories) and about 2,400 files and folders of its 300,000 (an
-estimate).
+**The hosting account** takes about 229 MB of its 20 GB and about 2,350 files and folders of its
+300,000, going by the copies [as prepared](final-implementation.md#measurements).
 
 **Runs and notices.** About 48 timed runs a day are asked for, and one more starts with each landing
 that calls. One that finds nothing changed takes well under a minute (estimate). A trouble that
@@ -103,9 +103,9 @@ None: this is the only unit of the work.
   compares text). The boards workflow refuses a production folder that resolves to the root for
   itself only.
 - **[#36](https://github.com/SpartanLaboratories/OrganizationPage/issues/36)** (a staging folder
-  that contains production or the documents). The boards folder belongs in the same check. Until
-  then a staging run with `clean_staging` on a folder that holds the boards would delete every copy:
-  the boards workflow refuses such a staging folder, but the staging job does not.
+  that contains production or the documents). The check it asks for should know the boards folder
+  too. Until then a staging run with `clean_staging` on a folder that holds the boards would delete
+  every copy: the boards workflow refuses such a staging folder, but the staging job does not.
   `docs/DEPLOYMENT.md` says never to set one.
 - **[#37](https://github.com/SpartanLaboratories/OrganizationPage/issues/37)** (JUnit 4). The new
   tests in `workflow-checks` follow the module as it is and move with it. `board-pages` starts on
@@ -129,14 +129,31 @@ None: this is the only unit of the work.
   **[#135](https://github.com/SpartanLaboratories/OrganizationPage/issues/135)** (flaws of the
   present uploads). None of them reaches the boards, whose uploader does not use that action. All
   three stay open for the uploads that do.
+- **[#139](https://github.com/SpartanLaboratories/OrganizationPage/issues/139)** (the server's log
+  lines carry a wrong year in the last days of some Decembers). `board-pages` takes its logging
+  settings from the server's, [without that
+  mistake](final-implementation.md#deviations). The server's stay as they are until that issue.
 
 ## Follow-ups
 
-1. **The call at each landing.** Settled, and still to be set up: whoever lands a change to a listed
-   repository's boards starts this workflow. The rule that says so belongs outside this repository.
-   It is made once the workflow is on the default branch, because [GitHub starts nothing before
-   that](research/starting-the-workflow.md#f2-starting-through-the-api). What it needs from this
-   work:
+Two steps come after the landing, in this order:
+
+- **The first publish,** by the owner. The repository variable `SPACESHIP_BOARDS_MAX_MB` is set
+  (1,000 is the suggested value), and right after that the workflow is started by hand with
+  `first-publish`. A start with `first-publish` before the variable is set is a rehearsal: it reads,
+  converts and counts everything, sends no copy, and fails with the figures. What to look at before
+  and after each start is in [the plan](plan.md#after-the-landing).
+- **The link on the documents page.** `docs/index.html` gets [one line](plan.md#79-docsindexhtml)
+  that leads to `/boards/`. It lands after the first publish, in a change of its own that touches
+  only `docs/`, because until then that address answers `404`.
+
+What else is left open:
+
+1. **The call at each landing.** It waits for the owner. Whoever lands a change to a listed
+   repository's boards is to start this workflow, and the rule that says so belongs outside this
+   repository. It can be made once the workflow is on the default branch, because [GitHub starts
+   nothing before that](research/starting-the-workflow.md#f2-starting-through-the-api). What it needs
+   from this work:
 
    | | |
    |---|---|
@@ -196,7 +213,21 @@ those of [the observations after the landing](plan.md#after-the-landing).
 
 ## Known gaps
 
-What the design accepts. The reasons and what limits each are in [the plan's
+**What was not tried.** All that was [tested and measured](final-implementation.md#measurements) ran
+on another machine than a runner of GitHub, and against other servers than the host's:
+
+- **The workflow has not run on GitHub.** The whole runs in the tests carry out its file elsewhere.
+  None of its starts has been seen: the timer, a push, the API, by hand.
+- **`compare.sh` and `fetch.sh` have not met GitHub and the real repositories.** In the tests
+  stand-ins answer them, and the measured copies were made from files that were fetched another way.
+  The first time is the rehearsal, [observation 4](plan.md#after-the-landing), which sends nothing.
+- **The uploader has not met the host's own FTP server.** It was tried against two real servers and
+  one made to fail, all over explicit TLS, as the uploads that exist run today. The protocol
+  `ftps-legacy` was not tried. The first publish is its first run on the host.
+- **Some things no committed test shows:** they are listed in [the
+  plan](plan.md#what-cannot-be-automated).
+
+**What the design accepts.** The reasons and what limits each are in [the plan's
 risks](plan.md#10-risks-and-edge-cases).
 
 - **Damage by hand on the host is not seen.** An ordinary run trusts a copy's record. A start with
@@ -214,8 +245,3 @@ risks](plan.md#10-risks-and-edge-cases).
   after the last one or that is in a copy held back.
 - **A returning reader may see an older `links.js`, `pages.css` or `diagrams.js` for a while,**
   because the host sends no `Cache-Control`.
-- **The uploader has not met the host's own FTP server.** It was tried against two real servers and
-  one made to fail, all over explicit TLS, as the uploads that exist run today. The protocol
-  `ftps-legacy` was not tried. The first publish is its first run on the host.
-- **Some things no committed test shows:** they are listed in [the
-  plan](plan.md#what-cannot-be-automated).
