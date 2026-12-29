@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/OrganizationPage",
-  "generated": "2026-12-29T13:47:12Z",
+  "generated": "2026-12-29T17:12:09Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "2b5fa6f"
+    "sha": "1a208f6"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -2612,9 +2612,9 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "branch": "feat/issue-130-publish-repository-boards",
       "system": "boards-publish",
       "step": "document",
-      "detail": "Document: 6 of 7 stages done; Document commit current.",
+      "detail": "Document: 7 of 7 stages done; every stage done.",
       "since": "2026-12-29T12:31:59Z",
-      "updated": "2026-12-29T13:44:22Z",
+      "updated": "2026-12-29T13:49:01Z",
       "qa": [
         {
           "note": "Changes requested, with 15 findings on the change as it stands at `001ecec`: eight in the tests and seven in the code, three of them minor. They touch eight of the twelve Rows. Copying the boards: uploads could go on after the upload step ran out of time; a copy whose record is damaged could not be removed, and the message named the wrong cause; and, minor, the GitHub token reached every step of the second job. Refusing copied files: a check that failed by itself read as nothing refused. The upload's target: a file whose size the site does not name counted as whole; no test for a file the site refuses to serve. The index: no test that its upload leaves the copies alone. Plan documents, minor: `HostileDocumentsTest` stands in the wrong test set. Keeping current: an answer of the site that broke off was read as a full one; no test for the control repository failing in a later round. The tests of the publish path: none of the action that gives the site's folders; none that the workflow's folder check and its two reports stay wired; none that hands one part's real output to the next; and, minor, the login check missed a step that takes every secret at once. Hosting space: a first publish without a limit could still send the index. The 237 tests the run lists, of the page maker, the workflows and the served API reference, all pass. One more fault came up while these were fixed and is none of the 15: a failing tool could make a repository look empty, which would have removed its copy; `a7ec561` fixes it. The plan was revised first where a finding needed it, and all 15 are fixed at `17523a5`.",
@@ -2859,6 +2859,13 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
     }
   ],
   "unscheduled": [
+    {
+      "issue": 142,
+      "title": "Nine relative links in the plan documents of #7 and #8 lead nowhere",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": null
+    },
     {
       "issue": 139,
       "title": "The server's log lines carry the wrong year in the last days of some Decembers",
