@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/OrganizationPage",
-  "generated": "2026-12-29T06:43:24Z",
+  "generated": "2026-12-29T09:14:22Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "8f59364"
+    "sha": "4f9725c"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -2026,6 +2026,13 @@ window.dashboardLive&&window.dashboardLive("board",
     }
   ],
   "unscheduled": [
+    {
+      "issue": 137,
+      "title": "Uploads accept any certificate the FTP server shows",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "deployment"
+    },
     {
       "issue": 135,
       "title": "Nothing checks where a staging or production upload landed",
