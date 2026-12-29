@@ -56,5 +56,10 @@ configurations.consumable("apiReferenceElements") {
 // lost its Java floor fails the build.
 tasks.check {
     dependsOn(gradle.includedBuild("build-logic").task(":check"))
-    dependsOn(":shared:verifyJavaFloor", ":server:verifyJavaFloor", ":workflow-checks:verifyJavaFloor")
+    dependsOn(
+        ":shared:verifyJavaFloor",
+        ":server:verifyJavaFloor",
+        ":workflow-checks:verifyJavaFloor",
+        ":board-pages:verifyJavaFloor",
+    )
 }

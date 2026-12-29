@@ -27,3 +27,5 @@ include(":server")
 include(":web")
 // workflow-checks: tests of the GitHub Actions workflows; holds no site code
 include(":workflow-checks")
+// board-pages: makes the pages of the boards publish; holds no site code
+include(":board-pages")
