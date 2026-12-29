@@ -31,7 +31,14 @@ folders.
   silently skips the deletion of anything else whose path starts with `a`, such as `a-notes.md` or
   folder `a2`, and the new record forgets them. A refused removal is also swallowed and the run stays
   green. Detect the first from the old record and re-upload that repository clean; catch both by
-  expecting a `404` from each removed folder afterwards.
+  expecting a `404` from each removed folder afterwards. A path that turns from a file into a folder,
+  or back, is not handled either, and needs the same clean upload.
+- **A green upload can stand in the wrong folder.** When the server refuses a step while a folder is
+  made, entered or emptied, the library goes on from where it then stands. In trials a copy landed in
+  one of its own subfolders, in `/boards/`, and in the site's root, over the front page, each time with
+  a successful run. After every upload, compare the sync record that the site serves at the copy's
+  address with the one the action has just written: it is sent last, so it is there only when nothing
+  went astray.
 - **Count before sending** from the prepared folders (repositories about to be uploaded) and the
   public sync records (repositories left as they are). Stop if a record cannot be read.
 - **Disk space and file count are far from the account's limits**: about 1,500 to 2,100 inodes and
@@ -66,16 +73,18 @@ unknown kind and version over FTPS.
 - **The leading `//` works on Pure-FTPd** (trial). `//site/boards/WebTools` and `//../../dd/gone`
   were both removed. Pure-FTPd passes the path to `chdir`, and `RMD` is sent the path the server
   itself reports, without the doubled slash.
-- **The listing includes hidden files** (source). `basic-ftp` prefers `MLSD`. Pure-FTPd's `domlsd`
-  writes every `readdir` entry
+- **The listing includes hidden files** (source). `basic-ftp` uses `MLSD` when the server advertises
+  it, else `LIST -a`, else `LIST`. Pure-FTPd's `domlsd` writes every `readdir` entry except names with
+  control characters
   ([`ls.c`](https://github.com/jedisct1/pure-ftpd/blob/1.0.55/src/ls.c)), and so does ProFTPD's
   handler ([`mod_facts.c`](https://github.com/proftpd/proftpd/blob/v1.3.9g/modules/mod_facts.c)).
   Pure-FTPd returns at most 10,000 entries for a folder by default, far above any folder here.
 - **`clean-remote` empties the folder and then publishes as if for the first time** (source and
   trial). It keeps the folder, so the placeholder's address still answers.
 - **A refused removal does not fail the run** (source and trial). `removeFolder` treats any `550`
-  as "not found". A file the FTP account could not delete left the folder in place, the run succeeded,
-  and the new record no longer listed it, so no later run tries again.
+  as "not found". It stops at the first refusal, so a file the FTP account could not delete left the
+  folder in place, the run succeeded, and the new record no longer listed it, so no later run tries
+  again.
 - **A sync record that cannot be read turns the run into a first publish** (source). Everything is
   sent, nothing is deleted, and the run succeeds. For the index upload that means a removal silently
   does not happen.
@@ -83,6 +92,40 @@ unknown kind and version over FTPS.
   `https://spartanlaboratories.org/OrganizationPage/` answered `200` with a LiteSpeed directory
   listing on 29 December 2026, and `/boards/`, which does not exist, answered `404`. A folder left
   behind is therefore visible, and a `404` from `/boards/<repo>/` shows that the folder is gone.
+
+### When the server refuses a step
+
+**Source and trial.** The library sends every path relative to the folder it stands in. It wraps
+reading the old record, making and entering the folder and, for a clean upload, emptying it in one
+`catch` that treats any error as a first publish
+([`deploy.ts`](https://github.com/SamKirkland/ftp-deploy/blob/v1.2.5/src/deploy.ts)). `ensureDir` and
+`clearWorkingDir` do not go back to where they began when they fail
+([`Client.ts`](https://github.com/patrickjuchli/basic-ftp/blob/v5.0.5/src/Client.ts)). So the copy and
+its record go into whatever folder the refusal happened in.
+
+These trials ran the action's own released file (`dist/index.js` at v4.4.0, on Node 22) against
+pyftpdlib 2.2.0, over plain FTP on the loopback interface, with single requests refused on purpose:
+
+| Refused | The action ended | What then stood on the server |
+|---|---|---|
+| Deleting one file in a subfolder, in a clean upload | green | The new copy and its record inside that subfolder, the copy's own front page gone |
+| The same, with one neutral page as the whole upload | green | The page in the subfolder, most former pages still in place |
+| Making the folder of a new copy | green | The copy and its record in `/boards/` |
+| Making `/boards/` itself | green | The copy in the site's root, over the site's front page and its record |
+| Entering the folder of an existing copy, in a clean upload | green | The copy in `/boards/`, over the index page; no folder above was emptied |
+| Entering a new folder, once, with a passing `450` | failed | One stray file |
+| Reading the old record, after a file had left the copy | green | The copy in its place, with the file that had left still served |
+
+- **What puts it right** (trial). The same clean upload once more, with nothing refused. For a copy
+  that landed in `/boards/` or in the site's root, the next upload of that folder: the stray record
+  names the strays, so the library deletes them and sends its own files again.
+- **What shows it.** The action leaves the record it has just written in the local folder. Two
+  requests to the site cover every case above: the record at the copy's address is byte for byte that
+  one, and every file that the former record lists and the new one does not answers `404`.
+- **What prevents most of it.** A dry run makes the upload's folder and sends nothing (trial). When the
+  folder could not be made, it changed nothing. So for a new copy, a dry run first, and no upload until
+  the folder's address stops answering `404`. What is left is a passing refusal to enter a folder that
+  exists, to which this repository's two other publishes are open as well.
 
 ### The prefix bug
 
@@ -96,8 +139,30 @@ records carry no trailing slash. In the trials:
 - removing folder `8-docs` and, in the same run, the file `8-docs-v2/y` left `y` on the server;
 - removing folder `research` and the file `research.md` left `research.md` on the server.
 
-Each time the new record no longer listed the survivor. No published report of this was found. The
-existing documents publish is exposed to it too.
+Each time the new record no longer listed the survivor. The action's own released file does the same,
+and a clean upload removed the survivor (trial). No published report of this was found. The existing
+documents publish is exposed to it too.
+
+### A path that turns from a file into a folder, or back
+
+**Source and trial.** `HashDiff.getDiffs` compares a path that stands in both records only
+`if (localFile.type === "file" && serverFile.type === "file")`
+([`HashDiff.ts`](https://github.com/SamKirkland/ftp-deploy/blob/v1.2.5/src/HashDiff.ts)). When its kind
+changed, nothing is deleted and nothing is made there. Two trials, set up like those of the
+[refused steps](#when-the-server-refuses-a-step) but with nothing refused:
+
+| Change | The action ended | What then stood on the server |
+|---|---|---|
+| A file becomes a folder with a page in it | failed, with `550 Not a directory`, and again when repeated | The former file and the former record |
+| A folder with a page in it becomes a file | green | An empty folder in the file's place, while the new record lists the file |
+
+- **What puts it right** (trial). A clean upload, in both cases.
+- **What shows it.** Not the two requests above: in the second case the record is the new one, and the
+  page that left answers `404`. It is found beforehand by comparing the former record with the new
+  tree, and afterwards by asking the site for every file the record lists. The 87 files of the live
+  documents folder were asked for their headers in 1.4 seconds, eight at a time; all answered `200`
+  with the size in the record (29 December 2026).
+- This repository's two other publishes are open to it too.
 
 ### Leaving one copy untouched
 
@@ -125,11 +190,12 @@ existing documents publish is exposed to it too.
   ([community discussion 27096](https://github.com/orgs/community/discussions/27096)).
 - **Passing the files between jobs:** one artifact per repository, each job downloading only its own.
   `upload-artifact` leaves out hidden files and folders unless `include-hidden-files` is set
-  ([README](https://github.com/actions/upload-artifact/blob/v5/README.md)). Without it `.dashboards`
+  ([README](https://github.com/actions/upload-artifact/blob/v5/README.md); the newest release, v7.0.2,
+  says the same). Without it `.dashboards`
   and every dot-named path would silently vanish from the artifact, and the sync would then delete
   them from the site. `retention-days: 1` keeps 220 MB from piling up.
-- **Cost:** about 20 seconds a job. An hourly run that finds one changed repository starts one matrix
-  job. Only the first upload, or a change to the page generator, starts about a dozen.
+- **Cost:** about 20 seconds a job. A run that finds one changed repository starts one matrix job. Only
+  the first upload, or a change to the page generator, starts about a dozen.
 - **Looping the library's own command** in one job avoids artifacts and job overhead, but is a second
   deployment mechanism. The command defines no `--timeout` option
   ([`cli.ts`](https://github.com/SamKirkland/ftp-deploy/blob/v1.2.5/src/cli.ts)), and fetching it
@@ -184,8 +250,9 @@ halves the wall time.
 - Pure-FTPd's sample configuration has `MaxClientsPerIP 8`, `MaxClientsNumber 50` and
   `MaxIdleTime 15`
   ([`pure-ftpd.conf.in`](https://github.com/jedisct1/pure-ftpd/blob/1.0.55/pure-ftpd.conf.in)). These
-  are upstream samples, not a statement of what cPanel or Spaceship set. cPanel's page gives no
-  default, and says the total limit applies to the whole server, not to one account
+  are upstream samples, not a statement of what cPanel or Spaceship set. cPanel's page has two limits
+  and gives a default for neither: "Maximum Connections", for the whole server and not for one account,
+  and "Maximum Connections Per IP Address"
   ([FTP Server Configuration](https://docs.cpanel.net/whm/service-configuration/ftp-server-configuration/)).
 - A refusal is a `421` at login: `421 Too many connections (2) from this IP` in the trial with a limit
   of 2. The action reports that it failed to connect and stops.
@@ -201,9 +268,10 @@ halves the wall time.
   ([contexts](https://github.com/github/docs/blob/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/actions/reference/workflows-and-actions/contexts.md)).
   YAML anchors avoid writing the inputs three times
   ([reusing workflow configurations](https://github.com/github/docs/blob/4810584fb4e8cbac9a162cda0bdcad0b35de0dea/content/actions/concepts/workflows-and-actions/reusing-workflow-configurations.md)).
+  The page's example anchors an `env:` mapping, and nothing there says that a `with:` mapping differs.
 - Three of 92 publishes failed while connecting. At that rate, and if failures were independent,
   three attempts would all fail about three times in 100,000. They are probably not independent
-  during a host outage, and the next hourly run is the backstop.
+  during a host outage, and the next run is the backstop.
 
 ### What Spaceship publishes
 
@@ -247,29 +315,42 @@ halves the wall time.
   the test and misses a change that keeps the size. The Ubuntu 24.04 runner image
   (20261129.29.1) [lists no `lftp`](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md),
   so it would have to be downloaded during the run.
-- **`basic-ftp`** fixed line-break injection through paths in 5.2.2
-  ([GHSA-6v7q-wjvx-w8wg](https://github.com/advisories/GHSA-6v7q-wjvx-w8wg), April 2026). The action
-  at v4.4.0 still bundles 5.0.5.
+- **`basic-ftp`** fixed line-break injection through paths in 5.2.1
+  ([GHSA-chqc-8p9q-pq6q](https://github.com/advisories/GHSA-chqc-8p9q-pq6q)) and completed it in 5.2.2,
+  for the folder names that `MKD` sends and for the login
+  ([GHSA-6v7q-wjvx-w8wg](https://github.com/advisories/GHSA-6v7q-wjvx-w8wg), April 2026). The action at
+  v4.4.0, still its newest release, bundles 5.0.5. The other notices against 5.0.5, mended between
+  5.2.0 and 6.2.4, need a hostile server, which can stall or crash the client. The worst of them
+  ([GHSA-5rq4-664w-9x2c](https://github.com/advisories/GHSA-5rq4-664w-9x2c)) is in a method for
+  downloading whole folders that the sync library does not call.
 
 ## Pitfalls & regrets
 
 - **Names from other repositories reach the FTP command line.** Git allows line breaks in file names.
-- **A green run is not proof of a removal.** A refused deletion, an unreadable record and the prefix
-  bug all end successfully.
+- **They reach the run's log as well**, since the action prints each name it sends. The runner obeys
+  `##[command]` [wherever it stands in a
+  line](https://github.com/actions/runner/blob/v2.338.2/src/Runner.Common/ActionCommand.cs#L132), so
+  a file named `x##[add-mask]e` would hide that letter in everything the job prints or hands on.
+- **A green run proves neither a removal nor a place.** A refused step, an unreadable record and the
+  prefix bug all end successfully. Ask the site afterwards.
 - **A file inside the upload cannot say that the upload finished.** It may be replaced early in a run
   that is then cut. Whether a commit's copy is fully live has to be read from the sync record, which is
   written last (for example by comparing its hash of the repository's publish-info file with the hash
   of the file that run would write).
-- **A record cut while being written** is read as "first publish": all files are sent and nothing is
-  deleted. `clean-remote` for that one repository repairs it.
+- **A record cut while being written** is read as "first publish" (trial): the run ends green with its
+  record in place, and a file that had left the copy is still served. `clean-remote` for that one
+  repository repairs it.
 - **A half-replaced file whose source reverts** before the next successful run is judged unchanged
-  and stays broken until that file changes again. Retrying within the same job avoids this.
+  and stays broken until that file changes again (trial): the next upload ends green, its record in
+  place, with the wrong version still served. Retrying within the same job avoids this, and a clean
+  upload mends it.
 - **A top-level `boards` entry in the site's build output** would, on the build that later dropped it,
   make production's sync remove every copy. It belongs on the reserved list beside `OrganizationPage`
   and `staging` in `docs/DEPLOYMENT.md`.
 - **A repository named `.git…` (such as `.github`)** would have its marker excluded from the index
   upload and could never be removed that way. Refuse such a name, and `node_modules`.
-- **Dry run still creates folders.**
+- **A dry run still creates folders.** It is no harmless rehearsal of an upload to a folder that does
+  not exist, but it is a way to make one without sending anything.
 
 ## Recommendation for this repo
 
@@ -350,10 +431,20 @@ The index job takes the same three attempts, and never `clean-remote`.
 - After the upload, request each removed folder, with a unique query string. Anything but `404` fails
   the run and names the folder. A private or gone repository still on the list is checked every run;
   if its folder answers, name it in a first index pass and drop it in a second.
+- After every upload, of a copy or of the index, compare the served record with the one the action
+  wrote, and expect a `404` from each file that left. If either check fails, upload that folder again
+  and check once more, a copy with `clean-remote`, the index without it, because emptying `/boards/`
+  would remove every copy. If it still fails, fail the run, look for this upload's record in `/boards/`
+  and in the site's root too, and name the folder it stands in.
+- Before the first upload of a copy, a dry run makes its folder.
 - For each repository upload, compare the old record with the new tree. If a deletion's path starts
-  with a deleted folder's path but is not inside it, set `clean-remote` for that repository.
-- Refuse, as a forbidden file, any name outside printable ASCII or containing a backslash. All names
-  are plain ASCII today. The repository keeps its last copy.
+  with a deleted folder's path but is not inside it, or if a path was a file and is a folder now, or
+  the other way round, set `clean-remote` for that repository. Set it as well when the last upload of
+  that repository broke off and its source has gone back to the version published before.
+- After a repository's upload is confirmed, ask for the headers of every file its record lists, and
+  name those that do not answer `200` with the size in the record.
+- Refuse, as a forbidden file, any name outside printable ASCII, or containing a backslash or `##[`.
+  No name today does. The repository keeps its last copy.
 
 **Size check.** Total = prepared files, folders and bytes for what will be uploaded, plus the record's
 entries and `size` values for each repository left as it is, plus the index folder, plus one record
@@ -391,7 +482,8 @@ read" stay different. No uploader abstraction is needed: the YAML does the uploa
    > `const parentFolderExists = itemToDelete.name.startsWith(folder.name);`
 
    [HashDiff.ts](https://github.com/SamKirkland/ftp-deploy/blob/v1.2.5/src/HashDiff.ts), 1.2.5.
-6. An unreadable record is treated as an empty server.
+6. An unreadable record is treated as an empty server, and so is every other error in that step, the
+   making, entering and emptying of the folder among them.
    > `// set the server state to nothing, because we don't know what the server state is`
 
    [deploy.ts](https://github.com/SamKirkland/ftp-deploy/blob/v1.2.5/src/deploy.ts), 1.2.5.
@@ -419,7 +511,8 @@ read" stay different. No uploader abstraction is needed: the YAML does the uploa
     > The `TimeoutNoTransfer` directive configures the maximum number of *seconds* a client is allowed to spend connected, after authentication, without issuing a data transfer command
 
     [mod_xfer.html](https://github.com/proftpd/proftpd/blob/v1.3.9g/doc/modules/mod_xfer.html), 1.3.9g.
-13. cPanel's total connection limit is server-wide.
+13. cPanel's total connection limit is server-wide. A second one, "Maximum Connections Per IP Address",
+    stands on the same page.
     > Your FTP server applies this limit server-wide and not on a per-user basis.
 
     [FTP Server Configuration](https://docs.cpanel.net/whm/service-configuration/ftp-server-configuration/), read 29 December 2026.
@@ -452,7 +545,8 @@ read" stay different. No uploader abstraction is needed: the YAML does the uploa
 ## Gaps
 
 - **The live host's FTP server is unidentified.** No connection was made to it. The `//` removal,
-  hidden-file listing and in-place overwrite were tried on Pure-FTPd 1.0.50 only. If it is ProFTPD,
+  hidden-file listing and in-place overwrite were tried on Pure-FTPd 1.0.50 only, and the refused steps
+  on pyftpdlib only. Whether this host ever refuses one is not known. If it is ProFTPD,
   `//` paths and the 300-second transfer gap are untested; whether cPanel's ProFTPD configuration
   sets that limit was not established. The first removal on the live host should be watched.
 - **FTP connection limits of this account and plan:** not found.
@@ -464,7 +558,8 @@ read" stay different. No uploader abstraction is needed: the YAML does the uploa
 - **cPanel's default values** for connection and idle limits are not on its documentation page.
 - **Artifact storage** allowance and compressed size for 220 MB in a public repository were not
   established; one-day retention limits the exposure.
-- **The prefix bug and the line-break injection** were reproduced through the library from npm, not
-  through a run of the action on GitHub.
+- **The trials ran on a local machine.** The prefix bug, the paths that change kind and the misplaced
+  uploads were reproduced with the action's released file, the line-break injection through the library
+  from npm, none of them in a run on GitHub.
 - **Dot folders over HTTPS:** reading the record under `/boards/.dashboards/` assumes the host serves
   a dot-named folder.

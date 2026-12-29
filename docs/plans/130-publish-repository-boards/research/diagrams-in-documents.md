@@ -18,8 +18,9 @@ and screen readers get something usable.
 - **"All diagrams drawn" cannot be met from the documents as committed: 34 of the 297 are invalid
   Mermaid and draw in no version tried (11.16.1, 11.17.2, 12.4.1, 13.0.0).** 33 have a `;` in message
   or note text, which ends the statement: 32 sequence diagrams and one state diagram. 1 lacks its
-  opening line. The other 263 draw. The fix is `#59;` for `;`, in the document or in the text handed
-  to Mermaid, and it was tried under 11.17.2: all 33 then draw, each with its semicolons showing.
+  opening line. The other 263 draw. The fix is `#59;` for `;`. The page script below makes it in the
+  text it hands to Mermaid and shows the source as the document has it: 296 of the 297 then draw,
+  each with its semicolons showing.
 - **Draw in the reader's browser, with Mermaid 11.17.2's single file `mermaid.min.js`, committed to
   this repository with a checksum and served from the site.** GitHub was reported on 11.16.1 in
   August 2026, so this is the same engine, layout and themes. It weighs 3.57 MB, 745 kB as Brotli,
@@ -28,13 +29,17 @@ and screen readers get something usable.
   `<img>` in a label, an image shape or a `themeCSS` directive made a request to another host. A
   `Content-Security-Policy` meta element on the page, and `themeCSS` added to `secure`, stopped all
   three in a trial of every diagram.
+- **No diagram reaches the seven notices that stand against the DOMPurify inside the file** (3.4.12,
+  one of them high). Each needs a sanitiser option that is off by default, and 11.17.2 drops a
+  diagram's request for one. `dompurifyConfig` in `secure` closes the same door a second time.
 - **A failed diagram keeps its source on the page with one quiet line.** The publishing run lists
   the failed ones without failing, and a test renders a committed set of diagrams with the pinned
   script in the runner's own Chrome, so a version change that breaks one stops in CI. Neither needs
   a download.
 - **Mermaid 13.0.0 (16 December 2026) is the thing to look at again later, not now.** It draws with
   no browser, byte for byte the same, one SVG for both themes, 3.4 MB for all 263. It is a rewrite
-  13 days old, and it lays diagrams out visibly differently from GitHub.
+  13 days old, and the few of its drawings looked at were laid out visibly differently from 11's; the
+  whole set was not compared.
 
 ## Findings
 
@@ -56,9 +61,13 @@ diagrams, Chrome 159, Node 22).
   ([community discussion 70672](https://github.com/orgs/community/discussions/70672)). One source;
   GitHub publishes no number and says to check with an
   [`info` diagram](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams).
-- **12 changes the look.** ELK became the default layout and `redux-color` the default theme, and it
-  requires Safari 17.4
+- **12 changes the look.** ELK became the default layout for flowchart, state, class, ER, requirement,
+  use-case and agentflow diagrams, `redux-color` became the default theme, and it requires Safari 17.4
   ([12.0.0 changelog](https://github.com/mermaid-js/mermaid/blob/mermaid%4012.0.0/packages/mermaid/CHANGELOG.md)).
+  Consensus.
+- **13 changes it again.** ELK left the core for a package of its own, `@mermaid-js/layout-elk`, and
+  without that package 13 draws with its own `layered` layout
+  ([13.0.0 changelog](https://github.com/mermaid-js/mermaid/blob/mermaid%4013.0.0/packages/mermaid/CHANGELOG.md)).
   Consensus.
 - **13 is a rewrite.** It renders without a browser DOM and says its output is deterministic
   ([README](https://github.com/mermaid-js/mermaid/blob/mermaid%4013.0.0/README.md)). Labels are SVG
@@ -137,13 +146,46 @@ diagrams, Chrome 159, Node 22).
 
   Four of the eleven are CSS or HTML injection through configuration or class definitions, which is
   why the page-level policy matters as well as the library's own sanitiser.
+- **The DOMPurify inside 11.17.2 is 3.4.12, and seven notices stand against it**
+  ([OSV](https://api.osv.dev/v1/query), `dompurify` on npm). 11.17.2 is the last 11 release, so a
+  newer DOMPurify comes only with 12 or 13, or with another 11 release. Consensus.
+
+  | Published | CVE | Severity | Needs the option | Fixed in |
+  |---|---|---|---|---|
+  | 2026-08-07 | 2026-75838 | moderate | `IN_PLACE`, with a hook that removes an element | 3.4.13 |
+  | 2026-10-05 | 2026-109345 | low | `IN_PLACE` | 3.4.16 |
+  | 2026-10-22 | 2026-116802 | low | `PARSER_MEDIA_TYPE` set to XHTML | 3.4.17 |
+  | 2026-10-22 | 2026-116803 | low | `IN_PLACE`, with a hook that removes an element | 3.4.17 |
+  | 2026-10-22 | 2026-116804 | low | `SAFE_FOR_TEMPLATES`, with the result returned as DOM | 3.4.17 |
+  | 2026-12-03 | 2026-140391 | moderate | `SAFE_FOR_TEMPLATES` | 3.4.18 |
+  | 2026-12-03 | 2026-144292 | high | `SAFE_FOR_TEMPLATES` | 3.5.0 |
+
+- **A diagram cannot switch any of those options on.** Mermaid calls DOMPurify with three fixed sets
+  of options, none of which holds one of them, and with `dompurifyConfig` when the page has set it
+  ([`common.ts`](https://github.com/mermaid-js/mermaid/blob/mermaid%4011.17.2/packages/mermaid/src/diagrams/common/common.ts),
+  [`mermaidAPI.ts`](https://github.com/mermaid-js/mermaid/blob/mermaid%4011.17.2/packages/mermaid/src/mermaidAPI.ts)).
+  A diagram's own configuration keeps only the keys that Mermaid's defaults hold, and
+  `dompurifyConfig` has no default, so it is deleted
+  ([`sanitizeDirective.ts`](https://github.com/mermaid-js/mermaid/blob/mermaid%4011.17.2/packages/mermaid/src/utils/sanitizeDirective.ts)).
+  Consensus (source) and measured, with a copy of the script that records what DOMPurify is given:
+
+  | Tried | Reached DOMPurify |
+  |---|---|
+  | eight ways for a diagram to ask (directive, front matter, nested, with an empty `secure`) | none |
+  | the same, with Mermaid's key filter opened in a test copy and `secure` as shipped | four |
+  | the same test copy, with `dompurifyConfig` in the page's `secure` | none |
+  | the page itself setting `dompurifyConfig` | yes, as it should |
+  | the 297 committed diagrams | only the three fixed sets; no diagram has a configuration |
+
+  `dompurifyConfig` is not in the `secure` list as shipped, so the page script names it: it then takes
+  two mistakes, one in a later Mermaid and one here, for a diagram to reach a notice.
 
 ### The options, scored
 
 | Requirement | Browser, 11.17.2 | Ahead of time, 11 in headless Chrome | Ahead of time, 13 in Node | Ahead of time, `beautiful-mermaid` 1.1.3 |
 |---|---|---|---|---|
 | No other site | yes, with the page policy | yes, with the page policy | yes, with the page policy | no: every SVG imports Google Fonts |
-| As GitHub draws | same engine | same engine, runner's text widths | different layout and routing | different look |
+| As GitHub draws | same engine | same engine, runner's text widths | different layout in the few looked at | different look |
 | Failure shows source | yes | yes | yes | yes |
 | Light and dark | redraws | two SVGs each | one SVG, CSS variables | not examined |
 | No script from text | DOMPurify in the reader's browser | same, on the runner | no HTML at all | not examined |
@@ -211,7 +253,8 @@ Drawing in the browser is common practice; keeping the script among the site's o
   then has a new address.
 - **A committed copy is invisible to dependency alerts.** A small `package.json` naming the version
   beside it gives GitHub something to read. DOMPurify is built into the file, and its own notices
-  would not be matched that way.
+  are not matched that way: seven stand against the one inside today, and no alert would name them.
+  Whoever changes the version looks both names up.
 - **11.x may stop receiving fixes.** 10.9 received backports after 11 appeared, but no 11 release
   has followed 12.0.0. A notice against 11 with a fix only in 12 or 13 would force a move, with 12's
   `layout: 'dagre'`, `theme` and `look: 'classic'` to set for GitHub's appearance.
@@ -223,8 +266,9 @@ Drawing in the browser is common practice; keeping the script among the site's o
 Draw in the reader's browser with Mermaid 11.17.2. It matches what authors see on GitHub, measures
 text with the reader's own fonts, and leaves the publishing run with nothing to generate and nothing
 that changes between runs. Drawing 11 ahead of time is not used because its bytes and label widths
-depend on the runner; 13 is not used yet because of its age and its different layout; 12 is not used
-because its defaults differ from GitHub and its file is 2.2 MB larger.
+depend on the runner; 13 is not used yet because of its age and because its layout differed from 11's
+in the drawings looked at; 12 is not used because its defaults differ from GitHub and its file is
+2.2 MB larger.
 
 The cost, stated plainly: a reader without JavaScript, and a crawler that runs none, get the source
 text and no drawing.
@@ -239,7 +283,7 @@ text and no drawing.
   - the package's `LICENSE` (MIT), published beside the script. The DOMPurify notice stays inside the
     file;
   - a `package.json` naming `"mermaid": "11.17.2"`.
-- A committed copy, not npm or a WebJar: the hourly run then downloads nothing.
+- A committed copy, not npm or a WebJar: a run then downloads nothing for it.
 - Published once, at an address holding the version, for example
   `/boards/_site/mermaid-11.17.2/mermaid.min.js`. The folder name must be one the workflow refuses as
   a repository name. A page without a diagram gets neither script tag.
@@ -266,8 +310,9 @@ test it.
 
 ### The page script
 
-Tried as written over all 297 (263 drawn, 34 failed with source and note) in Chrome, with a switch
-from light to dark.
+Tried as written over all 297 in Chrome, under the policy above and with a switch from light to dark:
+296 drawn, one failed with its source and note (the one without its opening line), no request to
+another host and no report from the policy.
 
 ```js
 (() => {
@@ -275,8 +320,19 @@ from light to dark.
   const system = matchMedia('(prefers-color-scheme: dark)');
   const chosen = () => { try { return localStorage.getItem('dashboards-theme'); } catch { return null; } };
   const theme = () => (chosen() ?? (system.matches ? 'dark' : 'light')) === 'dark' ? 'dark' : 'default';
+  const semicolonsEndStatements = /^\s*(?:%%[^\n]*\n\s*)*(?:sequenceDiagram|stateDiagram(?:-v2)?)\b/;
   let drawn;
   let queue = Promise.resolve();
+
+  function drawable(text) {
+    if (!semicolonsEndStatements.test(text)) return text;
+    return text.split('\n').map((line) => {
+      const colon = line.indexOf(':');
+      if (colon < 0) return line;
+      return line.slice(0, colon + 1)
+        + line.slice(colon + 1).replace(/#\w+;|;/g, (match) => (match === ';' ? '#59;' : match));
+    }).join('\n');
+  }
 
   async function draw() {
     const wanted = theme();
@@ -293,7 +349,7 @@ from light to dark.
     for (const [number, figure] of figures.entries()) {
       const source = figure.querySelector('pre');
       try {
-        const { svg } = await mermaid.render(`diagram-${number}`, source.textContent);
+        const { svg } = await mermaid.render(`diagram-${number}`, drawable(source.textContent));
         let drawing = figure.querySelector('.drawing');
         if (!drawing) {
           drawing = figure.insertBefore(document.createElement('div'), figure.firstChild);
@@ -335,6 +391,11 @@ figure.diagram { margin-inline: 0; overflow-x: auto; }
 }
 ```
 
+- `secure` holds Mermaid's own list and two more. `themeCSS` can fetch from another host, and
+  `dompurifyConfig` would weaken the sanitiser.
+- `drawable` writes a `;` after the first colon of a line as `#59;`, in sequence and state diagrams
+  only, and leaves an entity such as `#59;` alone. "Diagram source" shows the document's text, not the
+  text handed to Mermaid. The document itself still fails on GitHub until its author writes `#59;`.
 - The minimum width keeps text at 60 % of its natural size or more and lets the figure scroll
   sideways; GitHub instead fits to width and offers zoom.
 - `storage` covers a choice changed in another tab, `pageshow` a return by the back button.
@@ -347,15 +408,16 @@ figure.diagram { margin-inline: 0; overflow-x: auto; }
 
 1. **On the page**: the source and the one line above.
 2. **In the publishing run**: render the diagrams of the pages being published and write the failed
-   ones (repository and document) to the run summary. Do not fail the run: 34 fail today. The
-   runner's Chrome does this with no npm package: a local page with the script, `diagrams.js` and the
+   ones (repository and document) to the run summary. Do not fail the run: one diagram fails today,
+   and only its own repository can mend it. The runner's Chrome does this with no npm package: a local page with the script, `diagrams.js` and the
    figures, then
    `google-chrome --headless=new --disable-gpu --virtual-time-budget=120000 --dump-dom "file://$PWD/check.html"`,
    and count `data-state`. All 297 took 21 s.
 3. **Before a new version goes live**: a test in `workflow-checks` runs the same page over a committed
    set of diagrams that covers the forms in use (nested `subgraph`, `<br/>`, non-ASCII text, `<name>`,
-   sequence notes and blocks, state, class, and one that must fail), and compares which are drawn. The
-   263 that draw today could be that set, about 340 kB of public text. It also checks the SHA-256.
+   sequence notes and blocks, `;` in a message, state, class, one that must fail, and one that asks for
+   `dompurifyConfig` and must be drawn as if it had not), and compares which are drawn. The 296 that
+   draw today could be that set, about 340 kB of public text. It also checks the SHA-256.
    It should fail in CI when Chrome is missing, not skip. It then runs wherever `./gradlew check`
    runs, the site deployment's build included. A passing test shows that diagrams draw, not that they
    look the same, so a version change is also looked at by eye.
@@ -404,7 +466,7 @@ behind `ProcessBuilder`; no module of its own is needed.
     2.0 and Mozilla Public License" `dist/mermaid.min.js` in the
     [11.17.2 tarball](https://registry.npmjs.org/mermaid/-/mermaid-11.17.2.tgz), whose integrity is
     `sha512-V6K3C8EBdEsPFZXSKMJe6ppQOENxuHARr9GvHX4hh47lAbhMRD9qf4oEK7LoaRQxULMa80/qt5gHO73aCleBBg==`.
-13. The latest notices are fixed in 11.16.1: "Mermaid XY Charts are vulnerable to an infinite loop
+13. The latest notices against Mermaid itself are fixed in 11.16.1: "Mermaid XY Charts are vulnerable to an infinite loop
     DoS", affected `introduced: 11.0.0-alpha.1`, `fixed: 11.16.1`.
     [GHSA-2v8p-3f2j-5mp7](https://osv.dev/vulnerability/GHSA-2v8p-3f2j-5mp7), August 2026.
 14. "Print the serialized DOM (doctype + document.documentElement.outerHTML) to stdout." and, for the
@@ -416,13 +478,22 @@ behind `ProcessBuilder`; no module of its own is needed.
 15. "Google Chrome 158.0.8127.88" is on the `ubuntu-24.04` runner.
     [Ubuntu2404-Readme.md](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md),
     image 20261129.29.1.
-16. "**ELK is now bundled with mermaid and is the default layout algorithm.**"
+16. In 12: "**ELK is now bundled with mermaid and is the default layout algorithm.**"
     [12.0.0 changelog](https://github.com/mermaid-js/mermaid/blob/mermaid%4012.0.0/packages/mermaid/CHANGELOG.md).
+    In 13, of `@mermaid-js/layout-elk`: "installing it changes no default. Without it, `mermaid` draws
+    an ELK name or the `flowchart-elk` header with `layered`"
+    [13.0.0 changelog](https://github.com/mermaid-js/mermaid/blob/mermaid%4013.0.0/packages/mermaid/CHANGELOG.md).
 17. "Dependabot scans your repository's default branch and sends alerts when: A new vulnerability is
     added to the GitHub Advisory Database"
     [Dependabot alerts](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-alerts);
     the [supported ecosystems](https://docs.github.com/en/code-security/reference/supply-chain-security/dependency-graph-supported-package-ecosystems)
     table lists `package.json` for npm. Read 29 December 2026.
+18. Against DOMPurify before 3.5.0, high: "DOMPurify SAFE_FOR_TEMPLATES bypass: nested \<form\> makes a
+    template expression reassemble when sanitized output is reparsed".
+    [GHSA-hrxw-jjj6-2g2j](https://osv.dev/vulnerability/GHSA-hrxw-jjj6-2g2j), 3 December 2026.
+19. A diagram's own configuration loses each key for which this holds: `!configKeys.has(key)`.
+    [`sanitizeDirective.ts`](https://github.com/mermaid-js/mermaid/blob/mermaid%4011.17.2/packages/mermaid/src/utils/sanitizeDirective.ts),
+    11.17.2.
 
 ## Gaps
 

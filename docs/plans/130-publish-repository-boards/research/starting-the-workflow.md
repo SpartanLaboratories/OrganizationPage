@@ -8,8 +8,10 @@ becomes of its runs when they start late, overlap or are stopped partway?
 An answer has to fit these facts about the work:
 
 - Nothing is added to the other repositories, and no new key or password is used.
-- The workflow checks every hour, can be started by hand or through the API, and starts when this
-  repository's own boards change. The copies go live without staging.
+- Whoever lands a change to the two folders in a listed repository starts the workflow through the
+  API. This repository's own landings start it by themselves. A check asked for twice an hour is the
+  fallback, and the workflow can also be started by hand. The copies go live without staging.
+- Many starts can come close together, and a start with nothing to publish has to end quickly.
 - A run reads the present state of every listed repository, so it does not depend on which event
   started it.
 - A repository that cannot be copied keeps its last good copy, the others are still updated, and the
@@ -19,14 +21,17 @@ All findings were read on 29 December 2026.
 
 ## Bottom line
 
-- **An hourly check can be requested but not guaranteed.** GitHub says a timed run can be late or
+- **A timed check can be asked for but not relied on.** GitHub says a timed run can be late or
   dropped and states no bound. In late 2026 the measured lateness ranges from minutes to many hours,
-  depending on the repository. A workflow that must see a change within an hour cannot rest on
-  `schedule` alone, and every other route needs a credential or a server outside this repository.
-  `schedule` works if "every hour" means "asked for hourly, usually later".
+  depending on the repository. So the start through the API at each landing is the normal way, sent
+  by whoever lands the change with a credential of their own, and `schedule` picks up what that start
+  missed.
 - **A push in another repository cannot start a workflow here** while nothing is added there. Use
   `schedule`, `push` (for this repository's `docs/plans/` and `docs/dashboards/`) and
-  `workflow_dispatch`. Ask for two off-peak minutes, `cron: '23,53 * * * *'`.
+  `workflow_dispatch`, which serves the start at a landing and the start by hand. Ask for two off-peak
+  minutes, `cron: '23,53 * * * *'`.
+- **A burst of landings loses nothing.** Every run reads the present state, so the next run to begin
+  publishes all that has landed by then, and the ones after it find nothing to do.
 - **Use two jobs.** A short `check` job compares the repositories with what the live site says it
   holds. The `publish` job runs only when something differs, and carries the concurrency group
   (`cancel-in-progress: false`, `queue: max`). Idle runs end as successful and never touch the queue.
@@ -91,6 +96,12 @@ with [fine-grained permissions](https://docs.github.com/en/rest/authentication/p
   [compare as `0`](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#operators).
 - A dispatch can name any branch. Keep the guard the existing workflows use,
   `if: github.ref == 'refs/heads/main'`.
+- A dispatch starts nothing until
+  [the workflow file is on the default branch](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch).
+- In a dispatch that sends no inputs, an input's `default` does apply
+  ([dispatch endpoint](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event)).
+- A start at a landing and a start by hand are the same event. A run cannot tell them apart, so
+  anything reserved for a person has to be an input that the landing's start leaves out.
 
 ### F3. How good a timed run is
 
@@ -98,21 +109,29 @@ with [fine-grained permissions](https://docs.github.com/en/rest/authentication/p
 can be delayed at busy times, above all at the start of an hour, and at high load queued jobs may be
 dropped. The shortest interval is 5 minutes. No lateness bound is given. A
 [`timezone` key](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onschedule)
-exists now (March 2026) and does not matter for an hourly check.
+exists now (March 2026) and does not matter for a check that runs around the clock.
 
 **One source each.** Recent measurements disagree widely:
 
 | Measurement | Period, schedule | Lateness | Missed |
 |---|---|---|---|
 | [Probe repository's raw data](https://github.com/unitwakes/cron-latency/blob/7481ac8426014fd1270d0a3d91bef6e6658df38d/data/2026-12.csv), computed for this report | 22 to 27 Dec 2026, five minutes of every hour | median 40 min, 90th percentile 54, worst 71 | 0 of 720 |
+| The same probe, [newer data](https://github.com/unitwakes/cron-latency/blob/main/data/2026-12.csv) | 28 Dec 2026 | median 47 min, worst 87 | 0 of 120 |
+| The same | 29 Dec 2026, the first 14 times, to 02:30 UTC | median 114 min, worst 129 | none of these |
 | [One hourly scraper](https://dev.to/ji_ai/github-actions-cron-is-best-effort-17-of-336-hourly-runs-never-fired-4ole) | 2 weeks before 15 Nov 2026, `0 * * * *` | median 11 min, worst 47 | 17 of 336 (2 after moving to `:17`) |
 | [Four public repositories](https://hyperping.com/blog/how-to-monitor-github-actions-scheduled-workflows) | 7 days in Oct 2026, every 15 min | median 7.4 min, longest gap 137 | 36% of slots |
 | [One repository, twice a day](https://www.loopwerk.io/articles/2026/github-actions-schedule-reliability/) | to 9 Dec 2026 | median 7 h 48 min | 6 of 56 |
 | [392 public workflows, daily](https://dev.to/nsakenov/how-late-do-github-actions-cron-jobs-run-320c) | 16 Nov to 15 Dec 2026 | two groups: 92 workflows within 15 min, 280 over 6 h | not measured |
 
-The same Loopwerk article quotes GitHub support: a known platform-side issue since late May 2026
-with delays of minutes to several hours and some runs dropped, no date for a fix. No GitHub
-changelog entry or documentation page saying so was found.
+The scraper and the four repositories credit each run to the time just before it, so their methods
+cannot show a delay longer than their own interval, 60 and 15 minutes.
+
+The same Loopwerk article quotes GitHub Support: a "known, platform-side issue" since late May 2026
+with delays of minutes to several hours and some runs dropped, for which "improvements are in
+progress... unable to share an ETA". No GitHub changelog entry, status notice, availability report or
+documentation page saying so was found, and none gives a figure for lateness. GitHub's
+[service level agreement](https://github.com/customer-terms/github-online-services-sla) (June 2026)
+counts from the moment a trigger fired, so it says nothing about a late timed run.
 
 - **A dropped run costs time, not data.** The next run reads the present state.
 - **The minute.** GitHub advises avoiding the start of the hour. The probe data shows no useful
@@ -138,10 +157,21 @@ changelog entry or documentation page saying so was found.
 again. It loses its **inputs**: a waiting manual start with "republish everything" that is replaced by
 a timed run is gone. It also leaves a grey cancelled entry that reads like trouble.
 
+**A burst of landings.** Under `queue: max` one run works and the others wait, up to 100. Under the
+default one run works, one waits, and each new start replaces the waiting one. In both, the next run
+to begin publishes every change that has landed by then, so waiting is no longer in one than in the
+other. The runs behind it find nothing to do and end after the comparison. A start turned away
+because 100 already wait loses nothing either. `queue: max` keeps a manual start's input and gives
+each start a result of its own to look at; the default leaves the cancelled entries. What bounds the
+number of starts is the token's 1,000 API requests an hour: a run that asks once for each of the 14
+repositories leaves room for about 70.
+
 **Workflow group or job group.** A group on the workflow holds back the whole run, check included,
 and an idle timed run then competes for the one pending place. A group on the `publish` job lets every
 check run at once and admits only runs with something to upload. The job must then look again when it
-starts, because the run ahead of it may already have published the same change.
+starts, because the run ahead of it may already have published the same change. A group on a job
+covers that job alone, so a workflow that uploads in several jobs needs the group on the whole
+workflow; with `queue: max` no run then competes for a single place.
 
 ### F5. Time limits
 
@@ -288,10 +318,12 @@ jobs:
     # upload (timeout-minutes: 60); publish the record; report (if: !cancelled(), may exit 1)
 ```
 
-- **Triggers as above.** `schedule` is the only route that adds nothing anywhere. It is late, so the
-  pages should say when they were made, and a manual start is the way to publish at once. An outside
-  clock calling the dispatch API would tighten the timing at the price of a stored token and a
-  machine to run it, so it is not part of this design.
+- **Triggers as above.** The dispatch at each landing publishes a change at once. It needs **Actions:
+  write** on this repository from whoever lands the change, and nothing stored here or there.
+  `schedule` is the only route that asks nothing of anyone, so it is the fallback; it is late, so the
+  pages should say when they were made. A landing whose start fails loses nothing: the next start or
+  the timed check publishes it. An outside clock calling the dispatch API would add a stored token and
+  a machine to run it for little gain, so it is not part of this design.
 - **`queue: max`, unlike `publish-docs.yml`.** That workflow has no inputs, so a replaced run loses
   nothing. Here a manual start can carry one, and each queued run that finds its work done ends after
   the second comparison.
@@ -338,7 +370,7 @@ jobs:
    [schedule](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule), 29 Dec 2026.
 7. "Since late May 2026, scheduled workflows have been experiencing delays ranging from minutes to
    several hours, and when scheduler load is high enough, some queued runs are dropped entirely rather
-   than just delayed." GitHub support as quoted by
+   than just delayed." GitHub Support as quoted by
    [Loopwerk](https://www.loopwerk.io/articles/2026/github-actions-schedule-reliability/), 9 Dec 2026.
    One secondhand source.
 8. "This repo's workflow is scheduled at minutes **:00, :07, :17, :30 and :47** of every hour." The
@@ -379,13 +411,18 @@ jobs:
 21. "`jobs.<job_id>.strategy.fail-fast` applies to the entire matrix." and "This property defaults to
     `true`."
     [fail-fast](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstrategyfail-fast), 29 Dec 2026.
+22. Of `workflow_dispatch`: "This event will only trigger a workflow run if the workflow file exists on
+    the default branch."
+    [Events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch), 29 Dec 2026.
+23. "Any default properties configured in the workflow file will be used when `inputs` are omitted."
+    [Create a workflow dispatch event](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event), 29 Dec 2026.
 
 ## Gaps
 
 - **How late this repository's timed runs will be is unknown.** It has no timed workflow yet, GitHub
   publishes no figure, and the outside measurements differ by two orders of magnitude. After the
-  workflow lands, a week of `created_at` times against the cron line settles it. If the gap is often
-  hours, the hourly aim needs an outside clock and its token.
+  workflow lands, a week of `created_at` times against the cron line measures it. Only the fallback
+  depends on the answer.
 - No GitHub sentence says in so many words that another repository's push cannot start a workflow. It
   follows from the list of triggers (claim 1) and the token's scope (claim 2). That `workflow_run` is
   confined to one repository is likewise read from that list.

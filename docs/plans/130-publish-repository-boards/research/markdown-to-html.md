@@ -11,7 +11,7 @@ gives headings GitHub's anchors; lets no raw HTML run a script or swallow the pa
 placeholder such as `<version>` as text; lets every link and image address be changed; passes a
 Mermaid block through whole; gives the same bytes for the same input; converts about 620 documents
 in well under a minute; is pinned, maintained and licence-compatible; is testable in `gatingTest`
-and `integrationTest`; and costs an hourly run with nothing to publish no download.
+and `integrationTest`; and costs a run with nothing to publish no download.
 
 ## Bottom line
 
@@ -22,7 +22,8 @@ and `integrationTest`; and costs an hourly run with nothing to publish no downlo
   GitHub's API.
 - **Three rules have to be written whichever converter is chosen**: GitHub's anchor rule, an allow
   list for raw HTML that only passes *paired* tags, and the address rewrite. commonmark-java's own
-  anchor extension is not to be used: it differs on repeats and on some characters.
+  anchor extension is not to be used: it gives the same anchor twice where a repeat's number meets
+  another heading's text, and it treats some characters differently.
 - **Pairing tags is required, not a refinement.** The documents hold two unmatched tags today
   (`<summary>` and `<a …>` written in prose). An HTML parser, jsoup's included, closes an unclosed
   `<b>` or `<code>` by carrying it into every following block, and an unclosed `<details>` hides the
@@ -31,7 +32,7 @@ and `integrationTest`; and costs an hourly run with nothing to publish no downlo
   preserve relative links. This is the easiest way to break the whole site of copies.
 - **Cost of the choice**: a run that publishes needs Gradle, its plugins and about seven jars. They
   are kept in GitHub's Actions cache; a refused download fails the run before anything is uploaded,
-  and the next hour tries again. The check for "nothing to publish" has to come before the Java and
+  and the next start tries again. The check for "nothing to publish" has to come before the Java and
   Gradle steps.
 - **Runner-up: markdown-it** (Node). It converted the documents in under 3 seconds, but it does not
   read single-tilde strikethrough, `www.` addresses or task items as GFM does, and testing it from this
@@ -82,7 +83,8 @@ repository's `docs/`.
 - **Practice.** commonmark-java's
   [`IdGenerator`](https://github.com/commonmark/commonmark-java/blob/commonmark-parent-0.33.0/commonmark-ext-heading-anchor/src/main/java/org/commonmark/ext/heading/anchor/IdGenerator.java)
   keeps `[\w\-_]+` with Unicode classes, which keeps zero-width joiners and drops numbers that are
-  not decimal digits; it documents that `X`, `X`, `X-1` yields the id `X-1` twice.
+  not decimal digits. It numbers plain repeats as GitHub does (`X`, `X-1`, `X-2`), and documents that
+  `X`, `X`, `X-1` yields the id `X-1` twice.
   [`github-slugger` 2.0.0](https://github.com/Flet/github-slugger/blob/2.0.0/index.js) counts on
   until the id is free (`a`, `a-1`, `a-1-1`).
 - **Trial.** Over 16,135 headings, the rule "keep letters, marks, numbers, connectors, spaces and
@@ -219,9 +221,12 @@ public Safelist Safelist.preserveRelativeLinks(boolean preserve);
   it wrapping the rest of the page. Tags have to be paired before they are let through.
 - **jsoup reformats by default** (`prettyPrint = true`). Turn it off, so that code and diagram text
   keep their white space.
-- **jsoup's own advisory**: a custom list that allows raw-text elements such as `style` could be
-  bypassed before `1.23.1` ([CVE-2026-71497](https://osv.dev/vulnerability/CVE-2026-71497)). Allow
-  none of them.
+- **jsoup's own advisories**: a custom list that allows raw-text elements such as `style` could be
+  bypassed from `1.14.3` until `1.23.1`
+  ([CVE-2026-71497](https://osv.dev/vulnerability/CVE-2026-71497)). Allow none of them. The latest, of
+  20 August 2026, is memory exhaustion in the XML parser, which this work does not use, mended in
+  `1.23.2` ([CVE-2026-75140](https://osv.dev/vulnerability/GHSA-65r4-943x-97jj)). None touches
+  `1.24.1`, and none is listed for commonmark-java.
 - **Table alignment** is emitted as an `align` attribute and task boxes as `input`
   ([table renderer](https://github.com/commonmark/commonmark-java/blob/commonmark-parent-0.33.0/commonmark-ext-gfm-tables/src/main/java/org/commonmark/ext/gfm/tables/internal/TableHtmlNodeRenderer.java));
   an allow list that forgets them strips both without an error.
@@ -290,7 +295,7 @@ converter a class only because the parser and renderer are built once. No sealed
 pluggable converter interface is needed for one implementation.
 
 **In the workflow.** Decide in a shell step whether anything changed; make the Java, Gradle and
-convert steps conditional on it, so an idle hour downloads nothing. Use `actions/setup-java` and
+convert steps conditional on it, so a start with nothing changed downloads nothing. Use `actions/setup-java` and
 `gradle/actions/setup-gradle` as the other jobs do; runs on `main` then keep the dependencies in the
 Actions cache, which drops entries "not accessed in over 7 days"
 ([dependency caching](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching)).
@@ -324,7 +329,8 @@ without touching the converter.
    created, the one from the factory that was added first "wins". (This is how the rendering for
    core node types can be overridden; the default rendering comes last.)"
    ([`HtmlRenderer`](https://github.com/commonmark/commonmark-java/blob/commonmark-parent-0.33.0/commonmark/src/main/java/org/commonmark/renderer/html/HtmlRenderer.java), 0.33.0).
-6. Its anchor generator is not GitHub's on repeats. "In that case, the three generated IDs will be:
+6. Its anchor generator can give one anchor twice, when a repeat's number meets another heading's
+   text (`X`, `X`, `X-1`); plain repeats are numbered as GitHub numbers them. "In that case, the three generated IDs will be:
    … X … X-1 … X-1"
    ([`IdGenerator`](https://github.com/commonmark/commonmark-java/blob/commonmark-parent-0.33.0/commonmark-ext-heading-anchor/src/main/java/org/commonmark/ext/heading/anchor/IdGenerator.java), 0.33.0).
 7. It has bounds against hostile input. "Tables extension: Limit max number of parsed table cells by
@@ -334,7 +340,9 @@ without touching the converter.
 8. GFM strikethrough takes one or two tildes. "Strikethrough text is any text wrapped in a matching
    pair of one or two tildes" ([GFM spec](https://github.github.com/gfm/), 0.29-gfm).
 9. jsoup `1.24.1` is current. "jsoup 1.24.1 is out now, with major improvements to CSS selectors and
-   HTML parsing." ([release note](https://jsoup.org/news/release-1.24.1), 2026-11-03).
+   HTML parsing." ([release note](https://jsoup.org/news/release-1.24.1), 2026-11-03). No notice is
+   listed against it; the latest is mended in `1.23.2`
+   ([GHSA-65r4-943x-97jj](https://osv.dev/vulnerability/GHSA-65r4-943x-97jj), 20 August 2026).
 10. jsoup is MIT. "The MIT License"
     ([LICENSE](https://github.com/jhy/jsoup/blob/jsoup-1.24.1/LICENSE), 1.24.1).
 11. jsoup removes relative addresses without a base. "those URLs will be removed, unless the input
