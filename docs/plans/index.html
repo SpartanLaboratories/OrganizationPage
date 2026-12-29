@@ -631,11 +631,11 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/OrganizationPage",
-  "generated": "2026-12-25T23:55:30Z",
-  "asOf": "2026-12-25",
+  "generated": "2026-12-29T10:26:15Z",
+  "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "07b1ae8"
+    "sha": "eb10fee"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -656,6 +656,14 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "top": "deployment",
       "status": "built",
       "board": null
+    },
+    {
+      "slug": "organizationpage",
+      "name": "OrganizationPage",
+      "slot": 0,
+      "top": "OrganizationPage",
+      "status": "built",
+      "board": "docs/dashboards/index.html"
     },
     {
       "slug": "shared",
@@ -680,6 +688,12 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "issue": 12,
       "title": "Local JS builds leave an untracked kotlin-js-store/yarn.lock",
       "board": "12-untracked-yarn-lock/dashboard.html"
+    },
+    {
+      "key": "131",
+      "issue": 131,
+      "title": "Roadmap for live boards on the website",
+      "board": null
     },
     {
       "key": "other",
@@ -869,6 +883,35 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       "run": null,
       "group": "12",
       "order": 3
+    },
+    {
+      "issue": 131,
+      "title": "Roadmap for live boards on the website",
+      "state": "OPEN",
+      "created": "2026-12-29",
+      "parent": null,
+      "spans": "repositories",
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": "docs/issue-131-roadmap-live-boards",
+      "system": "organizationpage",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "in-progress",
+      "tracker": {
+        "branch": "docs/issue-131-roadmap-live-boards",
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "OrganizationPage",
+      "run": null,
+      "group": "131",
+      "order": 0
     },
     {
       "issue": 7,
@@ -2514,6 +2557,67 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       },
       "group": "other",
       "order": 6
+    },
+    {
+      "issue": 34,
+      "title": "Group imports as the Commenting page sets out",
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-21",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": null,
+      "unassigned": true,
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "landed",
+      "tracker": {
+        "branch": null,
+        "pr": {
+          "number": 126,
+          "state": "MERGED"
+        }
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "no system",
+      "run": null,
+      "group": "other",
+      "order": 7
+    },
+    {
+      "issue": 130,
+      "title": "Publish every repository's committed dashboards on the website",
+      "state": "OPEN",
+      "created": "2026-12-29",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [],
+      "board": null,
+      "folder": null,
+      "branch": "feat/issue-130-publish-repository-boards",
+      "system": "deployment",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "in-progress",
+      "tracker": {
+        "branch": "feat/issue-130-publish-repository-boards",
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "deployment",
+      "run": null,
+      "group": "other",
+      "order": 8
     }
   ],
   "roadmap": [
@@ -2539,9 +2643,68 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
           "state": "OPEN"
         }
       ]
+    },
+    {
+      "issue": 131,
+      "title": "Roadmap for live boards on the website",
+      "state": "OPEN",
+      "spans": "repositories",
+      "board": null,
+      "items": []
     }
   ],
   "unscheduled": [
+    {
+      "issue": 139,
+      "title": "The server's log lines carry the wrong year in the last days of some Decembers",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "server"
+    },
+    {
+      "issue": 137,
+      "title": "Uploads accept any certificate the FTP server shows",
+      "labels": [],
+      "created": "2026-12-29",
+      "system": "deployment"
+    },
+    {
+      "issue": 135,
+      "title": "Nothing checks where a staging or production upload landed",
+      "labels": [
+        "type: bug"
+      ],
+      "created": "2026-12-29",
+      "system": "deployment"
+    },
+    {
+      "issue": 134,
+      "title": "An upload fails or loses a file when a path changes between a file and a folder",
+      "labels": [
+        "type: bug"
+      ],
+      "created": "2026-12-29",
+      "system": "deployment"
+    },
+    {
+      "issue": 132,
+      "title": "Uploads can leave deleted files on the site when a folder with a matching name is deleted too",
+      "labels": [
+        "type: bug"
+      ],
+      "created": "2026-12-29",
+      "system": "deployment"
+    },
+    {
+      "issue": 130,
+      "title": "Publish every repository's committed dashboards on the website",
+      "labels": [
+        "enhancement",
+        "type: feature"
+      ],
+      "created": "2026-12-29",
+      "system": "deployment"
+    },
     {
       "issue": 124,
       "title": "No workflow builds the Docker image",
@@ -2683,14 +2846,6 @@ table.runrows tr.runrows-row.sel{background:color-mix(in srgb,var(--ink) 7%,tran
       ],
       "created": "2026-11-22",
       "system": "deployment"
-    },
-    {
-      "issue": 34,
-      "title": "Group imports as the Commenting page sets out",
-      "labels": [],
-      "created": "2026-11-21",
-      "system": null,
-      "unassigned": true
     }
   ]
 }
@@ -2998,7 +3153,7 @@ function render(){
   cards.push(`<div class="card"><h3>Roadmap <small>${(B.roadmap||[]).length} item${(B.roadmap||[]).length===1?"":"s"} · ${day(B.asOf||"")}</small></h3>${(B.roadmap||[]).length?`<ul class="issues">${B.roadmap.map(m=>`<li><span class="nm">${pair(m.issue,m.title)}</span><ul class="issues">${(m.items||[]).map(i=>`<li><span class="nm">${i.title?pair(i.issue,i.title,i.repo):ilink(i.issue,i.repo)} <small>${esc(closedWord(i)||(i.state||"").toLowerCase())}</small></span></li>`).join("")}</ul></li>`).join("")}</ul>`:`<p class="lede">No tracking issue is open.</p>`}</div>`);
   const un=B.unscheduled||[];
   cards.push(`<div class="card"><h3>Unscheduled issues <small>${un.length} open · ${day(B.asOf||"")}</small></h3>${un.length?`<ul class="issues">${un.map(i=>`<li><span class="nm"><span class="sw" data-sys="${esc(i.system||"")}"></span>${pair(i.issue,i.title)}${i.labels&&i.labels.length?` <small>${esc(i.labels.join(" · "))}</small>`:""}</span></li>`).join("")}</ul>`:`<p class="lede">Every open issue sits on a roadmap item.</p>`}</div>`);
-  cards.push(`<div class="card"><h3>Plans and documents</h3><ul class="docs">${!B.live&&LIVE_WB?`<li><a href="${esc(LIVE_WB)}">The live repository work board</a> — every run as it is now, on this machine</li>`:""}<li>${linkOr(sharedLink("repoBoard"),"Repository state board")} — the repository as built</li><li>${linkOr(docHref(sharedLink("readme")),"docs/plans/README.md")} — how to read an issue board</li>${ROWS.filter(r=>r.board).map(r=>`<li>${pair(r.issue,r.title)} — issue board</li>`).join("")}</ul></div>`);
+  cards.push(`<div class="card"><h3>Plans and documents</h3><ul class="docs">${!B.live&&LIVE_WB?`<li><a href="${esc(LIVE_WB)}">The live repository work board</a> — every run as it is now, on this machine</li>`:""}<li>${linkOr(sharedLink("repoBoard"),"Repository state board")} — the repository as built</li>${sharedLink("readme")?`<li>${linkOr(docHref(sharedLink("readme")),"docs/plans/README.md")} — how to read an issue board</li>`:""}${ROWS.filter(r=>r.board).map(r=>`<li>${pair(r.issue,r.title)} — issue board</li>`).join("")}</ul></div>`);
   $("#context").innerHTML=cards.join(""); paint($("#context"));
   /* the Context's legend (GUIDANCE.md §2): the system swatches its cards drew, and the muted one of an issue with no system */
   const sws=[...$("#context").querySelectorAll(".sw[data-sys]")].map(e=>e.dataset.sys), ctops=new Map();
