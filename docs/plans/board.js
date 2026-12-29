@@ -3,11 +3,11 @@ window.dashboardLive&&window.dashboardLive("board",
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/OrganizationPage",
-  "generated": "2026-12-29T21:13:05Z",
+  "generated": "2026-12-29T22:25:27Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "cb61725"
+    "sha": "4f6f6b0"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -52,6 +52,30 @@ window.dashboardLive&&window.dashboardLive("board",
       "top": "boards publish",
       "status": "built",
       "board": "docs/dashboards/boards-publish/index.html"
+    },
+    {
+      "slug": "live-service",
+      "name": "live service",
+      "slot": 6,
+      "top": "live service",
+      "status": "planned",
+      "board": null
+    },
+    {
+      "slug": "board-view",
+      "name": "board view",
+      "slot": 7,
+      "top": "board view",
+      "status": "planned",
+      "board": null
+    },
+    {
+      "slug": "drawings",
+      "name": "drawings",
+      "slot": 8,
+      "top": "drawings",
+      "status": "planned",
+      "board": null
     }
   ],
   "groups": [
@@ -263,16 +287,319 @@ window.dashboardLive&&window.dashboardLive("board",
       "created": "2026-12-29",
       "parent": null,
       "spans": "repositories",
-      "waitsOn": [],
+      "waitsOn": [
+        {
+          "issue": 157,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 156,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 155,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 154,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 29,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 27,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 26,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 25,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 24,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 23,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 108,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 103,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 102,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 153,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 101,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 21,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 20,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 19,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 18,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 17,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 16,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 15,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 14,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 107,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 15,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 75,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 100,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 152,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 99,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 98,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 151,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 97,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 150,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 96,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 95,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 94,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 93,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 43,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 149,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 91,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 148,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 147,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 90,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 146,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 13,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        }
+      ],
       "blocks": [],
       "board": "131-roadmap-live-boards/dashboard.html",
       "folder": "131-roadmap-live-boards/",
       "branch": "docs/issue-131-roadmap-live-boards",
       "system": null,
       "step": "document",
-      "detail": "Document: 1 of 3 stages done; Reconcile plan, Document commit in parallel.",
+      "detail": "Document: 3 of 3 stages done; every stage done.",
       "since": "2026-12-29T20:54:03Z",
-      "updated": "2026-12-29T21:11:43Z",
+      "updated": "2026-12-29T21:19:14Z",
       "qa": [],
       "qaMax": 3,
       "status": "planning",
@@ -2285,7 +2612,18 @@ window.dashboardLive&&window.dashboardLive("board",
       "created": "2026-12-21",
       "parent": null,
       "waitsOn": [],
-      "blocks": [],
+      "blocks": [
+        {
+          "issue": 156,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 131,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
       "board": null,
       "folder": null,
       "branch": null,
@@ -2562,6 +2900,650 @@ window.dashboardLive&&window.dashboardLive("board",
       },
       "group": "other",
       "order": 9
+    },
+    {
+      "issue": 146,
+      "title": "Try the hosting account for the live boards' service",
+      "state": "OPEN",
+      "created": "2026-12-29",
+      "parent": null,
+      "waitsOn": [],
+      "blocks": [
+        {
+          "issue": 147,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 131,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "deployment",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "deployment",
+      "run": null,
+      "group": "other",
+      "order": 10
+    },
+    {
+      "issue": 147,
+      "title": "The live service: board documents written by the sender, read as files",
+      "state": "OPEN",
+      "created": "2026-12-29",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 90,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 146,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 155,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 148,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 131,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "live-service",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "live service",
+      "run": null,
+      "group": "other",
+      "order": 11
+    },
+    {
+      "issue": 148,
+      "title": "Live boards at one address, in today's board pages",
+      "state": "OPEN",
+      "created": "2026-12-29",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 147,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 149,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 131,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "board-view",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "board view",
+      "run": null,
+      "group": "other",
+      "order": 12
+    },
+    {
+      "issue": 149,
+      "title": "A page that tries the library's plain drawing on live data",
+      "state": "OPEN",
+      "created": "2026-12-29",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 91,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 148,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 150,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 131,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "board-view",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "board view",
+      "run": null,
+      "group": "other",
+      "order": 13
+    },
+    {
+      "issue": 150,
+      "title": "The setting and the choosing of a drawing, and the look takes over",
+      "state": "OPEN",
+      "created": "2026-12-29",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 96,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 149,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 154,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 153,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 152,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 151,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 131,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "board-view",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "board view",
+      "run": null,
+      "group": "other",
+      "order": 14
+    },
+    {
+      "issue": 151,
+      "title": "The look draws every board; today's board pages are removed",
+      "state": "OPEN",
+      "created": "2026-12-29",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 73,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 71,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 62,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 55,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 53,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 52,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 97,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 150,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 131,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "board-view",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "board view",
+      "run": null,
+      "group": "other",
+      "order": 15
+    },
+    {
+      "issue": 152,
+      "title": "State boards drawn from their data",
+      "state": "OPEN",
+      "created": "2026-12-29",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 99,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 150,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 131,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "board-view",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "board view",
+      "run": null,
+      "group": "other",
+      "order": 16
+    },
+    {
+      "issue": 153,
+      "title": "The web pages in Kotlin as a drawing of the live boards",
+      "state": "OPEN",
+      "created": "2026-12-29",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 101,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 150,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 131,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "drawings",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "drawings",
+      "run": null,
+      "group": "other",
+      "order": 17
+    },
+    {
+      "issue": 154,
+      "title": "Compose as a drawing: the frame, and the tests of what a browser can run",
+      "state": "OPEN",
+      "created": "2026-12-29",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 29,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 150,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 157,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 131,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "board-view",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "board view",
+      "run": null,
+      "group": "other",
+      "order": 18
+    },
+    {
+      "issue": 155,
+      "title": "A server of its own, with the service in Kotlin",
+      "state": "OPEN",
+      "created": "2026-12-29",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 147,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 156,
+          "state": "OPEN",
+          "hold": "blocks"
+        },
+        {
+          "issue": 131,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "server",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "server",
+      "run": null,
+      "group": "other",
+      "order": 19
+    },
+    {
+      "issue": 156,
+      "title": "Accounts: administrators and developers see the whole of a live board",
+      "state": "OPEN",
+      "created": "2026-12-29",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 155,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        },
+        {
+          "issue": 75,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 131,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "server",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "server",
+      "run": null,
+      "group": "other",
+      "order": 20
+    },
+    {
+      "issue": 157,
+      "title": "SpartanUI as a drawing of the live boards",
+      "state": "OPEN",
+      "created": "2026-12-29",
+      "parent": null,
+      "waitsOn": [
+        {
+          "issue": 35,
+          "repo": "SpartanLaboratories/.dashboards",
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-organization"
+        },
+        {
+          "issue": 154,
+          "state": "OPEN",
+          "build": "blocking",
+          "locality": "local-repository"
+        }
+      ],
+      "blocks": [
+        {
+          "issue": 131,
+          "state": "OPEN",
+          "hold": "blocks"
+        }
+      ],
+      "board": null,
+      "folder": null,
+      "branch": null,
+      "system": "drawings",
+      "step": null,
+      "detail": "",
+      "qa": [],
+      "status": "not-started",
+      "tracker": {
+        "branch": null,
+        "pr": null
+      },
+      "active": false,
+      "landed": null,
+      "reconciliation": null,
+      "systemName": "drawings",
+      "run": null,
+      "group": "other",
+      "order": 21
     }
   ],
   "roadmap": [
@@ -2596,14 +3578,149 @@ window.dashboardLive&&window.dashboardLive("board",
       "board": "131-roadmap-live-boards/dashboard.html",
       "items": [
         {
-          "issue": 13,
-          "repo": "SpartanLaboratories/.dashboards",
-          "title": "Module 1's first release"
+          "issue": 157,
+          "title": "SpartanUI as a drawing of the live boards",
+          "state": "OPEN"
         },
         {
-          "issue": 43,
+          "issue": 156,
+          "title": "Accounts: administrators and developers see the whole of a live board",
+          "state": "OPEN"
+        },
+        {
+          "issue": 155,
+          "title": "A server of its own, with the service in Kotlin",
+          "state": "OPEN"
+        },
+        {
+          "issue": 154,
+          "title": "Compose as a drawing: the frame, and the tests of what a browser can run",
+          "state": "OPEN"
+        },
+        {
+          "issue": 29,
           "repo": "SpartanLaboratories/.dashboards",
-          "title": "Add to the design: repositories keep their boards' data, not the drawn boards"
+          "title": "The Compose web application",
+          "state": "OPEN"
+        },
+        {
+          "issue": 27,
+          "repo": "SpartanLaboratories/.dashboards",
+          "title": "The Workspace view",
+          "state": "OPEN"
+        },
+        {
+          "issue": 26,
+          "repo": "SpartanLaboratories/.dashboards",
+          "title": "The Board renderer: bars and marks",
+          "state": "OPEN"
+        },
+        {
+          "issue": 25,
+          "repo": "SpartanLaboratories/.dashboards",
+          "title": "The Board renderer: containers, labels and controls",
+          "state": "OPEN"
+        },
+        {
+          "issue": 24,
+          "repo": "SpartanLaboratories/.dashboards",
+          "title": "The Compose modules and the Theme",
+          "state": "OPEN"
+        },
+        {
+          "issue": 23,
+          "repo": "SpartanLaboratories/.dashboards",
+          "title": "The project site",
+          "state": "OPEN"
+        },
+        {
+          "issue": 108,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "title": "Conventions for a Compose Multiplatform module",
+          "state": "OPEN"
+        },
+        {
+          "issue": 103,
+          "repo": "SpartanLaboratories/.dashboards",
+          "title": "The boards' data rules and writers in Kotlin",
+          "state": "OPEN"
+        },
+        {
+          "issue": 102,
+          "repo": "SpartanLaboratories/.dashboards",
+          "title": "The state boards' Kotlin definition, and their drawing in the web pages in Kotlin",
+          "state": "OPEN"
+        },
+        {
+          "issue": 153,
+          "title": "The web pages in Kotlin as a drawing of the live boards",
+          "state": "OPEN"
+        },
+        {
+          "issue": 101,
+          "repo": "SpartanLaboratories/.dashboards",
+          "title": "The web pages in Kotlin: a module that draws the look's markup, and its shell",
+          "state": "OPEN"
+        },
+        {
+          "issue": 21,
+          "repo": "SpartanLaboratories/.dashboards",
+          "title": "The issue and tracking boards in Kotlin: the remaining Tabs",
+          "state": "OPEN"
+        },
+        {
+          "issue": 20,
+          "repo": "SpartanLaboratories/.dashboards",
+          "title": "The issue and tracking boards in Kotlin: the board itself",
+          "state": "OPEN"
+        },
+        {
+          "issue": 19,
+          "repo": "SpartanLaboratories/.dashboards",
+          "title": "The org work board's Kotlin definition",
+          "state": "OPEN"
+        },
+        {
+          "issue": 18,
+          "repo": "SpartanLaboratories/.dashboards",
+          "title": "The repository work board's Kotlin definition",
+          "state": "OPEN"
+        },
+        {
+          "issue": 17,
+          "repo": "SpartanLaboratories/.dashboards",
+          "title": "Board kinds, the board source and the workspace source",
+          "state": "OPEN"
+        },
+        {
+          "issue": 16,
+          "repo": "SpartanLaboratories/.dashboards",
+          "title": "View state and browsing",
+          "state": "OPEN"
+        },
+        {
+          "issue": 15,
+          "repo": "SpartanLaboratories/.dashboards",
+          "title": "The Kotlin element model and palette",
+          "state": "OPEN"
+        },
+        {
+          "issue": 14,
+          "repo": "SpartanLaboratories/.dashboards",
+          "title": "The Gradle build",
+          "state": "OPEN"
+        },
+        {
+          "issue": 107,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "title": "Conventions for a program that runs in a browser",
+          "state": "OPEN"
+        },
+        {
+          "issue": 15,
+          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
+          "title": "The multiplatform library plugin",
+          "state": "OPEN"
         },
         {
           "issue": 75,
@@ -2611,79 +3728,111 @@ window.dashboardLive&&window.dashboardLive("board",
           "state": "OPEN"
         },
         {
-          "issue": 15,
-          "repo": "SpartanLaboratories/SpartanLabsBuildFramework",
-          "title": "The multiplatform library plugin"
+          "issue": 100,
+          "repo": "SpartanLaboratories/.dashboards",
+          "title": "The boards' data rules, writers and public-form builder in `dashboards-js`",
+          "state": "OPEN"
         },
         {
-          "issue": 14,
-          "repo": "SpartanLaboratories/.dashboards",
-          "title": "The Gradle build"
+          "issue": 152,
+          "title": "State boards drawn from their data",
+          "state": "OPEN"
         },
         {
-          "issue": 15,
+          "issue": 99,
           "repo": "SpartanLaboratories/.dashboards",
-          "title": "The Kotlin element model and palette"
+          "title": "The boards' look: state boards",
+          "state": "OPEN"
         },
         {
-          "issue": 16,
+          "issue": 98,
           "repo": "SpartanLaboratories/.dashboards",
-          "title": "View state and browsing"
+          "title": "The kind `state-board`: the contract's additions and its JavaScript definition",
+          "state": "OPEN"
         },
         {
-          "issue": 17,
-          "repo": "SpartanLaboratories/.dashboards",
-          "title": "Board kinds, the board source and the workspace source"
+          "issue": 151,
+          "title": "The look draws every board; today's board pages are removed",
+          "state": "OPEN"
         },
         {
-          "issue": 18,
+          "issue": 97,
           "repo": "SpartanLaboratories/.dashboards",
-          "title": "The repository work board's Kotlin definition"
+          "title": "The boards' look: whole boards",
+          "state": "OPEN"
         },
         {
-          "issue": 19,
-          "repo": "SpartanLaboratories/.dashboards",
-          "title": "The org work board's Kotlin definition"
+          "issue": 150,
+          "title": "The setting and the choosing of a drawing, and the look takes over",
+          "state": "OPEN"
         },
         {
-          "issue": 20,
+          "issue": 96,
           "repo": "SpartanLaboratories/.dashboards",
-          "title": "The issue and tracking boards in Kotlin: the board itself"
+          "title": "The look as a drawing behind the seam, and its first release",
+          "state": "OPEN"
         },
         {
-          "issue": 21,
+          "issue": 95,
           "repo": "SpartanLaboratories/.dashboards",
-          "title": "The issue and tracking boards in Kotlin: the remaining Tabs"
+          "title": "The board definitions read what is held back, and the number of open questions",
+          "state": "OPEN"
         },
         {
-          "issue": 23,
+          "issue": 94,
           "repo": "SpartanLaboratories/.dashboards",
-          "title": "The project site"
+          "title": "The boards' look: the upper part of a board",
+          "state": "OPEN"
         },
         {
-          "issue": 24,
+          "issue": 93,
           "repo": "SpartanLaboratories/.dashboards",
-          "title": "The Compose modules and the Theme"
+          "title": "The contract of a drawing, and a harness page that tries one",
+          "state": "OPEN"
         },
         {
-          "issue": 25,
+          "issue": 43,
           "repo": "SpartanLaboratories/.dashboards",
-          "title": "The Board renderer: containers, labels and controls"
+          "title": "Add to the design: repositories keep their boards' data, not the drawn boards",
+          "state": "OPEN"
         },
         {
-          "issue": 26,
-          "repo": "SpartanLaboratories/.dashboards",
-          "title": "The Board renderer: bars and marks"
+          "issue": 149,
+          "title": "A page that tries the library's plain drawing on live data",
+          "state": "OPEN"
         },
         {
-          "issue": 27,
+          "issue": 91,
           "repo": "SpartanLaboratories/.dashboards",
-          "title": "The Workspace view"
+          "title": "The library in a browser: one file, the plain drawing, and a drawn board changed in place",
+          "state": "OPEN"
         },
         {
-          "issue": 29,
+          "issue": 148,
+          "title": "Live boards at one address, in today's board pages",
+          "state": "OPEN"
+        },
+        {
+          "issue": 147,
+          "title": "The live service: board documents written by the sender, read as files",
+          "state": "OPEN"
+        },
+        {
+          "issue": 90,
           "repo": "SpartanLaboratories/.dashboards",
-          "title": "The Compose web application"
+          "title": "The contract for a store at a web address: the index, the public forms of a board, and the form of a link",
+          "state": "OPEN"
+        },
+        {
+          "issue": 146,
+          "title": "Try the hosting account for the live boards' service",
+          "state": "OPEN"
+        },
+        {
+          "issue": 13,
+          "repo": "SpartanLaboratories/.dashboards",
+          "title": "Module 1's first release",
+          "state": "OPEN"
         }
       ]
     }
@@ -2882,6 +4031,279 @@ window.dashboardLive&&window.dashboardLive("board",
       ],
       "created": "2026-11-22",
       "system": "deployment"
+    }
+  ],
+  "issues": [
+    {
+      "issue": 7,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-08",
+      "closedAt": "2026-11-09"
+    },
+    {
+      "issue": 8,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-08",
+      "closedAt": "2026-11-09"
+    },
+    {
+      "issue": 9,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-09",
+      "closedAt": "2026-11-22"
+    },
+    {
+      "issue": 12,
+      "state": "OPEN",
+      "created": "2026-11-09"
+    },
+    {
+      "issue": 13,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-09",
+      "closedAt": "2026-12-20"
+    },
+    {
+      "issue": 14,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-09",
+      "closedAt": "2026-12-22"
+    },
+    {
+      "issue": 32,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-21",
+      "closedAt": "2026-12-24"
+    },
+    {
+      "issue": 33,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-21",
+      "closedAt": "2026-12-25"
+    },
+    {
+      "issue": 34,
+      "state": "CLOSED",
+      "stateReason": "COMPLETED",
+      "created": "2026-11-21",
+      "closedAt": "2026-12-26"
+    },
+    {
+      "issue": 35,
+      "state": "OPEN",
+      "created": "2026-11-22"
+    },
+    {
+      "issue": 36,
+      "state": "OPEN",
+      "created": "2026-11-22"
+    },
+    {
+      "issue": 37,
+      "state": "OPEN",
+      "created": "2026-11-22"
+    },
+    {
+      "issue": 38,
+      "state": "OPEN",
+      "created": "2026-11-22"
+    },
+    {
+      "issue": 40,
+      "state": "OPEN",
+      "created": "2026-11-23"
+    },
+    {
+      "issue": 54,
+      "state": "OPEN",
+      "created": "2026-12-13"
+    },
+    {
+      "issue": 55,
+      "state": "OPEN",
+      "created": "2026-12-13"
+    },
+    {
+      "issue": 56,
+      "state": "OPEN",
+      "created": "2026-12-13"
+    },
+    {
+      "issue": 58,
+      "state": "OPEN",
+      "created": "2026-12-13"
+    },
+    {
+      "issue": 59,
+      "state": "OPEN",
+      "created": "2026-12-13"
+    },
+    {
+      "issue": 60,
+      "state": "OPEN",
+      "created": "2026-12-13"
+    },
+    {
+      "issue": 65,
+      "state": "OPEN",
+      "created": "2026-12-20"
+    },
+    {
+      "issue": 66,
+      "state": "OPEN",
+      "created": "2026-12-20"
+    },
+    {
+      "issue": 67,
+      "state": "OPEN",
+      "created": "2026-12-20"
+    },
+    {
+      "issue": 68,
+      "state": "OPEN",
+      "created": "2026-12-20"
+    },
+    {
+      "issue": 75,
+      "state": "OPEN",
+      "created": "2026-12-21"
+    },
+    {
+      "issue": 76,
+      "state": "OPEN",
+      "created": "2026-12-21"
+    },
+    {
+      "issue": 93,
+      "state": "OPEN",
+      "created": "2026-12-24"
+    },
+    {
+      "issue": 94,
+      "state": "OPEN",
+      "created": "2026-12-24"
+    },
+    {
+      "issue": 95,
+      "state": "OPEN",
+      "created": "2026-12-24"
+    },
+    {
+      "issue": 118,
+      "state": "OPEN",
+      "created": "2026-12-25"
+    },
+    {
+      "issue": 124,
+      "state": "OPEN",
+      "created": "2026-12-25"
+    },
+    {
+      "issue": 130,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 131,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 132,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 134,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 135,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 137,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 139,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 142,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 146,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 147,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 148,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 149,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 150,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 151,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 152,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 153,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 154,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 155,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 156,
+      "state": "OPEN",
+      "created": "2026-12-29"
+    },
+    {
+      "issue": 157,
+      "state": "OPEN",
+      "created": "2026-12-29"
     }
   ]
 }
