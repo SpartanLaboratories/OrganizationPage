@@ -836,7 +836,7 @@ environment.
 `SPACESHIP_BOARDS_MAX_MB` is a repository variable: a whole number of megabytes (1 MB = 1,000,000
 bytes), else the run fails before it fetches anything. **An unset limit allows no copy.** 1,000 is
 the suggested value. The copies need about 229 MB of the account's 20 GB (measured: 228.9 MB as
-prepared, from 219.9 MB of files in the repositories), and about 2,400 files and folders of 300,000
+prepared, from 219.9 MB of files in the repositories), and about 2,350 files and folders of 300,000
 (an estimate).
 
 The total is the prepared copies to be sent plus the recorded sizes of the others. The index and the
