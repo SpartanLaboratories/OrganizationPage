@@ -1,11 +1,11 @@
 {
   "schema": "work-board/1",
   "repo": "SpartanLaboratories/OrganizationPage",
-  "generated": "2026-12-29T03:43:05Z",
+  "generated": "2026-12-29T06:43:24Z",
   "asOf": "2026-12-29",
   "tree": {
     "ref": "main",
-    "sha": "c0cc5dc"
+    "sha": "8f59364"
   },
   "links": {
     "repoBoard": "../dashboards/index.html"
@@ -2024,6 +2024,24 @@
     }
   ],
   "unscheduled": [
+    {
+      "issue": 135,
+      "title": "Nothing checks where a staging or production upload landed",
+      "labels": [
+        "type: bug"
+      ],
+      "created": "2026-12-29",
+      "system": "deployment"
+    },
+    {
+      "issue": 134,
+      "title": "An upload fails or loses a file when a path changes between a file and a folder",
+      "labels": [
+        "type: bug"
+      ],
+      "created": "2026-12-29",
+      "system": "deployment"
+    },
     {
       "issue": 132,
       "title": "Uploads can leave deleted files on the site when a folder with a matching name is deleted too",
