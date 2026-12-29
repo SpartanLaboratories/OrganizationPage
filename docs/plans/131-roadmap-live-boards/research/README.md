@@ -13,10 +13,13 @@ boards from their data.
   a server of its own later, behind the same addresses.
 - **What a public board shows before its work lands.** The steps, the stages, each review's outcome,
   and the numbers of open questions and of review findings. Beside them: the repository, the issue's
-  number and title, its status and branch, and the times. Everything else appears when the work
-  lands, and a board whose work has landed keeps showing its design.
+  number and title, its status and branch, the times, and the number, title and status of the issues
+  that its own is tied to. Why one issue waits for another is held back, and an issue of a private
+  repository is never named. Everything else appears when the work lands, and a board whose work has
+  landed keeps showing its design.
 - **The full data.** Only the copy sent to the website is trimmed. The whole of a running board's
-  data is saved somewhere durable at each update, and is committed when the work lands.
+  data is saved at each update in a private repository that holds board data and nothing else, and
+  is committed when the work lands.
 - **Drawing, in three stages**, each as soon as it becomes available:
   1. today's board pages, fed by the service;
   2. the JavaScript library's plain drawing of the same live data, on a page of its own beside them.
@@ -25,10 +28,17 @@ boards from their data.
   3. the boards' own look, drawn by the library, which then takes over from today's pages.
 
   The library's Kotlin version follows once it is built.
+- **One seam for every way of drawing a board.** Whatever draws the live boards stands behind one
+  seam of the website, on the same data and at the same addresses. One setting of the site says which
+  drawing is in use. It changes as the site's code does, by way of staging and a person's approval,
+  and every visitor sees the same drawing. To change the drawing is to change that one choice, and
+  never to build the live boards again. Of the drawings in Kotlin, web pages come first, because find
+  in page, copying, links and printing work there. Compose follows when its web application is built,
+  and SpartanUI when it can run in a browser.
 - **A new look.** An open board and a state board take it by themselves. A closed board keeps the
   look it has until its repository accepts the new one.
-- **One form of data.** The Compose application and the SpartanUI application can each draw the boards
-  with no change to the data or to the service.
+- **One form of data.** The Compose application and the SpartanUI application for the desktop can each
+  draw the same boards too, with no change to the data or to the service.
 - **The organization's work board** is kept current as the other boards are.
 - **Later,** accounts for this site, whose administrators and developers see the whole of a live
   board.
@@ -38,12 +48,12 @@ site when a person approves them. The board data sent to the service does neithe
 
 ## What existing findings already answer
 
-- **The copies of committed boards.** The research of issue 130, read at commit
-  [`e7402bd`](https://github.com/SpartanLaboratories/OrganizationPage/tree/e7402bddf0238f6b5c04ade2b3196e8cfecad8d1/docs/plans/130-publish-repository-boards/research),
+- **The copies of committed boards.** The research of issue 130, as it landed at commit
+  [`1a208f6`](https://github.com/SpartanLaboratories/OrganizationPage/tree/1a208f67adc8a33fe535d10adea899a0a33aab34/docs/plans/130-publish-repository-boards/research),
   settles where each copy and each document's page stands, how the links of a copied board are led
-  ([`document-addresses-and-links.md`](https://github.com/SpartanLaboratories/OrganizationPage/blob/e7402bddf0238f6b5c04ade2b3196e8cfecad8d1/docs/plans/130-publish-repository-boards/research/document-addresses-and-links.md)),
+  ([`document-addresses-and-links.md`](https://github.com/SpartanLaboratories/OrganizationPage/blob/1a208f67adc8a33fe535d10adea899a0a33aab34/docs/plans/130-publish-repository-boards/research/document-addresses-and-links.md)),
   and how one repository's copy is uploaded, kept or removed without touching the others
-  ([`uploading-many-sets.md`](https://github.com/SpartanLaboratories/OrganizationPage/blob/e7402bddf0238f6b5c04ade2b3196e8cfecad8d1/docs/plans/130-publish-repository-boards/research/uploading-many-sets.md)).
+  ([`uploading-many-sets.md`](https://github.com/SpartanLaboratories/OrganizationPage/blob/1a208f67adc8a33fe535d10adea899a0a33aab34/docs/plans/130-publish-repository-boards/research/uploading-many-sets.md)).
   The second also gives the hosting account's limits.
 - **The upload action.** What its record holds, what it deletes, and what a run cut off partway
   leaves:
@@ -61,7 +71,7 @@ site when a person approves them. The board data sent to the service does neithe
   use:
   [`page-limits.md`](https://github.com/SpartanLaboratories/.dashboards/blob/b65e83a3050db62e4a8888bd3b4b689331ee3958/docs/plans/1-contract-and-dashboards-js/7-js-preview/research/page-limits.md).
 - **What the library is and will be.** The
-  [design of `.dashboards`](https://github.com/SpartanLaboratories/.dashboards/blob/b65e83a3050db62e4a8888bd3b4b689331ee3958/docs/plans/1-contract-and-dashboards-js/architecture.md)
+  [design of `.dashboards`](https://github.com/SpartanLaboratories/.dashboards/blob/1d849568d6240700d25ffe0e16268984b3dc5c8d/docs/plans/1-contract-and-dashboards-js/architecture.md)
   gives its systems, its contract, its units, what follows them (its section 11, F1 to F13), and the
   outside facts it rests on, Kotlin/Wasm and Compose for the web among them (its section 2.7, read on
   19 December 2026).
@@ -115,6 +125,57 @@ work landed. In the other five it stood there for 3 to 73 minutes.
 **The hosting account.** 29.24 MB used of 20 GB, 1,135 of 300,000 files, 20 entry processes, 2 GB of
 memory. Its control panel offers Node.js applications, and none exists yet. The live host sends no
 `Cache-Control` header with a file.
+
+## What has landed since the findings were read
+
+Issue 130 and `.dashboards` issue 12 were still being built when the findings were read. Both landed
+on 29 December 2026, and stand in this repository at commit `1a208f6` and in `.dashboards` at commit
+`1d84956`. The findings files keep what was true at the commits they name. What stands here and in the
+summary below is what holds.
+
+**The copies (issue 130).** Its
+[plan](https://github.com/SpartanLaboratories/OrganizationPage/blob/1a208f67adc8a33fe535d10adea899a0a33aab34/docs/plans/130-publish-repository-boards/plan.md#12-interfaces-with-sibling-units)
+names what others may rely on: the addresses `/boards/`, `/boards/<repository>/` and
+`/boards/<repository>/docs/…`, a document at its path followed by `/`, and the call that starts the
+workflow. For live boards these points matter besides:
+
+- **Nothing stands there yet.** On 29 December 2026 at 16:30 UTC `/boards/` answered `404`. The first
+  publish waits for a limit on size that the owner sets, and for a start by hand.
+- **Each copy has a record.** `/boards/<repository>/record.json` names the commit and lists every file
+  with its size and its SHA-256. A page can learn from it that a landed board's copy is there, and at
+  which path, without loading the board.
+- **One script leads the links between copies,** `/boards/_site/links.js`, which every copied board
+  loads. A link to work that has not landed leads to GitHub. To lead it to a live board instead is a
+  change to that script.
+- **Two publications skip staging and approval:** `docs/`, and everything under `/boards/`. `CLAUDE.md`
+  and `docs/DEPLOYMENT.md` say "and nothing else", so the board data sent to the service has to be
+  named there as a third.
+- **There is a second uploader,** `.github/scripts/boards/upload-folder.mjs`. It names every target by
+  an absolute path and confirms each file at its web address. The site, staging and `docs/` still go
+  up by the older action.
+- **The organization's board has one more reader.** The workflow takes its list of repositories from
+  that board's data and reads the form `org-work-board/2` alone. A new form stops every publish until
+  the workflow can read it.
+- **`/OrganizationPage/docs/` stays as it is.** [`what-changes.md`](what-changes.md) expected it to go.
+
+**The library's built file (`.dashboards` issue 12).** `npm run build` makes
+`dashboards-js/dist/dashboards-js.cjs`: one CommonJS file of 1.28 MB for Node 22.12 or later, with the
+commands `elements` and `preview`.
+
+- **It is the file of the first release,** and no web page can load it. It exports neither the plain
+  drawing nor the library's version.
+- **The same source gives the same bytes on every system,** so a released file can be made again and
+  compared by its hash.
+- **The build takes three forms of `import` and `export`,** and refuses a dynamic import, a circle of
+  imports and `import.meta`. A second file, for a browser, can come from the same source and the same
+  script.
+- **It made a document of each of the 12 committed boards** of `.dashboards` and `.github`. The boards
+  of the organization's other repositories are still to be run.
+- **Its pages have been looked at since,** which gave `.dashboards` issues 63 and 65 to 69. In the plain
+  drawing words cover a figure, a list beside a wide drawing is squeezed until it cannot be read, texts
+  on the timeline lie over one another, and bars of one scale differ in width; and some words of the
+  issue boards say what the data does not. Issue 62 adds a form that the board of a roadmap uses and
+  the library refuses, beside issue 55.
 
 ## Questions
 
@@ -403,9 +464,37 @@ already exists and could serve a live board as it is.
 
 Findings: [`what-changes.md`](what-changes.md)
 
+### 13. Through what one seam can the website hold every way of drawing a live board?
+
+A drawing may be written in JavaScript, in Kotlin compiled to JavaScript, or in Kotlin compiled to
+WebAssembly that draws to a canvas. Today's board pages are whole documents with scripts and styles of
+their own. The options worth comparing:
+
+- one page of the site that owns the address, the live data and all that the drawings share, and
+  starts the chosen drawing as a module in an element it gives it;
+- the same page, with each drawing as a page of its own inside a frame;
+- each drawing as a page of its own, with the site's setting choosing which one an address shows.
+
+An answer has to establish:
+
+- what one page can hand to each of the three kinds of program and get back, and what the languages
+  and tools allow and promise for it;
+- how the files of such a drawing find one another when another page starts them: the WebAssembly, the
+  faces, the styles;
+- what becomes of finding text, copying, links, printing, zoom, the keyboard, a screen reader, the back
+  button and a phone's scrolling under each option;
+- what is written once for all drawings, and what each has to write again;
+- how today's three pages can be shown at one address, and whether they can stand behind the same seam;
+- what happens in a browser that cannot run the chosen drawing;
+- how the setting is kept, and how a change of it and the way back go through staging;
+- that a drawing not written yet, such as SpartanUI in a browser, can join with no change to the seam.
+
+Findings: [`one-seam-for-the-drawings.md`](one-seam-for-the-drawings.md)
+
 ## What the outside claims rest on
 
-The findings files rest on 178 claims about things outside these repositories, each with its source.
+The findings files of the first twelve questions rest on 178 claims about things outside these
+repositories, each with its source.
 Read again at the source on 29 December 2026, 169 of them hold. Four did not hold as they were
 written, and five cannot be settled from here. The files now say what holds and mark what is unclear.
 No approach below rests on a claim that did not hold.
@@ -452,8 +541,9 @@ Some claims hold and say less than they seem to:
    takes over from today's pages, board by board, wherever it can draw everything the board shows.
 5. A board has one address for its whole life. When its work has landed, that address leads to the
    committed copy, as soon as the copy is there.
-6. The same addresses and the same data serve the Kotlin version, the desktop applications, and later
-   a server of its own.
+6. Every way of drawing stands behind one seam of the website, and one setting says which is in use.
+   The same addresses and the same data serve them all, the desktop applications, and later a server of
+   its own.
 
 ### The service on the present hosting
 
@@ -472,9 +562,11 @@ newer one. Of the five other ways tried, only a lock on a socket did as well, an
 socket may be shared with other accounts on the host.
 
 The token stands in a file outside every served folder. Staging has its own folders and its own token.
-New code goes up from a workflow of this repository, as an artifact of its own. The application ends
-itself when an uploaded marker changes, because the documented way to restart it has been reported to
-fail.
+New code goes up from a workflow of this repository, as an artifact of its own. Neither of the two
+uploaders carries it as it is. The older one refuses a folder without an `index.html`. The one of issue
+130 is held to `/boards/` and confirms each file at a web address, which the service's files do not
+have. The application ends itself when an uploaded marker changes, because the documented way to restart
+it has been reported to fail.
 
 **What does not fit.** An application that also answers the readers: each of them would wait for it
 and may hold an entry process. An upload over FTPS for each update: it cannot refuse an older
@@ -569,8 +661,9 @@ A name of its own can, by changing where it leads.
   day on. Without an issue it is the repository's work board, and without a repository the
   organization's. What is open on the board stands behind the `#`, and today's forms stay accepted.
 - **After the landing** the page leads to the committed copy only when the live data says that the work
-  has landed, the copy's data is at least as new, and the copy's page answers. Until then it goes on
-  showing the landed data, design included.
+  has landed, the copy's data is at least as new, and the copy's page answers. The copy's
+  `record.json` names its commit and lists its files, so the page learns this without loading the
+  board. Until then it goes on showing the landed data, design included.
 - **The page that tries the library** stands at `/try/dashboards-js/`: open to everyone, linked from
   nowhere and kept out of search engines. A page on staging alone does not fit the rule that the live
   site gets exactly what was staged, and the page holds nothing that may not show.
@@ -586,11 +679,12 @@ board. Anything of this work under `/boards/`, where an upload can empty a folde
 
 Findings: [`saving-the-full-data.md`](saving-the-full-data.md)
 
-**Approach.** A private repository of the organization that holds board data and nothing else. The data
-stands on a branch of its own beside `main`, because a change to a repository's default branch goes
-through a pull request. Each update is one commit, and a push follows at most every ten seconds. Git
-stores differences, so an update costs about 5 KB, and a month 50 to 80 MB. GitHub advises less than
-1 GB for a repository, which is one to two years. A new one can then be started and the old one kept.
+**Approach.** A private repository of the organization that holds board data and nothing else, with
+`board-data` as its draft name. The data stands on a branch of its own beside `main`, because a change
+to a repository's default branch goes through a pull request. Each update is one commit, and a push
+follows at most every ten seconds. Git stores differences, so an update costs about 5 KB, and a month
+50 to 80 MB. GitHub advises less than 1 GB for a repository, which is one to two years. A new one can
+then be started and the old one kept.
 
 - **When the work lands,** the commit that lands it is the record. The issue's folder leaves `live/`,
   and the history keeps it.
@@ -604,8 +698,11 @@ stores differences, so an update costs about 5 KB, and a month 50 to 80 MB. GitH
 build of this repository at every update, and has no place for the organization's board. A branch for
 data in a public repository: public as well. Releases, workflow artifacts, caches and packages: limited
 in number or time. The hosting account: the machine that serves the public copy would also hold what
-that copy leaves out. **Next best** is a private bucket at a storage service, which needs an account
-and a key and stores whole copies, 0.76 GB a month.
+that copy leaves out.
+
+**If the sender cannot save into a second repository,** which only a trial can show, a private bucket at
+a storage service takes its place. It needs an account and a key, and stores whole copies, 0.76 GB a
+month.
 
 ### What a public board holds
 
@@ -624,6 +721,10 @@ that none comes out.
 - **A review's outcome** includes how many reviews the work may have and how many findings were put
   right on the spot. Both show, although the tables in the file still hold them back. The parts inside a
   stage stay held back.
+- **Tied issues show** by their number, title and status: the tracking issue, the issue that a fix
+  belongs to, what the work waits for, and what waits for it. The tables in the file mark these fields
+  "Held +", and they join the list of what may show. Why one waits for another stays held back, and an
+  issue of a private repository is never named.
 - **A tracking issue lands part by part.** Its units show whole once its architecture is on the default
   branch, and only a running unit is trimmed.
 - **Stage names show.** 34 of 428 in the committed boards read like the name of a class or a file. Only
@@ -680,9 +781,11 @@ open issue boards and the organization's board, so both have to be put right fir
 carry 37 different looks, which no release can reproduce, so their committed pages stay until their
 repositories accept a version.
 
-**The library's first release** serves the website only if it holds a file that a browser can load, with
-the plain drawing as a public function and the version as a text, and if GitHub's immutable releases
-are switched on before it is published.
+**The file for a browser** comes in a release of its own after the first one, which goes out with its
+one file for Node.js. It gives the plain drawing as a public function and the library's version as a
+text. That release comes before the first piece of this site that loads the library. GitHub's immutable
+releases were off in `.dashboards` on 29 December 2026. They have to be on before that release is
+published, so that nobody can change its file afterwards.
 
 **What does not fit.** Fetching the file while the site is built: in a trial, the build failed when its
 cache was empty and the source gave no answer. A package registry: there is none, and it adds a second
@@ -721,6 +824,10 @@ its later Tabs and its Source Tab.
 6. Focus, place and selection survived a change.
 7. It ran in Chrome, Edge, Firefox and Safari, and on iOS and Android.
 
+**What a reader of the trial page meets besides.** The faults that `.dashboards` issues 63 and 65 to 69
+describe show there until they are put right. They are faults of the plain drawing and of some words,
+and none keeps the page from trying the library on live data.
+
 **What does not fit.** A user interface library: it would put foreign code into the one file and rewrite
 the drawing in its terms.
 
@@ -749,11 +856,18 @@ poorly or not at all, and loses real links, printing, translation and the browse
 needs extra work. A published application of this kind sends about 5.4 MB on a first visit. This site's
 own code is 221 KB.
 
-**Approach.** The library's Kotlin code makes the same HTML as the JavaScript drawing, with the same
-stylesheet, in this site's own kind of page. That needs a JavaScript target in the library's core and in
-the build framework, a small drawing module, and Kotlin 2.5.0 on this site first. The Compose web
-application can stand at an address of its own beside it. Nine conditions, each of which can be checked,
-say when Kotlin takes over from JavaScript.
+**Approach.** Both Kotlin drawings stand behind the one seam, and the site's setting chooses between
+them.
+
+- **Web pages in Kotlin come first,** so that a reader keeps what a canvas loses. The library's Kotlin
+  code makes the same HTML as the JavaScript drawing, with the same stylesheet. That needs a JavaScript
+  target in the library's core and in the build framework, and a small drawing module.
+- **The Compose web application joins** when it is built, and SpartanUI when it can run in a browser.
+  The file has Compose as an extra at an address of its own, which is less than the website needs.
+- **When Kotlin takes over from JavaScript** is said by nine conditions, each of which can be checked.
+  A canvas cannot meet the fourth, which asks for all that a reader can do on a web page. What a drawing
+  has to meet before it can be chosen is therefore one list, and what a reader loses by it is another,
+  named when the choice is made.
 
 **One form of data** holds either way: the Compose and the SpartanUI applications read the same
 documents at the same addresses.
@@ -763,17 +877,21 @@ documents at the same addresses.
 Findings: [`what-changes.md`](what-changes.md)
 
 **In `.dashboards`.** The design changes in its requirements, systems, units, follow-ups and risks. One
-revision under issue 43 carries all of it, before the first release, with the replaced version kept
-under `superseded/`. Issue 30, the local server, is closed, and what waited for it no longer does. Issue
-12 stays as it is. The boards' look is taken out of the chain in which it waits for the scripts and the
-templates to move into the library.
+revision under issue 43 carries all of it, the library's part of the one seam among it, with the
+replaced version kept under `superseded/`. The first release, issue 13, goes out as designed and does
+not wait for it. Issue 30, the local server, is closed, and what waited for it no longer does. The
+boards' look is taken out of the chain in which it waits for the scripts and the templates to move into
+the library.
 
-**In this repository.** The board data changes the live site without staging and without approval, which
-`CLAUDE.md` and `docs/DEPLOYMENT.md` allow for `docs/` alone today, so both have to name it. The upload
-action refuses a folder without an `index.html`, so it cannot carry the service as it is. One option of
-the deployment empties the staging folder, so nothing of the service may stand there. The old copy of
-this repository's own `docs/`, at `/OrganizationPage/docs/`, is retired once issue 130 serves it under
-`/boards/`. The Ktor server is not used until the later move.
+Issue 43 itself asks when and how the drawn boards leave the repositories, so that a repository keeps
+only its boards' data. That comes last, one change in each repository, once every kind of board is drawn
+from its data. Until then each committed page stays, and a closed board needs it until its repository
+accepts a version.
+
+**In this repository.** The board data changes the live site without staging and without approval.
+`CLAUDE.md` and `docs/DEPLOYMENT.md` allow that for `docs/`, for everything under `/boards/`, and for
+nothing else, so both have to name it. One option of the deployment empties the staging folder, so
+nothing of the service may stand there. The Ktor server is not used until the later move.
 
 ### Where the findings differ
 
@@ -783,7 +901,9 @@ this repository's own `docs/`, at `/OrganizationPage/docs/`, is retired once iss
 | How often a page asks | 3 seconds in [`published-store.md`](published-store.md), 5 in [`todays-pages-live.md`](todays-pages-live.md) | Either is within seconds. The index states the pace. |
 | What becomes of an ended board's data at the service | removed in [`write-interface.md`](write-interface.md), kept in [`addresses.md`](addresses.md) | Kept, and marked as landed or given up. The hand-over needs it, given-up work has no committed copy, and a desktop application has no copy to go to. Only what belongs to a private repository is removed. The index lists boards that ended lately, so an older one needs a way to be found by its number. |
 | Who reads the mark `heldBack` | today's pages in [`public-version.md`](public-version.md); the boards' own scripts change nothing in [`todays-pages-live.md`](todays-pages-live.md) | The script that this website adds to today's pages reads the mark and `openQuestions`, and writes the sentence and the number. In the library, its definitions read both. The boards' own scripts and templates, kept outside these repositories, read neither. |
-| Whether the library has to read the mark before it draws a trimmed board | yes in [`public-version.md`](public-version.md); in [`library-releases.md`](library-releases.md) the page that tries the library uses the first release, which does not read it | The look does not start before the library reads the mark. The page that tries the plain drawing may start with the first release. As long as the library does not read the mark, that page says in a line of its own that parts are held back. |
+| Whether the library has to read the mark before it draws a trimmed board | yes in [`public-version.md`](public-version.md); in [`library-releases.md`](library-releases.md) the page that tries the library uses the first release, which does not read it | The look does not start before the library reads the mark. The page that tries the plain drawing may start with the first release that holds a file for a browser. As long as the library does not read the mark, that page says in a line of its own that parts are held back. |
+| When the library's file for a browser comes | before the first release, in [`library-releases.md`](library-releases.md) and [`what-changes.md`](what-changes.md) | After it, in a release of its own. The first release serves scripts on Node.js, and nothing of the website loads the library before the page that tries it. |
+| Where the Compose web application stands | at an address of its own beside the boards, in [`kotlin-in-the-browser.md`](kotlin-in-the-browser.md) | Behind the one seam, at the boards' own addresses, once it meets what every drawing has to meet. What the file says of a canvas and of HTML stands. |
 | Who takes the board from the address and leads the links | the boards' own scripts in [`addresses.md`](addresses.md), the website's script in [`todays-pages-live.md`](todays-pages-live.md) | The website's script. These pages are thrown away once the library draws the boards. |
 | One page or three | one address in [`addresses.md`](addresses.md), three pages in [`todays-pages-live.md`](todays-pages-live.md) | One address. What it asks for decides which of the three pages is shown there, and no link names one of them. |
 | Where the documents stand on the account | in the site's folder in [`node-hosting.md`](node-hosting.md), under a name of its own in [`addresses.md`](addresses.md) | Under a name of its own. Where that name's folder may stand is one of the trials. |
@@ -791,40 +911,38 @@ this repository's own `docs/`, at `/OrganizationPage/docs/`, is retired once iss
 ### What waits for what
 
 - **For nothing:** the trials on the hosting account; the revision of the design of `.dashboards`; the
-  additions to its contract for the index, the public documents and the mark; the first part of the
-  look, up to the number of open questions, which waits for the form of the public documents; the data
-  form of the state boards; `.dashboards` issues 53 and 55.
-- **For the library's built file, `.dashboards` issue 12:** a file of the library that a browser can
-  load.
+  additions to its contract for the index, the public documents, the mark and the form of a link; the
+  first part of the look, up to the number of open questions, which waits for the form of the public
+  documents; the data form of the state boards; `.dashboards` issues 53, 55 and 62.
+- **For the private repository to be made:** saving a running board's full data.
 - **For the trials:** the service and the sender.
-- **For the service:** today's pages on live data, and the page that tries the library, which also waits
-  for a release that a browser can load.
-- **For issue 130:** links from a live board to a committed one, the hand-over at landing, and state
-  boards drawn from the copied data.
+- **For the service:** today's pages on live data.
+- **For the library's first release, `.dashboards` issue 13:** the release that adds the file for a
+  browser.
+- **For that release and the service:** the page that tries the library.
+- **For the first publish of issue 130:** links from a live board to a committed one, the hand-over at
+  landing, and state boards drawn from the copied data.
 - **For the seven points above:** the look, as it takes over from today's pages.
-- **For the build framework's issue 15:** all of the library's Kotlin code, and with it the Kotlin
-  version on the website, which also waits for the look and for Kotlin 2.5.0 here.
+- **For every kind of board to be drawn from its data:** taking the drawn boards out of the
+  repositories.
+- **For the build framework's issue 15:** all of the library's Kotlin code, and with it both Kotlin
+  drawings on the website. The web pages in Kotlin also wait for the look, and the Compose drawing for
+  the library's Compose application.
+- **For SpartanUI to run in a browser:** a drawing by it on the website.
 - **Later, with a server of its own:** accounts.
 
 ## What is still open
 
-**Four points, each with a recommended way:**
+**The form of the seam.** Question 13 has no findings yet: which of its three options carries all three
+kinds of drawing, and what the seam hands over.
 
-1. **Where a running board's full data stands until its work lands.** Recommended is the private
-   repository. Whether the sender can write to a second repository is untried. If it cannot, a storage
-   service comes next. The work's own branch would need nothing new, and would show everything on GitHub
-   before the landing.
-2. **Whether the library's file for a browser comes before its first release or after it.** Recommended
-   is before, as a small piece ahead of
-   [`.dashboards` issue 13](https://github.com/SpartanLaboratories/.dashboards/issues/13). After it, the
-   first release holds nothing that a web page can load, and the page that tries the library waits for a
-   second one.
-3. **In what form the Kotlin version draws on the website.** Recommended is HTML, as above. The other
-   form is the Compose web application.
-4. **Whether a live board names the issues that its own is tied to.** Recommended is to show their
-   number, title and state, which are public on GitHub, and not why one waits for another. Otherwise the
-   board says that the ties are held back, or it reads as if there were none. An issue of a private
-   repository is named in neither case, as on every committed board.
+**What has to be done by hand on an account:**
+
+- the private repository made, and the sender let into it;
+- GitHub's immutable releases switched on in `.dashboards`, before the release that adds the file for a
+  browser;
+- in the hosting account, the two host names, the Node.js application and its token;
+- the limit on size set and the first publish started, for issue 130.
 
 **What only a trial can settle:**
 
