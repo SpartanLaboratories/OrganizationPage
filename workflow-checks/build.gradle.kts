@@ -9,7 +9,7 @@ dependencies {
     testImplementation(kotlin("test"))
 }
 
-// The tests read the workflows and actions from the repository, so these are test inputs: without
+// The tests read the workflows, actions and scripts from the repository, so these are test inputs: without
 // this, Gradle would treat a changed one as up to date and skip the tests.
 tasks.withType<Test>().configureEach {
     inputs.dir(rootDir.resolve(".github/workflows"))
@@ -18,6 +18,9 @@ tasks.withType<Test>().configureEach {
     inputs.dir(rootDir.resolve(".github/actions"))
         .withPathSensitivity(PathSensitivity.RELATIVE)
         .withPropertyName("actions")
+    inputs.dir(rootDir.resolve(".github/scripts"))
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+        .withPropertyName("scripts")
 }
 
 // One task per test level, by package; `test` runs them all.
